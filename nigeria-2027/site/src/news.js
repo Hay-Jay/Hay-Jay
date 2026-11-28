@@ -3,8 +3,24 @@
    2 = notable, 1 = routine), h (headline), d (summary), why (why it matters), outlet, url,
    people (candidate ids), claim (true when it rests on someone's allegation).
    Order on the site = newest first, with pressing stories boosted. Updated every 5 hours. */
-const NEWS_META = { updated: '2026-11-28T16:25:00+01:00', everyHours: 5 };
+const NEWS_META = { updated: '2026-11-28T21:25:00+01:00', everyHours: 5 };
 const NEWS_ITEMS = [
+  {id:'adebule-dies', at:'2026-11-28T20:56:00+01:00', img:'news/n203.jpg', tag:'Party', pri:1, outlet:'Premium Times', url:'https://www.premiumtimesng.com/regional/ssouth-west/928665-tinubu-apc-mourn-ex-lagos-deputy-governor-idiat-adebule.html', people:[],
+    h:'Lagos West senator and former deputy governor Idiat Adebule dies at 56',
+    d:'Tinubu and the Lagos APC mourned Adebule, who died on Saturday after a brief illness. She was Lagos deputy governor from 2015 to 2019 before winning the Lagos West Senate seat. Channels TV reports the Lagos APC has suspended campaign activities ahead of her burial on Sunday.',
+    why:'A sitting senator\'s death leaves a vacant seat. The law sets out how it is filled.'},
+  {id:'yiaga-mock-findings', at:'2026-11-28T19:42:00+01:00', img:'news/n200.jpg', tag:'INEC', pri:2, outlet:'Premium Times', url:'https://www.premiumtimesng.com/news/top-news/928643-2027-yiaga-flags-bvas-malfunctions-47-ward-gap-in-inecs-mock-election-exercise.html', people:[],
+    h:'Yiaga\'s verdict on the mock exercise: BVAS mostly worked, but late starts, failed uploads and a 47-area gap',
+    d:'Observing 300 polling units, Yiaga found BVAS accredited voters within two minutes in 68% of units, but some machines broke down for up to an hour and some refused to upload result sheets. Officials arrived hours late in places, some used personal hotspots, and the IReV portal was set up for 8,791 registration areas instead of 8,838. APC agents were seen at 49% of units, ADC 19%, PDP 16%, NDC 13%, APM 5%.',
+    why:'The most detailed independent check so far. INEC needs to fix uploads, connectivity and the missing 47 areas before January.'},
+  {id:'obi-uyo-corruption', at:'2026-11-28T19:18:00+01:00', img:'news/n202.jpg', tag:'Campaign', pri:1, outlet:'Punch', url:'https://punchng.com/obi-pledges-to-jail-corrupt-officials-tackle-insecurity-if-elected/', people:['obi','tinubu'], claim:true,
+    h:'Obi in Uyo: corrupt officials "will go to jail" and a pledge to tackle sea piracy',
+    d:'At a town hall in Uyo, Obi said anyone involved in major corruption in his government would be jailed, promised to tackle insecurity including piracy against fishermen in Oron, and claimed Tinubu has borrowed more than Obasanjo, Jonathan and Buhari combined.',
+    why:'The borrowing claim can be checked against Debt Management Office figures. Exchange-rate changes make such comparisons tricky.'},
+  {id:'atiku-replies-shettima', at:'2026-11-28T19:07:00+01:00', img:'news/n201.jpg', tag:'Campaign', pri:1, outlet:'Daily Trust', url:'https://dailytrust.com/i-command-more-political-influence-than-you-atiku-tells-shettima/', people:['atiku','tinubu'], claim:true,
+    h:'Atiku hits back at Shettima, calling him Tinubu\'s "campaign mascot"',
+    d:'Replying to Shettima\'s Enugu remarks, Atiku\'s campaign said the vice president mocks the opposition at rallies but cannot explain high food, transport and power costs, and claimed others in government have more influence than him. It said Atiku has campaigned across the country.',
+    why:'An exchange of insults between rival camps. Campaign stops and policy records can be checked; the insults cannot.'},
   {id:'mock-low-turnout', at:'2026-11-28T15:50:00+01:00', img:'news/n195.jpg', tag:'INEC', pri:2, outlet:'Punch', url:'https://punchng.com/low-turnout-mars-inec-mock-accreditation-in-kogi-anambra-jigawa/', people:[],
     h:'Mock exercise: low turnout in many states, with some units seeing no voters at all',
     d:'Punch correspondents found few voters in Kogi, Anambra and Jigawa, with some residents unaware the test was happening. Some BVAS machines accredited voters within a minute while others had glitches. Similar low turnout was reported in Lagos, Bayelsa, Katsina, Abia and Borno, where one unit had no one after three hours.',
