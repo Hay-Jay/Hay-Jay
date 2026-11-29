@@ -554,8 +554,16 @@ MONEY.forEach((m, i) => m.img = MIMG[i]);
    2 = notable, 1 = routine), h (headline), d (summary), why (why it matters), outlet, url,
    people (candidate ids), claim (true when it rests on someone's allegation).
    Order on the site = newest first, with pressing stories boosted. Updated every 5 hours. */
-const NEWS_META = { updated: '2026-11-28T21:25:00+01:00', everyHours: 5 };
+const NEWS_META = { updated: '2026-11-29T01:20:00+01:00', everyHours: 5 };
 const NEWS_ITEMS = [
+  {id:'ndc-apc-violence-blame', at:'2026-11-29T00:00:00+01:00', img:'news/n205.jpg', tag:'Security', pri:2, outlet:'Punch', url:'https://punchng.com/ndc-apc-trade-blames-over-attacks-on-opposition/', people:['obi','tinubu'], claim:true,
+    h:'NDC accuses APC of sponsoring attacks on its campaign; APC says it is also a victim',
+    d:'NDC national secretary Ikenna Enekweizu told Sunday Punch the APC is behind attacks on the party, including in Uduere, Delta, and Benin, to scare voters away. The APC denied sponsoring violence, saying it is not peculiar to any party and its own members have also been attacked.',
+    why:'Police have made arrests in Delta but not said who was behind the attacks. Watch the investigations, not the accusations.'},
+  {id:'emeka-ike-adc-role', at:'2026-11-28T22:09:00+01:00', img:'news/n204.jpg', tag:'Party', pri:1, outlet:'Daily Post', url:'https://dailypost.ng/2026/11/28/2027-emeka-ike-dumps-peter-obis-ndc-gets-new-appointment-in-adc/', people:['atiku','obi'],
+    h:'Actor Emeka Ike, a former Obi supporter, gets an ADC campaign role in Abuja',
+    d:'Days after moving to the ADC, the Nollywood actor shared a letter appointing him deputy coordinator of Atiku\'s campaign in the FCT, approved by Atiku.',
+    why:'Celebrity moves get attention but rarely shift many votes.'},
   {id:'adebule-dies', at:'2026-11-28T20:56:00+01:00', img:'news/n203.jpg', tag:'Party', pri:1, outlet:'Premium Times', url:'https://www.premiumtimesng.com/regional/ssouth-west/928665-tinubu-apc-mourn-ex-lagos-deputy-governor-idiat-adebule.html', people:[],
     h:'Lagos West senator and former deputy governor Idiat Adebule dies at 56',
     d:'Tinubu and the Lagos APC mourned Adebule, who died on Saturday after a brief illness. She was Lagos deputy governor from 2015 to 2019 before winning the Lagos West Senate seat. Channels TV reports the Lagos APC has suspended campaign activities ahead of her burial on Sunday.',
