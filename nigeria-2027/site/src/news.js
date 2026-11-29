@@ -3,8 +3,28 @@
    2 = notable, 1 = routine), h (headline), d (summary), why (why it matters), outlet, url,
    people (candidate ids), claim (true when it rests on someone's allegation).
    Order on the site = newest first, with pressing stories boosted. Updated every 5 hours. */
-const NEWS_META = { updated: '2026-11-29T16:25:00+01:00', everyHours: 5 };
+const NEWS_META = { updated: '2026-11-29T21:25:00+01:00', everyHours: 5 };
 const NEWS_ITEMS = [
+  {id:'atiku-obi-makinde-dinner', at:'2026-11-29T19:38:00+01:00', img:'news/n220.jpg', tag:'Party', pri:2, outlet:'Daily Post', url:'https://dailypost.ng/2026/11/29/2027-atiku-obi-makinde-to-meet-tonight-over-opposition-unity/', people:['atiku','obi','seyi-makinde'],
+    h:'Atiku confirms dinner with Obi and Makinde tonight on opposition unity, ahead of Monday summit',
+    d:'Atiku told DCL Hausa the three would meet at 7pm to discuss "how we can achieve unity". Asked if he would step down for a consensus candidate, he said it would depend on each contender\'s level of support, "like a scale between us".',
+    why:'All three are still on the ballot. Watch Monday\'s summit for anything formal.'},
+  {id:'inec-disowns-neis-results', at:'2026-11-29T19:30:00+01:00', img:'news/n219.jpg', tag:'Fact-check', pri:3, outlet:'Punch', url:'https://punchng.com/inec-disowns-website-warns-against-fake-mock-election-results/', people:[],
+    h:'Fake: INEC says mock exercise had no real candidates, disowns website showing "results"',
+    d:'INEC said neis.ng is not linked to it and its figures are false. The mock exercise used made-up party names on dummy ballots, so no real candidate won, led or trailed. The site had shown Obi narrowly ahead of Tinubu and Atiku; the APC also called the figures fraudulent.',
+    why:'Do not share "mock election results" for any candidate. The test only checked machines and uploads.'},
+  {id:'adc-14-day-ultimatum-inec', at:'2026-11-29T18:59:00+01:00', img:'news/n221.jpg', tag:'INEC', pri:2, outlet:'Premium Times', url:'https://www.premiumtimesng.com/news/top-news/928864-2027-adc-gives-inec-14-days-to-address-453-polling-units-discrepancies.html', people:['atiku'],
+    h:'ADC gives INEC until 13 December to reconcile the 453 missing polling units',
+    d:'Citing Yiaga\'s findings, ADC spokesman Bolaji Abdullahi set five demands, including a published, reconciled list of polling units and registration areas with their codes. Yiaga says the 47 missing areas are 18 across 11 states plus 29 new ones in Delta.',
+    why:'A reconciled list matters to every party: a polling unit missing from IReV cannot upload its result.'},
+  {id:'amnesty-igboho-threat', at:'2026-11-29T18:29:00+01:00', img:'news/n222.jpg', tag:'Security', pri:2, outlet:'Daily Post', url:'https://dailypost.ng/2026/11/29/no-more-atiku-or-obi-in-yorubaland-amnesty-faults-igbohos-threat-against-opposition/', people:['atiku','obi','tinubu'], claim:true,
+    h:'Amnesty raises alarm over Sunday Igboho\'s claim that Tinubu told him to continue security operations',
+    d:'Amnesty International said the claim is worrying given Igboho\'s reported March 2026 warning that no one should campaign for Atiku or Obi in Yorubaland, and alleged he runs an armed private security outfit. It urged authorities to investigate incitement. In a separate statement, Atiku said neither Tinubu nor Igboho can dictate voters\' choices.',
+    why:'Every voter is free to back any candidate anywhere in Nigeria. Igboho\'s account of what Tinubu told him is unverified.'},
+  {id:'abia-billboard-fees-cut', at:'2026-11-29T19:25:00+01:00', img:'news/n223.jpg', tag:'Campaign', pri:1, outlet:'Daily Post', url:'https://dailypost.ng/2026/11/29/abia-govt-reduces-campaign-fees-for-president-tinubu-peter-obi-others-after-public-complaints/', people:[],
+    h:'Abia halves presidential billboard fee to ₦100m after complaints',
+    d:'The state signage agency cut the fee for each presidential candidate\'s billboards from ₦200m to ₦100m, governorship from ₦150m to ₦50m and senate from ₦100m to ₦30m. Opposition politicians had said the fees denied them a level playing field; the agency says all parties are treated equally.',
+    why:'High fees for campaign space can shut out smaller parties. Similar disputes are running in other states.'},
   {id:'adc-irev-metadata', at:'2026-11-29T16:03:00+01:00', img:'news/n218.jpg', tag:'INEC', pri:2, outlet:'Punch', url:'https://punchng.com/2027-adc-questions-inec-over-37712-mock-result-sheets-demands-technical-audit/', people:['atiku'], claim:true,
     h:'ADC says 37,712 mock result images on IReV have no time or location data, demands an audit',
     d:'Atiku\'s campaign said its digital situation room found no visible camera, timestamp or GPS data on 37,712 mock result sheets on IReV and asked INEC to show the original images and audit trails are intact. It acknowledged that missing data on public copies does not by itself prove anything was altered.',
