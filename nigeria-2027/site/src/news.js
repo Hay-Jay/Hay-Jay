@@ -3,8 +3,28 @@
    2 = notable, 1 = routine), h (headline), d (summary), why (why it matters), outlet, url,
    people (candidate ids), claim (true when it rests on someone's allegation).
    Order on the site = newest first, with pressing stories boosted. Updated every 5 hours. */
-const NEWS_META = { updated: '2026-11-29T11:25:00+01:00', everyHours: 5 };
+const NEWS_META = { updated: '2026-11-29T16:25:00+01:00', everyHours: 5 };
 const NEWS_ITEMS = [
+  {id:'adc-irev-metadata', at:'2026-11-29T16:03:00+01:00', img:'news/n218.jpg', tag:'INEC', pri:2, outlet:'Punch', url:'https://punchng.com/2027-adc-questions-inec-over-37712-mock-result-sheets-demands-technical-audit/', people:['atiku'], claim:true,
+    h:'ADC says 37,712 mock result images on IReV have no time or location data, demands an audit',
+    d:'Atiku\'s campaign said its digital situation room found no visible camera, timestamp or GPS data on 37,712 mock result sheets on IReV and asked INEC to show the original images and audit trails are intact. It acknowledged that missing data on public copies does not by itself prove anything was altered.',
+    why:'A fair question about how results can be verified. INEC has not yet responded.'},
+  {id:'benue-schools-tinubu-visit', at:'2026-11-29T14:24:00+01:00', img:'news/n217.jpg', tag:'Campaign', pri:1, outlet:'Premium Times', url:'https://www.premiumtimesng.com/regional/north-central/928796-benue-declares-monday-holiday-for-schools-directs-pupils-to-welcome-tinubu.html', people:['tinubu'],
+    h:'Benue closes schools on Monday for Tinubu\'s visit and tells some pupils to line the road',
+    d:'A 26 November education ministry letter declared 30 November a holiday for all schools in Benue because of the presidential visit, and asked agencies to bring students from selected Makurdi schools to welcome Tinubu along the airport road.',
+    why:'Using schoolchildren at campaign events is often criticised. Watch for reactions from parents and rights groups.'},
+  {id:'pdp-awaits-supreme-court', at:'2026-11-29T14:07:00+01:00', img:'news/n216.jpg', tag:'Court', pri:2, outlet:'Punch', url:'https://punchng.com/2027-pdps-presidential-bid-hinges-on-supreme-court-verdict-bode-george/', people:['sandy-ojang-onor'],
+    h:'Turaki-led PDP faction waits on Supreme Court to decide its 2027 presidential plans',
+    d:'Bode George, who backs the Kabiru Turaki-led faction, told NAN it will decide its next steps after the Supreme Court rules on the party\'s leadership dispute, and urged supporters to stay calm whatever the outcome. INEC currently lists Sandy Onor, candidate of the rival Wike-aligned faction.',
+    why:'The ruling could affect who carries the PDP flag in January. Its date has not been announced.'},
+  {id:'ok-movement-disowns-ughulu', at:'2026-11-29T13:24:00+01:00', img:'news/n215.jpg', tag:'Party', pri:1, outlet:'Vanguard', url:'https://www.vanguardngr.com/2026/11/ok-movement-disowns-ughulu-reaffirms-support-for-obi/', people:['obi'],
+    h:'Another OK Movement group disowns Ughulu and says it still backs Obi, but not NDC "top to bottom"',
+    d:'A group calling itself the authentic OK Movement said John Ughulu does not speak for it, backed the NDC\'s single campaign council, and said its members support Obi for president but will choose freely in other races.',
+    why:'Support groups are splitting into factions. What matters is how many voters each actually mobilises.'},
+  {id:'delta-apc-youth-threat-video', at:'2026-11-29T10:50:00+01:00', img:'news/n214.jpg', tag:'Security', pri:2, outlet:'Daily Trust', url:'https://dailytrust.com/2027-amid-widespread-violence-delta-youth-leader-threatens-to-kill-non-apc-voters/', people:['tinubu'], claim:true,
+    h:'Delta APC youth leader appears in video warning non-APC voters to stay away; he says it was AI-made',
+    d:'In a viral video, Henry Ufuoma Franklin, an APC youth leader, is heard warning opposition supporters in Ndokwa to keep away from polling units and against rallies. After a backlash he released another video saying the first was generated with AI and his accounts had been hacked.',
+    why:'Threats to voters are crimes under the Electoral Act. The police can establish whether the video is genuine.'},
   {id:'ndc-omale-subsidy', at:'2026-11-29T10:43:00+01:00', img:'news/n213.jpg', tag:'Manifesto', pri:1, outlet:'Daily Post', url:'https://dailypost.ng/2026/11/29/peter-obi-fuel-subsidy-a-theft-corruption-ndcs-sam-omale/', people:['obi'],
     h:'Obi campaign spokesman: the subsidy question is about corruption, not just restoring or removing it',
     d:'On Channels, NDC deputy spokesman Sam Omale called the old fuel subsidy "theft" and "corruption" and said Obi would focus on accountability in the petroleum sector, ending over-invoicing and payment for undelivered supplies, rather than simply restoring or removing it.',
