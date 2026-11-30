@@ -554,8 +554,24 @@ MONEY.forEach((m, i) => m.img = MIMG[i]);
    2 = notable, 1 = routine), h (headline), d (summary), why (why it matters), outlet, url,
    people (candidate ids), claim (true when it rests on someone's allegation).
    Order on the site = newest first, with pressing stories boosted. Updated every 5 hours. */
-const NEWS_META = { updated: '2026-11-29T21:25:00+01:00', everyHours: 5 };
+const NEWS_META = { updated: '2026-11-30T01:20:00+01:00', everyHours: 5 };
 const NEWS_ITEMS = [
+  {id:'dhq-bandit-threats-no-comment', at:'2026-11-30T00:25:00+01:00', img:'news/n226.jpg', tag:'Security', pri:2, outlet:'Punch', url:'https://punchng.com/dhq-silent-on-bandits-threats-to-disrupt-2027-elections/', people:[],
+    h:'Military declines to comment on bandit threats to disrupt the election in parts of the North',
+    d:'Asked whether armed groups plan to disrupt voting, Defence Headquarters\' media director said "no comments". Punch cites a SARI Global report that bandits threatened to stop elections in parts of Anka, Zamfara, and that October saw 612 security incidents and at least 835 deaths nationwide, the most of the campaign season so far.',
+    why:'Insecurity could stop people voting in some areas. INEC and the military will need to say how affected areas will vote.'},
+  {id:'ndc-no-boycott', at:'2026-11-30T00:22:00+01:00', img:'news/n225.jpg', tag:'Party', pri:2, outlet:'Punch', url:'https://punchng.com/ndc-rules-out-2027-election-boycott-despite-attacks/', people:['obi','sunday-chibuzo-okereke'], claim:true,
+    h:'NDC rules out boycotting the election despite attacks on its members',
+    d:'NDC deputy spokesman Obinna Simon said the party will not boycott, calling the idea a ploy to scare supporters, and said members have a constitutional right to defend themselves where security agencies "keep mute". Labour Party spokesman Ken Asogwa urged Tinubu to rein in governors and APC agents it accuses of intimidating opposition parties.',
+    why:'Talk of self-defence can raise tensions. The police are responsible for protecting all parties\' supporters.'},
+  {id:'atiku-still-on-ballot', at:'2026-11-29T23:08:00+01:00', img:'news/n224.jpg', tag:'Court', pri:2, outlet:'Daily Trust', url:'https://dailytrust.com/2027-no-election-without-northern-presidential-candidate-atiku/', people:['atiku','tinubu'], claim:true,
+    h:'Atiku says the November court ruling did not void his candidacy and accuses the government of trying to block a northern candidate',
+    d:'In a DCL Hausa interview, Atiku said the Federal High Court judgment concerned Nafiu Bala Gombe\'s suit and "did not affect me", adding that the ADC has appealed. The ruling voided the ADC leadership and the processes that produced its candidates. He accused the APC government of trying to stop the North from fielding a candidate.',
+    why:'Atiku\'s reading differs from how the ruling was widely reported. The appeal court will settle it.'},
+  {id:'ortom-benue-pdp-tinubu', at:'2026-11-29T21:45:00+01:00', img:'news/n227.jpg', tag:'Party', pri:1, outlet:'Daily Post', url:'https://dailypost.ng/2026/11/29/entire-benue-pdp-structure-backs-tinubu-ortom/', people:['tinubu','sandy-ojang-onor'],
+    h:'Ortom says Benue PDP backs Tinubu as a 17-party alliance targets 2 million votes',
+    d:'At the launch of the alliance in Gboko, chaired by SGF George Akume, former governor Samuel Ortom said the state PDP supports Tinubu in line with the Wike-led national leadership. That faction\'s presidential candidate, Sandy Onor, remains on INEC\'s list.',
+    why:'A party backing a rival\'s candidate while fielding its own is unusual. Ask Onor\'s campaign how it affects his bid.'},
   {id:'atiku-obi-makinde-dinner', at:'2026-11-29T19:38:00+01:00', img:'news/n220.jpg', tag:'Party', pri:2, outlet:'Daily Post', url:'https://dailypost.ng/2026/11/29/2027-atiku-obi-makinde-to-meet-tonight-over-opposition-unity/', people:['atiku','obi','seyi-makinde'],
     h:'Atiku confirms dinner with Obi and Makinde tonight on opposition unity, ahead of Monday summit',
     d:'Atiku told DCL Hausa the three would meet at 7pm to discuss "how we can achieve unity". Asked if he would step down for a consensus candidate, he said it would depend on each contender\'s level of support, "like a scale between us".',
