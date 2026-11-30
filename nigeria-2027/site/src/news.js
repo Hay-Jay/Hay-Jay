@@ -3,8 +3,20 @@
    2 = notable, 1 = routine), h (headline), d (summary), why (why it matters), outlet, url,
    people (candidate ids), claim (true when it rests on someone's allegation).
    Order on the site = newest first, with pressing stories boosted. Updated every 5 hours. */
-const NEWS_META = { updated: '2026-11-30T06:20:00+01:00', everyHours: 5 };
+const NEWS_META = { updated: '2026-11-30T11:25:00+01:00', everyHours: 5 };
 const NEWS_ITEMS = [
+  {id:'rivers-campaign-dg-killed', at:'2026-11-30T10:54:00+01:00', img:'news/n229.jpg', tag:'Security', pri:3, outlet:'Tribune', url:'https://tribuneonlineng.com/gunmen-kill-rivers-lawmakers-campaign-dg-in-omoku/', people:[],
+    h:'Gunmen kill campaign director-general in Omoku, Rivers, after Rainbow Coalition service',
+    d:'Zik Nwaikiri, campaign director-general for Rivers Assembly chief whip Ken Nwabuchi and a community chairman in Ogba/Egbema/Ndoni LGA, was shot dead outside his hotel at about 7:45pm on Sunday, shortly after a Rainbow Coalition thanksgiving service. Another person was hit by a stray bullet. Channels TV describes him as an APC campaign DG.',
+    why:'Another killing linked to campaign season. Police have not yet said who was responsible or why.'},
+  {id:'imo-pdp-petition-venue-fire', at:'2026-11-30T08:29:00+01:00', img:'news/n230.jpg', tag:'Security', pri:1, outlet:'The Sun', url:'https://thesun.ng/pdp-alleges-razing-of-rainbow-coalition-venue-in-imo-petitions-igp-dss/', people:[], claim:true,
+    h:'Imo PDP petitions police and DSS over burnt Rainbow Coalition venue, blames APC-linked thugs',
+    d:'State PDP chairman Austin Nwachukwu alleged that thugs sponsored by some APC figures razed the Amaimo venue on Saturday night, and asked the IGP, state police and DSS to investigate. Governor Hope Uzodimma has opposed the Wike-backed coalition, which says it is mobilising for Tinubu\'s re-election.',
+    why:'An allegation between two camps that both back Tinubu. Police findings will matter more than claims.'},
+  {id:'amnesty-delta-threat', at:'2026-11-30T07:50:00+01:00', img:'news/n231.jpg', tag:'Security', pri:2, outlet:'Punch', url:'https://punchng.com/2027-amnesty-demands-action-over-delta-youth-leaders-threat-to-kill-non-apc-voters/', people:['tinubu'], claim:true,
+    h:'Amnesty urges authorities to act over Delta youth leader\'s threat video',
+    d:'Amnesty International said authorities "must not continue to look the other way" over the viral video in which Henry Franklin warned non-APC voters in Ndokwa to stay away, and accused the police and DSS of letting threats go unpunished. Franklin has said the video was made with AI.',
+    why:'Investigating whether the video is real, and acting if it is, would show threats to voters have consequences.'},
   {id:'opposition-framework-summit-day', at:'2026-11-30T05:22:00+01:00', img:'news/n228.jpg', tag:'Party', pri:2, outlet:'Vanguard', url:'https://www.vanguardngr.com/2026/11/2027-opposition-unveils-seven-step-plan-to-produce-consensus-candidate/', people:['atiku','obi','seyi-makinde','donald-duke','adewole-adebayo'],
     h:'Summit day: opposition to unveil a step-by-step framework that could lead to a single candidate',
     d:'A Coalition for Democracy document seen by Vanguard describes a "pyramid" of cooperation: every party can start with a "commitment to keep talking", while higher levels, up to a common candidate, are "earned through trust". Atiku, Obi, Makinde, Duke and Adebayo are expected at today\'s summit in Abuja. Vanguard reports a runoff strategy, with each running separately, is also being considered.',
