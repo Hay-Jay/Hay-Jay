@@ -3,8 +3,12 @@
    2 = notable, 1 = routine), h (headline), d (summary), why (why it matters), outlet, url,
    people (candidate ids), claim (true when it rests on someone's allegation).
    Order on the site = newest first, with pressing stories boosted. Updated every 5 hours. */
-const NEWS_META = { updated: '2026-11-30T01:20:00+01:00', everyHours: 5 };
+const NEWS_META = { updated: '2026-11-30T06:20:00+01:00', everyHours: 5 };
 const NEWS_ITEMS = [
+  {id:'opposition-framework-summit-day', at:'2026-11-30T05:22:00+01:00', img:'news/n228.jpg', tag:'Party', pri:2, outlet:'Vanguard', url:'https://www.vanguardngr.com/2026/11/2027-opposition-unveils-seven-step-plan-to-produce-consensus-candidate/', people:['atiku','obi','seyi-makinde','donald-duke','adewole-adebayo'],
+    h:'Summit day: opposition to unveil a step-by-step framework that could lead to a single candidate',
+    d:'A Coalition for Democracy document seen by Vanguard describes a "pyramid" of cooperation: every party can start with a "commitment to keep talking", while higher levels, up to a common candidate, are "earned through trust". Atiku, Obi, Makinde, Duke and Adebayo are expected at today\'s summit in Abuja. Vanguard reports a runoff strategy, with each running separately, is also being considered.',
+    why:'A framework is not a deal. Only withdrawals filed with INEC would change the ballot.'},
   {id:'dhq-bandit-threats-no-comment', at:'2026-11-30T00:25:00+01:00', img:'news/n226.jpg', tag:'Security', pri:2, outlet:'Punch', url:'https://punchng.com/dhq-silent-on-bandits-threats-to-disrupt-2027-elections/', people:[],
     h:'Military declines to comment on bandit threats to disrupt the election in parts of the North',
     d:'Asked whether armed groups plan to disrupt voting, Defence Headquarters\' media director said "no comments". Punch cites a SARI Global report that bandits threatened to stop elections in parts of Anka, Zamfara, and that October saw 612 security incidents and at least 835 deaths nationwide, the most of the campaign season so far.',
