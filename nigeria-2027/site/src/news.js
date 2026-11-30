@@ -3,8 +3,28 @@
    2 = notable, 1 = routine), h (headline), d (summary), why (why it matters), outlet, url,
    people (candidate ids), claim (true when it rests on someone's allegation).
    Order on the site = newest first, with pressing stories boosted. Updated every 5 hours. */
-const NEWS_META = { updated: '2026-11-30T16:25:00+01:00', everyHours: 5 };
+const NEWS_META = { updated: '2026-11-30T21:25:00+01:00', everyHours: 5 };
 const NEWS_ITEMS = [
+  {id:'nass-questions-eec8a', at:'2026-11-30T21:08:00+01:00', img:'news/n241.jpg', tag:'INEC', pri:2, outlet:'Vanguard', url:'https://www.vanguardngr.com/2026/11/2027-inec-under-fire-in-nass-over-unknown-measures-to-curtail-over-voting/', people:[],
+    h:'Lawmakers and PLAC question legal basis of INEC\'s new electronic result form',
+    d:'At a National Assembly committee hearing, PLAC director Clement Nwankwo said the EEC8A is not in the Electoral Act 2026, which only recognises Form EC8A, and Senator Abdulaziz Yar\'Adua asked what its legal status is. INEC commissioner May Agbamuche said it is a guideline to stop over-voting, already used in the Ekiti and Osun elections this year.',
+    why:'If the form\'s legal status is unclear, results that rely on it could be challenged in court. Expect INEC to clarify.'},
+  {id:'opposition-summit-no-candidate', at:'2026-11-30T19:43:00+01:00', img:'news/n237.jpg', tag:'Party', pri:2, outlet:'Premium Times', url:'https://www.premiumtimesng.com/news/headlines/929108-2027-opposition-summit-ends-without-naming-consensus-presidential-candidate.html', people:['atiku','obi','seyi-makinde','donald-duke','adewole-adebayo'],
+    h:'Opposition summit ends with no single candidate; committee set up to keep trying',
+    d:'The communiqué named no preferred candidate and adopted a "flexible and coordinated strategic posture", letting each party campaign on its own and together. Punch reports a steering committee including Jerry Gana, Aminu Tambuwal and Pat Utomi will pursue a common position, and the parties agreed to hold at least two joint rallies and form a joint committee to protect votes.',
+    why:'All opposition candidates remain on the ballot for now. Any change would need formal withdrawals filed with INEC.'},
+  {id:'inec-obi-master-rigger', at:'2026-11-30T19:35:00+01:00', img:'news/n238.jpg', tag:'INEC', pri:2, outlet:'Punch', url:'https://punchng.com/inec-slams-obis-master-rigger-remark-against-amupitan/', people:['obi'], claim:true,
+    h:'INEC hits back after Obi reportedly calls its chairman a "master rigger"',
+    d:'INEC said Obi used the phrase about Joash Amupitan at the opposition summit while calling for a meeting between candidates and the commission. Its spokesman called the remark "reckless, unsubstantiated" and listed the off-cycle and bye-elections Amupitan has run in 13 months.',
+    why:'A serious accusation with no evidence given, and a sharp reply. Observer reports are the best guide to INEC\'s conduct.'},
+  {id:'delta-curfew-eased', at:'2026-11-30T19:24:00+01:00', img:'news/n240.jpg', tag:'Security', pri:1, outlet:'Premium Times', url:'https://www.premiumtimesng.com/news/top-news/929101-killing-of-ndc-supporters-delta-adjusts-curfew-hours-in-ughelli-north.html', people:[],
+    h:'Delta shortens Ughelli North curfew to 10pm–6am, a week after the Uduere killings',
+    d:'The state government said the curfew imposed after six NDC supporters were killed on 23 November will now run from 10pm to 6am instead of 6pm to 6am, from 30 November. Police have arrested four suspects and declared 14 wanted.',
+    why:'A sign the area is calmer. The investigation and any prosecutions are still ahead.'},
+  {id:'adebayo-duke-agenda-first', at:'2026-11-30T19:11:00+01:00', img:'news/n239.jpg', tag:'Party', pri:1, outlet:'Premium Times', url:'https://www.premiumtimesng.com/news/top-news/929096-2027-adebayo-duke-challenge-opposition-leaders-to-offer-more-than-tinubus-removal.html', people:['adewole-adebayo','donald-duke'],
+    h:'Adebayo and Duke tell opposition: agree an agenda first, removing Tinubu is not enough',
+    d:'At the summit, the SDP\'s Adewole Adebayo said the political elite take turns committing and condemning the same failings, and compared public expectations to waiting for white smoke at a papal conclave. The PRP\'s Donald Duke said "only after we agree on a common agenda" should a candidate be chosen.',
+    why:'A reminder that voters may want to know what an alliance would do, not just who would lead it.'},
   {id:'cappa-survey-fear-violence', at:'2026-11-30T15:39:00+01:00', img:'news/n233.jpg', tag:'Polls', pri:2, outlet:'The Sun', url:'https://thesun.ng/88-of-nigerians-fear-electoral-violence-ahead-of-2027-polls-report/', people:[],
     h:'Survey: 87.8% fear election violence, but 76% still plan to vote',
     d:'A CAPPA report based on 287 respondents in 29 states and the FCT found 76% intend to vote, only 36.9% are confident the election will be credible, 87.8% fear violence or intimidation, and 79.4% say vote-buying is common where they live.',
