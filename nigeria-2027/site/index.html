@@ -554,8 +554,28 @@ MONEY.forEach((m, i) => m.img = MIMG[i]);
    2 = notable, 1 = routine), h (headline), d (summary), why (why it matters), outlet, url,
    people (candidate ids), claim (true when it rests on someone's allegation).
    Order on the site = newest first, with pressing stories boosted. Updated every 5 hours. */
-const NEWS_META = { updated: '2026-11-30T11:25:00+01:00', everyHours: 5 };
+const NEWS_META = { updated: '2026-11-30T16:25:00+01:00', everyHours: 5 };
 const NEWS_ITEMS = [
+  {id:'cappa-survey-fear-violence', at:'2026-11-30T15:39:00+01:00', img:'news/n233.jpg', tag:'Polls', pri:2, outlet:'The Sun', url:'https://thesun.ng/88-of-nigerians-fear-electoral-violence-ahead-of-2027-polls-report/', people:[],
+    h:'Survey: 87.8% fear election violence, but 76% still plan to vote',
+    d:'A CAPPA report based on 287 respondents in 29 states and the FCT found 76% intend to vote, only 36.9% are confident the election will be credible, 87.8% fear violence or intimidation, and 79.4% say vote-buying is common where they live.',
+    why:'A small sample, so treat the exact figures with care. It asks about the process, not about candidates.'},
+  {id:'opposition-summit-atiku-handover', at:'2026-11-30T14:45:00+01:00', img:'news/n232.jpg', tag:'Party', pri:2, outlet:'Punch', url:'https://punchng.com/2027-atiku-rallies-opposition-against-apc-tells-tinubu-to-prepare-handover/', people:['atiku','obi','seyi-makinde','donald-duke','tinubu'],
+    h:'At opposition summit, Atiku tells Tinubu to "prepare your handover notes"',
+    d:'Obi, Makinde, Duke and others joined Atiku at the second opposition summit in Abuja. Atiku urged leaders to set aside personal ambitions, saying "the hardship in our country is greater than any disagreement among us". Premium Times reports ADC chairman David Mark said Nigeria "cannot afford another four years" of the APC. Early reports do not mention any candidate stepping down.',
+    why:'Speeches are not a deal. Watch for what the parties formally sign and whether anyone withdraws with INEC.'},
+  {id:'obi-osun-vote-buying', at:'2026-11-30T14:49:00+01:00', img:'news/n236.jpg', tag:'Campaign', pri:1, outlet:'Punch', url:'https://punchng.com/obi-blames-vote-buying-for-rising-poverty-denies-taking-kickbacks/', people:['obi'], claim:true,
+    h:'Obi in Osun: vote-buying money is "why there are no roads", don\'t vote for me out of bias',
+    d:'At a town hall with students, Obi said money politicians share at elections is money taken from roads, schools and hospitals, repeated his claim that Nigeria has more poor people than China and India combined, and told the audience not to vote for him out of bias.',
+    why:'The poverty comparison depends on which poverty line is used. World Bank and NBS data are where to check it.'},
+  {id:'akande-clarifies-ten-years', at:'2026-11-30T13:23:00+01:00', img:'news/n234.jpg', tag:'Campaign', pri:1, outlet:'Punch', url:'https://punchng.com/i-support-continuity-of-reforms-not-third-term-for-tinubu-akande/', people:['tinubu'],
+    h:'Bisi Akande says his "10 years" remark meant continuity of reforms, not a third term',
+    d:'After criticism from the opposition, the former APC chairman said Tinubu can seek one more term ending in 2031, that he "neither advocated nor contemplated a third term", and that his 10-year reference was to how long reforms take to bear fruit.',
+    why:'The Constitution allows a president two four-year terms. Tinubu is seeking his second.'},
+  {id:'neis-defends-figures', at:'2026-11-30T11:08:00+01:00', img:'news/n235.jpg', tag:'Fact-check', pri:1, outlet:'Punch', url:'https://punchng.com/neis-defends-mock-election-figures-denies-political-bias/', people:[], claim:true,
+    h:'Website INEC disowned says its figures were its own "simulation", not voter preferences',
+    d:'The Nigeria Election Intelligence System said its 28 November exercise was independent, unconnected to INEC\'s mock election, and not a prediction. It denied backing any party. INEC and the APC campaign say its figures are false and misleading.',
+    why:'INEC\'s test used dummy party names, so it produced no results for real candidates. Do not share any "mock results".'},
   {id:'rivers-campaign-dg-killed', at:'2026-11-30T10:54:00+01:00', img:'news/n229.jpg', tag:'Security', pri:3, outlet:'Tribune', url:'https://tribuneonlineng.com/gunmen-kill-rivers-lawmakers-campaign-dg-in-omoku/', people:[],
     h:'Gunmen kill campaign director-general in Omoku, Rivers, after Rainbow Coalition service',
     d:'Zik Nwaikiri, campaign director-general for Rivers Assembly chief whip Ken Nwabuchi and a community chairman in Ogba/Egbema/Ndoni LGA, was shot dead outside his hotel at about 7:45pm on Sunday, shortly after a Rainbow Coalition thanksgiving service. Another person was hit by a stray bullet. Channels TV describes him as an APC campaign DG.',
