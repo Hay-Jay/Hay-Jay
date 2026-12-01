@@ -554,8 +554,24 @@ MONEY.forEach((m, i) => m.img = MIMG[i]);
    2 = notable, 1 = routine), h (headline), d (summary), why (why it matters), outlet, url,
    people (candidate ids), claim (true when it rests on someone's allegation).
    Order on the site = newest first, with pressing stories boosted. Updated every 5 hours. */
-const NEWS_META = { updated: '2026-12-01T06:20:00+01:00', everyHours: 5 };
+const NEWS_META = { updated: '2026-12-01T11:25:00+01:00', everyHours: 5 };
 const NEWS_ITEMS = [
+  {id:'prp-summit-purpose', at:'2026-12-01T10:44:00+01:00', img:'news/n252.jpg', tag:'Party', pri:1, outlet:'Punch', url:'https://punchng.com/2027-opposition-summit-not-to-pick-consensus-candidate-says-baba-ahmed/', people:['donald-duke'],
+    h:'PRP chairman says the opposition summit was never meant to name a single candidate',
+    d:'On Arise TV, PRP national chairman Hakeem Baba-Ahmed said Monday\'s summit aimed to strengthen unity, agree strategies and "improve the chemistry between parties and candidates", and called the expectation of a single candidate "a product of the media". He described it as a success.',
+    why:'Opposition leaders now say different things about how and when a candidate might be chosen. Watch the new steering committee.'},
+  {id:'adc-atiku-convoy-plot-claim', at:'2026-12-01T10:32:00+01:00', img:'news/n251.jpg', tag:'Security', pri:2, outlet:'Daily Post', url:'https://dailypost.ng/2026/12/01/plot-to-attack-atikus-convoy-in-south-west-exposed-adc-warns-tinubu-govs/', people:['atiku','tinubu'], claim:true,
+    h:'ADC says it has intelligence of a plot to attack Atiku\'s convoy during his South-West tour',
+    d:'Atiku\'s campaign spokesman Phrank Shaibu asked Tinubu, the six South-West governors and security chiefs to secure all venues and routes for the tour, saying the threat covers the whole trip. He said no one can "veto" voters\' freedom to hear Atiku with thugs.',
+    why:'An unverified warning, but one that security agencies are expected to check. Every candidate is entitled to campaign safely anywhere.'},
+  {id:'inec-ict-metadata', at:'2026-12-01T09:29:00+01:00', img:'news/n250.jpg', tag:'INEC', pri:2, outlet:'Daily Post', url:'https://dailypost.ng/2026/12/01/irev-metadata-we-didnt-know-nigerians-scrutinizing-us-inec-ict-director-bayode/', people:[],
+    h:'INEC ICT director: result metadata will be kept for the general election',
+    d:'Responding to criticism that metadata was missing from mock results on IReV, INEC ICT director Lawrence Bayode told Channels the commission "didn\'t know" people would scrutinise everything so closely, welcomed it, and said INEC can now retain the data on both the public portal and its back end and will do so in January.',
+    why:'Metadata lets anyone check when and where a result image was captured. Its availability in January is worth checking.'},
+  {id:'obi-clarifies-master-rigger', at:'2026-12-01T07:06:00+01:00', img:'news/n249.jpg', tag:'INEC', pri:1, outlet:'Punch', url:'https://punchng.com/my-master-rigger-remark-targeted-inec-not-amupitan-obi/', people:['obi'],
+    h:'Obi says his "master rigger" remark was about INEC\'s past failures, not its chairman personally',
+    d:'In a post on X, Obi said he did not intend a personal attack on Joash Amupitan, who is relatively new and should be judged by his actions, and that his concern was the institution\'s record, especially in 2023. He acknowledged INEC\'s mock exercise and called for direct dialogue.',
+    why:'A step back from a sharp exchange. Both sides now say they want dialogue.'},
   {id:'utomi-irev-metadata-claim', at:'2026-12-01T05:56:00+01:00', img:'news/n247.jpg', tag:'INEC', pri:2, outlet:'Daily Post', url:'https://dailypost.ng/2026/12/01/opposition-will-take-inec-head-on-utomi-alleges-irev-metadata-removed-after-mock-election/', people:[], claim:true,
     h:'Utomi claims most mock results were still missing from IReV a day later and location data was removed',
     d:'On Arise TV, Pat Utomi, an NDC chieftain on the opposition\'s new steering committee, said more than 70% of mock results had not been uploaded 24 hours after the exercise, and that metadata showing where results were uploaded from appeared to have been deliberately removed. Channels TV reports INEC has promised to make the mock exercise metadata public.',
