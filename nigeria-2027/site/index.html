@@ -554,8 +554,28 @@ MONEY.forEach((m, i) => m.img = MIMG[i]);
    2 = notable, 1 = routine), h (headline), d (summary), why (why it matters), outlet, url,
    people (candidate ids), claim (true when it rests on someone's allegation).
    Order on the site = newest first, with pressing stories boosted. Updated every 5 hours. */
-const NEWS_META = { updated: '2026-12-01T16:25:00+01:00', everyHours: 5 };
+const NEWS_META = { updated: '2026-12-01T21:25:00+01:00', everyHours: 5 };
 const NEWS_ITEMS = [
+  {id:'makinde-nasarawa-rally', at:'2026-12-01T20:53:00+01:00', img:'news/n262.jpg', tag:'Campaign', pri:1, outlet:'Vanguard', url:'https://www.vanguardngr.com/2026/12/makinde-pledges-to-tackle-hunger-insecurity-fuel-costs-at-nasarawa-rally/', people:['seyi-makinde'],
+    h:'Makinde in Nasarawa: hunger and insecurity first, fuel prices "must come down"',
+    d:'At a rally in Doma, the APM candidate urged residents to collect their PVCs, promised to tackle hunger and insecurity "immediately", and pitched his "Reset Nigeria" plan: less dependence on federal allocations, local economies and community-based security.',
+    why:'His plan details, including the fuel credit, are worth comparing with his rivals\' costed proposals.'},
+  {id:'tinubu-reforms-necessary', at:'2026-12-01T20:17:00+01:00', img:'news/n261.jpg', tag:'Campaign', pri:1, outlet:'Premium Times', url:'https://www.premiumtimesng.com/news/headlines/929365-tough-reforms-necessary-to-secure-nigerias-future-prosperity-tinubu-insists.html', people:['tinubu'],
+    h:'Tinubu: subsidy removal and FX unification "not popular, necessary"; second term to deliver results',
+    d:'In a speech read by SGF George Akume at a book launch, Tinubu said the foundation phase of his reforms is complete and a second term would turn them into visible benefits. He named security, food security, human capital and prosperity as the four pillars of his 2027–2031 manifesto.',
+    why:'The incumbent\'s case in his own words. Voters can weigh it against cost-of-living data and his 2023 promises.'},
+  {id:'adebayo-kaduna-billboard-claim', at:'2026-12-01T20:13:00+01:00', img:'news/n260.jpg', tag:'Campaign', pri:1, outlet:'Vanguard', url:'https://www.vanguardngr.com/2026/12/2027-election-uba-sani-removes-my-campaign-advert-in-kaduna-adewole/', people:['adewole-adebayo'], claim:true,
+    h:'Adebayo says Kaduna governor ordered his campaign billboard taken down',
+    d:'On Channels, the SDP candidate alleged that Governor Uba Sani told the state signage agency to remove his and running mate Usman Bugaje\'s billboard and refund the fee, and that opposition parties are denied venues in the state.',
+    why:'An allegation; the report carries no response from the Kaduna government. Similar complaints about campaign space have come from Abia and Kano.'},
+  {id:'ipac-eec8a-legal-basis', at:'2026-12-01T19:13:00+01:00', img:'news/n259.jpg', tag:'INEC', pri:2, outlet:'Punch', url:'https://punchng.com/ipac-demands-legal-backing-for-inecs-electronic-result-sheets/', people:[],
+    h:'Party council IPAC asks INEC to explain the legal basis for its electronic result form',
+    d:'At INEC\'s quarterly meeting with parties, IPAC chairman Yusuf Dantalle asked for an official explanation of how the e-EC8A fits the Electoral Act 2026 and how results move from polling units to collation centres, and complained that parties learnt of the mock exercise from newspapers.',
+    why:'Now parties, lawmakers and civil society have all asked the same question. INEC\'s answer matters for trust in results.'},
+  {id:'atiku-ekiti-rally', at:'2026-12-01T18:16:00+01:00', img:'news/n258.jpg', tag:'Campaign', pri:1, outlet:'Punch', url:'https://punchng.com/2027-atiku-rallies-ekiti-voters-slams-power-subsidy-policies/', people:['atiku','tinubu'], claim:true,
+    h:'Atiku in Ekiti: "Has he provided electricity?" and every country subsidises living costs',
+    d:'At a rally in Ado Ekiti with Amaechi and David Mark, Atiku reminded voters of Tinubu\'s 2023 power promise, said every country subsidises citizens\' cost of living, and urged a big turnout to "stand by" votes, citing Osun\'s 2026 governorship election.',
+    why:'Subsidy is now a central dividing line. Ask each candidate what they would subsidise and how they would pay for it.'},
   {id:'sdp-atanda-court-order', at:'2026-12-01T16:12:00+01:00', img:'news/n253.jpg', tag:'Court', pri:3, outlet:'Premium Times', url:'https://www.premiumtimesng.com/news/top-news/929282-court-orders-inec-to-process-atandas-nomination-as-sdp-presidential-candidate.html', people:['adewole-adebayo'],
     h:'Court orders INEC to process rival SDP faction\'s presidential nominee; Adebayo to appeal',
     d:'Justice Salim Ibrahim of the Federal High Court, Abuja, ordered INEC to process the nomination of Abimbola Akeem Atanda, put forward by the Shehu Gabam-led SDP faction in May. The Sadiq Gombe-led faction backs Adewole Adebayo. Vanguard reports Adebayo says his mandate is intact and his lawyers are appealing.',
