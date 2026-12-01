@@ -3,8 +3,28 @@
    2 = notable, 1 = routine), h (headline), d (summary), why (why it matters), outlet, url,
    people (candidate ids), claim (true when it rests on someone's allegation).
    Order on the site = newest first, with pressing stories boosted. Updated every 5 hours. */
-const NEWS_META = { updated: '2026-11-30T21:25:00+01:00', everyHours: 5 };
+const NEWS_META = { updated: '2026-12-01T01:20:00+01:00', everyHours: 5 };
 const NEWS_ITEMS = [
+  {id:'adc-gombe-faction-candidate', at:'2026-12-01T00:55:00+01:00', img:'news/n242.jpg', tag:'Party', pri:3, outlet:'Punch', url:'https://punchng.com/adc-faction-unveils-presidential-kano-governorship-candidates-for-2027/', people:['atiku'], claim:true,
+    h:'Rival ADC faction names Chris Uba as its own presidential candidate',
+    d:'At a Kano town hall, Nafiu Bala Gombe, whose suit led the court to void the ADC leadership that nominated Atiku, presented Prof. Chris Uba as the faction\'s presidential candidate and told members to back only candidates his leadership recognises. He urged supporters not to fight anyone.',
+    why:'Atiku is the ADC candidate on INEC\'s current list and has appealed the ruling. The appeal will decide which faction\'s candidate stands.'},
+  {id:'peace-committee-154-incidents', at:'2026-12-01T00:09:00+01:00', img:'news/n243.jpg', tag:'Security', pri:2, outlet:'Punch', url:'https://punchng.com/2027-abdulsalami-panel-fears-violent-polls-after-154-incidents/', people:[],
+    h:'Peace Committee logs 154 campaign incidents in at least 30 states since August',
+    d:'The National Peace Committee led by Abdulsalami Abubakar recorded 45 cases of violence and thuggery, 36 of misinformation, 24 attacks on political activities, 18 of intimidation, 10 inflammatory statements and 8 of vote-buying between 19 August and 18 November. It said many perpetrators\' identities and affiliations remain disputed.',
+    why:'These count incidents, not deaths, so they differ from IPAC\'s toll. Both point the same way: violence is rising.'},
+  {id:'duke-consensus-signed', at:'2026-11-30T23:20:00+01:00', img:'news/n245.jpg', tag:'Party', pri:2, outlet:'Punch', url:'https://punchng.com/2027-candidates-who-renege-on-consensus-agreement-lack-integrity-duke/', people:['donald-duke','atiku','obi','seyi-makinde'], claim:true,
+    h:'Duke says all opposition candidates signed a pledge to back a consensus pick, and he would step down',
+    d:'On Channels, the PRP candidate said every participating party, its leaders and candidates signed an agreement to support whoever emerges as consensus candidate, and anyone who reneges "does not have the integrity to be President". He said he would withdraw if someone else were chosen.',
+    why:'Duke\'s account of the agreement. The summit\'s published communiqué did not name a candidate or a selection method.'},
+  {id:'nwifuru-amasiri-threat', at:'2026-11-30T22:17:00+01:00', img:'news/n244.jpg', tag:'Security', pri:2, outlet:'Premium Times', url:'https://www.premiumtimesng.com/news/headlines/929135-ill-deal-with-you-if-you-dont-vote-for-apc-in-2027-governor-threatens-residents.html', people:[],
+    h:'Ebonyi governor heard warning Amasiri residents: vote APC or "see what persecution is"',
+    d:'In a video of his campaign flag-off in Afikpo, Governor Francis Nwifuru, seeking re-election, tells Amasiri community in Igbo that "the days of mercy are gone" and that if they do not vote for him, "that is when you will really see what persecution is". Channels TV reported on Sunday that the state government denies planning to persecute the community.',
+    why:'Threatening voters is an offence under the Electoral Act, whoever does it. Watch for INEC and police responses.'},
+  {id:'amnesty-gombe-apc-attack', at:'2026-11-30T21:34:00+01:00', img:'news/n246.jpg', tag:'Security', pri:2, outlet:'Daily Trust', url:'https://dailytrust.com/amnesty-demands-probe-into-attack-on-apc-supporters-in-gombe/', people:[], claim:true,
+    h:'Amnesty calls for probe into alleged PDP supporters\' attack on APC campaign team in Gombe',
+    d:'Amnesty International said its review of video evidence shows PDP supporters and convoys putting lives at risk, citing an alleged 18 November attack on the APC campaign team in Kwarge, Balanga LGA. It urged the PDP and its governorship candidate, Isa Ali Pantami, to distance themselves.',
+    why:'Violence is being reported against supporters of several parties. Investigations, not accusations, should establish who is responsible.'},
   {id:'nass-questions-eec8a', at:'2026-11-30T21:08:00+01:00', img:'news/n241.jpg', tag:'INEC', pri:2, outlet:'Vanguard', url:'https://www.vanguardngr.com/2026/11/2027-inec-under-fire-in-nass-over-unknown-measures-to-curtail-over-voting/', people:[],
     h:'Lawmakers and PLAC question legal basis of INEC\'s new electronic result form',
     d:'At a National Assembly committee hearing, PLAC director Clement Nwankwo said the EEC8A is not in the Electoral Act 2026, which only recognises Form EC8A, and Senator Abdulaziz Yar\'Adua asked what its legal status is. INEC commissioner May Agbamuche said it is a guideline to stop over-voting, already used in the Ekiti and Osun elections this year.',
