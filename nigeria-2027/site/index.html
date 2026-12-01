@@ -554,8 +554,16 @@ MONEY.forEach((m, i) => m.img = MIMG[i]);
    2 = notable, 1 = routine), h (headline), d (summary), why (why it matters), outlet, url,
    people (candidate ids), claim (true when it rests on someone's allegation).
    Order on the site = newest first, with pressing stories boosted. Updated every 5 hours. */
-const NEWS_META = { updated: '2026-12-01T01:20:00+01:00', everyHours: 5 };
+const NEWS_META = { updated: '2026-12-01T06:20:00+01:00', everyHours: 5 };
 const NEWS_ITEMS = [
+  {id:'utomi-irev-metadata-claim', at:'2026-12-01T05:56:00+01:00', img:'news/n247.jpg', tag:'INEC', pri:2, outlet:'Daily Post', url:'https://dailypost.ng/2026/12/01/opposition-will-take-inec-head-on-utomi-alleges-irev-metadata-removed-after-mock-election/', people:[], claim:true,
+    h:'Utomi claims most mock results were still missing from IReV a day later and location data was removed',
+    d:'On Arise TV, Pat Utomi, an NDC chieftain on the opposition\'s new steering committee, said more than 70% of mock results had not been uploaded 24 hours after the exercise, and that metadata showing where results were uploaded from appeared to have been deliberately removed. Channels TV reports INEC has promised to make the mock exercise metadata public.',
+    why:'Serious claims, not yet checked independently. Publication of the metadata would let anyone verify them.'},
+  {id:'anti-tinubu-apc-northern-youth', at:'2026-12-01T01:41:00+01:00', img:'news/n248.jpg', tag:'Campaign', pri:1, outlet:'Punch', url:'https://punchng.com/northerrn-apc-youths-vow-to-mobilise-against-tinubus-re-election/', people:['tinubu'], claim:true,
+    h:'Group of northern APC youths says it will campaign against Tinubu\'s re-election',
+    d:'At a Kano press briefing, the Anti-Tinubu APC Northern Youth Forum cited insecurity, hardship and unmet promises, and said it would mobilise young people in the 19 northern states against a second term. It quoted Amnesty International figures on attacks on villages.',
+    why:'How big the group is and how many votes it can move is unclear. Dissent groups appear in most parties at election time.'},
   {id:'adc-gombe-faction-candidate', at:'2026-12-01T00:55:00+01:00', img:'news/n242.jpg', tag:'Party', pri:3, outlet:'Punch', url:'https://punchng.com/adc-faction-unveils-presidential-kano-governorship-candidates-for-2027/', people:['atiku'], claim:true,
     h:'Rival ADC faction names Chris Uba as its own presidential candidate',
     d:'At a Kano town hall, Nafiu Bala Gombe, whose suit led the court to void the ADC leadership that nominated Atiku, presented Prof. Chris Uba as the faction\'s presidential candidate and told members to back only candidates his leadership recognises. He urged supporters not to fight anyone.',
