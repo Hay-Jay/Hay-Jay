@@ -3,8 +3,28 @@
    2 = notable, 1 = routine), h (headline), d (summary), why (why it matters), outlet, url,
    people (candidate ids), claim (true when it rests on someone's allegation).
    Order on the site = newest first, with pressing stories boosted. Updated every 5 hours. */
-const NEWS_META = { updated: '2026-12-01T11:25:00+01:00', everyHours: 5 };
+const NEWS_META = { updated: '2026-12-01T16:25:00+01:00', everyHours: 5 };
 const NEWS_ITEMS = [
+  {id:'sdp-atanda-court-order', at:'2026-12-01T16:12:00+01:00', img:'news/n253.jpg', tag:'Court', pri:3, outlet:'Premium Times', url:'https://www.premiumtimesng.com/news/top-news/929282-court-orders-inec-to-process-atandas-nomination-as-sdp-presidential-candidate.html', people:['adewole-adebayo'],
+    h:'Court orders INEC to process rival SDP faction\'s presidential nominee; Adebayo to appeal',
+    d:'Justice Salim Ibrahim of the Federal High Court, Abuja, ordered INEC to process the nomination of Abimbola Akeem Atanda, put forward by the Shehu Gabam-led SDP faction in May. The Sadiq Gombe-led faction backs Adewole Adebayo. Vanguard reports Adebayo says his mandate is intact and his lawyers are appealing.',
+    why:'A second party now has rival presidential candidates in court. The appeal will decide whose name the SDP carries on the ballot.'},
+  {id:'agada-rejects-coalition', at:'2026-12-01T14:30:00+01:00', img:'news/n256.jpg', tag:'Party', pri:1, outlet:'Punch', url:'https://punchng.com/2027-ypp-candidate-snubs-atiku-obi-makinde-alliance-vows-to-contest/', people:['peter-ada-agada'],
+    h:'YPP\'s Peter Agada rejects the opposition alliance and says he will stay in the race',
+    d:'In an open letter, Agada said politicians who have held office since 1999 should retire, that he and his Labour Direct Movement are not part of the coalition, and warned its leaders not to use his name or image.',
+    why:'Not every opposition candidate is joining the talks. The ballot will still have many choices.'},
+  {id:'makinde-fuel-credit', at:'2026-12-01T14:16:00+01:00', img:'news/n255.jpg', tag:'Manifesto', pri:2, outlet:'Punch', url:'https://punchng.com/2027-makinde-promises-%e2%82%a6200-per-litre-fuel-credit-if-elected-president/', people:['seyi-makinde'],
+    h:'Makinde proposes a ₦200-per-litre fuel credit as part of his first-year plan',
+    d:'In his weekly newsletter, the APM candidate said a "Domestic Energy Value Credit" with a baseline of ₦200 per litre of qualifying fuel would cut living costs, alongside better power supply and infrastructure. He restated his support for state police, citing Amotekun.',
+    why:'Ask how the credit would work and be paid for, as with every candidate\'s fuel pledge.'},
+  {id:'dhq-vows-safe-polls', at:'2026-12-01T13:59:00+01:00', img:'news/n257.jpg', tag:'Security', pri:1, outlet:'Punch', url:'https://punchng.com/military-vows-to-prevent-terrorists-from-disrupting-2027-elections/', people:[],
+    h:'Military says bandits will not be allowed to disrupt the vote: "go out and vote"',
+    d:'Defence media director Maj. Gen. Michael Onoja said the Chief of Defence Staff has ordered troops to keep a robust presence through the campaign so no one is disenfranchised, days after the military declined to comment on reported bandit threats.',
+    why:'A public commitment. Whether communities under bandit threat can vote safely is the real test.'},
+  {id:'inec-2-4m-duplicates', at:'2026-12-01T13:24:00+01:00', img:'news/n254.jpg', tag:'INEC', pri:2, outlet:'Punch', url:'https://punchng.com/2027-inec-removes-2-4-million-duplicate-names-from-voter-register/', people:[],
+    h:'INEC says it removed about 2.4 million duplicate or invalid names, bringing the register to about 100 million',
+    d:'Meeting parties in Abuja, chairman Joash Amupitan said the names came from the 2011 and 2023 historical records, separate from 331,608 irregular entries removed during the latest registration, and that some registration officials had deliberately compromised the process.',
+    why:'INEC gave 1.6 million last week. The final register due on 15 December should settle the numbers.'},
   {id:'prp-summit-purpose', at:'2026-12-01T10:44:00+01:00', img:'news/n252.jpg', tag:'Party', pri:1, outlet:'Punch', url:'https://punchng.com/2027-opposition-summit-not-to-pick-consensus-candidate-says-baba-ahmed/', people:['donald-duke'],
     h:'PRP chairman says the opposition summit was never meant to name a single candidate',
     d:'On Arise TV, PRP national chairman Hakeem Baba-Ahmed said Monday\'s summit aimed to strengthen unity, agree strategies and "improve the chemistry between parties and candidates", and called the expectation of a single candidate "a product of the media". He described it as a success.',
