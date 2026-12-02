@@ -2,8 +2,8 @@
    Updated by the twice-daily update task. To add a new poll: add a category,
    then run `node nigeria-2027/site/build.mjs --snapshot` to record movement. */
 const RANK = {
-  updated: '2026-12-01T22:44:24.811Z',     // last time the data was checked (WAT)
-  changed: '2026-12-01T10:47:51.960Z',     // last time any number changed
+  updated: '2026-12-02T10:49:15.109Z',     // last time the data was checked (WAT)
+  changed: '2026-12-02T10:49:15.109Z',     // last time any number changed
   everyHours: 12,
   categories: [
     {id:'sbm', label:'SBM favourability', kind:'Survey', weight:1, date:'May 2026', n:'about 829 people, all six zones', src:'sbm',
@@ -16,8 +16,8 @@ const RANK = {
       note:'Run by an anti-Tinubu group; Tinubu was not an option.', raw:{atiku:73.6, obi:22.3}, fmt:'pct'},
     {id:'pig', label:'Politico.ng projection', kind:'Analyst projection', weight:0.5, date:'5 Nov 2026 (November map)', n:'states projected to win (of 37)', src:'pig',
       note:'Political Intelligence Group November map of states won if the vote is free and fair (Sept map: Tinubu 20, Atiku 9, Obi 8). Not a poll. Made before the court ruling on Atiku\'s nomination.', raw:{tinubu:13, atiku:11, obi:13}, fmt:'states'},
-    {id:'momentum', label:'News momentum', kind:'Attention measure', weight:0.5, all:true, date:'2026-11-24 to 2026-11-30', n:'news stories in 7 days (Google News, Nigeria)', src:'momentum',
-      note:'How often each candidate was in the news with election words, counted day by day (max 100 a day). Measures attention, good or bad, not support. Refreshed with every rank update.', raw:{'tinubu':696,'atiku':493,'obi':602,'seyi-makinde':140,'donald-duke':81,'sandy-ojang-onor':20,'sunday-chibuzo-okereke':11,'omoyele-sowore':60,'adewole-adebayo':62,'rufai-adekunle-omo-aje':10,'aliyu-abbas-bin':8,'kabiru-yusuf':5,'sunday-adenuga':1,'moses-olusoji-adebisi':0,'ada-elizabeth-fredrick-okwori':1,'nkem-esther-okereke':1,'peter-ada-agada':5,'daniel-nwanyanwu':1}, fmt:'count'}
+    {id:'momentum', label:'News momentum', kind:'Attention measure', weight:0.5, all:true, date:'2026-11-25 to 2026-12-01', n:'news stories in 7 days (Google News, Nigeria)', src:'momentum',
+      note:'How often each candidate was in the news with election words, counted day by day (max 100 a day). Measures attention, good or bad, not support. Refreshed with every rank update.', raw:{'tinubu':696,'atiku':509,'obi':570,'seyi-makinde':199,'donald-duke':90,'sandy-ojang-onor':19,'sunday-chibuzo-okereke':11,'omoyele-sowore':47,'adewole-adebayo':128,'rufai-adekunle-omo-aje':12,'aliyu-abbas-bin':4,'kabiru-yusuf':5,'sunday-adenuga':2,'moses-olusoji-adebisi':0,'ada-elizabeth-fredrick-okwori':1,'nkem-esther-okereke':1,'peter-ada-agada':20,'daniel-nwanyanwu':1}, fmt:'count'}
   ],
   // Snapshots of total points, oldest first. Movement arrows compare the last two.
   history: [
@@ -32,7 +32,8 @@ const RANK = {
     {at:'2026-11-28T10:47:54.235Z', points:{obi:353.7,tinubu:239.7,atiku:291.4,'seyi-makinde':15,'donald-duke':2.4,'sandy-ojang-onor':1.6,'sunday-chibuzo-okereke':0.4,'omoyele-sowore':4.8,'adewole-adebayo':3.2,'rufai-adekunle-omo-aje':0.4,'aliyu-abbas-bin':0.3,'kabiru-yusuf':0.1,'sunday-adenuga':0,'moses-olusoji-adebisi':0,'ada-elizabeth-fredrick-okwori':0.1,'nkem-esther-okereke':0.2,'peter-ada-agada':0.2,'daniel-nwanyanwu':0}},
     {at:'2026-11-29T10:47:41.804Z', points:{obi:355.8,tinubu:239.7,atiku:293.6,'seyi-makinde':14,'donald-duke':2.3,'sandy-ojang-onor':1.3,'sunday-chibuzo-okereke':0.6,'omoyele-sowore':4,'adewole-adebayo':3.7,'rufai-adekunle-omo-aje':0.4,'aliyu-abbas-bin':0.3,'kabiru-yusuf':0.1,'sunday-adenuga':0.1,'moses-olusoji-adebisi':0,'ada-elizabeth-fredrick-okwori':0.1,'nkem-esther-okereke':0.1,'peter-ada-agada':0.3,'daniel-nwanyanwu':0}},
     {at:'2026-11-30T10:47:43.103Z', points:{obi:357.8,tinubu:239.7,atiku:294.7,'seyi-makinde':12.8,'donald-duke':2.5,'sandy-ojang-onor':1.7,'sunday-chibuzo-okereke':0.8,'omoyele-sowore':4.4,'adewole-adebayo':4,'rufai-adekunle-omo-aje':0.4,'aliyu-abbas-bin':0.6,'kabiru-yusuf':0.4,'sunday-adenuga':0.1,'moses-olusoji-adebisi':0,'ada-elizabeth-fredrick-okwori':0.1,'nkem-esther-okereke':0.1,'peter-ada-agada':0.2,'daniel-nwanyanwu':0.1}},
-    {at:'2026-12-01T10:47:51.960Z', points:{obi:356.1,tinubu:239.7,atiku:292.9,'seyi-makinde':10.1,'donald-duke':5.8,'sandy-ojang-onor':1.4,'sunday-chibuzo-okereke':0.8,'omoyele-sowore':4.3,'adewole-adebayo':4.5,'rufai-adekunle-omo-aje':0.7,'aliyu-abbas-bin':0.6,'kabiru-yusuf':0.4,'sunday-adenuga':0.1,'moses-olusoji-adebisi':0,'ada-elizabeth-fredrick-okwori':0.1,'nkem-esther-okereke':0.1,'peter-ada-agada':0.4,'daniel-nwanyanwu':0.1}}
+    {at:'2026-12-01T10:47:51.960Z', points:{obi:356.1,tinubu:239.7,atiku:292.9,'seyi-makinde':10.1,'donald-duke':5.8,'sandy-ojang-onor':1.4,'sunday-chibuzo-okereke':0.8,'omoyele-sowore':4.3,'adewole-adebayo':4.5,'rufai-adekunle-omo-aje':0.7,'aliyu-abbas-bin':0.6,'kabiru-yusuf':0.4,'sunday-adenuga':0.1,'moses-olusoji-adebisi':0,'ada-elizabeth-fredrick-okwori':0.1,'nkem-esther-okereke':0.1,'peter-ada-agada':0.4,'daniel-nwanyanwu':0.1}},
+    {at:'2026-12-02T10:49:15.109Z', points:{obi:353.8,tinubu:239.7,atiku:294.1,'seyi-makinde':14.3,'donald-duke':6.5,'sandy-ojang-onor':1.4,'sunday-chibuzo-okereke':0.8,'omoyele-sowore':3.4,'adewole-adebayo':9.2,'rufai-adekunle-omo-aje':0.9,'aliyu-abbas-bin':0.3,'kabiru-yusuf':0.4,'sunday-adenuga':0.1,'moses-olusoji-adebisi':0,'ada-elizabeth-fredrick-okwori':0.1,'nkem-esther-okereke':0.1,'peter-ada-agada':1.4,'daniel-nwanyanwu':0.1}}
   ]
 };
 /* Points: in each category the leader scores 100 and others score in proportion
