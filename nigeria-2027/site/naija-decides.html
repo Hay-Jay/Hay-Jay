@@ -554,8 +554,24 @@ MONEY.forEach((m, i) => m.img = MIMG[i]);
    2 = notable, 1 = routine), h (headline), d (summary), why (why it matters), outlet, url,
    people (candidate ids), claim (true when it rests on someone's allegation).
    Order on the site = newest first, with pressing stories boosted. Updated every 5 hours. */
-const NEWS_META = { updated: '2026-12-02T11:25:00+01:00', everyHours: 5 };
+const NEWS_META = { updated: '2026-12-02T16:25:00+01:00', everyHours: 5 };
 const NEWS_ITEMS = [
+  {id:'adc-appeal-delay', at:'2026-12-02T15:28:00+01:00', img:'news/n273.jpg', tag:'Court', pri:2, outlet:'Daily Post', url:'https://dailypost.ng/2026/12/02/adc-raises-alarm-over-delay-in-hearing-election-appeal/', people:['atiku'],
+    h:'ADC says its appeal against the ruling that voided its leadership has no hearing date yet',
+    d:'ADC spokesman Bolaji Abdullahi said the party has completed filing its appeal against Justice Peter Lifu\'s judgment but the appeal court has not fixed a date, with fewer than 50 days to the election. "We are not asking for favourable judgments. We are demanding timely justice," it said, citing June 12, 1993.',
+    why:'The appeal decides whether Atiku or the rival faction\'s nominee is the ADC candidate. Time is short.'},
+  {id:'us-records-case-schedule', at:'2026-12-02T14:50:00+01:00', img:'news/n272.jpg', tag:'Court', pri:1, outlet:'Punch', url:'https://punchng.com/2027-us-court-order-does-not-affect-tinubus-candidacy-lawyer/', people:['tinubu'],
+    h:'US court sets February–March 2027 for records case; Tinubu\'s lawyer says it does not affect his candidacy',
+    d:'In the freedom-of-information suit by activist Aaron Greenspan against US agencies, the District of Columbia court adopted a timetable running from 4 February to 11 March 2027. Tinubu\'s US lawyer Oluwole Afolabi said the order makes no adverse finding and does not address his eligibility.',
+    why:'The case is about access to US government records, not a charge against Tinubu, and will continue after the vote.'},
+  {id:'dogara-subsidy-impossible', at:'2026-12-02T14:18:00+01:00', img:'news/n271.jpg', tag:'Manifesto', pri:1, outlet:'Punch', url:'https://punchng.com/2027-fuel-subsidy-restoration-impossible-opposition-deceiving-nigerians-dogara/', people:['tinubu','atiku'], claim:true,
+    h:'APC\'s Dogara says restoring fuel subsidy is unaffordable and the opposition is misleading voters',
+    d:'At a Bauchi town hall, former Speaker Yakubu Dogara, an APC campaign official, said of about 1.7 million barrels a day, roughly 40% goes to production-sharing contracts, 30% to domestic refining and 12% to earlier forward sales, leaving about 10% uncommitted. A subsidy, he said, would mean printing money, heavy borrowing or cutting state allocations.',
+    why:'These are a campaign official\'s figures. The subsidy debate is now central: compare each side\'s costings.'},
+  {id:'tinubu-eligibility-suit-fine', at:'2026-12-02T14:04:00+01:00', img:'news/n270.jpg', tag:'Court', pri:2, outlet:'Premium Times', url:'https://www.premiumtimesng.com/news/top-news/929528-judge-fines-atikus-lawyer-for-frustrating-hearing-in-tinubus-eligibility-suit.html', people:['tinubu','atiku'], claim:true,
+    h:'Judge fines Atiku\'s lawyer ₦250,000 for stalling the suit challenging Tinubu\'s eligibility',
+    d:'Justice Inyang Ekwo fined lawyer Joseph Onu after he sought another delay because subpoenas for the NYSC director-general and INEC chairman had not been issued. The suit, filed in August by Atiku and the ADC, alleges Tinubu submitted a forged NYSC certificate to INEC.',
+    why:'The forgery claim is an allegation the court has not ruled on. Tinubu\'s lawyers, the APC and INEC oppose the suit.'},
   {id:'atiku-journalists-release', at:'2026-12-02T10:29:00+01:00', img:'news/n269.jpg', tag:'Campaign', pri:1, outlet:'Premium Times', url:'https://www.premiumtimesng.com/news/top-news/929470-atiku-demands-release-of-detained-journalists-ojukwu-soyombo-calls-for-probe-of-n147m-contract.html', people:['atiku'],
     h:'Atiku calls for release of detained journalists Soyombo and Ojukwu',
     d:'Atiku urged the police to drop charges against FIJ editor Fisayo Soyombo and reporter Daniel Ojukwu, both remanded in Kuje over investigative reports, and called for an independent probe of the projects they examined. Ojukwu slumped in court on Tuesday; the case resumes on 8 December.',
