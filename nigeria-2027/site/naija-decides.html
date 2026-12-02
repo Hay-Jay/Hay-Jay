@@ -554,8 +554,36 @@ MONEY.forEach((m, i) => m.img = MIMG[i]);
    2 = notable, 1 = routine), h (headline), d (summary), why (why it matters), outlet, url,
    people (candidate ids), claim (true when it rests on someone's allegation).
    Order on the site = newest first, with pressing stories boosted. Updated every 5 hours. */
-const NEWS_META = { updated: '2026-12-01T21:25:00+01:00', everyHours: 5 };
+const NEWS_META = { updated: '2026-12-02T11:25:00+01:00', everyHours: 5 };
 const NEWS_ITEMS = [
+  {id:'atiku-journalists-release', at:'2026-12-02T10:29:00+01:00', img:'news/n269.jpg', tag:'Campaign', pri:1, outlet:'Premium Times', url:'https://www.premiumtimesng.com/news/top-news/929470-atiku-demands-release-of-detained-journalists-ojukwu-soyombo-calls-for-probe-of-n147m-contract.html', people:['atiku'],
+    h:'Atiku calls for release of detained journalists Soyombo and Ojukwu',
+    d:'Atiku urged the police to drop charges against FIJ editor Fisayo Soyombo and reporter Daniel Ojukwu, both remanded in Kuje over investigative reports, and called for an independent probe of the projects they examined. Ojukwu slumped in court on Tuesday; the case resumes on 8 December.',
+    why:'Press freedom is a campaign issue. How candidates respond to journalists\' treatment is a test for all of them.'},
+  {id:'shettima-kolmani-pledge', at:'2026-12-02T09:30:00+01:00', img:'news/n268.jpg', tag:'Campaign', pri:1, outlet:'Premium Times', url:'https://www.premiumtimesng.com/news/top-news/929457-2027-shettima-promises-resumption-of-kolmani-oil-exploration-at-bauchi-rally.html', people:['tinubu'],
+    h:'Shettima promises oil exploration at Kolmani will resume in a second Tinubu term',
+    d:'At the APC rally in Bauchi, the vice president said exploration at the Kolmani field would restart "immediately" in a second term so residents benefit from the state\'s oil, and endorsed the APC governorship candidate.',
+    why:'Atiku has made the same Kolmani pledge. Ask both why it stalled and what would restart it.'},
+  {id:'atiku-cost-of-living-plan', at:'2026-12-02T09:14:00+01:00', img:'news/n267.jpg', tag:'Manifesto', pri:2, outlet:'Premium Times', url:'https://www.premiumtimesng.com/news/top-news/929453-2027-atiku-proposes-%e2%82%a62-million-tax-free-income-threshold-fuel-subsidy-return-at-ekiti-ondo-rally.html', people:['atiku','tinubu'],
+    h:'Atiku\'s 11-point cost-of-living plan: ₦2m tax-free income, petrol subsidy back, power tariff freeze',
+    d:'At rallies in Ado-Ekiti and Akure, Atiku proposed raising the tax-free income threshold from ₦800,000 to ₦2m a year, restoring petroleum subsidies, suspending planned electricity tariff increases, scrapping the 5% fuel surcharge and cutting diesel costs for manufacturers. Running mate Amaechi claimed Tinubu could lose five million northern votes, without data.',
+    why:'Specific promises voters can cost and compare. Subsidies and tax cuts both reduce government revenue.'},
+  {id:'gombe-pdp-verifying-amnesty', at:'2026-12-02T09:02:00+01:00', img:'news/n266.jpg', tag:'Security', pri:1, outlet:'Premium Times', url:'https://www.premiumtimesng.com/news/more-news/929436-why-we-have-not-responded-to-allegation-of-attacks-on-apc-campaign-gombe-pdp.html', people:[],
+    h:'Gombe PDP says it is verifying Amnesty\'s report before responding to attack claims',
+    d:'The PDP campaign spokesman in Gombe, Ahmed Gara-Gombe, said the party is checking the credibility of Amnesty International\'s sources before commenting on its report that PDP supporters attacked an APC campaign team in Balanga on 18 November.',
+    why:'The accused party\'s first response. Police findings on the incident have not been published.'},
+  {id:'tinubu-assures-diplomats', at:'2026-12-02T08:50:00+01:00', img:'news/n265.jpg', tag:'Campaign', pri:1, outlet:'Daily Trust', url:'https://dailytrust.com/2027-tinubu-assures-diplomats-of-peaceful-elections/', people:['tinubu'], claim:true,
+    h:'Tinubu promises new ambassadors a peaceful election and says the economy is on the "upswing"',
+    d:'Receiving letters of credence from 10 envoys, Tinubu said he is campaigning to renew his mandate, promised a "welcoming and peaceful environment" for observers and said the economy is "on the upside".',
+    why:'Foreign observers will judge the vote by what happens, including how violence and opposition access are handled.'},
+  {id:'obi-sdp-ruling-concern', at:'2026-12-02T08:29:00+01:00', img:'news/n264.jpg', tag:'Court', pri:1, outlet:'Punch', url:'https://punchng.com/obi-faults-court-judgment-over-sdp-presidential-ticket/', people:['obi','adewole-adebayo'],
+    h:'Obi says the SDP ruling is "one judicial intervention too many" for opposition parties',
+    d:'On X, Obi said he respects the court\'s authority but that a pattern of rulings affecting opposition candidates raises concerns about the viability of opposition politics, and that voters, not court uncertainties, should decide who leads.',
+    why:'Court cases now affect two opposition parties\' presidential tickets. The appeals will be decisive.'},
+  {id:'apc-grassroots-shift', at:'2026-12-02T05:59:00+01:00', img:'news/n263.jpg', tag:'Campaign', pri:1, outlet:'Punch', url:'https://punchng.com/apc-cuts-rally-participation-by-60-intensifies-grassroots-mobilisation/', people:['tinubu'],
+    h:'APC campaign cuts rally participation by 60% and shifts to door-to-door mobilisation',
+    d:'A 28 November circular from the APC presidential campaign council told directorates to cut rally participation by 60% and set up campaign councils at state, local government, ward and polling-unit level to meet weekly until 11 January.',
+    why:'Ground organisation at polling units often matters more than rally crowds on election day.'},
   {id:'makinde-nasarawa-rally', at:'2026-12-01T20:53:00+01:00', img:'news/n262.jpg', tag:'Campaign', pri:1, outlet:'Vanguard', url:'https://www.vanguardngr.com/2026/12/makinde-pledges-to-tackle-hunger-insecurity-fuel-costs-at-nasarawa-rally/', people:['seyi-makinde'],
     h:'Makinde in Nasarawa: hunger and insecurity first, fuel prices "must come down"',
     d:'At a rally in Doma, the APM candidate urged residents to collect their PVCs, promised to tackle hunger and insecurity "immediately", and pitched his "Reset Nigeria" plan: less dependence on federal allocations, local economies and community-based security.',
@@ -1764,7 +1792,7 @@ const SIGNALS = { tinubu:{fav:'−58.5', straw:'—'}, atiku:{fav:'not reported'
    Updated by the twice-daily update task. To add a new poll: add a category,
    then run `node nigeria-2027/site/build.mjs --snapshot` to record movement. */
 const RANK = {
-  updated: '2026-12-01T10:47:51.960Z',     // last time the data was checked (WAT)
+  updated: '2026-12-01T22:44:24.811Z',     // last time the data was checked (WAT)
   changed: '2026-12-01T10:47:51.960Z',     // last time any number changed
   everyHours: 12,
   categories: [
