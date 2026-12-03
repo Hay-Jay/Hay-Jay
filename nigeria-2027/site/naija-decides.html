@@ -554,8 +554,28 @@ MONEY.forEach((m, i) => m.img = MIMG[i]);
    2 = notable, 1 = routine), h (headline), d (summary), why (why it matters), outlet, url,
    people (candidate ids), claim (true when it rests on someone's allegation).
    Order on the site = newest first, with pressing stories boosted. Updated every 5 hours. */
-const NEWS_META = { updated: '2026-12-03T01:20:00+01:00', everyHours: 5 };
+const NEWS_META = { updated: '2026-12-03T06:20:00+01:00', everyHours: 5 };
 const NEWS_ITEMS = [
+  {id:'inec-media-accreditation-847', at:'2026-12-03T04:46:00+01:00', img:'news/n283.jpg', tag:'INEC', pri:1, outlet:'Premium Times', url:'https://www.premiumtimesng.com/news/more-news/929717-2027-inec-receives-over-847-accreditation-applications-amupitan.html', people:[],
+    h:'INEC has processed more than 847 media accreditation applications',
+    d:'INEC chairman Joash Amupitan told media leaders in Abuja that 700 organisations have nominated 11,153 staff to cover the election, a number that may rise during a two-day grace period. He urged journalists to verify claims, counter deepfakes and report only results declared by returning officers. He repeated that the final voter register is due on 15 December and that PVC collection moves to the wards from 7 December.',
+    why:'Accredited reporters are among the main independent eyes at polling units and collation centres on 16 January.'},
+  {id:'oborevwori-tinubu-reforms', at:'2026-12-03T01:48:00+01:00', img:'news/n284.jpg', tag:'Campaign', pri:1, outlet:'Punch', url:'https://punchng.com/2027-why-we-are-championing-tinubus-re-election-oborevwori/', people:['tinubu'],
+    h:'Oborevwori says Delta backs Tinubu because the reforms brought in more money',
+    d:'Launching the Delta chapter of the PBAT Door-to-Door Movement in Asaba, Governor Sheriff Oborevwori said federal reforms have raised state revenue. He pointed to the completed Trans-Warri road and bridges and more than ₦400bn of projects approved at one council meeting, and said Delta has not borrowed since he took office. He acknowledged the reforms can bring temporary hardship.',
+    why:'Whether the reforms are working is central to Tinubu\'s re-election pitch and is disputed by his rivals.'},
+  {id:'sw-govs-violence-townhall', at:'2026-12-03T01:27:00+01:00', img:'news/n285.jpg', tag:'Security', pri:2, outlet:'Punch', url:'https://punchng.com/2027-south-west-govs-convene-over-rising-election-violence/', people:['seyi-makinde'],
+    h:'South-West governors to meet in Lagos on rising election violence',
+    d:'The six South-West governors, the Office of the National Security Adviser and the Centre for Civil-Military Cooperation will hold a town hall in Lagos on Monday (7 December) with security agencies, political actors, and traditional and religious leaders. Governor Sanwo-Olu hosts; Abiodun, Makinde, Adeleke, Aiyedatiwa and Oyebanji co-host. It follows reports from Kimpact (124 incidents and 22 deaths in four months) and the National Peace Committee (154 incidents).',
+    why:'Both monitoring groups say incidents are rising. Makinde, one of the co-hosts, is himself a presidential candidate.'},
+  {id:'makinde-transitional-gnu', at:'2026-12-03T01:22:00+01:00', img:'news/n286.jpg', tag:'Manifesto', pri:2, outlet:'Punch', url:'https://punchng.com/2027-makinde-pledges-four-year-transitional-government-of-national-unity/', people:['seyi-makinde'],
+    h:'Makinde pledges a one-term "transitional government of national unity"',
+    d:'Presenting his RESET Nigeria agenda to the Tor Tiv, Prof. James Ayatse, the APM candidate said his administration would be a four-year transitional government of national unity that hands over to another administration in 2031. He was accompanied by his running mate, Lawal Daura. According to Makinde\'s office, the Tor Tiv praised his courage and urged leaders to put governance ahead of second-term ambitions.',
+    why:'A one-term pledge is a promise, not a legal limit: the constitution allows two four-year terms.'},
+  {id:'hashim-sowore-kanu-release', at:'2026-12-03T01:17:00+01:00', img:'news/n287.jpg', tag:'Campaign', pri:1, outlet:'Punch', url:'https://punchng.com/hashim-sowore-demand-kanus-release-before-christmas/', people:['omoyele-sowore'], claim:true,
+    h:'Sowore and Olawepo-Hashim urge Tinubu to free Kanu before Christmas',
+    d:'In a joint statement after a meeting in Abuja, Sowore (AAC) and Gbenga Olawepo-Hashim (Accord) called Nnamdi Kanu\'s detention unjust and asked the government to use lawful means to release him and to review cases over political expression. Olawepo-Hashim separately accused Tinubu and some APC members of working to keep credible opposition candidates out of the race. The report cites no evidence for this and carries no APC response.',
+    why:'Kanu\'s detention is a live issue in the South-East. Olawepo-Hashim is not yet on INEC\'s final list despite an October court order.'},
   {id:'obi-kwankwaso-kebbi', at:'2026-12-02T22:20:00+01:00', img:'news/n282.jpg', tag:'Campaign', pri:1, outlet:'The Sun', url:'https://thesun.ng/2027-obi-kwankwaso-promise-to-tackle-insecurity-improve-education/', people:['obi'],
     h:'Obi and Kwankwaso in Kebbi: insecurity in the North and education as priorities',
     d:'At a town hall in Birnin Kebbi, Obi said his and Kwankwaso\'s experience in government would help tackle insecurity, especially in the North, while Kwankwaso promised education would be a priority under an NDC government.',
