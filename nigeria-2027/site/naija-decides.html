@@ -554,8 +554,32 @@ MONEY.forEach((m, i) => m.img = MIMG[i]);
    2 = notable, 1 = routine), h (headline), d (summary), why (why it matters), outlet, url,
    people (candidate ids), claim (true when it rests on someone's allegation).
    Order on the site = newest first, with pressing stories boosted. Updated every 5 hours. */
-const NEWS_META = { updated: '2026-12-03T11:17:00+01:00', everyHours: 5 };
+const NEWS_META = { updated: '2026-12-03T16:15:00+01:00', everyHours: 5 };
 const NEWS_ITEMS = [
+  {id:'cross-river-rec-threats', at:'2026-12-03T15:49:00+01:00', img:'news/n293.jpg', tag:'INEC', pri:2, outlet:'Daily Post', url:'https://dailypost.ng/2026/12/03/cross-river-rec-raises-alarm-over-threatening-phone-calls-ahead-of-elections/', people:[],
+    h:'Cross River electoral commissioner says he is getting threatening phone calls',
+    d:'At a stakeholders\' forum, Resident Electoral Commissioner Gabriel Yomere said some callers have threatened him and others accused him of favouring particular parties, which he denied. He also rejected claims that results are taken to his office before announcement, saying they are announced at polling units, signed by party agents and then collated at ward, local government and state levels.',
+    why:'Election officials need to work free of intimidation. Pressure on them is one of the risks observers are tracking before 16 January.'},
+  {id:'obi-ekiti-youngest', at:'2026-12-03T15:40:00+01:00', img:'news/n294.jpg', tag:'Campaign', pri:1, outlet:'Daily Post', url:'https://dailypost.ng/2026/12/03/2027-why-you-must-choose-me-over-tinubu-atiku-peter-obi/', people:['obi'],
+    h:'Obi in Ekiti: "Vote for me, and I will be the first president born after independence"',
+    d:'At a town hall in Ekiti, the NDC candidate said he is the youngest of the three leading contenders and that his team\'s average age is 35, against 60 for the other campaigns, a figure he did not source. He said he and his running mate Rabiu Kwankwaso are ready to lead.',
+    why:'Age and generational change are part of Obi\'s pitch. Voters can compare each candidate\'s record and plans in the candidate profiles.'},
+  {id:'adeleke-not-endorsed-atiku', at:'2026-12-03T15:37:00+01:00', img:'news/n295.jpg', tag:'Party', pri:1, outlet:'The Sun', url:'https://thesun.ng/adeleke-has-not-endorsed-atiku-remains-committed-to-tinubus-re-election-aide/', people:['tinubu','atiku'],
+    h:'Adeleke\'s spokesman denies he told Accord members to vote Atiku',
+    d:'Olawale Rasheed called reports that the Osun governor directed Accord members to back Atiku a "patent falsehood" and said Adeleke remains committed to Tinubu\'s re-election, citing federal road projects in the state. He urged Accord members to mobilise for Tinubu and the party\'s other candidates.',
+    why:'Governors\' backing can bring party structures with it. Adeleke is an Accord governor backing the APC\'s candidate for president.'},
+  {id:'amnesty-nwifuru-amasiri', at:'2026-12-03T13:59:00+01:00', img:'news/n296.jpg', tag:'Security', pri:2, outlet:'Punch', url:'https://punchng.com/2027-amnesty-asks-ebonyi-gov-to-withdraw-threats-against-amasiri-residents/', people:[],
+    h:'Amnesty asks Ebonyi governor to withdraw threats to Amasiri voters',
+    d:'In a video from an APC rally in Amasiri on 26 November, Governor Francis Nwifuru is heard telling residents: "If you don\'t vote for me, you have persecuted me, and that is when you will really see what persecution is." Amnesty International called the remarks a threat to democracy and asked him to withdraw them and publicly guarantee residents\' safety.',
+    why:'Voters have the right to choose freely. Threats tied to voting choices are a form of intimidation that observers report.'},
+  {id:'oyo-apm-offices-attacked', at:'2026-12-03T12:50:00+01:00', img:'news/n297.jpg', tag:'Security', pri:2, outlet:'Punch', url:'https://punchng.com/makinde-warns-supporters-against-retaliatory-political-violence/', people:['seyi-makinde'], claim:true,
+    h:'APM campaign offices attacked in Ibadan; Makinde warns supporters not to retaliate',
+    d:'Oyo APM governorship candidate Bimbo Adekanmbi said overnight attacks damaged the party\'s campaign offices in Oke-Ado, Gbagi and Yemetu, including its call centre, after its billboards were vandalised on Monday, and asked security agencies to investigate (Punch). Makinde told APM supporters not to "engage in a war of retaliation", blamed the APC for what he called an orgy of destruction, and said anyone found committing violence would face the law.',
+    why:'The reports mention no arrests and carry no APC response. Retaliation is how campaign violence escalates.'},
+  {id:'utomi-inec-credibility', at:'2026-12-03T12:03:00+01:00', img:'news/n298.jpg', tag:'INEC', pri:1, outlet:'Punch', url:'https://punchng.com/focus-on-credibility-not-obis-remark-utomi-advises-inec/', people:['obi'],
+    h:'Utomi tells INEC to focus on credibility, not Obi\'s "master rigger" remark',
+    d:'NDC chieftain Pat Utomi said on X that the row over Obi calling the INEC chairman a "master rigger" at Monday\'s opposition summit reflects a wider lack of trust, and that INEC should work to convince Nigerians it can run a free and fair election. INEC had called Obi\'s remark "reckless, unsubstantiated, and deeply irresponsible".',
+    why:'Trust in INEC affects whether losers accept the results. Both sides\' statements are on record.'},
   {id:'okonkwo-obi-return-adc', at:'2026-12-03T10:21:00+01:00', img:'news/n288.jpg', tag:'Campaign', pri:1, outlet:'Daily Post', url:'https://dailypost.ng/2026/12/03/2027-peter-obi-given-fresh-condition-to-join-opposition-coalition-or-be-dumped/', people:['atiku','obi'],
     h:'Atiku\'s spokesman says Atiku will not step down and Obi should return to the ADC',
     d:'On Channels TV\'s Politics Today, Kenneth Okonkwo said the ADC is the only coalition party, settled when opposition leaders unveiled it on 2 July 2025 with Obi present, so Atiku is the coalition candidate and "the issue of stepping down doesn\'t arise". He urged Obi, now the NDC candidate after leaving the ADC with Kwankwaso, and other opposition candidates to join the ADC.',
