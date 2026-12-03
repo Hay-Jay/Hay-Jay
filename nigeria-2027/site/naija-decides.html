@@ -554,8 +554,16 @@ MONEY.forEach((m, i) => m.img = MIMG[i]);
    2 = notable, 1 = routine), h (headline), d (summary), why (why it matters), outlet, url,
    people (candidate ids), claim (true when it rests on someone's allegation).
    Order on the site = newest first, with pressing stories boosted. Updated every 5 hours. */
-const NEWS_META = { updated: '2026-12-02T21:25:00+01:00', everyHours: 5 };
+const NEWS_META = { updated: '2026-12-03T01:20:00+01:00', everyHours: 5 };
 const NEWS_ITEMS = [
+  {id:'obi-kwankwaso-kebbi', at:'2026-12-02T22:20:00+01:00', img:'news/n282.jpg', tag:'Campaign', pri:1, outlet:'The Sun', url:'https://thesun.ng/2027-obi-kwankwaso-promise-to-tackle-insecurity-improve-education/', people:['obi'],
+    h:'Obi and Kwankwaso in Kebbi: insecurity in the North and education as priorities',
+    d:'At a town hall in Birnin Kebbi, Obi said his and Kwankwaso\'s experience in government would help tackle insecurity, especially in the North, while Kwankwaso promised education would be a priority under an NDC government.',
+    why:'Both main opposition tickets campaigned in Kebbi in the past fortnight. Compare their security plans in detail.'},
+  {id:'kano-convoy-thugs-arrested', at:'2026-12-02T21:36:00+01:00', img:'news/n281.jpg', tag:'Security', pri:2, outlet:'Daily Post', url:'https://dailypost.ng/2026/12/02/kano-anti-drug-taskforce-arrests-over-40-armed-thugs-in-governors-campaign-convoy/', people:[],
+    h:'Kano taskforce arrests over 40 armed men travelling in the governor\'s campaign convoy',
+    d:'The state anti-drug taskforce said it stopped Governor Abba Kabir Yusuf\'s returning convoy at a checkpoint on the Sumaila–Kano road, recovered weapons and arrested at least 40 people. Its chairman said the governor himself has said he does not want weapons carried in his name.',
+    why:'A rare case of a state agency acting against armed men in a governor\'s own convoy. Watch whether prosecutions follow.'},
   {id:'shettima-katsina-rally', at:'2026-12-02T20:59:00+01:00', img:'news/n280.jpg', tag:'Campaign', pri:1, outlet:'Premium Times', url:'https://www.premiumtimesng.com/news/top-news/929676-2027-shettima-cites-tinubus-support-for-yaradua-buhari-families-in-appeal-to-katsina-voters.html', people:['tinubu','atiku'],
     h:'In Katsina, Shettima asks voters to repay Tinubu\'s support for the Yar\'Adua and Buhari families',
     d:'At the APC rally, the vice president said Tinubu backed Senator Abdulaziz Yar\'Adua and Yusuf Buhari\'s tickets. APC leaders set a target of three million votes in a state Tinubu lost narrowly in 2023, with 482,283 votes to Atiku\'s 489,045.',
