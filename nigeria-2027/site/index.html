@@ -554,8 +554,28 @@ MONEY.forEach((m, i) => m.img = MIMG[i]);
    2 = notable, 1 = routine), h (headline), d (summary), why (why it matters), outlet, url,
    people (candidate ids), claim (true when it rests on someone's allegation).
    Order on the site = newest first, with pressing stories boosted. Updated every 5 hours. */
-const NEWS_META = { updated: '2026-12-03T06:20:00+01:00', everyHours: 5 };
+const NEWS_META = { updated: '2026-12-03T11:17:00+01:00', everyHours: 5 };
 const NEWS_ITEMS = [
+  {id:'okonkwo-obi-return-adc', at:'2026-12-03T10:21:00+01:00', img:'news/n288.jpg', tag:'Campaign', pri:1, outlet:'Daily Post', url:'https://dailypost.ng/2026/12/03/2027-peter-obi-given-fresh-condition-to-join-opposition-coalition-or-be-dumped/', people:['atiku','obi'],
+    h:'Atiku\'s spokesman says Atiku will not step down and Obi should return to the ADC',
+    d:'On Channels TV\'s Politics Today, Kenneth Okonkwo said the ADC is the only coalition party, settled when opposition leaders unveiled it on 2 July 2025 with Obi present, so Atiku is the coalition candidate and "the issue of stepping down doesn\'t arise". He urged Obi, now the NDC candidate after leaving the ADC with Kwankwaso, and other opposition candidates to join the ADC.',
+    why:'The 30 November opposition summit ended without agreeing on a single candidate. This is the Atiku camp\'s position on who it should be.'},
+  {id:'cbcn-violence-observers', at:'2026-12-03T10:20:00+01:00', img:'news/n289.jpg', tag:'Security', pri:2, outlet:'Punch', url:'https://punchng.com/2027-catholic-bishops-warn-against-rising-political-violence/', people:[],
+    h:'Catholic bishops warn of rising campaign violence and aim to train 107,000 observers',
+    d:'Catholic Bishops\' Conference president Matthew Ndagoso said violence began even before campaigns opened and lives are being lost "in the name of campaigning". He urged the government to protect all parties and cited allegations that opposition parties were kept from venues they had paid for. The church unveiled a digital observation platform built by Caritas and JDPC and said training to reach more than 107,000 observers is under way.',
+    why:'Church observers will report from polling units in real time. The bishops join several groups warning about violence before 16 January.'},
+  {id:'ondo-adc-akure-turnout', at:'2026-12-03T10:17:00+01:00', img:'news/n290.jpg', tag:'Campaign', pri:1, outlet:'Punch', url:'https://punchng.com/ondo-adc-trade-words-over-atikus-akure-rally/', people:['atiku','tinubu'], claim:true,
+    h:'Ondo government and ADC clash over turnout at Atiku\'s Akure rally',
+    d:'Ondo information commissioner Idowu Ajanaku said the "relatively low turnout" at Tuesday\'s ADC rally showed voters had rejected Atiku, and said the state is targeting more than one million votes for Tinubu. ADC state chairman Tola Alabere said the party was satisfied with the crowd and accused the APC of hiring crowds for its own events.',
+    why:'Both sides dispute the crowd size, and turnout at rallies is not a reliable measure of votes.'},
+  {id:'niger-borgu-killings-campaign', at:'2026-12-03T09:52:00+01:00', img:'news/n291.jpg', tag:'Security', pri:2, outlet:'Premium Times', url:'https://www.premiumtimesng.com/regional/north-central/929789-niger-governor-campaigns-as-gunmen-kill-dozens.html', people:[],
+    h:'Gunmen kill dozens in Niger\'s Borgu as the governor keeps campaigning',
+    d:'Attacks on Monday and Tuesday hit Kokoji, Kajara and Kwanan Rijiya in the Kainji area of Borgu, displacing thousands. Reuters put the death toll above 40 and an intelligence report cited by AFP above 50; the figures are not independently verified. Governor Mohammed Bago addressed an APC presidential and governorship rally in Mokwa, promising road projects.',
+    why:'Insecurity in the North-Central could affect whether voters can safely turn out on 16 January.'},
+  {id:'atiku-withdraw-eec8a', at:'2026-12-03T09:10:00+01:00', img:'news/n292.jpg', tag:'INEC', pri:2, outlet:'Punch', url:'https://punchng.com/2027-withdraw-form-eec8a-now-atiku-tells-inec/', people:['atiku'],
+    h:'Atiku asks INEC to withdraw the new Form EEC8A',
+    d:'In a campaign statement, Atiku said Section 60 of the Electoral Act 2026 names Form EC8A for polling-unit results. He asked INEC to publish EEC8A, its instructions and its legal authority, and to say whether an entry on it could be used to reject votes on EC8A. INEC says EEC8A is an extra electronic check against over-voting and does not replace EC8A. Separately, Daily Post reports Atiku asked how 2.4 million invalid entries got into the register.',
+    why:'Lawmakers and PLAC have also questioned EEC8A\'s legal basis. INEC\'s answer affects how results can be challenged.'},
   {id:'inec-media-accreditation-847', at:'2026-12-03T04:46:00+01:00', img:'news/n283.jpg', tag:'INEC', pri:1, outlet:'Premium Times', url:'https://www.premiumtimesng.com/news/more-news/929717-2027-inec-receives-over-847-accreditation-applications-amupitan.html', people:[],
     h:'INEC has processed more than 847 media accreditation applications',
     d:'INEC chairman Joash Amupitan told media leaders in Abuja that 700 organisations have nominated 11,153 staff to cover the election, a number that may rise during a two-day grace period. He urged journalists to verify claims, counter deepfakes and report only results declared by returning officers. He repeated that the final voter register is due on 15 December and that PVC collection moves to the wards from 7 December.',
