@@ -554,8 +554,16 @@ MONEY.forEach((m, i) => m.img = MIMG[i]);
    2 = notable, 1 = routine), h (headline), d (summary), why (why it matters), outlet, url,
    people (candidate ids), claim (true when it rests on someone's allegation).
    Order on the site = newest first, with pressing stories boosted. Updated every 5 hours. */
-const NEWS_META = { updated: '2026-12-03T21:18:00+01:00', everyHours: 5 };
+const NEWS_META = { updated: '2026-12-04T01:15:00+01:00', everyHours: 5 };
 const NEWS_ITEMS = [
+  {id:'ig-fake-news-violence', at:'2026-12-04T00:26:00+01:00', img:'news/n308.jpg', tag:'Security', pri:1, outlet:'Punch', url:'https://punchng.com/fake-news-can-trigger-election-violence-ig-warns/', people:[],
+    h:'Police chief warns fake reports of attacks or results could spark election violence',
+    d:'At a police and Crime Reporters Association workshop in Ikeja, Inspector-General Tunji Disu said false reports of polling-unit attacks, manipulated results or early winners could cause panic and keep voters away. He also warned about old videos of violence passed off as new, doctored photos and fake quotes attributed to officials.',
+    why:'Check a claim before sharing it. INEC says only results declared by returning officers are official.'},
+  {id:'yobe-bvas-pvc-concerns', at:'2026-12-03T21:27:00+01:00', img:'news/n307.jpg', tag:'INEC', pri:2, outlet:'Daily Post', url:'https://dailypost.ng/2026/12/03/yobe-stakeholders-raise-alarm-over-bvas-failures-uncollected-pvcs-ahead-of-2027/', people:[],
+    h:'Yobe stakeholders warn of BVAS failures, uncollected PVCs and insecurity',
+    d:'At an INEC stakeholders\' meeting in Damaturu, civil society groups, parties, and traditional and religious leaders raised concerns about thousands of uncollected PVCs, confusion over voting centres, repeated BVAS failures in past elections and poor security. Resident Electoral Commissioner Abubakar Ma\'aji said anyone who does not collect their card cannot vote, and asked parties to submit their agents through INEC\'s portal for training.',
+    why:'PVC collection moves to the wards from 7 December. Voters without a card cannot vote on 16 January.'},
   {id:'ten-party-leaders-coalition', at:'2026-12-03T20:40:00+01:00', img:'news/n299.jpg', tag:'Party', pri:2, outlet:'Premium Times', url:'https://www.premiumtimesng.com/news/top-news/929957-2027-10-opposition-leaders-meet-to-continue-consensus-presidential-candidate-talks.html', people:['daniel-nwanyanwu','ada-elizabeth-fredrick-okwori'],
     h:'Leaders of 10 smaller parties form a coalition to back one presidential candidate',
     d:'Chairmen of parties including the ZLP, NDP, Labour Party, NNPP, YPP, NRM, DLA and Accord unveiled a "Coalition of Political Party Leaders" in Abuja. ZLP chairman Dan Nwanyanwu said parties, not candidates, should decide whom to back, and that presidential candidates will be invited to present their plans within days. NDP chairman and candidate Ada Okwori said no choice has been made.',
