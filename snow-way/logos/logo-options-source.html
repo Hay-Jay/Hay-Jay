@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@500;600&family=Lilita+One&display=swap">
+<style>
+body{margin:0;background:#c9d3df;font-family:Archivo,sans-serif}
+.grid{display:grid;grid-template-columns:repeat(5,540px);gap:24px;padding:24px;width:max-content}
+.card{width:540px;height:540px;box-sizing:border-box;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;overflow:hidden}
+.num{position:absolute;left:26px;top:24px;font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:15px;letter-spacing:.14em;padding:7px 12px;border-radius:10px}
+.name{position:absolute;left:0;right:0;bottom:24px;text-align:center;font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:15px;letter-spacing:.12em;text-transform:uppercase}
+.wm{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:900;letter-spacing:-.045em;line-height:.86;text-align:center}
+.light{background:#eef2f7;color:#07122a}.light .num{background:#07122a;color:#fff}.light .name{color:#51617a}
+.dark{background:#07122a;color:#fff}.dark .num{background:#ff5a1f;color:#230e00}.dark .name{color:#9fb3cb}
+.orange{background:#ff5a1f;color:#07122a}.orange .num{background:#07122a;color:#fff}.orange .name{color:#3a1400}
+.ice{background:#b8e6ff;color:#07122a}.ice .num{background:#07122a;color:#fff}.ice .name{color:#21486a}
+.sky{background:linear-gradient(180deg,#9fc3ea 0%,#dfeaf6 70%,#f6f9fc 70%);color:#07122a}.sky .num{background:#07122a;color:#fff}.sky .name{color:#51617a}
+</style></head><body>
+<div class="grid" id="grid">
+
+<!-- 1 -->
+<div class="card light" id="c1"><span class="num">OPTION 1</span>
+<svg viewBox="0 0 120 120" width="270" height="270"><circle cx="60" cy="60" r="53" fill="#fff" stroke="#ff5a1f" stroke-width="12"/><g transform="rotate(28 60 60)"><rect x="51" y="12" width="18" height="11" rx="4" fill="none" stroke="#07122a" stroke-width="5"/><rect x="56.5" y="21" width="7" height="51" rx="3.5" fill="#07122a"/><path d="M43 70h34l-3.5 21q-13.5 8-27 0z" fill="#07122a"/><path d="M45 70q7-9 15-4q8-7 16 4z" fill="#b8e6ff"/></g><line x1="23.5" y1="23.5" x2="96.5" y2="96.5" stroke="#ff5a1f" stroke-width="12"/></svg>
+<div class="wm" style="font-size:64px">SNOW <span style="color:#ff5a1f">WAY</span></div>
+<span class="name">No-shovel sign</span></div>
+
+<!-- 2 -->
+<div class="card light" id="c2"><span class="num">OPTION 2</span>
+<svg viewBox="0 0 120 120" width="270" height="270"><rect width="120" height="120" rx="28" fill="#07122a"/><circle cx="22" cy="22" r="2" fill="#b8e6ff"/><circle cx="40" cy="12" r="1.6" fill="#b8e6ff"/><circle cx="96" cy="18" r="2" fill="#b8e6ff"/><circle cx="104" cy="36" r="1.5" fill="#b8e6ff"/><circle cx="14" cy="40" r="1.4" fill="#b8e6ff"/><path d="M0 62C20 54 40 58 60 52C80 46 100 54 120 50V92Q120 120 92 120H28Q0 120 0 92Z" fill="#fff"/><path d="M34 120C44 108 54 102 58 96C62 90 58 84 61 78C63 72 56 64 58 58L62 58C64 64 72 72 71 78C70 86 92 90 90 96C88 104 84 112 86 120Z" fill="#07122a"/><path d="M60 120C70 108 76 100 74 96C72 88 64 84 66 78C67 72 59 64 60 59" fill="none" stroke="#ff5a1f" stroke-width="2.6" stroke-dasharray="5 5"/><path d="M49 48L60 38L71 48Z" fill="#fff"/><rect x="52.5" y="47" width="15" height="10" fill="#fff"/><rect x="57.5" y="49.5" width="5" height="4.5" fill="#ff5a1f"/></svg>
+<div class="wm" style="font-size:64px">SNOW WAY</div>
+<span class="name">The way home</span></div>
+
+<!-- 3 -->
+<div class="card dark" id="c3"><span class="num">OPTION 3</span>
+<svg viewBox="0 0 120 120" width="280" height="280"><circle cx="60" cy="60" r="58" fill="#ff5a1f"/><g stroke="#07122a" stroke-width="5.5" stroke-linecap="round" fill="none"><g><line x1="60" y1="60" x2="60" y2="24"/><polyline points="51,33 60,41 69,33"/></g><g transform="rotate(60 60 60)"><line x1="60" y1="60" x2="60" y2="24"/><polyline points="51,33 60,41 69,33"/></g><g transform="rotate(120 60 60)"><line x1="60" y1="60" x2="60" y2="24"/><polyline points="51,33 60,41 69,33"/></g><g transform="rotate(180 60 60)"><line x1="60" y1="60" x2="60" y2="24"/><polyline points="51,33 60,41 69,33"/></g><g transform="rotate(240 60 60)"><line x1="60" y1="60" x2="60" y2="24"/><polyline points="51,33 60,41 69,33"/></g><g transform="rotate(300 60 60)"><line x1="60" y1="60" x2="60" y2="24"/><polyline points="51,33 60,41 69,33"/></g></g><g fill="#07122a"><rect x="49" y="12" width="22" height="9" rx="2.5"/><rect x="49" y="12" width="22" height="9" rx="2.5" transform="rotate(60 60 60)"/><rect x="49" y="12" width="22" height="9" rx="2.5" transform="rotate(120 60 60)"/><rect x="49" y="12" width="22" height="9" rx="2.5" transform="rotate(180 60 60)"/><rect x="49" y="12" width="22" height="9" rx="2.5" transform="rotate(240 60 60)"/><rect x="49" y="12" width="22" height="9" rx="2.5" transform="rotate(300 60 60)"/></g><circle cx="60" cy="60" r="8" fill="#fff" stroke="#07122a" stroke-width="4"/></svg>
+<div class="wm" style="font-size:64px">SNOW WAY</div>
+<span class="name">Snowflake of shovels</span></div>
+
+<!-- 4 -->
+<div class="card light" id="c4"><span class="num">OPTION 4</span>
+<svg viewBox="0 0 240 124" width="440" height="227"><rect x="6" y="24" width="228" height="94" rx="22" fill="#ff5a1f"/><path d="M8 38C8 20 30 12 60 16C90 9 140 18 180 12C212 9 234 18 232 38C224 46 216 36 206 44C200 52 190 40 180 46C170 54 160 42 148 48C140 52 132 44 122 48C112 54 100 42 88 48C76 56 66 42 54 48C44 54 34 42 24 48C16 52 8 46 8 38Z" fill="#fff" stroke="#07122a" stroke-width="3"/><path d="M150 47q2 9 0 14q-2-5 0-14z" fill="#fff" stroke="#07122a" stroke-width="2"/><path d="M62 47q2 7 0 11q-2-4 0-11z" fill="#fff" stroke="#07122a" stroke-width="2"/><text x="120" y="99" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="900" font-size="40" style="font-stretch:125%" fill="#07122a" textLength="190" lengthAdjust="spacingAndGlyphs">SNOW WAY</text></svg>
+<span class="name">Snowcap badge</span></div>
+
+<!-- 5 -->
+<div class="card ice" id="c5"><span class="num">OPTION 5</span>
+<svg viewBox="0 0 120 120" width="270" height="270"><circle cx="60" cy="70" r="40" fill="#fff" stroke="#07122a" stroke-width="4"/><path d="M92 82a40 40 0 0 1-48 26a36 36 0 0 0 48-26z" fill="#d6eefc"/><path d="M27 54C28 22 92 22 93 54Q60 44 27 54Z" fill="#ff5a1f" stroke="#07122a" stroke-width="4" stroke-linejoin="round"/><path d="M44 30Q48 40 47 48M60 26V46M76 30Q72 40 73 48" fill="none" stroke="#c2410c" stroke-width="3" stroke-linecap="round"/><path d="M23 52Q60 40 97 52L97 63Q60 51 23 63Z" fill="#ff5a1f" stroke="#07122a" stroke-width="4" stroke-linejoin="round"/><circle cx="60" cy="20" r="9" fill="#fff" stroke="#07122a" stroke-width="4"/><ellipse cx="47" cy="77" rx="4.6" ry="6.2" fill="#07122a"/><ellipse cx="73" cy="77" rx="4.6" ry="6.2" fill="#07122a"/><circle cx="48.6" cy="74.6" r="1.6" fill="#fff"/><circle cx="74.6" cy="74.6" r="1.6" fill="#fff"/><circle cx="37" cy="88" r="5" fill="#ffb3a0"/><circle cx="83" cy="88" r="5" fill="#ffb3a0"/><path d="M48 89Q60 102 72 89Z" fill="#07122a" stroke="#07122a" stroke-width="3" stroke-linejoin="round"/><path d="M54 95q6 4 12 0q-6-2-12 0z" fill="#ff8c78"/></svg>
+<div style="font-family:'Lilita One',sans-serif;font-size:70px;line-height:.9">snow <span style="color:#ff5a1f">way</span></div>
+<span class="name">Puff the snowball</span></div>
+
+<!-- 6 -->
+<div class="card orange" id="c6"><span class="num">OPTION 6</span>
+<svg viewBox="0 0 120 120" width="270" height="270"><rect width="120" height="120" rx="28" fill="#07122a"/><path d="M16 36L36 90L60 52L84 90L104 36" fill="none" stroke="#ff5a1f" stroke-width="15" stroke-linejoin="miter" stroke-miterlimit="6"/><path d="M10 96H110" stroke="#9fb3cb" stroke-width="5" stroke-linecap="round"/><g fill="#fff"><circle cx="13" cy="27" r="4"/><circle cx="7" cy="40" r="2.6"/><circle cx="22" cy="18" r="2.4"/><circle cx="107" cy="27" r="4"/><circle cx="113" cy="40" r="2.6"/><circle cx="98" cy="18" r="2.4"/><circle cx="60" cy="38" r="3.4"/><circle cx="52" cy="30" r="2.2"/><circle cx="68" cy="30" r="2.2"/></g><path d="M22 104q8-6 16 0q8-6 16 0q8-6 16 0q8-6 16 0q8-6 16 0v6H22z" fill="#fff"/></svg>
+<div class="wm" style="font-size:64px;color:#07122a">SNOW <span style="color:#fff">WAY</span></div>
+<span class="name">Plow-blade W</span></div>
+
+<!-- 7 -->
+<div class="card dark" id="c7"><span class="num">OPTION 7</span>
+<svg viewBox="0 0 120 140" width="250" height="292"><defs><radialGradient id="glass7" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset=".55" stop-color="#cfe9fb"/><stop offset="1" stop-color="#7fb5dc"/></radialGradient><clipPath id="clip7"><circle cx="60" cy="58" r="46"/></clipPath></defs><circle cx="60" cy="58" r="48" fill="#b8e6ff" opacity=".35"/><circle cx="60" cy="58" r="46" fill="url(#glass7)"/><g clip-path="url(#clip7)"><path d="M10 78C30 70 50 74 64 70C80 66 96 72 112 70V112H10Z" fill="#fff"/><path d="M44 62L58 50L72 62Z" fill="#07122a"/><rect x="47" y="61" width="22" height="15" fill="#5f7f9f"/><rect x="54" y="66" width="7" height="10" fill="#07122a"/><rect x="63" y="64" width="4.5" height="4.5" fill="#ffc06a"/><g transform="rotate(-18 86 66)"><rect x="85" y="50" width="2.6" height="20" rx="1.2" fill="#07122a"/><path d="M80.5 69h11.5l-1.2 8q-4.6 2.6-9.2 0z" fill="#ff5a1f"/></g><g fill="#fff"><circle cx="34" cy="34" r="1.8"/><circle cx="48" cy="24" r="1.4"/><circle cx="76" cy="30" r="1.8"/><circle cx="88" cy="44" r="1.4"/><circle cx="30" cy="54" r="1.5"/><circle cx="62" cy="38" r="1.2"/></g></g><path d="M38 30A30 30 0 0 1 64 18" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".85"/><path d="M26 100h68l8 30H18Z" fill="#ff5a1f"/><path d="M22 104h76" stroke="#c2410c" stroke-width="3"/><text x="60" y="123" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="900" font-size="12" style="font-stretch:125%" fill="#07122a" textLength="62" lengthAdjust="spacingAndGlyphs">SNOW WAY</text></svg>
+<div class="wm" style="font-size:54px">SNOW WAY</div>
+<span class="name">Snow globe</span></div>
+
+<!-- 8 -->
+<div class="card light" id="c8"><span class="num">OPTION 8</span>
+<svg viewBox="0 0 120 120" width="270" height="270"><circle cx="60" cy="18" r="13" fill="#fff" stroke="#07122a" stroke-width="4"/><g stroke="#cfdbea" stroke-width="2" stroke-linecap="round"><path d="M52 12l4 3M66 10l-3 4M56 24l3-3M68 22l-3-2M60 7v4"/></g><path d="M18 74C18 40 36 26 60 26C84 26 102 40 102 74Z" fill="#ff5a1f" stroke="#07122a" stroke-width="4" stroke-linejoin="round"/><g fill="none" stroke="#c2410c" stroke-width="3" stroke-linecap="round"><path d="M36 70C36 50 44 36 54 30"/><path d="M60 70V28"/><path d="M84 70C84 50 76 36 66 30"/><path d="M26 70C26 56 32 44 40 36"/><path d="M94 70C94 56 88 44 80 36"/></g><rect x="12" y="70" width="96" height="36" rx="10" fill="#07122a" stroke="#07122a" stroke-width="4"/><g fill="#24406b"><path d="M18 76h84v3H18zM18 97h84v3H18z"/></g><text x="60" y="97.5" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="900" font-size="24" style="font-stretch:125%" fill="#fff" letter-spacing="1">SW</text></svg>
+<div class="wm" style="font-size:64px">SNOW <span style="color:#ff5a1f">WAY</span></div>
+<span class="name">Toque monogram</span></div>
+
+<!-- 9 -->
+<div class="card light" id="c9"><span class="num">OPTION 9</span>
+<svg viewBox="0 0 140 140" width="340" height="340"><defs><path id="arcTop9" d="M22 70A48 48 0 0 1 118 70"/><path id="arcBot9" d="M16 70A54 54 0 0 0 124 70"/></defs><circle cx="70" cy="70" r="66" fill="#07122a"/><circle cx="70" cy="70" r="62" fill="none" stroke="#ff5a1f" stroke-width="2.5"/><circle cx="70" cy="70" r="40" fill="#ff5a1f"/><circle cx="70" cy="70" r="40" fill="none" stroke="#fff" stroke-width="2.5"/><text font-family="Archivo, sans-serif" font-weight="900" font-size="15" style="font-stretch:125%" fill="#fff" letter-spacing="2"><textPath href="#arcTop9" startOffset="50%" text-anchor="middle">SNOW WAY</textPath></text><text font-family="IBM Plex Mono, monospace" font-weight="600" font-size="8.5" fill="#b8e6ff" letter-spacing="2.2"><textPath href="#arcBot9" startOffset="50%" text-anchor="middle">REGINA · SASKATCHEWAN</textPath></text><circle cx="21" cy="72" r="2.4" fill="#ff5a1f"/><circle cx="119" cy="72" r="2.4" fill="#ff5a1f"/><g transform="rotate(-38 70 70)"><rect x="67.5" y="40" width="5" height="40" rx="2" fill="#07122a"/><rect x="64" y="35" width="12" height="7" rx="2.5" fill="none" stroke="#07122a" stroke-width="3"/><path d="M60 79h20l-2 13q-8 5-16 0z" fill="#fff" stroke="#07122a" stroke-width="2.5"/></g><g transform="rotate(38 70 70)"><rect x="67.5" y="40" width="5" height="40" rx="2" fill="#07122a"/><rect x="64" y="35" width="12" height="7" rx="2.5" fill="none" stroke="#07122a" stroke-width="3"/><path d="M60 79h20l-2 13q-8 5-16 0z" fill="#fff" stroke="#07122a" stroke-width="2.5"/></g><g stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M70 46v14M64 49l12 8M76 49l-12 8"/></g></svg>
+<span class="name">Crossed-shovels crest</span></div>
+
+<!-- 10 -->
+<div class="card sky" id="c10"><span class="num">OPTION 10</span>
+<svg viewBox="0 0 220 170" width="440" height="340"><rect x="104" y="64" width="12" height="106" fill="#5d6876"/><rect x="104" y="64" width="4" height="106" fill="#7c8796"/><rect x="10" y="30" width="200" height="56" rx="8" fill="#07122a"/><rect x="16" y="36" width="188" height="44" rx="5" fill="none" stroke="#fff" stroke-width="3"/><rect x="24" y="44" width="36" height="28" rx="3" fill="#ff5a1f"/><text x="42" y="64" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="900" font-size="15" style="font-stretch:110%" fill="#07122a">300</text><text x="133" y="69" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="900" font-size="27" style="font-stretch:118%" fill="#fff" textLength="128" lengthAdjust="spacingAndGlyphs">SNOW WAY</text><path d="M8 36C8 22 26 18 46 22C70 14 100 22 130 16C160 12 196 18 212 32C214 38 210 40 204 38C196 36 190 42 182 38C172 34 164 42 154 38C144 34 136 42 124 38C114 34 104 42 92 38C82 34 72 42 62 38C52 34 42 42 32 38C24 35 16 42 8 36Z" fill="#fff" stroke="#c9d6e6" stroke-width="1.5"/><path d="M100 170c0-10 20-10 20 0z" fill="#fff"/></svg>
+<span class="name">Street sign</span></div>
+
+</div>
+</body></html>
