@@ -3,8 +3,16 @@
    2 = notable, 1 = routine), h (headline), d (summary), why (why it matters), outlet, url,
    people (candidate ids), claim (true when it rests on someone's allegation).
    Order on the site = newest first, with pressing stories boosted. Updated every 5 hours. */
-const NEWS_META = { updated: '2026-12-04T01:15:00+01:00', everyHours: 5 };
+const NEWS_META = { updated: '2026-12-04T06:15:00+01:00', everyHours: 5 };
 const NEWS_ITEMS = [
+  {id:'ebonyi-billboard-levy', at:'2026-12-04T04:15:00+01:00', img:'news/n310.jpg', tag:'Campaign', pri:2, outlet:'Punch', url:'https://punchng.com/ebonyis-n150m-campaign-billboard-levy-raises-fears-of-opposition-squeeze/', people:[], claim:true,
+    h:'Ebonyi’s ₦150m billboard levy for presidential candidates draws opposition fire',
+    d:'An October resolution of the Ebonyi Assembly requires presidential and governorship candidates to pay ₦150m to put up campaign billboards and posters in Abakaliki, ₦20m for National Assembly and ₦5m for state assembly candidates, with a 50% penalty for defaulters. Lawmakers say it curbs poster clutter and raises revenue. Opposition candidates call it a way to price them out; Punch reports opposition posters are now sparse in the state while APC ones are prominent.',
+    why:'Equal access to campaign space matters for a fair contest. Billboard-fee complaints have also come from other states.'},
+  {id:'four-parties-reject-eec8a', at:'2026-12-04T01:20:00+01:00', img:'news/n309.jpg', tag:'INEC', pri:2, outlet:'Punch', url:'https://punchng.com/2027-inecs-new-result-form-sparks-opposition-backlash/', people:['atiku','obi','seyi-makinde'], claim:true,
+    h:'ADC, NDC, APM and SDP reject INEC\'s new Form EEC8A',
+    d:'The ADC said the form is inconsistent with Section 60(2) of the Electoral Act and could be abused by a compromised official; Makinde\'s campaign said it could open room for manipulation. NDC spokesman Osa Director said INEC should not use procedures outside the Electoral Act and accused it of failing to act on violence and vote-buying. The SDP asked INEC to address stakeholders\' concerns. INEC says EEC8A is an extra check against over-voting and does not replace Form EC8A.',
+    why:'Lawmakers, PLAC and Atiku have raised the same question. How INEC settles it shapes how results can be challenged.'},
   {id:'ig-fake-news-violence', at:'2026-12-04T00:26:00+01:00', img:'news/n308.jpg', tag:'Security', pri:1, outlet:'Punch', url:'https://punchng.com/fake-news-can-trigger-election-violence-ig-warns/', people:[],
     h:'Police chief warns fake reports of attacks or results could spark election violence',
     d:'At a police and Crime Reporters Association workshop in Ikeja, Inspector-General Tunji Disu said false reports of polling-unit attacks, manipulated results or early winners could cause panic and keep voters away. He also warned about old videos of violence passed off as new, doctored photos and fake quotes attributed to officials.',
