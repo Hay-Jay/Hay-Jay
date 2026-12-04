@@ -3,8 +3,24 @@
    2 = notable, 1 = routine), h (headline), d (summary), why (why it matters), outlet, url,
    people (candidate ids), claim (true when it rests on someone's allegation).
    Order on the site = newest first, with pressing stories boosted. Updated every 5 hours. */
-const NEWS_META = { updated: '2026-12-04T06:15:00+01:00', everyHours: 5 };
+const NEWS_META = { updated: '2026-12-04T11:15:00+01:00', everyHours: 5 };
 const NEWS_ITEMS = [
+  {id:'inec-no-withdrawal-window', at:'2026-12-04T09:33:00+01:00', img:'news/n312.jpg', tag:'INEC', pri:3, outlet:'Daily Post', url:'https://dailypost.ng/2026/12/04/2027-atiku-obi-trapped-as-inec-says-no-stepping-down/', people:['atiku','obi','seyi-makinde','donald-duke','adewole-adebayo'],
+    h:'INEC says it is too late for any presidential candidate to withdraw',
+    d:'INEC national commissioner Mohammed Haruna said Section 31 of the Electoral Act 2026 requires a candidate to withdraw by signed notice and affidavit through their party at least 90 days before the election, and that window has passed. Section 33 bars parties from replacing a submitted candidate except after death or a valid withdrawal. "If a candidate did not withdraw within the time the law gives, his name stays," he said. No opposition party had responded when Daily Post reported it.',
+    why:'Whatever the opposition talks agree, all 18 names stay on the ballot on 16 January.'},
+  {id:'obi-kebbi-venue-cancelled', at:'2026-12-04T09:02:00+01:00', img:'news/n313.jpg', tag:'Campaign', pri:2, outlet:'Punch', url:'https://punchng.com/obi-alleges-intimidation-after-kebbi-town-hall-venue-cancellation/', people:['obi'], claim:true,
+    h:'Obi says the venue for his Kebbi town hall was cancelled at the last minute',
+    d:'In a post on X, the NDC candidate said the venue "properly paid for and reserved" for Wednesday\'s town hall in Birnin Kebbi was cancelled at the last moment, which he called intimidation of the opposition. He did not say who cancelled it, and the report carries no response from the venue or the state government.',
+    why:'Fair access to venues is part of a level playing field. The Catholic bishops raised similar complaints about paid-for venues this week.'},
+  {id:'obasanjo-endorses-obi-kwankwaso', at:'2026-12-04T08:40:00+01:00', img:'news/n311.jpg', tag:'Campaign', pri:3, outlet:'Premium Times', url:'https://www.premiumtimesng.com/news/headlines/930032-2027-obasanjo-endorses-obi-kwankwaso-ticket-asks-tinubu-atiku-to-quit.html', people:['obi','tinubu','atiku'],
+    h:'Obasanjo endorses the Obi–Kwankwaso ticket and urges Tinubu and Atiku to quit',
+    d:'In an open letter, the former president said it is time to give a South-Easterner the chance to lead and asked Nigerians to judge Obi and Kwankwaso "on merit rather than identity". He told Tinubu to leave after one term, saying "the second term can only be worse", and told Atiku to drop his "obsession" with the presidency. ADC chieftain Usman Okai said the endorsement could frustrate opposition consensus talks and help the APC (Punch).',
+    why:'Obasanjo is one of Nigeria\'s most influential figures. He backed Obi in 2023 and Atiku in 2019, and neither won.'},
+  {id:'atiku-ibadan-rally', at:'2026-12-04T06:55:00+01:00', img:'news/n314.jpg', tag:'Campaign', pri:2, outlet:'Daily Trust', url:'https://dailytrust.com/atiku-tinubu-has-made-life-more-expensive/', people:['atiku','tinubu'],
+    h:'Atiku in Ibadan pledges to restore the fuel subsidy and freeze power tariff rises',
+    d:'At an ADC rally at Mapo Hall, Atiku said Tinubu\'s reforms have made life more expensive. He promised to restore the petrol subsidy, suspend planned electricity tariff increases, review tariff bands for households and small businesses, cut diesel costs for manufacturers and repeal the 5% surcharge on fossil fuel products.',
+    why:'The fuel subsidy is a central dividing line: Tinubu ended it in 2023 and defends the reform, while Atiku would bring it back.'},
   {id:'ebonyi-billboard-levy', at:'2026-12-04T04:15:00+01:00', img:'news/n310.jpg', tag:'Campaign', pri:2, outlet:'Punch', url:'https://punchng.com/ebonyis-n150m-campaign-billboard-levy-raises-fears-of-opposition-squeeze/', people:[], claim:true,
     h:'Ebonyi’s ₦150m billboard levy for presidential candidates draws opposition fire',
     d:'An October resolution of the Ebonyi Assembly requires presidential and governorship candidates to pay ₦150m to put up campaign billboards and posters in Abakaliki, ₦20m for National Assembly and ₦5m for state assembly candidates, with a 50% penalty for defaulters. Lawmakers say it curbs poster clutter and raises revenue. Opposition candidates call it a way to price them out; Punch reports opposition posters are now sparse in the state while APC ones are prominent.',
