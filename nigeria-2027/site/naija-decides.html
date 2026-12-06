@@ -2016,22 +2016,22 @@ const SIGNALS = { tinubu:{fav:'−58.5', straw:'—'}, atiku:{fav:'not reported'
    Updated by the twice-daily update task. To add a new poll: add a category,
    then run `node nigeria-2027/site/build.mjs --snapshot` to record movement. */
 const RANK = {
-  updated: '2026-12-05T22:43:58.765Z',     // last time the data was checked (WAT)
-  changed: '2026-12-05T10:46:54.759Z',     // last time any number changed
+  updated: '2026-12-06T10:49:25.490Z',     // last time the data was checked (WAT)
+  changed: '2026-12-06T10:49:25.490Z',     // last time any number changed
   everyHours: 12,
   categories: [
     {id:'sbm', label:'SBM favourability', kind:'Survey', weight:1, date:'May 2026', n:'about 829 people, all six zones', src:'sbm',
       note:'Net favourability (favourable minus unfavourable), −100 to +100.', raw:{obi:58.3, tinubu:-58.5}, fmt:'net', scale:'net'},
-    {id:'harmattan', label:'Harmattan Intelligence', kind:'Survey', weight:1, date:'30 Jun 2026', n:'1,000 registered voters', src:'harmattan',
-      note:'Share favourable. Obi figure is for the Obi–Kwankwaso ticket; Atiku 40% "somewhat favourable" (very-favourable share not reported); Tinubu: 75% strongly disapprove of his performance, so at most 25% approve.', raw:{obi:80, atiku:40, tinubu:25}, fmt:'pct'},
+    {id:'harmattan', label:'Harmattan Intelligence', kind:'Survey', weight:1, date:'30 Nov 2026 (Wave 2, fieldwork Sep–Nov)', n:'1,000 registered voters, face to face, 12 states (two per zone)', src:'harmattan',
+      note:'Share viewing each candidate favourably (weighted). Harmattan calls this a snapshot of the 12 sampled states, not a national estimate or a forecast. Same survey, vote intention: NDC (Obi–Kwankwaso) 47.8%, ADC (Atiku–Amaechi) 21.7%, APC (Tinubu–Shettima) 16.6%, another candidate 3.9%, undecided 6.7%, refused 3.3%. An APC campaign official has criticised its sampling. Wave 1 (June, national telephone poll) is replaced.', raw:{obi:54.6, atiku:40.5, tinubu:15.8}, fmt:'pct'},
     {id:'oxford', label:'Oxford-Metro National Trust Poll', kind:'Open poll', weight:0.5, date:'closed 7 Sep 2026', n:'69,110 approved open responses', src:'oxford',
       note:'Share of responses. Open to anyone, not a random sample.', raw:{tinubu:35.41, obi:33.86, atiku:26.67}, fmt:'pct'},
     {id:'tmg', label:'"Tinubu Must Go" online poll', kind:'Partisan poll', weight:0.5, date:'24–25 Sep 2026', n:'109,799 self-selected', src:'tmg',
       note:'Run by an anti-Tinubu group; Tinubu was not an option.', raw:{atiku:73.6, obi:22.3}, fmt:'pct'},
     {id:'pig', label:'Politico.ng projection', kind:'Analyst projection', weight:0.5, date:'5 Nov 2026 (November map)', n:'states projected to win (of 37)', src:'pig',
       note:'Political Intelligence Group November map of states won if the vote is free and fair (Sept map: Tinubu 20, Atiku 9, Obi 8). Not a poll. Made before the court ruling on Atiku\'s nomination.', raw:{tinubu:13, atiku:11, obi:13}, fmt:'states'},
-    {id:'momentum', label:'News momentum', kind:'Attention measure', weight:0.5, all:true, date:'2026-11-28 to 2026-12-04', n:'news stories in 7 days (Google News, Nigeria)', src:'momentum',
-      note:'How often each candidate was in the news with election words, counted day by day (max 100 a day). Measures attention, good or bad, not support. Refreshed with every rank update.', raw:{'tinubu':676,'atiku':601,'obi':651,'seyi-makinde':186,'donald-duke':91,'sandy-ojang-onor':6,'sunday-chibuzo-okereke':7,'omoyele-sowore':54,'adewole-adebayo':107,'rufai-adekunle-omo-aje':13,'aliyu-abbas-bin':3,'kabiru-yusuf':4,'sunday-adenuga':2,'moses-olusoji-adebisi':0,'ada-elizabeth-fredrick-okwori':7,'nkem-esther-okereke':4,'peter-ada-agada':22,'daniel-nwanyanwu':10}, fmt:'count'}
+    {id:'momentum', label:'News momentum', kind:'Attention measure', weight:0.5, all:true, date:'2026-11-29 to 2026-12-05', n:'news stories in 7 days (Google News, Nigeria)', src:'momentum',
+      note:'How often each candidate was in the news with election words, counted day by day (max 100 a day). Measures attention, good or bad, not support. Refreshed with every rank update.', raw:{'tinubu':680,'atiku':610,'obi':652,'seyi-makinde':191,'donald-duke':88,'sandy-ojang-onor':4,'sunday-chibuzo-okereke':5,'omoyele-sowore':52,'adewole-adebayo':118,'rufai-adekunle-omo-aje':12,'aliyu-abbas-bin':2,'kabiru-yusuf':4,'sunday-adenuga':2,'moses-olusoji-adebisi':0,'ada-elizabeth-fredrick-okwori':6,'nkem-esther-okereke':2,'peter-ada-agada':18,'daniel-nwanyanwu':13}, fmt:'count'}
   ],
   // Snapshots of total points, oldest first. Movement arrows compare the last two.
   history: [
@@ -2050,7 +2050,8 @@ const RANK = {
     {at:'2026-12-02T10:49:15.109Z', points:{obi:353.8,tinubu:239.7,atiku:294.1,'seyi-makinde':14.3,'donald-duke':6.5,'sandy-ojang-onor':1.4,'sunday-chibuzo-okereke':0.8,'omoyele-sowore':3.4,'adewole-adebayo':9.2,'rufai-adekunle-omo-aje':0.9,'aliyu-abbas-bin':0.3,'kabiru-yusuf':0.4,'sunday-adenuga':0.1,'moses-olusoji-adebisi':0,'ada-elizabeth-fredrick-okwori':0.1,'nkem-esther-okereke':0.1,'peter-ada-agada':1.4,'daniel-nwanyanwu':0.1}},
     {at:'2026-12-03T10:47:38.948Z', points:{obi:356.4,tinubu:239.7,atiku:295,'seyi-makinde':15.5,'donald-duke':7.4,'sandy-ojang-onor':1.2,'sunday-chibuzo-okereke':0.6,'omoyele-sowore':4.3,'adewole-adebayo':10.1,'rufai-adekunle-omo-aje':1,'aliyu-abbas-bin':0.3,'kabiru-yusuf':0.4,'sunday-adenuga':0.1,'moses-olusoji-adebisi':0,'ada-elizabeth-fredrick-okwori':0.1,'nkem-esther-okereke':0.3,'peter-ada-agada':1.5,'daniel-nwanyanwu':0.1}},
     {at:'2026-12-04T10:48:49.484Z', points:{obi:361.5,tinubu:239.7,atiku:298,'seyi-makinde':15,'donald-duke':7.7,'sandy-ojang-onor':0.5,'sunday-chibuzo-okereke':0.5,'omoyele-sowore':4.1,'adewole-adebayo':9.9,'rufai-adekunle-omo-aje':1.1,'aliyu-abbas-bin':0.2,'kabiru-yusuf':0.4,'sunday-adenuga':0.1,'moses-olusoji-adebisi':0,'ada-elizabeth-fredrick-okwori':0.5,'nkem-esther-okereke':0.4,'peter-ada-agada':1.3,'daniel-nwanyanwu':0.2}},
-    {at:'2026-12-05T10:46:54.759Z', points:{obi:361.1,tinubu:239.7,atiku:302,'seyi-makinde':13.8,'donald-duke':6.7,'sandy-ojang-onor':0.4,'sunday-chibuzo-okereke':0.5,'omoyele-sowore':4,'adewole-adebayo':7.9,'rufai-adekunle-omo-aje':1,'aliyu-abbas-bin':0.2,'kabiru-yusuf':0.3,'sunday-adenuga':0.1,'moses-olusoji-adebisi':0,'ada-elizabeth-fredrick-okwori':0.5,'nkem-esther-okereke':0.3,'peter-ada-agada':1.6,'daniel-nwanyanwu':0.7}}
+    {at:'2026-12-05T10:46:54.759Z', points:{obi:361.1,tinubu:239.7,atiku:302,'seyi-makinde':13.8,'donald-duke':6.7,'sandy-ojang-onor':0.4,'sunday-chibuzo-okereke':0.5,'omoyele-sowore':4,'adewole-adebayo':7.9,'rufai-adekunle-omo-aje':1,'aliyu-abbas-bin':0.2,'kabiru-yusuf':0.3,'sunday-adenuga':0.1,'moses-olusoji-adebisi':0,'ada-elizabeth-fredrick-okwori':0.5,'nkem-esther-okereke':0.3,'peter-ada-agada':1.6,'daniel-nwanyanwu':0.7}},
+    {at:'2026-12-06T10:49:25.490Z', points:{obi:360.8,tinubu:237,atiku:332.6,'seyi-makinde':14,'donald-duke':6.5,'sandy-ojang-onor':0.3,'sunday-chibuzo-okereke':0.4,'omoyele-sowore':3.8,'adewole-adebayo':8.7,'rufai-adekunle-omo-aje':0.9,'aliyu-abbas-bin':0.1,'kabiru-yusuf':0.3,'sunday-adenuga':0.1,'moses-olusoji-adebisi':0,'ada-elizabeth-fredrick-okwori':0.4,'nkem-esther-okereke':0.1,'peter-ada-agada':1.3,'daniel-nwanyanwu':1}}
   ]
 };
 /* Points: in each category the leader scores 100 and others score in proportion
@@ -2079,7 +2080,7 @@ function rankPoints(R){
 const RANK_MAX = () => RANK.categories.reduce((a, c) => a + 100 * c.weight, 0);
 
 Object.assign(S, {
-  harmattan:{t:'Harmattan Intelligence via Africa Confidential',u:'https://www.africa-confidential.com/article/id/16082/new-polls-show-rising-anger-with-tinubu-on-economy-and-security'},
+  harmattan:{t:'Harmattan Intelligence, Before the Count (Wave 2, Nov 2026)',u:'https://harmattanintelligence.com/dashboard.html'},
   oxford:{t:'Oxford-Metro poll via Tribune, Sep 2026',u:'https://tribuneonlineng.com/2027-tinubu-edges-peter-obi-by-1-55-in-oxford-metro-poll/'},
   momentum:{t:'Google News (Nigeria edition), counted by Naija Decides',u:'https://news.google.com/?hl=en-NG&gl=NG&ceid=NG:en'},
   pig:{t:'Politico.ng PIG November map via Vanguard',u:'https://www.vanguardngr.com/2026/11/2027-youth-voters-to-reshape-polls-lai-omotola-predicts/'}
@@ -2132,7 +2133,7 @@ const METHOD = () => `<details class="method"><summary>How the rank works, and e
       <div class="tw"><table><thead><tr><th>Category</th><th>Type</th><th>Counts</th><th>Date</th><th>Sample</th><th>Tinubu</th><th>Atiku</th><th>Obi</th></tr></thead><tbody>
       ${RANK.categories.map(c => `<tr><td>${src(c.src)}</td><td>${esc(c.kind)}</td><td class="n">${c.weight === 1 ? 'Full' : 'Half'}</td><td class="small">${esc(c.date)}</td><td class="small">${esc(c.n)}</td>${['tinubu','atiku','obi'].map(id => `<td class="n">${c.raw[id] != null ? fmtRaw(c, c.raw[id]) : '—'}</td>`).join('')}</tr>`).join('')}
       </tbody></table></div>
-      <p class="muted small">A gap (Atiku in the SBM survey; Tinubu in the anti-Tinubu online poll) is filled with that candidate's average across the categories they do appear in. Harmattan's Obi figure is for the Obi–Kwankwaso ticket and its Tinubu figure is the share not strongly disapproving of his performance. Candidates not in any poll score 0 and are listed by standing. Past election results are not used. This ranks popularity and expectations so far; it is not a forecast of the result.</p></details>`;
+      <p class="muted small">A gap (Atiku in the SBM survey; Tinubu in the anti-Tinubu online poll) is filled with that candidate's average across the categories they do appear in. Harmattan's figures are the share viewing each candidate favourably in its 12-state November survey, which it says is not a national estimate. Candidates not in any poll score 0 and are listed by standing. Past election results are not used. This ranks popularity and expectations so far; it is not a forecast of the result.</p></details>`;
 /* ---------- The rank: No. 1 spotlight, then all 18 in order ---------- */
 const snapRank = (snap, id) => { const o = Object.keys(snap.points).sort((a, b) => snap.points[b] - snap.points[a]); const i = o.indexOf(id); return i < 0 ? null : i + 1; };
 function chartStats(id){
