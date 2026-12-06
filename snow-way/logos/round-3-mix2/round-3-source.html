@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+body{margin:0;background:#c9d3df;font-family:Archivo,sans-serif}
+.sheet{display:grid;grid-template-columns:repeat(2,540px);width:1080px}
+.card{width:540px;height:540px;box-sizing:border-box;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;overflow:hidden}
+.num{position:absolute;left:26px;top:24px;font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:18px;letter-spacing:.1em;padding:8px 14px;border-radius:10px}
+.name{position:absolute;left:0;right:0;bottom:24px;text-align:center;font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:15px;letter-spacing:.12em;text-transform:uppercase}
+.wm{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:900;letter-spacing:-.045em;line-height:.86}
+.row{display:flex;align-items:center;gap:22px}
+.light{background:#eef2f7;color:#07122a}.light .num{background:#07122a;color:#fff}.light .name{color:#51617a}
+.white{background:#fff;color:#07122a}.white .num{background:#07122a;color:#fff}.white .name{color:#51617a}
+.dark{background:#07122a;color:#fff}.dark .num{background:#ff5a1f;color:#230e00}.dark .name{color:#9fb3cb}
+.orange{background:#ff5a1f;color:#07122a}.orange .num{background:#07122a;color:#fff}.orange .name{color:#3a1400}
+.ice{background:#b8e6ff;color:#07122a}.ice .num{background:#07122a;color:#fff}.ice .name{color:#21486a}
+.sky{background:linear-gradient(180deg,#9fc3ea 0%,#dfeaf6 72%,#f6f9fc 72%);color:#07122a}.sky .num{background:#07122a;color:#fff}.sky .name{color:#51617a}
+</style></head><body>
+<!-- shared drawings -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="flk" viewBox="0 0 120 120"><g stroke="currentColor" stroke-width="7" stroke-linecap="round" fill="none"><g id="arm"><line x1="60" y1="60" x2="60" y2="22"/><polyline points="50,32 60,42 70,32"/></g><use href="#arm" transform="rotate(60 60 60)"/><use href="#arm" transform="rotate(120 60 60)"/><use href="#arm" transform="rotate(180 60 60)"/><use href="#arm" transform="rotate(240 60 60)"/><use href="#arm" transform="rotate(300 60 60)"/></g><g fill="currentColor"><rect id="bl" x="46" y="9" width="28" height="11" rx="3"/><use href="#bl" transform="rotate(60 60 60)"/><use href="#bl" transform="rotate(120 60 60)"/><use href="#bl" transform="rotate(180 60 60)"/><use href="#bl" transform="rotate(240 60 60)"/><use href="#bl" transform="rotate(300 60 60)"/></g></symbol>
+    <symbol id="flkB" viewBox="0 0 120 120"><g stroke="currentColor" stroke-width="9" stroke-linecap="round" fill="none"><g id="armB"><line x1="60" y1="60" x2="60" y2="24"/><polyline points="49,34 60,44 71,34"/></g><use href="#armB" transform="rotate(60 60 60)"/><use href="#armB" transform="rotate(120 60 60)"/><use href="#armB" transform="rotate(180 60 60)"/><use href="#armB" transform="rotate(240 60 60)"/><use href="#armB" transform="rotate(300 60 60)"/></g><g fill="currentColor"><rect id="blB" x="44" y="8" width="32" height="13" rx="3.5"/><use href="#blB" transform="rotate(60 60 60)"/><use href="#blB" transform="rotate(120 60 60)"/><use href="#blB" transform="rotate(180 60 60)"/><use href="#blB" transform="rotate(240 60 60)"/><use href="#blB" transform="rotate(300 60 60)"/></g></symbol>
+    <symbol id="classic" viewBox="0 0 120 120"><g stroke="currentColor" stroke-width="6" stroke-linecap="round" fill="none"><g id="armC"><line x1="60" y1="60" x2="60" y2="14"/><polyline points="51,26 60,34 69,26"/><polyline points="53,40 60,46 67,40"/><polyline points="56,16 60,12 64,16"/></g><use href="#armC" transform="rotate(60 60 60)"/><use href="#armC" transform="rotate(120 60 60)"/><use href="#armC" transform="rotate(180 60 60)"/><use href="#armC" transform="rotate(240 60 60)"/><use href="#armC" transform="rotate(300 60 60)"/></g></symbol>
+    <symbol id="sign" viewBox="0 0 120 120"><circle cx="60" cy="60" r="53" fill="#fff" stroke="#ff5a1f" stroke-width="13"/><use href="#flkB" x="19" y="19" width="82" height="82" color="#07122a"/><line x1="23.5" y1="23.5" x2="96.5" y2="96.5" stroke="#ff5a1f" stroke-width="13"/></symbol>
+  </defs>
+</svg>
+
+<div class="sheet" id="s1">
+<div class="card light" id="v1"><span class="num">V1</span>
+  <svg viewBox="0 0 120 120" width="280" height="280"><use href="#sign"/></svg>
+  <div class="wm" style="font-size:64px">SNOW <span style="color:#ff5a1f">WAY</span></div>
+  <span class="name">Your pick, refined</span></div>
+
+<div class="card white" id="v2"><span class="num">V2</span>
+  <svg viewBox="0 0 120 120" width="280" height="280"><circle cx="60" cy="60" r="54" fill="#ff5a1f" stroke="#07122a" stroke-width="10"/><use href="#flkB" x="19" y="19" width="82" height="82" color="#fff"/><line x1="23.5" y1="23.5" x2="96.5" y2="96.5" stroke="#07122a" stroke-width="11"/></svg>
+  <div class="wm" style="font-size:64px">SNOW <span style="color:#ff5a1f">WAY</span></div>
+  <span class="name">Flipped colours</span></div>
+
+<div class="card dark" id="v3"><span class="num">V3</span>
+  <div class="row">
+    <svg viewBox="0 0 120 120" width="200" height="200"><use href="#sign"/></svg>
+    <div style="display:flex;flex-direction:column;gap:12px"><span class="wm" style="font-size:66px">SNOW<br><span style="color:#ff5a1f">WAY</span></span><span style="font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;font-size:17px;color:#b8e6ff">No snow.<br>No shovelling.</span></div>
+  </div>
+  <span class="name">Side by side + slogan</span></div>
+
+<div class="card light" id="v4"><span class="num">V4</span>
+  <svg viewBox="0 0 120 120" width="280" height="280"><circle cx="60" cy="60" r="53" fill="#fff" stroke="#ff5a1f" stroke-width="13"/><use href="#flkB" x="19" y="19" width="82" height="82" color="#07122a"/><g transform="rotate(-45 60 60)"><rect x="55" y="9" width="10" height="70" rx="4" fill="#ff5a1f" stroke="#fff" stroke-width="3"/><rect x="52" y="4" width="16" height="10" rx="4" fill="none" stroke="#ff5a1f" stroke-width="5"/><path d="M40 78h40l-3 16q-17 7-34 0z" fill="#ff5a1f" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></g></svg>
+  <div class="wm" style="font-size:64px">SNOW <span style="color:#ff5a1f">WAY</span></div>
+  <span class="name">The slash is a shovel</span></div>
+</div>
+
+<div class="sheet" id="s2">
+<div class="card white" id="v5"><span class="num">V5</span>
+  <svg viewBox="0 0 120 120" width="280" height="280"><defs><clipPath id="c5"><circle cx="60" cy="60" r="47"/></clipPath></defs><circle cx="60" cy="60" r="53" fill="#fff" stroke="#ff5a1f" stroke-width="13"/><use href="#flkB" x="19" y="19" width="82" height="82" color="#7fb3d9"/><g clip-path="url(#c5)"><line x1="12" y1="12" x2="108" y2="108" stroke="#07122a" stroke-width="19"/><line x1="12" y1="12" x2="108" y2="108" stroke="#ff5a1f" stroke-width="2.8" stroke-dasharray="6 5"/></g></svg>
+  <div class="wm" style="font-size:64px">SNOW <span style="color:#ff5a1f">WAY</span></div>
+  <span class="name">The slash is a cleared road</span></div>
+
+<div class="card light" id="v6"><span class="num">V6</span>
+  <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+    <div class="row" style="gap:4px"><span class="wm" style="font-size:118px">SN</span><svg viewBox="0 0 120 120" width="106" height="106" style="margin:0 2px"><circle cx="60" cy="60" r="52" fill="#fff" stroke="#ff5a1f" stroke-width="15"/><use href="#flkB" x="20" y="20" width="80" height="80" color="#07122a"/><line x1="24" y1="24" x2="96" y2="96" stroke="#ff5a1f" stroke-width="15"/></svg><span class="wm" style="font-size:118px">W</span></div>
+    <span class="wm" style="font-size:118px;color:#ff5a1f">WAY</span>
+  </div>
+  <span class="name">The sign as the O</span></div>
+
+<div class="card orange" id="v7"><span class="num">V7</span>
+  <svg viewBox="0 0 120 120" width="330" height="330"><defs><path id="t7" d="M15 60A45 45 0 0 1 105 60"/><path id="b7" d="M7 60A53 53 0 0 0 113 60"/></defs><circle cx="60" cy="60" r="58" fill="#07122a"/><circle cx="60" cy="60" r="56" fill="none" stroke="#ff5a1f" stroke-width="1.5"/><circle cx="60" cy="60" r="38" fill="#fff"/><text font-family="Archivo, sans-serif" font-weight="900" font-size="14" style="font-stretch:125%" fill="#fff" letter-spacing="1.5"><textPath href="#t7" startOffset="50%" text-anchor="middle">SNOW WAY</textPath></text><text font-family="IBM Plex Mono, monospace" font-weight="600" font-size="7" fill="#b8e6ff" letter-spacing="1.6"><textPath href="#b7" startOffset="50%" text-anchor="middle">REGINA · SASKATCHEWAN</textPath></text><circle cx="13" cy="62" r="2" fill="#ff5a1f"/><circle cx="107" cy="62" r="2" fill="#ff5a1f"/><use href="#flkB" x="34" y="34" width="52" height="52" color="#07122a"/><circle cx="60" cy="60" r="34" fill="none" stroke="#ff5a1f" stroke-width="7"/><line x1="36" y1="36" x2="84" y2="84" stroke="#ff5a1f" stroke-width="7"/></svg>
+  <span class="name">Round sticker</span></div>
+
+<div class="card sky" id="v8"><span class="num">V8</span>
+  <svg viewBox="0 0 160 200" width="300" height="375"><rect x="77" y="100" width="6" height="96" fill="#5d6876"/><rect x="77" y="100" width="2" height="96" fill="#7c8796"/><rect x="40" y="20" width="80" height="80" rx="8" transform="rotate(45 80 60)" fill="#ff5a1f" stroke="#07122a" stroke-width="5"/><rect x="47" y="27" width="66" height="66" rx="5" transform="rotate(45 80 60)" fill="none" stroke="#07122a" stroke-width="2.2"/><g transform="translate(57.2 37.2) scale(.38)"><circle cx="60" cy="60" r="52" fill="#fff" stroke="#07122a" stroke-width="12"/><use href="#flkB" x="20" y="20" width="80" height="80" color="#07122a"/><line x1="24" y1="24" x2="96" y2="96" stroke="#07122a" stroke-width="12"/></g><path d="M64 12Q80-2 96 12Q88 10 80 15Q72 10 64 12Z" fill="#fff" stroke="#c9d6e6" stroke-width="1.2"/><rect x="28" y="124" width="104" height="30" rx="4" fill="#07122a"/><rect x="31" y="127" width="98" height="24" rx="2.5" fill="none" stroke="#fff" stroke-width="1.6"/><text x="80" y="145" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="900" font-size="16" style="font-stretch:120%" fill="#fff" textLength="80" lengthAdjust="spacingAndGlyphs">SNOW WAY</text><path d="M27 125C27 117 40 116 52 119C68 114 92 118 108 116C124 114 134 120 133 126C127 128 120 124 112 127C104 130 96 124 86 127C76 130 66 124 56 127C46 130 36 124 27 125Z" fill="#fff" stroke="#c9d6e6" stroke-width="1.2"/><path d="M50 200C50 186 110 186 110 200Z" fill="#fff"/></svg>
+  <span class="name">Road sign on a post</span></div>
+</div>
+
+<div class="sheet" id="s3">
+<div class="card ice" id="v9"><span class="num">V9</span>
+  <svg viewBox="0 0 120 124" width="280" height="290"><g transform="translate(0 4)"><use href="#sign" width="120" height="120"/></g><path d="M23 29C29 11 44 1 60 1C76 1 91 11 97 29C92 31 89 23 85 22C80 27 77 17 73 17C68 23 64 14 60 15C56 22 51 14 47 17C42 24 39 19 35 22C30 29 27 27 23 29Z" fill="#fff" stroke="#07122a" stroke-width="2.4" stroke-linejoin="round"/><path d="M47 17q2 9 0 13q-2-4 0-13zM73 17q2 7 0 10q-2-3 0-10z" fill="#fff" stroke="#07122a" stroke-width="1.6"/></svg>
+  <div class="wm" style="font-size:64px">SNOW <span style="color:#ff5a1f">WAY</span></div>
+  <span class="name">Snow piled on top</span></div>
+
+<div class="card light" id="v10"><span class="num">V10</span>
+  <svg viewBox="0 0 120 120" width="280" height="280"><rect width="120" height="120" rx="28" fill="#07122a"/><use href="#sign" x="14" y="14" width="92" height="92"/></svg>
+  <div class="wm" style="font-size:64px">SNOW <span style="color:#ff5a1f">WAY</span></div>
+  <span class="name">Phone app icon</span></div>
+
+<div class="card white" id="v11"><span class="num">V11</span>
+  <svg viewBox="0 0 120 120" width="280" height="280"><defs><clipPath id="c11"><polygon points="0,0 0,120 120,120"/></clipPath></defs><circle cx="60" cy="60" r="53" fill="#fff" stroke="#ff5a1f" stroke-width="13"/><g clip-path="url(#c11)"><use href="#flkB" x="19" y="19" width="82" height="82" color="#07122a"/></g><g fill="#07122a"><circle cx="66" cy="34" r="3.2"/><circle cx="74" cy="27" r="2.4" opacity=".8"/><circle cx="81" cy="21" r="1.7" opacity=".6"/><circle cx="84" cy="44" r="3.2"/><circle cx="91" cy="38" r="2.3" opacity=".8"/><circle cx="97" cy="33" r="1.6" opacity=".6"/><circle cx="76" cy="50" r="2.6"/><circle cx="86" cy="58" r="3"/><circle cx="94" cy="54" r="2.1" opacity=".75"/><circle cx="62" cy="44" r="2.4"/><circle cx="70" cy="40" r="1.8" opacity=".7"/></g><g stroke="#cfdbea" stroke-width="2.4" stroke-linecap="round"><line x1="58" y1="20" x2="72" y2="34"/><line x1="88" y1="50" x2="100" y2="62"/></g><line x1="23.5" y1="23.5" x2="96.5" y2="96.5" stroke="#ff5a1f" stroke-width="13"/></svg>
+  <div class="wm" style="font-size:64px">SNOW <span style="color:#ff5a1f">WAY</span></div>
+  <span class="name">Snow getting wiped away</span></div>
+
+<div class="card dark" id="v12"><span class="num">V12</span>
+  <svg viewBox="0 0 120 120" width="280" height="280"><circle cx="60" cy="60" r="53" fill="#fff" stroke="#ff5a1f" stroke-width="13"/><use href="#classic" x="17" y="17" width="86" height="86" color="#07122a"/><line x1="23.5" y1="23.5" x2="96.5" y2="96.5" stroke="#ff5a1f" stroke-width="13"/></svg>
+  <div class="wm" style="font-size:64px">SNOW <span style="color:#ff5a1f">WAY</span></div>
+  <span class="name">Classic snowflake</span></div>
+</div>
+
+</body></html>
