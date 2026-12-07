@@ -166,7 +166,7 @@ window.VO_TIMING = {
   8.64,
   11.41,
   6.6,
-  9.97
+  7
  ],
  "dossier-atiku": [
   9.03,
@@ -175,7 +175,7 @@ window.VO_TIMING = {
   8.53,
   15.09,
   6.86,
-  10.33
+  7
  ],
  "dossier-obi": [
   8.24,
@@ -184,7 +184,7 @@ window.VO_TIMING = {
   7.91,
   14.07,
   6.5,
-  10.07
+  7
  ],
  "dossier-seyi-makinde": [
   6.08,
@@ -193,7 +193,7 @@ window.VO_TIMING = {
   8.64,
   9.89,
   7.57,
-  10.28
+  7
  ],
  "dossier-omoyele-sowore": [
   5.97,
@@ -202,7 +202,7 @@ window.VO_TIMING = {
   8.45,
   9.58,
   7.12,
-  10.31
+  7
  ],
  "dossier-adewole-adebayo": [
   6.57,
@@ -211,7 +211,7 @@ window.VO_TIMING = {
   6,
   6.57,
   6.57,
-  10.15
+  7
  ],
  "dossier-donald-duke": [
   8.22,
@@ -220,7 +220,7 @@ window.VO_TIMING = {
   6.02,
   8.09,
   6,
-  10.05
+  7
  ],
  "dossier-sandy-ojang-onor": [
   6.49,
@@ -238,7 +238,7 @@ window.VO_TIMING = {
   6,
   12.14,
   6,
-  10.2
+  7
  ],
  "dossier-peter-ada-agada": [
   6.34,
@@ -247,7 +247,7 @@ window.VO_TIMING = {
   6,
   8.85,
   6,
-  10.02
+  7
  ],
  "dossier-sunday-chibuzo-okereke": [
   7.77,
@@ -256,7 +256,7 @@ window.VO_TIMING = {
   6,
   9.55,
   6,
-  10.78
+  7
  ],
  "dossier-sunday-adenuga": [
   6.65,
@@ -265,7 +265,7 @@ window.VO_TIMING = {
   6,
   6.5,
   6,
-  10.15
+  7
  ],
  "dossier-moses-olusoji-adebisi": [
   6.29,
@@ -274,7 +274,7 @@ window.VO_TIMING = {
   6,
   6.5,
   6,
-  10.39
+  7
  ],
  "dossier-nkem-esther-okereke": [
   7.75,
@@ -283,7 +283,7 @@ window.VO_TIMING = {
   8.24,
   6.5,
   6,
-  10.62
+  7
  ],
  "dossier-aliyu-abbas-bin": [
   5.84,
@@ -292,7 +292,7 @@ window.VO_TIMING = {
   6,
   6.5,
   6,
-  10.7
+  7
  ],
  "dossier-ada-elizabeth-fredrick-okwori": [
   7.33,
@@ -301,7 +301,7 @@ window.VO_TIMING = {
   6,
   6.5,
   6,
-  10.52
+  7
  ],
  "dossier-daniel-nwanyanwu": [
   6.18,
