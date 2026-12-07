@@ -31,9 +31,12 @@ For a print shop, ask for bleed if they need it; the designs keep text away from
 | `fb-cover.png` | 1640 × 624 | Facebook page cover |
 | `profile.png` | 1080 × 1080 | Profile picture (crops to a circle) |
 
-## Video ad (`video/`)
+## Video ads (`video/`)
 
-An 18-second vertical ad (1080 × 1920) for Instagram Reels, TikTok, Facebook Reels and YouTube Shorts, with post text ready to paste. See `video/README.md`.
+Two animated vertical videos (1080 × 1920) for Instagram Reels, TikTok, Facebook Reels and YouTube Shorts, with covers, storyboards and post text ready to paste. See `video/README.md`.
+
+- **"Wild Regina"** (49 s): a narrated nature documentary about the prairie homeowner, the shovel, the plow and the Snow Way crew.
+- **"In Regina, everyone… except me"** (17.6 s): the TikTok trend, text on screen with music.
 
 ## Logo files (`../logos/final/files/`)
 
