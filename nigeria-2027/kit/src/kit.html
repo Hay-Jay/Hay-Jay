@@ -143,6 +143,39 @@ body{margin:0;background:#111;display:grid;gap:40px;padding:40px;justify-items:s
 <div class="board" id="og" style="width:1200px;height:630px;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:50px;padding:0 80px"><div class="flag" style="position:absolute;top:0;left:0;right:0;height:14px;border-radius:0"><i></i><i></i><i></i></div>
   <div style="display:grid;gap:0"><div style="display:flex"><div class="face" style="--c:#4aa3ff;width:170px;height:170px;background-image:url(../../site/photos/tinubu.jpg)"></div><div class="face" style="--c:#ff9d3a;width:170px;height:170px;margin-left:-30px;background-image:url(../../site/photos/atiku.jpg)"></div></div><div style="display:flex;margin-top:-10px;margin-left:70px"><div class="face" style="--c:#3dff9a;width:170px;height:170px;background-image:url(../../site/photos/obi.jpg)"></div></div></div>
   <div><div class="pill" style="font-size:24px">Nigeria votes · 16 Jan 2027</div><h1 class="anton" style="margin:14px 0 0;font-size:118px">Naija <b style="color:var(--a);font-weight:400">Decides</b></h1><p style="margin:16px 0 0;font:800 30px/1.35 Inter;color:var(--mut)">Compare all 18 candidates, check the claims, follow the live rank and the latest news.</p></div></div>
+<!-- Did you know: turnout -->
+<div class="board cover" id="c-dyk-turnout"><div class="top"><span class="pill">Naija Decides · Did you know?</span></div>
+  <div class="anton big" style="color:var(--a)">68M</div>
+  <div class="anton ttl">Did not<br><b>vote</b></div>
+  <div class="sub">registered Nigerians in 2023. The winner got 8.8 million votes.</div>
+  <div class="ep">Did you know · Vote 16 Jan 2027</div></div>
+
+<!-- The dossier covers: one template for all 18, same layout, size and wording for every candidate.
+     Order = the "Meet the 18 · N of 18" series order used in the captions. -->
+<div id="dz"></div>
+<script>
+(function () {
+  const PC = {APC:'#4aa3ff',ADC:'#ff9d3a',NDC:'#3dff9a',PDP:'#e8443a',LP:'#d9e021',SDP:'#ff7ac8',APM:'#9fd3ff',PRP:'#ff5050',AAC:'#ff3b3b',AA:'#c6a7ff',ADP:'#ffd27a',APP:'#7affd7',BP:'#d4b483',DLA:'#a0ffa0',NDP:'#ffa4a4',NRM:'#7ab6ff',YPP:'#ffcf3d',ZLP:'#b0b0ff'};
+  const L = [
+    ['obi','Peter Obi','NDC','obi'], ['atiku','Atiku Abubakar','ADC','atiku'], ['tinubu','Bola Tinubu','APC','tinubu'],
+    ['seyi-makinde','Seyi Makinde','APM','makinde'], ['omoyele-sowore','Omoyele Sowore','AAC','sowore'], ['adewole-adebayo','Adewole Adebayo','SDP','adebayo'],
+    ['donald-duke','Donald Duke','PRP','duke'], ['sandy-ojang-onor','Sandy Ojang Onor','PDP','onor'], ['rufai-adekunle-omo-aje','Rufai Adekunle Omo-Aje','AA','omo-aje','center 25%'],
+    ['peter-ada-agada','Peter Ada Agada','YPP','agada'], ['sunday-chibuzo-okereke','Sunday Chibuzo Okereke','LP','okereke'], ['sunday-adenuga','Sunday Adenuga','BP','adenuga'],
+    ['moses-olusoji-adebisi','Moses Olusoji Adebisi','DLA','adebisi'], ['nkem-esther-okereke','Nkem Esther Okereke','NRM','nkem'], ['aliyu-abbas-bin','Aliyu Abbas-Bin','ADP','abbas'],
+    ['ada-elizabeth-fredrick-okwori','Ada Elizabeth Fredrick Okwori','NDP','okwori'], ['daniel-nwanyanwu','Daniel Nwanyanwu','ZLP','nwanyanwu'], ['kabiru-yusuf','Kabiru Yusuf','APP','kyusuf']];
+  document.getElementById('dz').outerHTML = L.map(([id, name, party, photo, pos], i) => {
+    const w = name.split(' '), last = w.pop();
+    return `<div class="board cover" id="c-dossier-${id}"><div class="top"><span class="pill">Naija Decides · Meet the 18</span></div>
+  <div class="face" style="--c:${PC[party]};width:560px;height:560px;background-image:url(../../site/photos/${photo}.jpg)${pos ? ';background-position:' + pos : ''}"></div>
+  <div class="anton ttl" style="margin-top:30px"><span class="fit">${w.join(' ')}</span><br><b class="fit">${last}</b></div>
+  <div class="sub"><b style="color:${PC[party]}">${party}</b> · What they've done, what they promise, the questions</div>
+  <div class="ep">Meet the 18 · ${i + 1} of 18</div></div>`; }).join('\n');
+  // Shrink a name line only when it is wider than the cover allows (long three- and four-part names).
+  document.fonts.ready.then(() => document.querySelectorAll('.fit').forEach(el => {
+    el.style.display = 'inline-block'; el.style.whiteSpace = 'nowrap'; let s = 140; while (el.scrollWidth > 930 && s > 70) { s -= 4; el.style.fontSize = s + 'px'; } }));
+})();
+</script>
+
 <!-- IG highlight covers -->
 <div class="board hl" id="h-news"><div class="disc"><div><div class="ic">📰</div><div class="lb">News</div></div></div></div>
 <div class="board hl" id="h-facts"><div class="disc"><div><div class="ic">✅</div><div class="lb">Facts</div></div></div></div>
