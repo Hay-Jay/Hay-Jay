@@ -227,6 +227,23 @@ select{background:var(--panel2);border:1px solid var(--line);border-radius:12px;
 .sides .for{background:rgba(61,255,154,.08);border:1px solid rgba(61,255,154,.3)}
 .sides .against{background:rgba(255,106,92,.08);border:1px solid rgba(255,106,92,.3)}
 .sides .against .eyebrow{color:var(--false)}
+.dbtn{justify-self:start}
+.debate{gap:14px}.debate h2{margin:0}
+.dauth{display:grid;gap:8px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px}
+.drow{display:flex;gap:8px;flex-wrap:wrap}
+.drow input{flex:1 1 200px;min-width:0;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:16px;color:var(--fg)}
+.dpost{display:grid;gap:8px}
+.dpost textarea{width:100%;box-sizing:border-box;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:16px;color:var(--fg);resize:vertical;min-height:72px}
+.dmsg{border:1px solid var(--mis);color:var(--mis);border-radius:12px;padding:10px 12px;font-size:14px}
+.lnk{background:none;border:0;padding:0;color:var(--accent);font-weight:700;text-decoration:underline;cursor:pointer}
+.cm{display:grid;gap:6px;padding:12px 0;border-top:1px solid var(--line);min-width:0}
+.cm-h{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.cm-h .vd{font-size:9px;padding:4px 6px}
+.cm-b{margin:0;overflow-wrap:anywhere;font-size:15px;line-height:1.5}
+.cm-a{display:flex;flex-wrap:wrap;gap:6px}
+.cm-a button{background:transparent;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font:700 12px var(--body);color:var(--muted);cursor:pointer}
+.cm-a button[aria-pressed="true"]{color:var(--false);border-color:var(--false)}
+.cm-r{margin-left:12px;padding-left:12px;border-left:2px solid var(--line)}.cm-r .cm{border-top:0;padding:8px 0}
+.cm-hid{opacity:.62}.cm-rep{display:grid;gap:6px}
 .timeline{list-style:none;margin:0;padding:0;display:grid;gap:0;position:relative}
 .timeline li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;padding:12px 0 12px 22px;border-left:2px solid var(--line);position:relative}
 .timeline li::before{content:"";position:absolute;left:-7px;top:16px;width:12px;height:12px;border-radius:50%;background:var(--muted)}

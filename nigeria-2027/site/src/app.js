@@ -235,6 +235,7 @@ const MOTIONS = [
     no:['The same generation has led for decades with mixed results.','New leaders bring new ideas and owe fewer old political debts.']}
 ];
 const COMMUNITY_PICKS = []; // weekly best arguments from viewers: {motion:'subsidy', side:'yes'|'no', text:'…', by:'@handle'}
+/*DEBATE*/
 const TIMELINE = [
   ['23 Apr – 30 May 2026','Party primaries','Parties pick candidates under the Electoral Act 2026.','timetable'],
   ['19 Aug 2026','Presidential campaigns open','National Assembly campaigns open the same day. Governorship campaigns follow on 9 Sep.','timetable'],
@@ -369,18 +370,20 @@ const VIEWS = {
     const side = store.get('sides', {}); const cm = CONFIG.community;
     const picks = COMMUNITY_PICKS;
     return `<div style="display:grid;gap:10px"><div class="eyebrow">The debate hall</div><h2>Pick a side. Make your case.</h2>
-      <p class="muted">Big questions in the race, the facts behind them and the strongest argument on each side. Choose where you stand, then take it to the comments. The best arguments from viewers are featured here every Sunday.</p>
-      <div class="row">${cm.debatePost ? `<a class="btn pri" href="${esc(cm.debatePost)}" target="_blank" rel="noopener">Join this week's debate</a>` : ''}${cm.argumentForm ? `<a class="btn" href="${esc(cm.argumentForm)}" target="_blank" rel="noopener">Submit an argument</a>` : ''}${cm.topicForm ? `<a class="btn" href="${esc(cm.topicForm)}" target="_blank" rel="noopener">Suggest a topic</a>` : ''}</div></div>
-      <div class="chips" id="mf">${['All', ...new Set(MOTIONS.map(m => m.tag))].map(t => `<button class="chip" data-mt="${t}" aria-pressed="${store.get('mf', 'All') === t}">${t}</button>`).join('')}</div>
-      <div class="grid g2">${MOTIONS.filter(m => store.get('mf', 'All') === 'All' || m.tag === store.get('mf', 'All')).map(m => motionCard(m, side[m.id])).join('')}</div>
+      <p class="muted">Big questions in the race, the facts behind them and the strongest argument on each side. ${DEBATE.on ? 'Choose where you stand, then open the debate under any topic to make your case and answer others.' : 'Choose where you stand, then take it to the comments.'} The best arguments from viewers are featured here every Sunday.</p>
+      <div class="row">${DEBATE.header()}${cm.debatePost ? `<a class="btn pri" href="${esc(cm.debatePost)}" target="_blank" rel="noopener">Join this week's debate</a>` : ''}${cm.argumentForm ? `<a class="btn" href="${esc(cm.argumentForm)}" target="_blank" rel="noopener">Submit an argument</a>` : ''}${cm.topicForm ? `<a class="btn" href="${esc(cm.topicForm)}" target="_blank" rel="noopener">Suggest a topic</a>` : ''}</div></div>
+      ${DEBATE.current() ? '<div id="debate" class="debate card"></div>' : `<div class="chips" id="mf">${['All', ...new Set(MOTIONS.map(m => m.tag))].map(t => `<button class="chip" data-mt="${t}" aria-pressed="${store.get('mf', 'All') === t}">${t}</button>`).join('')}</div>
+      <div class="grid g2">${MOTIONS.filter(m => store.get('mf', 'All') === 'All' || m.tag === store.get('mf', 'All')).map(m => motionCard(m, side[m.id])).join('')}</div>`}
       <div class="verdict"><div class="eyebrow">Your stance card</div>${Object.keys(side).length ? `<div class="grid g2" style="gap:8px">${MOTIONS.filter(m => side[m.id]).map(m => `<div class="row" style="justify-content:space-between"><span>${esc(m.title)}</span><span class="vd ${side[m.id] === 'yes' ? 'true' : side[m.id] === 'no' ? 'false' : 'mis'}">${side[m.id] === 'yes' ? 'For' : side[m.id] === 'no' ? 'Against' : 'Unsure'}</span></div>`).join('')}</div><button class="btn pri" id="sshare" style="justify-self:start">Copy my stances</button>` : '<p class="muted">Pick a side on any topic above and your stances collect here, ready to share.</p>'}</div>
       <div class="card"><div class="eyebrow">Featured from the community</div>${picks.length ? picks.map(p => `<div class="why"><b>${esc(MOTIONS.find(m => m.id === p.motion)?.title || '')} · ${p.side === 'yes' ? 'For' : 'Against'}:</b> ${esc(p.text)} <span class="muted small">${esc(p.by || '')}</span></div>`).join('') : '<p class="muted">The best arguments from your comments will appear here, with both sides represented, starting this Sunday.</p>'}</div>
-      <div class="card"><h3>House rules</h3><p class="muted">Argue the issue, not the person. No tribal or religious insults. Back claims with a source. Posts that share fakes or threats are removed.</p></div>`; },
+      <div class="card"><h3>House rules</h3><p class="muted">Argue the issue, not the person. No tribal or religious insults. Back claims with a source. Posts that share fakes or threats are removed.${DEBATE.on ? ' No phone numbers or other personal details. A comment reported by three people is hidden until a moderator reviews it, and the same rules apply to every side.' : ''}</p></div>`; },
     after(){ $('#app').onclick = e => {
+      const dg = e.target.closest('[data-debate]'); if (dg) { DEBATE.open(dg.dataset.debate); return; }
+      if (e.target.closest('[data-dmod]')) { DEBATE.openMod(); return; }
       const t = e.target.closest('[data-mt]'); if (t) { store.set('mf', t.dataset.mt); route(); return; }
       const b = e.target.closest('[data-side]'); if (b) { const sd = store.get('sides', {}); sd[b.dataset.m] = sd[b.dataset.m] === b.dataset.side ? undefined : b.dataset.side; store.set('sides', sd); route(); return; }
       if (e.target.id === 'sshare') { const sd = store.get('sides', {}); copy(MOTIONS.filter(m => sd[m.id]).map(m => `${m.title}: ${sd[m.id] === 'yes' ? 'FOR' : sd[m.id] === 'no' ? 'AGAINST' : 'UNSURE'}`).join('\n') + `\nWhere do you stand? ${CONFIG.handle}`, 'Stances copied'); }
-    }; }},
+    }; DEBATE.mount(); }},
 
   guide:{label:'Guide', render(){
     const next = TIMELINE.find(t => !/2026/.test(t[0]) || t[0].startsWith('December') || t[0].startsWith('10 Dec')) ;
@@ -451,7 +454,7 @@ const VIEWS = {
 /* ======================= PIECES ======================= */
 function motionCard(m, mine){ return `<article class="card motion lift"><div class="row" style="justify-content:space-between"><span class="tag">${esc(m.tag)}</span>${mine ? `<span class="vd ${mine === 'yes' ? 'true' : mine === 'no' ? 'false' : 'mis'}">You: ${mine === 'yes' ? 'For' : mine === 'no' ? 'Against' : 'Unsure'}</span>` : ''}</div><h3>${esc(m.title)}</h3><p class="muted">${esc(m.ctx)}</p><div class="src">${m.srcs.map(src).join(' · ')}</div>
   <div class="sides"><div class="for"><div class="eyebrow">For</div>${m.yes.map(x => `<p>${esc(x)}</p>`).join('')}</div><div class="against"><div class="eyebrow">Against</div>${m.no.map(x => `<p>${esc(x)}</p>`).join('')}</div></div>
-  <div class="pick">${[['yes','I\'m for it'],['no','I\'m against'],['unsure','Not sure']].map(([k, l]) => `<button data-m="${m.id}" data-side="${k}" aria-pressed="${mine === k}">${l}</button>`).join('')}</div></article>`; }
+  <div class="pick">${[['yes','I\'m for it'],['no','I\'m against'],['unsure','Not sure']].map(([k, l]) => `<button data-m="${m.id}" data-side="${k}" aria-pressed="${mine === k}">${l}</button>`).join('')}</div>${DEBATE.cardButton(m.id)}</article>`; }
 function story(n, cls){
   const breaking = n.pri === 3 && hoursAgo(n.at) < 36;
   const ppl = (n.people || []).map(id => ALL.find(a => a.id === id)).filter(Boolean);
