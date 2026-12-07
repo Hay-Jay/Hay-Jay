@@ -9,12 +9,13 @@
    the rank card is the closing call to action. */
 (function () {
   const PC = {APC:'#4aa3ff',ADC:'#ff9d3a',NDC:'#3dff9a',PDP:'#e8443a',LP:'#d9e021',SDP:'#ff7ac8',APM:'#9fd3ff',PRP:'#ff5050',AAC:'#ff3b3b',AA:'#c6a7ff',ADP:'#ffd27a',APP:'#7affd7',BP:'#d4b483',DLA:'#a0ffa0',NDP:'#ffa4a4',NRM:'#7ab6ff',YPP:'#ffcf3d',ZLP:'#b0b0ff'};
-  // Naija Decides Rank, snapshot of 24 Nov 2026 (polls + 7-day news attention). [id, short name, party, previous position]
-  const RANK_DATE = '24 Nov 2026';
-  const RANK = [['obi','Obi','NDC',1],['atiku','Atiku','ADC',2],['tinubu','Tinubu','APC',3],['seyi-makinde','Makinde','APM',4],['omoyele-sowore','Sowore','AAC',6],
-    ['adewole-adebayo','Adebayo','SDP',5],['donald-duke','Duke','PRP',7],['sandy-ojang-onor','Onor','PDP',10],['rufai-adekunle-omo-aje','Omo-Aje','AA',8],['peter-ada-agada','Agada','YPP',9],
-    ['sunday-chibuzo-okereke','S. Okereke','LP',13],['sunday-adenuga','Adenuga','BP',11],['moses-olusoji-adebisi','Adebisi','DLA',12],['nkem-esther-okereke','N. Okereke','NRM',16],
-    ['aliyu-abbas-bin','Abbas-Bin','ADP',14],['ada-elizabeth-fredrick-okwori','Okwori','NDP',15],['daniel-nwanyanwu','Nwanyanwu','ZLP',17],['kabiru-yusuf','K. Yusuf','APP',18]];
+  // Naija Decides Rank, snapshot of 6 Dec 2026 (polls + 7-day news attention). [id, short name, party, position the day before]
+  // The narration no longer says the position (it changes twice a day); only this dated card shows it.
+  const RANK_DATE = '6 Dec 2026';
+  const RANK = [['obi','Obi','NDC',1],['atiku','Atiku','ADC',2],['tinubu','Tinubu','APC',3],['seyi-makinde','Makinde','APM',4],['adewole-adebayo','Adebayo','SDP',5],
+    ['donald-duke','Duke','PRP',6],['omoyele-sowore','Sowore','AAC',7],['peter-ada-agada','Agada','YPP',8],['daniel-nwanyanwu','Nwanyanwu','ZLP',10],['rufai-adekunle-omo-aje','Omo-Aje','AA',9],
+    ['sunday-chibuzo-okereke','S. Okereke','LP',11],['ada-elizabeth-fredrick-okwori','Okwori','NDP',12],['sandy-ojang-onor','Onor','PDP',13],['kabiru-yusuf','K. Yusuf','APP',14],
+    ['aliyu-abbas-bin','Abbas-Bin','ADP',16],['sunday-adenuga','Adenuga','BP',17],['nkem-esther-okereke','N. Okereke','NRM',15],['moses-olusoji-adebisi','Adebisi','DLA',18]];
 
   const esc = s => String(s);
   const ini = n => n.split(' ').filter((w, i, a) => i === 0 || i === a.length - 1).map(w => w[0]).join('');
@@ -167,7 +168,7 @@
           'He promises security, growth, and petrol at about three hundred naira a litre.',
           'The questions. Tinapa\'s debts are still disputed by his successor. And a suit against his nomination was dismissed.',
           'Ask him how petrol gets to three hundred naira a litre, and who pays for it.'] },
-    { id:'sandy-ojang-onor', name:'Sandy Ojang Onor', party:'PDP', age:60, he:'he',
+    { id:'sandy-ojang-onor', name:'Sandy Ojang Onor', party:'PDP', age:60, he:'he', photo:'site/photos/onor.jpg',
       hook:'Senator and history professor. Flying the PDP flag.',
       road:[['1999–2002','Etung local government chairman'],['Cross River','Commissioner for agriculture'],['2019','Senator, Cross River Central'],['May 2026','PDP consensus candidate']],
       done:[['Sponsored a healthcare fund bill','Advanced Healthcare Development Fund Bill'],['Senator since 2019',''],['PhD in History','University of Calabar']],
@@ -287,7 +288,7 @@
           'A detailed manifesto has not been published yet.',
           'The question: she has never held public office.',
           'Ask for the plan, and the team.'] },
-    { id:'daniel-nwanyanwu', name:'Daniel Nwanyanwu', party:'ZLP', age:66, he:'he',
+    { id:'daniel-nwanyanwu', name:'Daniel Nwanyanwu', party:'ZLP', age:66, he:'he', photo:'site/photos/nwanyanwu.jpg',
       hook:'Former Labour Party chairman. Second run for president.',
       road:[['UNILAG','Law degrees'],['2004–2014','Labour Party national chairman'],['ZLP','Later national chairman'],['2023','ZLP candidate: 77,665 votes']],
       done:[['Led the Labour Party for 10 years','when it won Ondo with Mimiko'],['77,665 votes in 2023','']],
@@ -301,7 +302,7 @@
           'He promises national unity, a fight against insecurity and corruption, and clean energy.',
           'The question: he has never held elected office.',
           'Ask how he would actually fight corruption.'] },
-    { id:'kabiru-yusuf', say:'Kabiru Yusuf', name:'Kabiru Yusuf', party:'APP', age:54, he:'he',
+    { id:'kabiru-yusuf', say:'Kabiru Yusuf', name:'Kabiru Yusuf', party:'APP', age:54, he:'he', photo:'site/photos/kyusuf.jpg',
       hook:'The least-known candidate on the ballot.',
       road:[['Education','School certificates and an ND'],['2026','APP presidential candidate']],
       done:[['APP: 12,839 votes in 2023','']],
@@ -316,7 +317,7 @@
           'Ask for a plan, and a team.'] },
   ];
 
-  const rankLine = d => { const pos = RANK.findIndex(r => r[0] === d.id) + 1; return `Right now, ${d.say || d.name.split(' ').slice(-1)[0]} is number ${pos} on the Naija Decides Rank. Who is rising, and who is falling? Check the live rank. The link is in our bio.`; };
+  const rankLine = () => 'Who is rising, and who is falling? Check the live rank. The link is in our bio.';
 
   D.forEach(d => {
     const c = PC[d.party];

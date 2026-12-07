@@ -229,7 +229,7 @@ window.VO_TIMING = {
   6.18,
   11.35,
   6,
-  9.89
+  7
  ],
  "dossier-rufai-adekunle-omo-aje": [
   7.54,
@@ -310,7 +310,7 @@ window.VO_TIMING = {
   6.94,
   6.5,
   6,
-  10.6
+  7
  ],
  "dossier-kabiru-yusuf": [
   5,
@@ -319,6 +319,6 @@ window.VO_TIMING = {
   6,
   6.5,
   6,
-  11.07
+  7
  ]
 };
