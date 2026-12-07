@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { SKIN_TONES, HAIR_COLORS, EYE_COLORS, CLOTHES } from '../data/catalog.js';
+import { SKIN_TONES, HAIR_COLORS, EYE_COLORS, LIP_COLORS, CLOTHES } from '../data/catalog.js';
 import { POSES, applyPose } from './poses.js';
 
 /**
@@ -9,7 +9,7 @@ import { POSES, applyPose } from './poses.js';
  *   mitten hands with a thumb, and chunky rounded shoes, so the figure reads clearly from the dollhouse camera.
  * - Smooth lathe/capsule anatomy, deformable head (face shapes), eyes with irises, brows, nose, ears,
  *   expressions and blinking.
- * - Customisable skin, hair styles/colours, facial hair, body type, clothing, footwear and accessories.
+ * - Male or female frame (shoulders, waist, hips, lashes), customisable skin, lip colour, hair styles/colours, facial hair, body type, clothing, footwear and accessories.
  * - Layered procedural animation (idle / walk / run / sit / carry / wave / use / cheer) with damped blending so
  *   transitions are natural, plus activity poses and their props (player/poses.js): a timed `pose` and an ongoing `hold`.
  * - Clothing is plain colour only: there is deliberately NO number, logo or text on any garment.
@@ -37,6 +37,7 @@ export function resolveLook(look) {
     skinHex: SKIN_TONES[look.skin] ?? SKIN_TONES[2],
     hairHex: HAIR_COLORS[look.hairColor] ?? HAIR_COLORS[2],
     eyeHex: EYE_COLORS[look.eyes] ?? EYE_COLORS[0],
+    lipHex: LIP_COLORS[look.lips] ?? LIP_COLORS[0],
     topI: g(look.top), bottomI: g(look.bottom), shoesI: g(look.shoes), headI: g(look.head), faceI: g(look.face_acc), neckI: g(look.neck),
   };
 }
@@ -71,7 +72,10 @@ export function buildCharacter(lookIn, { detail = 1 } = {}) {
     if (hem) mesh(new THREE.TorusGeometry(rBot, Math.min(0.009, rBot * 0.18), 5, seg(n)).rotateX(Math.PI / 2).translate(0, -len, 0), mat, parent);
   };
 
-  const body = BODY[look.body] ?? BODY.average;
+  const fem = look.frame === 'female';
+  // the female frame: narrower shoulders and waist, wider hips, slimmer arms; the male frame is the original figure
+  const body = { ...(BODY[look.body] ?? BODY.average) }; if (fem) { body.sh *= 0.9; body.waist *= 0.9; body.arm *= 0.88; body.leg *= 0.97; }
+  const hipK = fem ? 1.13 : 1;
   const face = FACE[look.face] ?? FACE.oval;
   const skin = M(look.skinHex, { rough: 0.55, emissive: 0.07 });
   const root = new THREE.Group(); root.name = 'character';
@@ -79,7 +83,7 @@ export function buildCharacter(lookIn, { detail = 1 } = {}) {
   const hips = joint(scaleGroup, 0, 0.92, 0);
 
   /* ---------- torso ---------- */
-  const profile = (off = 0) => [...(off ? [[0.0, -0.075], [0.15 * body.waist + off, -0.075]] : [[0.0, -0.06], [0.125, -0.06]]), [0.148 + off, 0.04], [0.135 * body.waist + off, 0.2], [0.155 * body.chest + off, 0.34], [0.172 * body.chest + off, 0.42], [0.168 * body.chest + off, 0.475], [0.12 + off, 0.52], [0.062, 0.545]]
+  const profile = (off = 0) => [...(off ? [[0.0, -0.075], [0.15 * body.waist + off, -0.075]] : [[0.0, -0.06], [0.125, -0.06]]), [0.148 * hipK + off, 0.04], [0.135 * body.waist + off, 0.2], [0.155 * body.chest + off, 0.34], [0.172 * body.chest + off, 0.42], [0.168 * body.chest + off, 0.475], [0.12 + off, 0.52], [0.062, 0.545]]
     .map(([r, y]) => new THREE.Vector2(r, y));
   const torsoGeo = (off, cut = 1) => { const p = profile(off); const g = new THREE.LatheGeometry(cut < 1 ? p.slice(0, -1) : p, seg(28)); g.scale(1.18 * body.sh, 1, 0.74); return g; };
   const spine = joint(hips, 0, 0, 0);
@@ -123,7 +127,7 @@ export function buildCharacter(lookIn, { detail = 1 } = {}) {
   /* ---------- eyes ---------- */
   const eyeGroup = joint(head, 0, 0.018, 0);
   const eyes = [];
-  const lashMat = M('#1b1412', { rough: 0.6 });
+  const lashMat = M('#1b1412', { rough: 0.6 }), lashW = fem ? 0.0034 : 0.0026;
   for (const s of [-1, 1]) {
     const eg = joint(eyeGroup, s * 0.04 * face.sx, -0.002, 0.088);
     const w = mesh(new THREE.SphereGeometry(0.021, seg(16), seg(12)), M('#fbf9f6', { rough: 0.2 }), eg); w.scale.set(0.95, 1.1, 0.5); w.castShadow = false;
@@ -134,16 +138,17 @@ export function buildCharacter(lookIn, { detail = 1 } = {}) {
     mesh(new THREE.CircleGeometry(0.0042, 10), shine, eg, 0.0045, 0.0045, 0.0111).castShadow = false;
     mesh(new THREE.CircleGeometry(0.002, 8), shine, eg, -0.0045, -0.0068, 0.0111).castShadow = false;
     // upper lash line: a thin dark arc that gives the eye its shape
-    const lash = mesh(new THREE.TorusGeometry(0.0205, 0.0026, 5, seg(14), Math.PI * 0.82), lashMat, eg, 0, 0.0005, 0.004); lash.rotation.z = Math.PI * 0.09; lash.scale.set(0.98, 1.12, 1); lash.castShadow = false;
-    const flick = mesh(new THREE.CapsuleGeometry(0.0018, 0.007, 2, 4), lashMat, eg, s * 0.0205, 0.009, 0.006); flick.rotation.z = s * -0.9; flick.castShadow = false;
+    const lash = mesh(new THREE.TorusGeometry(0.0205, lashW, 5, seg(14), Math.PI * 0.82), lashMat, eg, 0, 0.0005, 0.004); lash.rotation.z = Math.PI * 0.09; lash.scale.set(0.98, 1.12, 1); lash.castShadow = false;
+    const flick = mesh(new THREE.CapsuleGeometry(0.0018, fem ? 0.011 : 0.007, 2, 4), lashMat, eg, s * 0.0205, 0.009, 0.006); flick.rotation.z = s * -0.9; flick.castShadow = false;
+    if (fem) { const f2 = mesh(new THREE.CapsuleGeometry(0.0016, 0.008, 2, 4), lashMat, eg, s * 0.014, 0.017, 0.007); f2.rotation.z = s * -0.5; f2.castShadow = false; }
     eyes.push(eg);
   }
   // brows
   const browMat = M(look.hairHex, { rough: 0.9 });
   const brows = [];
-  for (const s of [-1, 1]) { const b = mesh(new THREE.CapsuleGeometry(0.0046, 0.03, 4, 6), browMat, head, s * 0.041 * face.sx, 0.054, 0.093); b.rotation.z = Math.PI / 2; b.castShadow = false; brows.push({ m: b, s }); }
+  for (const s of [-1, 1]) { const b = mesh(new THREE.CapsuleGeometry(0.0046, 0.03, 4, 6), browMat, head, s * 0.041 * face.sx, 0.054, 0.093); b.rotation.z = Math.PI / 2; if (fem) b.scale.set(0.75, 1, 0.8); b.castShadow = false; brows.push({ m: b, s }); }
   // mouth (rebuilt per expression)
-  const lipMat = M('#a65a56', { rough: 0.4 });
+  const lipMat = M(look.lipHex, { rough: 0.4 });
   const beardMode = look.facialHair;
   const mouthZ = beardMode === 'full' ? 0.1175 : beardMode === 'stubble' ? 0.1 : 0.0985;
   const mouth = new THREE.Mesh(new THREE.BufferGeometry(), lipMat); mouth.position.set(0, -0.05, mouthZ); mouth.castShadow = false; head.add(mouth);
@@ -173,6 +178,7 @@ export function buildCharacter(lookIn, { detail = 1 } = {}) {
       case 'short': hairCap(48, 118, 1.07); { const f = mesh(new THREE.SphereGeometry(0.06, seg(12), seg(8)), hairMat, head, 0.0, 0.088, 0.058); f.scale.set(1.5, 0.45, 0.8); f.rotation.x = 0.4; } break;
       case 'side-part': hairCap(46, 120, 1.08); { const f = mesh(new THREE.SphereGeometry(0.07, seg(12), seg(8)), hairMat, head, -0.03, 0.082, 0.045); f.scale.set(1.45, 0.55, 0.9); f.rotation.set(0.45, 0, -0.35); } break;
       case 'long': { hairCap(50, 135, 1.08); const back = mesh(new THREE.CapsuleGeometry(0.1, 0.3, 6, seg(14)), hairMat, head, 0, -0.17, -0.055); back.scale.set(1.05, 1, 0.62); for (const s of [-1, 1]) { const l = mesh(new THREE.CapsuleGeometry(0.03, 0.22, 4, seg(8)), hairMat, head, s * 0.098, -0.1, 0.0); l.scale.set(0.8, 1, 1.2); } break; }
+      case 'pixie': hairCap(44, 116, 1.06); { const f = mesh(new THREE.SphereGeometry(0.065, seg(12), seg(8)), hairMat, head, 0.025, 0.085, 0.05); f.scale.set(1.5, 0.42, 0.85); f.rotation.set(0.5, 0, 0.3); } break;
       case 'bun': hairCap(48, 120, 1.07); mesh(new THREE.SphereGeometry(0.055, seg(14), seg(10)), hairMat, head, 0, 0.128, -0.05); break;
       case 'buns': hairCap(48, 120, 1.07); for (const s of [-1, 1]) mesh(new THREE.SphereGeometry(0.043, seg(12), seg(10)), hairMat, head, s * 0.072 * face.sx, 0.112, -0.028); break;   // two space buns
       case 'ponytail': { hairCap(46, 122, 1.07); const tail = mesh(new THREE.CapsuleGeometry(0.033, 0.17, 5, seg(10)), hairMat, head, 0, -0.04, -0.152); tail.rotation.x = 0.38; tail.scale.set(1, 1, 0.85);
@@ -301,21 +307,21 @@ export function buildCharacter(lookIn, { detail = 1 } = {}) {
   const bStyle = look.bottomI?.style ?? 'jeans', bCol = look.bottomI?.color ?? '#334';
   const pants = M(bCol, { rough: bStyle === 'jeans' ? 0.85 : 0.95 });
   const legs = [];
-  const hipW = 0.092 * (body.waist * 0.5 + 0.55);
+  const hipW = 0.092 * (body.waist * 0.5 + 0.55) * hipK;
   // pelvis / hip block
   {
-    const pe = mesh(new THREE.SphereGeometry(0.15, seg(18), seg(12)), skin, hips, 0, -0.04, 0); pe.scale.set(1.0 * body.waist, 0.62, 0.72);
-    const pp = mesh(new THREE.SphereGeometry(0.15 + 0.011, seg(18), seg(12), 0, Math.PI * 2, 0, Math.PI * 0.75), pants, hips, 0, -0.04, 0); pp.scale.set(1.0 * body.waist, 0.7, 0.68);
+    const pe = mesh(new THREE.SphereGeometry(0.15, seg(18), seg(12)), skin, hips, 0, -0.04, 0); pe.scale.set(body.waist * hipK, 0.62, 0.72);
+    const pp = mesh(new THREE.SphereGeometry(0.15 + 0.011, seg(18), seg(12), 0, Math.PI * 2, 0, Math.PI * 0.75), pants, hips, 0, -0.04, 0); pp.scale.set(body.waist * hipK, 0.7, 0.68);
     mesh(new THREE.CylinderGeometry(0.152 * body.waist, 0.15 * body.waist, 0.06, seg(24)), pants, hips, 0, 0.0, 0).scale.set(1, 1, 0.73);
     mesh(new THREE.TorusGeometry(0.15 * body.waist, 0.007, 6, seg(28)).rotateX(Math.PI / 2), M('#2b2118', { rough: 0.5 }), hips, 0, 0.03, 0).scale.set(1, 1, 0.73);
   }
   const thighLen = 0.45, shinLen = 0.43;
   const shorts = bStyle === 'shorts', skirt = bStyle === 'skirt';
   const legThick = { jeans: 0.011, chino: 0.009, jogger: 0.015, shorts: 0.011, overalls: 0.012 }[bStyle] ?? 0.01;
-  if (skirt) {   // an A-line skirt from the waist to just above the knee; the legs below stay bare
+  if (skirt) {   // an A-line skirt from the waist to just above the knee; the legs below stay bare (wider on the feminine frame's hips)
     const sk = new THREE.MeshStandardMaterial({ color: bCol, roughness: 0.85, side: THREE.DoubleSide }); mats.push(sk);
-    mesh(new THREE.CylinderGeometry(0.155 * body.waist, 0.24 * (0.6 + body.waist * 0.4), 0.42, seg(26), 1, true), sk, hips, 0, -0.19, 0).scale.set(1, 1, 0.8);
-    mesh(new THREE.TorusGeometry(0.155 * body.waist, 0.012, 6, seg(26)).rotateX(Math.PI / 2), pants, hips, 0, 0.02, 0).scale.set(1, 1, 0.8);
+    mesh(new THREE.CylinderGeometry(0.155 * body.waist * hipK, 0.24 * (0.6 + body.waist * 0.4) * hipK, 0.42, seg(26), 1, true), sk, hips, 0, -0.19, 0).scale.set(1, 1, 0.8);
+    mesh(new THREE.TorusGeometry(0.155 * body.waist * hipK, 0.012, 6, seg(26)).rotateX(Math.PI / 2), pants, hips, 0, 0.02, 0).scale.set(1, 1, 0.8);
   }
   if (bStyle === 'overalls') {   // a bib and two straps over whatever top you wear
     const z = (y) => torsoR(y) * 0.74 + thick + 0.006;

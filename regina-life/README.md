@@ -172,6 +172,27 @@ The game itself never handles money; payments go to your PayPal Business account
 Until a Client ID is set, "Book and pay" sends the booking by email when `CONTACT_URL` is a `mailto:` address, and otherwise says booking
 opens soon.
 
+## Seven upgrades (merged from the project thread)
+
+* **Your own car** ([`src/core/car.js`](src/core/car.js), Autos app): buy a hatchback, sedan or pickup, press **G** or tap the Drive chip outdoors to
+  drive, and use the Drive button on map cards. Sell it back for half.
+* **Love steps** ([`src/core/social.js`](src/core/social.js)): after dating, move in together, propose (P$500 ring) and marry (P$1,500; friends send
+  gifts). Your partner lives in your home. New Cozy night in and Skate hangouts.
+* **Promotions** ([`src/data/jobs.js`](src/data/jobs.js)): two more levels per job, an Employee of the week bonus every 5th shift, and a career
+  ladder in the Jobs app. Top wages stay under the economy test's per-hour cap.
+* **Pets** ([`src/core/pets.js`](src/core/pets.js), Pets app): adopt a dog or cat that follows you at home; feed and play; a happy pet lifts your
+  mood. Pets never die or leave.
+* **Game day** ([`src/core/gameday.js`](src/core/gameday.js)): fictional Prairie Storm home games on Wednesdays, Fridays and Saturdays at the
+  stadium. Buy a ticket, watch quarter by quarter, and get a free fan jersey at your first game.
+* **Cooking mini-game**: three timed taps (chop, stir, plate) decide Burnt, Good, Great or Perfect, which scales hunger, mood and Cooking XP.
+  Four new recipes. Higher Cooking skill widens the green.
+* **Home makeover**: ten new furniture pieces, four wall paints and two floors.
+* **The creator**: lip colour (Face tab), a pixie cut, a berry pleated skirt and a coral tee, and a body **Frame** (Masculine or Feminine: shoulders,
+  waist, hips, lashes) on the Body tab. Picking Woman or Man on the You tab suggests the matching frame; every frame and style stays open to
+  everyone. A denim skirt is in every starting wardrobe. City residents are a mix of frames.
+
+All new save fields are sanitised ([`src/core/sanitize.js`](src/core/sanitize.js)), so older saves load unchanged.
+
 ## Economy & anti-exploit (important)
 
 Money only moves through `src/core/ledger.js`: integer cents, positive/limited amounts, no overdrafts, idempotency keys,
