@@ -25,6 +25,8 @@ Five ready-to-post **narrated** vertical videos (1080×1920, 30fps MP4, Nigerian
 - Text stays out of the bottom ~380px and the right edge, so the app's caption, buttons and progress bar won't cover it.
 - Captions with hashtags are in `videos.js` (`caption:`), and the page has a **Copy caption** button for each.
 - Every video ends on a sources card. Keep it: fact-checked posts are harder to dismiss and less likely to be flagged.
+- **Every post gets a cover and the Lagos location.** Each video opens on a blank frame, and Instagram uses frame 0 as the Reel cover, so first make a cover in `kit/src/kit.html` (`node kit/src/render.cjs c-<id>` renders just that one), then bake it in with `sh tools/cover-frame.sh VIDEO.mp4 kit/covers/<id>.png OUT.mp4` and post `OUT.mp4`. When scheduling through vidIQ, set `locationId` to `106265246077413` (Lagos, Nigeria). Every candidate uses the same cover template.
+- Polls are app-only stickers on Stories and can't be added through vidIQ or the API. Keep them neutral: about turnout, PVCs and issues, never "who are you voting for".
 
 ## News clippings ("receipts")
 
