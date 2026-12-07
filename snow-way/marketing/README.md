@@ -31,6 +31,10 @@ For a print shop, ask for bleed if they need it; the designs keep text away from
 | `fb-cover.png` | 1640 × 624 | Facebook page cover |
 | `profile.png` | 1080 × 1080 | Profile picture (crops to a circle) |
 
+## Video ad (`video/`)
+
+An 18-second vertical ad (1080 × 1920) for Instagram Reels, TikTok, Facebook Reels and YouTube Shorts, with post text ready to paste. See `video/README.md`.
+
 ## Logo files (`../logos/final/files/`)
 
 SVG (vector, any size, letters converted to shapes) and transparent PNG: the sign alone, the shovel sign alone, stacked and side-by-side logos in light and dark, and the app icon at 512 and 180 px.
