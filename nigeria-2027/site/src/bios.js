@@ -6,6 +6,7 @@
 Object.assign(S, {
   ptprof:{t:'Premium Times candidate profiles, Oct 2026',u:'https://www.premiumtimesng.com/features-and-interviews/920001-profiles-the-men-women-seeking-to-be-nigerias-president-in-2027.html'},
   duke_prp:{t:'Ripples Nigeria / Arise TV',u:'https://www.ripplesnigeria.com/2027-prp-clears-donald-duke-as-presidential-candidate/'},
+  hashim_ca:{t:'Daily Trust, 5 Dec 2026',u:'https://dailytrust.com/2027-gbenga-hashim-heads-to-s-court/'},
   onor_pdp:{t:'Channels TV, 26 May 2026',u:'https://www.channelstv.com/2026/05/26/pdp-announces-sandy-onor-as-consensus-presidential-candidate-for-2027/'},
   aa_dispute:{t:'Blueprint / Leadership',u:'https://blueprint.ng/action-alliance-picks-omoaje-as-presidential-candidate-for-2027-election/'},
   zlp:{t:'NAN, 2026',u:'https://nannews.ng/pledge/'},
@@ -103,5 +104,5 @@ const BIO = {
     questions:'Has not held elected office.',
     pitch:'National unity, insecurity, anti-corruption law reform, clean energy and industry.', src:'ptprof', more:'zlp'}
 };
-const PENDING = {name:'Gbenga Olawepo-Hashim', party:'Accord', age:61, photo:'photos/hashim.jpg',
-  note:'Businessman and pro-democracy activist; founding member of the PDP (1998), Kwara governorship runner-up (2007), People\'s Trust candidate (2019). On 5 Oct 2026 the Federal High Court ordered Accord and INEC to recognise him as Accord\'s candidate. He is not on INEC\'s final list of 18 yet.'};
+const PENDING = {name:'Gbenga Olawepo-Hashim', party:'Accord', age:61, photo:'photos/hashim.jpg', status:'Appeal Court ruled against him', src2:'hashim_ca',
+  note:'Businessman and pro-democracy activist; founding member of the PDP (1998), Kwara governorship runner-up (2007), People\'s Trust candidate (2019). On 5 Oct 2026 the Federal High Court ordered Accord and INEC to recognise him as Accord\'s candidate; on 4 Dec 2026 the Court of Appeal set that aside, holding that he had not proved he was screened for and took part in the primary, and awarded ₦200m costs against him. He says he will appeal to the Supreme Court. Accord says it has no presidential candidate. He is not on INEC\'s final list of 18.'};
