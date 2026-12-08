@@ -1,0 +1,37 @@
+{
+ "id": "sp-novacuum",
+ "outlet": "The Sun",
+ "url": "https://thesun.ng/updated-tinubu-signs-state-police-bill-into-law-gives-agf-14-days-to-prepare-operational-framework/",
+ "title": "UPDATED: Tinubu signs state police bill into law, gives AGF 14 days to prepare operational framework",
+ "date": "2026-12-08",
+ "sentence": "There will be no vacuum and no gaps in the protection of any Nigerian,” he said.",
+ "head": {
+  "w": 548,
+  "h": 760
+ },
+ "quote": {
+  "w": 472.390625,
+  "h": 152
+ },
+ "marksOn": "quote",
+ "marks": [
+  {
+   "x": 0.789733073132008,
+   "y": 0.4342105263157895,
+   "w": 0.14441173552078854,
+   "h": 0.125
+  },
+  {
+   "x": 0.033870274203684714,
+   "y": 0.5921052631578947,
+   "w": 0.9089405616379453,
+   "h": 0.125
+  },
+  {
+   "x": 0.033870274203684714,
+   "y": 0.75,
+   "w": 0.11712367280785896,
+   "h": 0.125
+  }
+ ]
+}

@@ -780,6 +780,108 @@ window.NARRATION['dyk-turnout'] = [
   });
 })();
 
+/* ---------------- Trending explainer: state police (8 Dec 2026), real footage + receipts, ElevenLabs voice ---------------- */
+// Footage is a JPEG sequence made with ffmpeg from free Pexels clips (assets/footage/<name>/, kept out of git):
+//   ffmpeg -i src.mp4 -vf "fps=30,crop=ih*9/16:ih,scale=720:1280" -q:v 4 assets/footage/<name>/%04d.jpg
+const footage = (name, n, off = 0, rate = 1, credit = '') => `<div class="seq" data-src="assets/footage/${name}/" data-n="${n}" data-off="${off}" data-rate="${rate}"><img alt=""></div><div class="foot-shade"></div>${credit ? `<div class="credit">${credit}</div>` : ''}`;
+const ABJ = 'Abuja · Footage: Abuja Drone Boys / Pexels', LAG = 'Lagos · Footage: Aduragbemi Akinboye / Pexels';
+// Same card for every candidate, alphabetical by surname/known name.
+const spCand = (img, name, party, color, text, src, t) => `
+  <div class="cand a" data-a="left" data-t="${t}" style="--c:${color};padding:20px 26px;gap:26px">
+    <div class="ph" style="width:128px;height:128px;background-image:url('${img}')"></div>
+    <div><div class="meta" style="margin:0 0 6px"><span class="party">${party}</span>${name}</div><div class="h3" style="font-size:50px">${text}</div><div class="small" style="font-size:24px;margin-top:6px">${src}</div></div>
+  </div>`;
+window.VIDEOS.push({
+  id: 'trend-state-police',
+  voice: 'eleven',
+  title: 'State police is now law: what changes',
+  caption: 'State police is now law. Tinubu signed the constitutional amendment at 3:17pm on 8 Dec 2026. What changes, what doesn\'t yet, what Lagos says, and where the candidates stand. Ask every candidate: who controls it, and who pays for it? Then vote on 16 January. Sources: The Sun, Vanguard, Premium Times, Punch. Footage: Abuja Drone Boys, Aduragbemi Akinboye (Pexels). Full facts on Naija Decides: link in bio. 🇳🇬 #Nigeria2027 #NigeriaDecides2027 #StatePolice #Nigeria',
+  scenes: [
+    { dur: 5, html: `
+      ${footage('abuja', 438, 0, 1, ABJ)}
+      <div class="brk a" data-a="pop"><i></i>Breaking · 8 Dec 2026</div>
+      <div class="gap"></div>
+      <div class="h1 a" data-a="up" data-t=".3">State police<br><span class="mark">is now law</span></div>
+      <div class="gap-s"></div>
+      <div class="body a" data-a="up" data-t="1.4">States can now set up their own police.</div>` },
+    { dur: 5, html: `
+      <div class="kicker a" data-a="up">Presidential Villa, Abuja · 3:17 pm</div>
+      <div class="a" data-a="up" data-t=".2"><span class="srcpill real">Signed <span>The Sun · 8 Dec 2026</span></span></div>
+      <div class="rcpt"><div class="paper head a" data-a="up" data-t=".4" style="max-height:1060px;margin-top:16px"><img src="assets/clips/sp-signed-head.png" alt="">${marksHtml(window.CLIPS['sp-signed'], 1.2)}</div></div>` },
+    { dur: 6, html: `
+      <div class="kicker a" data-a="up">What changed</div>
+      <div class="card a" data-a="left" data-t=".3"><div class="small">Since 1999</div><div class="h3">Police on the <span class="red">Exclusive List</span></div><div class="sub" style="margin-top:6px">Federal government only</div></div>
+      <div class="ba-arrow a" data-a="pop" data-t="4.9">↓</div>
+      <div class="card a" data-a="left" data-t="5.3" style="border-color:var(--green-hi)"><div class="small">Now</div><div class="h3">Policing on the <span class="hl">Concurrent List</span></div><div class="sub" style="margin-top:6px">Federal <b>and</b> state</div></div>
+      <div class="gap"></div>
+      <div class="row a" data-a="up" data-t="8.4" style="align-items:center;gap:30px"><div class="big"><span class="a hl" data-a="count" data-to="36" data-t="8.5">0</span>/36</div><div class="body">state assemblies<br>approved it</div></div>` },
+    { dur: 6, html: `
+      ${footage('abuja', 438, 6.6, .55, ABJ)}
+      <div class="kicker a" data-a="up">Not on your street tomorrow</div>
+      <div class="step a" data-a="left" data-t="3.3"><b>1</b><span>Each state passes its own law</span></div>
+      <div class="step a" data-a="left" data-t="5.9"><b>2</b><span>National minimum standards</span></div>
+      <div class="step a" data-a="left" data-t="7.3"><b>3</b><span>An independent state police commission</span></div>
+      <div class="step gold a" data-a="left" data-t="9.4"><b>14</b><span>Days for the Attorney-General to draft a national policing bill</span></div>` },
+    { dur: 5, html: `
+      <div class="kicker a" data-a="up">Until then</div>
+      <div class="h2 a" data-a="up" data-t=".3" style="font-size:90px">The federal police stays <span class="mark">in charge</span> in every state</div>
+      <div class="gap"></div>
+      <div class="a" data-a="up" data-t="3.9"><span class="srcpill">Tinubu <span>The Sun · 8 Dec 2026</span></span></div>
+      <div class="rcpt"><div class="paper quote a" data-a="right" data-t="4.2" style="width:100%;margin:18px 0 0"><img src="assets/clips/sp-novacuum-quote.png" alt="">${marksHtml(window.CLIPS['sp-novacuum'], 5.6)}</div></div>` },
+    { dur: 6, html: `
+      ${footage('lagos', 624, 0, 1, LAG)}
+      <div class="kicker a" data-a="up">Lagos says it's almost ready</div>
+      <div class="h3 a" data-a="up" data-t="3.2">About</div>
+      <div class="dyk-num a" data-a="count" data-to="9000" data-t="3.5" style="font-size:200px;margin-bottom:6px">0</div>
+      <div class="h3 a" data-a="up" data-t="4.4">Neighbourhood Watch personnel</div>
+      <div class="gap"></div>
+      <div class="card a" data-a="left" data-t="6.6"><div class="small">Being built</div><div class="h3" style="font-size:60px">A camp that will double as a <span class="hl">training centre</span></div></div>
+      <div class="src" style="margin-top:22px">Governor Sanwo-Olu · Vanguard, 8 Dec 2026</div>` },
+    { dur: 6, mood: 'red', html: `
+      <div class="kicker a red" data-a="up">The big worry</div>
+      <div class="h2 a" data-a="up" data-t=".3" style="font-size:92px">Could a governor use <span class="mark-red">state police</span> against opponents?</div>
+      <div class="gap"></div>
+      <div class="card a" data-a="left" data-t="5.1"><div class="small">The law promises</div><div class="h3" style="font-size:60px">Safeguards, national standards and oversight</div></div>
+      <div class="gap-s"></div>
+      <div class="card a" data-a="left" data-t="7.3" style="border-color:var(--gold)"><div class="small">Lagos governor Sanwo-Olu</div><div class="h3" style="font-size:56px">“Must remain professional and <span class="gold">independent of partisan interests</span>”</div><div class="small" style="font-size:24px;margin-top:8px">Vanguard · 8 Dec 2026</div></div>` },
+    { dur: 7, html: `
+      <div class="kicker a" data-a="up">On the ballot · A to Z</div>
+      <div class="cands" style="gap:18px">
+        ${spCand('site/photos/atiku.jpg', 'Atiku Abubakar', 'ADC', 'var(--adc)', 'State police + 100,000+ extra security personnel', 'Spokesman Kenneth Okonkwo · Premium Times, 8 Dec', 1.5)}
+        ${spCand('site/photos/makinde.jpg', 'Seyi Makinde', 'APM', '#9fd3ff', 'Decentralised policing; backs state police, cites Amotekun', 'Weekly newsletter · Punch, 1 Dec', 8.1)}
+        ${spCand('site/photos/obi.jpg', 'Peter Obi', 'NDC', 'var(--ndc)', 'State police with safeguards against political abuse', 'NDC manifesto · Punch, 8 Dec', 11.4)}
+        ${spCand('site/photos/tinubu.jpg', 'Bola Tinubu', 'APC', 'var(--apc)', 'Signed the amendment into law', 'The Sun, 8 Dec', 16.1)}
+      </div>
+      <div class="small a" data-a="up" data-t="16.8" style="font-size:26px;margin-top:20px">Shown: candidates with a reported position on state police. All 18 are on Naija Decides.</div>` },
+    { dur: 6, html: `
+      ${footage('lagos', 624, 10.4, 1, LAG)}
+      <div class="kicker a" data-a="up">Before you vote, ask</div>
+      <div class="dz-ask a" data-a="left" data-t="3" style="font-size:70px"><b>1</b>Who controls it?</div>
+      <div class="dz-ask a" data-a="left" data-t="4.7" style="font-size:70px"><b>2</b>Who pays for it?</div>
+      <div class="gap"></div>
+      <div class="a" data-a="stamp" data-t="6.6"><span class="stamp green">Vote · 16 January</span></div>` },
+    sources([
+      '<b>The Sun</b>, 8 Dec 2026: Tinubu signs state police bill into law',
+      '<b>Vanguard</b>, 8 Dec 2026: the signing; Lagos readiness (Sanwo-Olu)',
+      '<b>Premium Times</b>, 8 Dec 2026: Kenneth Okonkwo on Atiku\'s plan',
+      '<b>Punch</b>, 8 Dec 2026: NDC manifesto · 1 Dec: Makinde newsletter',
+      'Footage: Abuja Drone Boys; Aduragbemi Akinboye (Pexels)',
+    ]),
+  ],
+});
+window.NARRATION['trend-state-police'] = [
+  ['urgent',  "It's official. Nigeria now has a law that lets states set up their own police."],
+  ['serious', 'President Tinubu signed the constitutional amendment at the Villa in Abuja on Tuesday afternoon, at three-seventeen.'],
+  ['serious', 'Since nineteen ninety-nine, only the federal government could run a police force. Now, policing moves to the concurrent list... and all thirty-six state assemblies approved it.'],
+  ['serious', "But don't expect state police on your street tomorrow. Each state must first pass its own law, with national standards and an independent police commission. And the Attorney-General has fourteen days to draft a national policing bill."],
+  ['calm',    'Until then, the federal police remains in charge in every state. Tinubu says there will be no vacuum, and no gaps.'],
+  ['hopeful', "Lagos says it's almost ready. It already has about nine thousand neighbourhood watch personnel, and it's building a camp that will double as a training centre."],
+  ['grave',   'The big worry: could a governor turn his own police against opponents? The law promises safeguards. Even Lagos governor Sanwo-Olu says officers must stay independent of party politics.'],
+  ['serious', "And on the ballot? Atiku's campaign promises state police, plus more than a hundred thousand extra security personnel. Makinde's pitch is decentralised policing. Obi's manifesto promises state police, with safeguards against abuse. And Tinubu signed it."],
+  ['urgent',  'So ask every candidate two questions. Who controls it? And who pays for it? Then vote on January sixteenth.'],
+  ['calm',    'The sources are on screen.'],
+];
+
 /* Closing promo for the Naija Decides website, added to every video. */
 (function(){
   const faces = [['site/photos/atiku.jpg','var(--adc)'],['site/photos/tinubu.jpg','var(--apc)'],['site/photos/obi.jpg','var(--ndc)']];

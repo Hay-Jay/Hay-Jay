@@ -121,6 +121,12 @@
       s.el.style.transform = `scale(${((1 + .08 * (1 - kin)) * (1 + .02 * clamp(lt / s.dur)) * (1 - kout * .05)).toFixed(4)})`;
       flash.style.opacity = i ? (.3 * (1 - clamp(lt / .22))).toFixed(3) : 0;
       s.anims.forEach(o => applyAnim(o, lt - o.t));
+      // Real footage as a JPEG sequence (assets/footage/<name>/0001.jpg…), stepped frame by frame so renders stay exact.
+      s.el.querySelectorAll('.seq').forEach(q => {
+        const n = +q.dataset.n, f = Math.min(n - 1, Math.max(0, Math.floor(((+q.dataset.off || 0) + lt * (+q.dataset.rate || 1)) * 30)));
+        const img = q.firstElementChild, src = q.dataset.src + String(f + 1).padStart(4, '0') + '.jpg';
+        if (img.dataset.f !== src) { img.dataset.f = src; img.src = src; }
+      });
       stage.classList.toggle('mood-red', s.mood === 'red');
     });
     blobs.forEach((b, i) => {
@@ -131,6 +137,7 @@
     return idx;
   }
   window.__seek = seek;
+  window.__waitSeq = () => Promise.all([...document.querySelectorAll('.scene.on .seq img')].map(i => (i.complete && i.naturalWidth ? Promise.resolve() : i.decode()).catch(() => {})));
   window.__build = build;
   window.__scenes = () => scenes.map(s => ({ start: s.start, dur: s.dur }));
   // Sound-effect cue points for the renderer: a whoosh on each cut, a hit when a stamp lands.

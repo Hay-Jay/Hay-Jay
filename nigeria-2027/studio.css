@@ -216,3 +216,17 @@ body.render #stage{transform:none!important}
 .dz-board small{font:800 26px/1 Inter;letter-spacing:.08em;color:var(--muted)}
 .dz-board .me{background:var(--green-hi);color:#021}.dz-board .me small{color:#043}
 .dz-board .gapr{background:none;border:0;padding:0 22px;font:800 34px/1 Inter;color:var(--muted)}
+
+/* ---- News explainers with real footage ---- */
+.seq{position:absolute;inset:-40px;overflow:hidden;background:#000}
+.seq img{display:block;width:100%;height:100%;object-fit:cover}
+.foot-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,19,11,.45),rgba(3,19,11,.5) 30%,rgba(3,19,11,.86) 62%,rgba(3,19,11,.95))}
+.scene .seq ~ *:not(.foot-shade):not(.credit){position:relative}
+.credit{position:absolute;left:var(--safe-left);top:180px;font:600 24px/1.25 Inter;color:rgba(255,255,255,.82);background:rgba(0,0,0,.4);padding:8px 14px;border-radius:8px}
+.brk{align-self:flex-start;display:inline-flex;gap:16px;align-items:center;font:900 40px/1 Inter;letter-spacing:.12em;text-transform:uppercase;background:var(--red);color:#fff;padding:18px 26px;border-radius:12px;box-shadow:0 0 60px rgba(255,90,78,.45)}
+.brk i{width:18px;height:18px;border-radius:50%;background:#fff}
+.ba-arrow{font:400 90px/1 Anton;color:var(--green-hi);text-align:center;margin:6px 0}
+.step{display:flex;gap:26px;align-items:center;margin:18px 0}
+.step b{flex:none;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:var(--green-hi);color:#021;font:400 52px/1 Anton}
+.step span{font:400 60px/1.05 Anton;text-transform:uppercase}
+.step.gold b{background:var(--gold)}

@@ -155,7 +155,7 @@ async function renderVideo(v) {
     '-r', String(FPS), '-c:a', 'aac', '-b:a', '128k', '-shortest', '-movflags', '+faststart', out], { stdio: ['pipe', 'inherit', 'inherit'] });
   const done = new Promise((res, rej) => ff.on('close', c => (c === 0 ? res() : rej(new Error('ffmpeg exit ' + c)))));
   for (let i = 0; i < frames; i++) {
-    await page.evaluate(t => window.__seek(t), i / FPS);
+    await page.evaluate(async t => { window.__seek(t); if (window.__waitSeq) await window.__waitSeq(); }, i / FPS);
     const buf = await page.screenshot({ type: 'jpeg', quality: 92 });
     if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r));
     if (i % 300 === 0) console.log(`${v.id}: ${i}/${frames}`);
@@ -166,7 +166,7 @@ async function renderVideo(v) {
 
   const scenes = await page.evaluate(() => window.__scenes());
   for (const [n, s] of scenes.entries()) {
-    await page.evaluate(t => window.__seek(t), s.start + s.dur - (n === scenes.length - 1 ? 0.05 : 0.35));
+    await page.evaluate(async t => { window.__seek(t); if (window.__waitSeq) await window.__waitSeq(); }, s.start + s.dur - (n === scenes.length - 1 ? 0.05 : 0.35));
     await page.screenshot({ path: path.join(here, 'stills', `${v.id}-${nn(n)}.png`) });
   }
   await page.close();
