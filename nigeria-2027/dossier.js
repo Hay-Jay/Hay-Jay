@@ -9,13 +9,13 @@
    the rank card is the closing call to action. */
 (function () {
   const PC = {APC:'#4aa3ff',ADC:'#ff9d3a',NDC:'#3dff9a',PDP:'#e8443a',LP:'#d9e021',SDP:'#ff7ac8',APM:'#9fd3ff',PRP:'#ff5050',AAC:'#ff3b3b',AA:'#c6a7ff',ADP:'#ffd27a',APP:'#7affd7',BP:'#d4b483',DLA:'#a0ffa0',NDP:'#ffa4a4',NRM:'#7ab6ff',YPP:'#ffcf3d',ZLP:'#b0b0ff'};
-  // Naija Decides Rank, snapshot of 6 Dec 2026 (polls + 7-day news attention). [id, short name, party, position the day before]
+  // Naija Decides Rank, snapshot of 9 Dec 2026, 23:45 WAT (polls + 7-day news attention). [id, short name, party, position the day before (8 Dec reading)]
   // The narration no longer says the position (it changes twice a day); only this dated card shows it.
-  const RANK_DATE = '6 Dec 2026';
-  const RANK = [['obi','Obi','NDC',1],['atiku','Atiku','ADC',2],['tinubu','Tinubu','APC',3],['seyi-makinde','Makinde','APM',4],['adewole-adebayo','Adebayo','SDP',5],
-    ['donald-duke','Duke','PRP',6],['omoyele-sowore','Sowore','AAC',7],['peter-ada-agada','Agada','YPP',8],['daniel-nwanyanwu','Nwanyanwu','ZLP',10],['rufai-adekunle-omo-aje','Omo-Aje','AA',9],
-    ['sunday-chibuzo-okereke','S. Okereke','LP',11],['ada-elizabeth-fredrick-okwori','Okwori','NDP',12],['sandy-ojang-onor','Onor','PDP',13],['kabiru-yusuf','K. Yusuf','APP',14],
-    ['aliyu-abbas-bin','Abbas-Bin','ADP',16],['sunday-adenuga','Adenuga','BP',17],['nkem-esther-okereke','N. Okereke','NRM',15],['moses-olusoji-adebisi','Adebisi','DLA',18]];
+  const RANK_DATE = '9 Dec 2026';
+  const RANK = [['obi','Obi','NDC',1],['atiku','Atiku','ADC',2],['tinubu','Tinubu','APC',3],['seyi-makinde','Makinde','APM',4],['donald-duke','Duke','PRP',5],
+    ['adewole-adebayo','Adebayo','SDP',6],['omoyele-sowore','Sowore','AAC',7],['sandy-ojang-onor','Onor','PDP',8],['daniel-nwanyanwu','Nwanyanwu','ZLP',10],['aliyu-abbas-bin','Abbas-Bin','ADP',13],
+    ['ada-elizabeth-fredrick-okwori','Okwori','NDP',11],['sunday-chibuzo-okereke','S. Okereke','LP',14],['rufai-adekunle-omo-aje','Omo-Aje','AA',12],['nkem-esther-okereke','N. Okereke','NRM',16],
+    ['peter-ada-agada','Agada','YPP',9],['kabiru-yusuf','K. Yusuf','APP',17],['sunday-adenuga','Adenuga','BP',15],['moses-olusoji-adebisi','Adebisi','DLA',18]];
 
   const esc = s => String(s);
   const ini = n => n.split(' ').filter((w, i, a) => i === 0 || i === a.length - 1).map(w => w[0]).join('');
@@ -267,13 +267,14 @@
       road:[['Kano','Grew up as an Almajiri pupil'],['2018','Atiku\'s aide on youth groups'],['National Youth Alliance','Founder'],['May 2026','ADP consensus candidate']],
       done:[['Founded the National Youth Alliance',''],['ADP: 43,924 votes in 2023','']],
       promise:['An eight-point agenda','Focus on youth and artificial intelligence'],
-      q:[['In court','His nomination is being challenged','by party member Johnson Chukwuka']],
+      q:[['In court','His nomination is being challenged','by party member Johnson Chukwuka'],['Split party','A faction named him acting ADP chairman','on 7 Dec. Chairman Yabagi Sani says his suspension is invalid.']],
+      qSrc:'Premium Times profiles; Premium Times, 9 Dec 2026',
       ask:['What are the eight points?','How does AI create jobs here?','Will the court case end in time?'],
       vo:['Aliyu Abbas-Bin. From Almajiri pupil to presidential candidate.',
           'He grew up as an Almajiri pupil in Kano, worked as an aide to Atiku on youth groups, and founded the National Youth Alliance.',
           'His party got about forty-four thousand votes in twenty twenty-three.',
           'He has an eight-point agenda, focused on young people and artificial intelligence.',
-          'The question: his nomination is being challenged in court by a member of his own party.',
+          'The questions. His nomination is being challenged in court by a member of his own party. And the ADP is split: one faction suspended its chairman and named Abbas-Bin acting chairman. The chairman says that is invalid.',
           'Ask what the eight points are, and how AI creates jobs.'] },
     { id:'ada-elizabeth-fredrick-okwori', name:'Ada Elizabeth Fredrick Okwori', party:'NDP', age:48, he:'she', photo:'site/photos/okwori.jpg',
       hook:'One of two women on the ballot, for a party registered this year.',
