@@ -1,7 +1,7 @@
 (function(){
 /* ======================= CONFIG ======================= */
 const CONFIG = {
-  handle: 'naijadecides.deji.digital #Nigeria2027', // shown in every share/copy text
+  handle: 'naijadecides.vercel.app #Nigeria2027', // shown in every share/copy text
   pollFormUrl: '',                        // paste your Google Form link to switch on the viewer poll
 };
 
