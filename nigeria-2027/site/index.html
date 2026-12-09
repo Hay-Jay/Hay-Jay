@@ -2165,6 +2165,13 @@ const NEWS_ITEMS = [
 
 NEWS_ITEMS.push({id:'tinubu-pledges', at:'2026-10-24T12:00:00+01:00', img:'', tag:'Manifesto', pri:1, outlet:'allAfrica', url:'https://allafrica.com/stories/202610260027.html', people:['tinubu'],
   h:'Tinubu: "Poverty will go", full list of 2027 promises at APC launch', d:'The President set out his second-term pledges as the APC flagged off its campaign in Kaduna.', why:'We will check them against his 2022 promises on our Promises page.'});
+// The claude.ai copy can hold only ~511 files, so it keeps photos for the newest stories only (older ones show their tag).
+// The standalone site (index.html, naijadecides.vercel.app) keeps every photo. Keep in step with scratchpad artfiles.cjs.
+const ART_NEWS_IMG_MAX = 300;
+if (!window.ND_STANDALONE) {
+  const keep = new Set([...NEWS_ITEMS].filter(n => /^news\//.test(n.img)).sort((a, b) => new Date(b.at) - new Date(a.at)).slice(0, ART_NEWS_IMG_MAX).map(n => n.img));
+  NEWS_ITEMS.forEach(n => { if (/^news\//.test(n.img) && !keep.has(n.img)) n.img = ''; });
+}
 const hoursAgo = iso => (Date.now() - new Date(iso)) / 36e5;
 const newsScore = n => -hoursAgo(n.at) + (n.pri - 1) * 18 + (n.pri === 3 && hoursAgo(n.at) < 36 ? 24 : 0);
 const NEWS = { items: [...NEWS_ITEMS].sort((a, b) => newsScore(b) - newsScore(a)), latest: [...NEWS_ITEMS].sort((a, b) => new Date(b.at) - new Date(a.at)) };
