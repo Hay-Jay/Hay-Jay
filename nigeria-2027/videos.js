@@ -882,6 +882,87 @@ window.NARRATION['trend-state-police'] = [
   ['calm',    'The sources are on screen.'],
 ];
 
+/* Voter card (PVC) explainer, 10 Dec 2026. Facts: INEC statement of 4 Dec (Punch, Daily Trust), INEC notice of 6 Dec
+   (Punch, 7 Dec) and INEC's "Get your downloadable PVC" page. No candidates: the same information for every voter. */
+window.VIDEOS.push({
+  id: 'pvc-deadline',
+  voice: 'eleven',
+  title: 'No PVC, no vote: collect yours by 31 December',
+  caption: 'No PVC, no vote.',
+  scenes: [
+    { dur: 5, html: `
+      ${footage('lagos', 624, 0, 1, LAG)}
+      <div class="brk a" data-a="pop"><i></i>Vote · 16 January 2027</div>
+      <div class="gap"></div>
+      <div class="h1 a" data-a="up" data-t=".3">No PVC,<br><span class="mark">no vote</span></div>
+      <div class="gap-s"></div>
+      <div class="body a" data-a="up" data-t="2.9">You have until <b>31 December</b> to collect yours.</div>` },
+    { dur: 6, html: `
+      <div class="kicker a" data-a="up">This week · until Sunday 13 Dec</div>
+      <div class="h2 a" data-a="up" data-t=".3" style="font-size:96px">Collect it at your <span class="mark">ward</span></div>
+      <div class="gap"></div>
+      <div class="card a" data-a="left" data-t="6.5"><div class="small">Where</div><div class="h3">Your registration area</div></div>
+      <div class="gap-s"></div>
+      <div class="card a" data-a="left" data-t="8.5" style="border-color:var(--gold)"><div class="small">When</div><div class="h3">9am to 3pm, every day</div></div>
+      <div class="gap"></div>
+      <div class="a" data-a="up" data-t="9.6"><span class="srcpill">INEC <span>Punch · Daily Trust, 4 Dec 2026</span></span></div>` },
+    { dur: 6, html: `
+      <div class="kicker a" data-a="up">14 to 31 December</div>
+      <div class="step a" data-a="left" data-t="3.5"><b>1</b><span>Your INEC local government office</span></div>
+      <div class="step a" data-a="left" data-t="6.2"><b>2</b><span>In the FCT: your area council office</span></div>
+      <div class="step gold a" data-a="left" data-t="8.7"><b>!</b><span>Not on public holidays</span></div>
+      <div class="gap"></div>
+      <div class="card a" data-a="pop" data-t="10.8" style="border-color:var(--red)"><div class="small">Collection stops</div><div class="h3"><span class="red">Thursday 31 December</span></div></div>
+      <div class="src" style="margin-top:22px">INEC notice, 6 Dec 2026 · Punch, 7 Dec 2026</div>` },
+    { dur: 5, html: `
+      <div class="kicker a" data-a="up">Go yourself</div>
+      <div class="h2 a" data-a="up" data-t=".3" style="font-size:96px">No one can collect your card <span class="mark">for you</span></div>
+      <div class="gap"></div>
+      <div class="body a" data-a="up" data-t="3.4">INEC: cards are collected <b>in person only</b>.</div>
+      <div class="src" style="margin-top:22px">INEC statement, 4 Dec 2026 · Punch, Daily Trust</div>` },
+    { dur: 7, html: `
+      <div class="kicker a" data-a="up">Moved, updated or replaced?</div>
+      <div class="h3 a" data-a="up" data-t=".3" style="font-size:62px">Applied online for a transfer, an update or a new card? You may be able to <span class="hl">download</span> it.</div>
+      <div class="gap"></div>
+      <div class="step a" data-a="left" data-t="6.9"><b>1</b><span>cvr.inecnigeria.org</span></div>
+      <div class="step a" data-a="left" data-t="9.3"><b>2</b><span>Get Downloadable PVC</span></div>
+      <div class="step a" data-a="left" data-t="11.6"><b>3</b><span>Log in with the email you applied with</span></div>
+      <div class="step gold a" data-a="left" data-t="14.2"><b>4</b><span>Print it. Take it to your polling unit.</span></div>
+      <div class="src" style="margin-top:18px">INEC: Get your downloadable PVC</div>` },
+    { dur: 6, html: `
+      ${footage('abuja', 438, 0, .6, ABJ)}
+      <div class="kicker a" data-a="up">Not sure where to go?</div>
+      <div class="card a" data-a="left" data-t="2"><div class="small">Find your polling unit</div><div class="h3">cvr.inecnigeria.org/pu</div></div>
+      <div class="gap-s"></div>
+      <div class="card a" data-a="left" data-t="5.4" style="border-color:var(--gold)"><div class="small">Call INEC</div><div class="h3">0700-CALL-INEC</div><div class="sub" style="margin-top:6px">0700-2255-4632 · short code 4632</div></div>
+      <div class="src" style="margin-top:22px">INEC · Punch, 7 Dec 2026</div>` },
+    { dur: 5, html: `
+      ${footage('lagos', 624, 10.4, 1, LAG)}
+      <div class="kicker a" data-a="up">Don't wait for election day</div>
+      <div class="h2 a" data-a="up" data-t=".3" style="font-size:100px">Collect it.<br>Then <span class="mark">vote</span>.</div>
+      <div class="gap"></div>
+      <div class="a" data-a="stamp" data-t="4.1"><span class="stamp green">Vote · 16 January</span></div>
+      <div class="gap-s"></div>
+      <div class="body a" data-a="up" data-t="6.4">Send this to someone who hasn't collected theirs.</div>` },
+    sources([
+      '<b>INEC</b> statement, 4 Dec 2026, via <b>Punch</b> and <b>Daily Trust</b>: ward collection, 14 to 31 Dec, in person only',
+      '<b>INEC</b> notice, 6 Dec 2026, via <b>Punch</b>, 7 Dec: collection stops 31 Dec; 0700-CALL-INEC, 4632',
+      '<b>INEC</b>: "Get your downloadable PVC" (inecnigeria.org)',
+      'Footage: Aduragbemi Akinboye; Abuja Drone Boys (Pexels)',
+    ]),
+  ],
+});
+window.NARRATION['pvc-deadline'] = [
+  ['urgent',  'No voter card, no vote. And you have until December thirty-first to collect yours.'],
+  ['serious', 'This week, INEC has moved collection to the wards. Until Sunday the thirteenth, go to your registration area, any day between nine a.m. and three p.m.'],
+  ['serious', 'From the fourteenth to the thirty-first, collect it at your INEC local government office, or your area council office in the FCT. Not on public holidays. And collection stops on Thursday, December thirty-first.'],
+  ['serious', 'Go yourself. INEC says cards are collected in person only. No one can collect yours for you.'],
+  ['calm',    'Did you apply online to move, update or replace your card? You may be able to download it. Go to the INEC voter portal, choose Get Downloadable PVC, and log in with the email you applied with. Then print it, and take it to your polling unit.'],
+  ['calm',    'Not sure where you registered? Check your polling unit on the INEC portal. Or call INEC on oh-seven-hundred, CALL INEC, or the short code forty-six thirty-two.'],
+  ['urgent',  "Collect it now. Don't wait for election day. Then vote on January sixteenth. And send this to someone who still hasn't collected theirs."],
+  ['calm',    'The sources are on screen.'],
+];
+
 /* Closing promo for the Naija Decides website, added to every video. */
 (function(){
   const faces = [['site/photos/atiku.jpg','var(--adc)'],['site/photos/tinubu.jpg','var(--apc)'],['site/photos/obi.jpg','var(--ndc)']];
