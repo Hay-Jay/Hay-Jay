@@ -571,8 +571,28 @@ MONEY.forEach((m, i) => m.img = MIMG[i]);
    2 = notable, 1 = routine), h (headline), d (summary), why (why it matters), outlet, url,
    people (candidate ids), claim (true when it rests on someone's allegation).
    Order on the site = newest first, with pressing stories boosted. Updated every 5 hours. */
-const NEWS_META = { updated: '2026-12-08T21:20:00+01:00', everyHours: 5 };
+const NEWS_META = { updated: '2026-12-09T01:20:00+01:00', everyHours: 5 };
 const NEWS_ITEMS = [
+  {id:'tunji-ojo-why-some-oppose-tinubu', at:'2026-12-08T22:49:00+01:00', img:'news/n444.jpg', tag:'Campaign', pri:1, outlet:'Channels TV', url:'https://www.channelstv.com/2026/12/08/2027-why-some-people-dont-want-tinubu-re-elected-tunji-ojo-says/', people:['tinubu'], claim:true,
+    h:'Tunji-Ojo says people who profited from subsidies oppose Tinubu\'s re-election',
+    d:'On Channels\' Politics Today, Interior Minister Olubunmi Tunji-Ojo said people who "were making free money" from the old forex and petrol subsidies and from a "disjointed" tax system do not want Tinubu back. He cited infrastructure in Abuja, security, defence and foreign policy as the record that justifies a second term, and said Nigeria is safer under Tinubu than under past governments.',
+    why:'Tunji-Ojo is a minister in Tinubu\'s government and named no one. He was replying to ADC spokesman Bolaji Abdullahi, who said on the same programme that Tinubu\'s mandate had "collapsed".'},
+  {id:'obi-katsina-emir-visit', at:'2026-12-08T22:14:00+01:00', img:'news/n443.jpg', tag:'Campaign', pri:1, outlet:'Daily Post', url:'https://dailypost.ng/2026/12/08/2027-kwankwaso-and-i-have-come-together-to-make-things-work-peter-obi/', people:['obi'],
+    h:'Obi at the Katsina emir\'s palace: "Kwankwaso and I have come together to make things work"',
+    d:'Visiting the Emir of Katsina, the NDC candidate listed poverty, unemployment, out-of-school children, drug abuse and insecurity as Nigeria\'s main problems. He said his partnership with running mate Rabiu Kwankwaso would start by uniting the country, and cited a recent attack in which he said more than 100 people were killed, and another in Adamawa.',
+    why:'Katsina borders Kano, Kwankwaso\'s home state. The report does not say which attack Obi meant.'},
+  {id:'adc-replies-obasanjo-atiku-destiny', at:'2026-12-08T22:04:00+01:00', img:'news/n442.jpg', tag:'Campaign', pri:1, outlet:'Daily Post', url:'https://dailypost.ng/2026/12/08/atikus-destiny-not-in-your-hands-adc-replies-obasanjo/', people:['atiku'], claim:true,
+    h:'ADC to Obasanjo: "Atiku\'s destiny is not in your hands"',
+    d:'On Eagle 102.5 FM in Ogun State, Atiku\'s campaign spokesman Phrank Shaibu said Obasanjo may back any candidate but has no power to tell Atiku to quit, and that "age is not a parameter for measuring capability". He said the ADC has appealed the Federal High Court ruling on its leadership, that Atiku plans a police reform bill on pay and healthcare, and claimed some retired senior officers get pensions of about ₦75,000 a month.',
+    why:'Obasanjo told Atiku to drop his "obsession" with the presidency in his 4 December letter endorsing Obi and Kwankwaso. The pension figure is Shaibu\'s; the report gives no source for it.'},
+  {id:'ebonyi-ndc-senate-candidate-attacked', at:'2026-12-08T22:03:00+01:00', img:'news/n445.jpg', tag:'Security', pri:2, outlet:'Daily Post', url:'https://dailypost.ng/2026/12/08/thugs-attack-ndc-ebonyi-central-senatorial-candidate-odoh/', people:[], claim:true,
+    h:'Attackers storm NDC Senate candidate\'s campaign in Ebonyi; four arrested',
+    d:'Suspected thugs attacked the campaign of Prof. Bernard Odoh, the NDC Senate candidate for Ebonyi Central, at Ndiagu Amagu in Ikwo, damaging property and campaign materials, according to a statement from his aide. Security personnel evacuated Odoh unhurt, no one was killed, and four suspects were handed to the state police command. Daily Post says Odoh also coordinates the NDC presidential campaign in Ebonyi.',
+    why:'Daily Post describes the attackers as allegedly loyal to the APC; police have not said who they were or why they attacked. In October an NDC Assembly candidate\'s convoy in Ezza South was shot at and his vehicle burned (The Sun).'},
+  {id:'third-force-coalition-no-consensus-yet', at:'2026-12-08T21:29:00+01:00', img:'news/n441.jpg', tag:'Party', pri:1, outlet:'The Sun', url:'https://thesun.ng/2027-zlp-lp-ypp-coalition-struggles-to-agree-on-consensus-presidential-candidate/', people:['daniel-nwanyanwu'],
+    h:'ZLP, Labour, YPP coalition still has no consensus presidential candidate',
+    d:'After a meeting in Abuja, coalition spokesman and ZLP chairman Dan Nwanyanwu said the parties are still reviewing a framework, selection criteria and agreements to sign, with meetings set for Thursday and Saturday, and hope to narrow their options before Christmas. "As of today, we have not endorsed anybody," he said, adding that he will not step down as ZLP candidate unless the coalition convinces him.',
+    why:'Nwanyanwu said the Supreme Court has dismissed a suit seeking to deregister the ZLP. Any candidate who withdraws must do so formally with INEC for the ballot to change.'},
   {id:'bode-george-faults-obasanjo-endorsement', at:'2026-12-08T20:42:00+01:00', img:'news/n439.jpg', tag:'Campaign', pri:1, outlet:'Daily Post', url:'https://dailypost.ng/2026/12/08/2027-you-cant-impose-candidate-on-us-bode-george-slams-obasanjo-over-peter-obi-endorsement/', people:['obi'],
     h:'PDP chieftain Bode George faults Obasanjo for endorsing the Obi–Kwankwaso ticket',
     d:'In a statement, George said Obasanjo "is entitled to his political preference" but should have stayed neutral. He argued the endorsement would divide the opposition and urged elder statesmen to focus on restructuring and let Nigerians decide for themselves.',
