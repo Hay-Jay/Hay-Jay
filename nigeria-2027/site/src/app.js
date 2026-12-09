@@ -84,7 +84,8 @@ Object.assign(S, {
   oxford:{t:'Oxford-Metro poll via Tribune, Sep 2026',u:'https://tribuneonlineng.com/2027-tinubu-edges-peter-obi-by-1-55-in-oxford-metro-poll/'},
   momentum:{t:'Google News (Nigeria edition), counted by Naija Decides',u:'https://news.google.com/?hl=en-NG&gl=NG&ceid=NG:en'},
   pig:{t:'Politico.ng PIG November map via Vanguard',u:'https://www.vanguardngr.com/2026/11/2027-youth-voters-to-reshape-polls-lai-omotola-predicts/'},
-  strata:{t:'Strata-AF Elections, Nigeria 2027 projection (run of 7 Dec 2026)',u:'https://elections.strata-af.com/nigeria/2027/projection'}
+  strata:{t:'Strata-AF Elections, Nigeria 2027 projection (run of 9 Dec 2026)',u:'https://elections.strata-af.com/nigeria/2027/projection'},
+  sbm3:{t:'SBM Voter Sentiment Tracker, Wave 3, via Nairametrics (Dec 2026)',u:'https://nairametrics.com/2026/12/09/peter-obi-gets-49-1-vote-intention-atiku-and-tinubu-trail-in-sbm-survey/'}
 });
 const CATCOL = {sbm:'#3dff9a', harmattan:'#4aa3ff', oxford:'#ffc83d', tmg:'#ff9d3a', pig:'#c792ff', strata:'#5ee6e6', momentum:'#ff6fae'};
 const PTS = rankPoints(RANK);
@@ -134,7 +135,7 @@ const METHOD = () => `<details class="method"><summary>How the rank works, and e
       <div class="tw"><table><thead><tr><th>Category</th><th>Type</th><th>Counts</th><th>Date</th><th>Sample</th><th>Tinubu</th><th>Atiku</th><th>Obi</th></tr></thead><tbody>
       ${RANK.categories.map(c => `<tr><td>${src(c.src)}</td><td>${esc(c.kind)}</td><td class="n">${c.weight === 1 ? 'Full' : 'Half'}</td><td class="small">${esc(c.date)}</td><td class="small">${esc(c.n)}</td>${['tinubu','atiku','obi'].map(id => `<td class="n">${c.raw[id] != null ? fmtRaw(c, c.raw[id]) : '—'}</td>`).join('')}</tr>`).join('')}
       </tbody></table></div>
-      <p class="muted small">A gap (Atiku in the SBM survey; Tinubu in the anti-Tinubu online poll) is filled with that candidate's average across the categories they do appear in. Harmattan's figures are the share viewing each candidate favourably in its 12-state November survey, which it says is not a national estimate. Candidates not in any poll score 0 and are listed by standing. Past election results are not used. This ranks popularity and expectations so far; it is not a forecast of the result.</p></details>`;
+      <p class="muted small">A gap (Tinubu in the anti-Tinubu online poll) is filled with that candidate's average across the categories they do appear in. Harmattan's figures are the share viewing each candidate favourably in its 12-state November survey, which it says is not a national estimate. Candidates not in any poll score 0 and are listed by standing. Past election results are not used. This ranks popularity and expectations so far; it is not a forecast of the result.</p></details>`;
 /* ---------- The rank: No. 1 spotlight, then all 18 in order ---------- */
 const snapRank = (snap, id) => { const o = Object.keys(snap.points).sort((a, b) => snap.points[b] - snap.points[a]); const i = o.indexOf(id); return i < 0 ? null : i + 1; };
 function chartStats(id){
