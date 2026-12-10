@@ -942,7 +942,7 @@ window.VIDEOS.push({
       <div class="h2 a" data-a="up" data-t=".3" style="font-size:100px">Collect it.<br>Then <span class="mark">vote</span>.</div>
       <div class="gap"></div>
       <div class="a" data-a="stamp" data-t="4.1"><span class="stamp green">Vote · 16 January</span></div>
-      <div class="gap-s"></div>
+      <div style="height:90px"></div>
       <div class="body a" data-a="up" data-t="6.4">Send this to someone who hasn't collected theirs.</div>` },
     sources([
       '<b>INEC</b> statement, 4 Dec 2026, via <b>Punch</b> and <b>Daily Trust</b>: ward collection, 14 to 31 Dec, in person only',
