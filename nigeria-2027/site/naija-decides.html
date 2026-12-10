@@ -571,8 +571,32 @@ MONEY.forEach((m, i) => m.img = MIMG[i]);
    2 = notable, 1 = routine), h (headline), d (summary), why (why it matters), outlet, url,
    people (candidate ids), claim (true when it rests on someone's allegation).
    Order on the site = newest first, with pressing stories boosted. Updated every 5 hours. */
-const NEWS_META = { updated: '2026-12-10T16:30:00+01:00', everyHours: 5 };
+const NEWS_META = { updated: '2026-12-10T21:30:00+01:00', everyHours: 5 };
 const NEWS_ITEMS = [
+  {id:'thirteen-party-coalition-january-4',at:'2026-12-10T20:22:00+01:00',img:'news/n495.jpg',tag:'Party',pri:2,outlet:'Punch',url:'https://punchng.com/2027-13-parties-to-name-consensus-presidential-candidate-january-4/',people:['daniel-nwanyanwu','ada-elizabeth-fredrick-okwori','sunday-chibuzo-okereke','peter-ada-agada','nkem-esther-okereke','moses-olusoji-adebisi','sunday-adenuga'],
+   h:"13-party coalition, including Labour, ZLP and YPP, says it will name one presidential candidate on 4 January",
+   d:"After the coalition's third meeting in Abuja, its leader Dan Nwanyanwu (ZLP chairman and candidate) said the parties have adopted a framework and scoring criteria for picking a consensus candidate, but he did not say what the criteria are. Each party must consult its own organs and report back within a week. Named members include ZLP, NDP, Labour, NNPP, YPP, NRM, DLA, Boot Party and Accord. \"If we had given you a presidential candidate at the last meeting, people would say it was predetermined,\" he said.",
+   why:"4 January is 12 days before the vote. On 8 December the coalition said it had not endorsed anyone. A candidate who steps aside must withdraw formally with INEC for the ballot to change."},
+  {id:'igboho-dares-makinde-iru-ekun',at:'2026-12-10T20:06:00+01:00',img:'news/n498.jpg',tag:'Security',pri:2,outlet:'Punch',url:'https://punchng.com/just-in-you-cant-stop-iru-ekun-igboho-dares-makinde/',people:['seyi-makinde','tinubu'],claim:true,
+   h:"Sunday Igboho tells Makinde he cannot stop Iru Ekun",
+   d:"In a video on X, the Yoruba Nation activist said: \"One million of you (Seyi Makinde) cannot stop Iru Ekun.\" He claimed that Tinubu knows about the group's operations: \"Our operation is known to President Tinubu; that's why DSS and other security agents follow us everywhere.\" Daily Post reports he also accused Makinde (APM) of waging war against Tinubu.",
+   why:"Makinde told Oyo's new police commissioner on Tuesday to act against Iru Ekun. These reports carry no response from the presidency to Igboho's claim."},
+  {id:'adc-resist-election-postponement',at:'2026-12-10T18:28:00+01:00',img:'news/n496.jpg',tag:'INEC',pri:2,outlet:'Premium Times',url:'https://www.premiumtimesng.com/news/top-news/931567-2027-adc-vows-to-resist-postponement-of-16-january-election.html',people:['atiku','tinubu'],claim:true,
+   h:"ADC says it will resist any postponement of the 16 January election",
+   d:"Atiku's party said INEC's missed deadlines, including publishing the voters' register online eight days late, could be used to justify a postponement that favours Tinubu. \"The political difficulties of the incumbent president must not become the administrative difficulties of the electoral commission,\" spokesman Bolaji Abdullahi said. It asked INEC to publish the final certified register on 15 December as scheduled.",
+   why:"Premium Times notes the ADC gave no evidence of a plan to postpone. INEC chairman Joash Amupitan said on Sunday the commission is not considering a postponement, has finished 9 of 14 timetable activities and received its full funding on 4 December."},
+  {id:'inec-akwa-ibom-low-pvc-collection',at:'2026-12-10T18:24:00+01:00',img:'news/n500.jpg',tag:'INEC',pri:1,outlet:'Punch',url:'https://punchng.com/2027-inec-decries-low-pvc-collection-in-akwa-ibom/',people:[],
+   h:"INEC in Akwa Ibom: only 76,962 voter cards collected so far",
+   d:"Resident Electoral Commissioner Anugbum Onuoha said 76,962 PVCs had been collected as of Wednesday, including 17,485 old cards, and warned that voters who do not collect theirs will not be able to vote. He said the state will vote in 4,363 polling units, with 17,847 ad hoc staff, and that over 95% of non-sensitive materials have arrived.",
+   why:"Cards can be collected at wards until Sunday 13 December, then at INEC local government offices until 31 December."},
+  {id:'kwankwaso-atiku-subsidy-politics',at:'2026-12-10T17:47:00+01:00',img:'news/n499.jpg',tag:'Campaign',pri:1,outlet:'Daily Post',url:'https://dailypost.ng/2026/12/10/atiku-playing-politics-with-subsidy-restoration-kwankwaso/',people:['obi','atiku','tinubu'],claim:true,
+   h:"Kwankwaso says Atiku is \"playing politics\" with his pledge to bring back fuel subsidy",
+   d:"Obi's running mate told Arise Television that Atiku (ADC) \"didn't tell anybody how he's going to do it\" and does not mean it. He said Tinubu took a \"bold step\" by removing the subsidy on day one, but did so without weighing the consequences, which led to \"this total mess economically\".",
+   why:"Atiku has said he will publish the details of his plan next week."},
+  {id:'shettima-jos-visit-plateau',at:'2026-12-10T17:02:00+01:00',img:'news/n497.jpg',tag:'Security',pri:2,outlet:'The Sun',url:'https://thesun.ng/plateau-killings-shettima-to-visit-jos-on-friday-on-tinubus-behalf/',people:['tinubu'],
+   h:"Shettima will visit Jos on Friday on Tinubu's behalf after the Plateau killings",
+   d:"The vice president will meet the Plateau State government, console families of those killed and visit affected communities on 11 December, his office said. He will also attend the NIPSS graduation in Kuru.",
+   why:"Tinubu, who is in the US for the G20, sent his homeland security adviser to Jos on Thursday."},
   {id:'makinde-iru-ekun-atiku-duke-ibadan',at:'2026-12-10T15:42:00+01:00',img:'news/n490.jpg',tag:'Security',pri:2,outlet:'Daily Post',url:'https://dailypost.ng/2026/12/10/dont-destroy-south-west-because-of-2027-makinde-warns-tinubu/',people:['seyi-makinde','tinubu','atiku','donald-duke'],claim:true,
    h:"Makinde, with Atiku and Duke in the audience, tells the federal government to rein in Iru Ekun",
    d:"Commissioning a 32.2km stretch of the Ladoja Circular Road in Ibadan, Makinde (APM) called Iru Ekun's activities unlawful and said: \"The system that does not allow Amotekun to have an AK-47 is the one allowing non-state actors to carry guns.\" He asked the federal government to stop non-state actors disrupting the South West because of the 2027 elections. Atiku (ADC) and Duke (PRP) attended the event.",
