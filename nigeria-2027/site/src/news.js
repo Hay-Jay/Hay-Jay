@@ -3,8 +3,24 @@
    2 = notable, 1 = routine), h (headline), d (summary), why (why it matters), outlet, url,
    people (candidate ids), claim (true when it rests on someone's allegation).
    Order on the site = newest first, with pressing stories boosted. Updated every 5 hours. */
-const NEWS_META = { updated: '2026-12-10T01:50:00+01:00', everyHours: 5 };
+const NEWS_META = { updated: '2026-12-10T06:30:00+01:00', everyHours: 5 };
 const NEWS_ITEMS = [
+  {id:'nwifuru-ebonyi-violence-arrests',at:'2026-12-10T05:48:00+01:00',img:'news/n479.jpg',tag:'Security',pri:2,outlet:'Premium Times',url:'https://www.premiumtimesng.com/news/top-news/931385-2027-nwifuru-condemns-violence-in-ebonyi-orders-arrest-prosecution-of-perpetrators.html',people:[],
+   h:"Ebonyi governor orders arrest and prosecution over campaign violence",
+   d:"Governor Francis Nwifuru condemned recent violence in parts of Ebonyi and told security agencies to arrest and prosecute those responsible, \"regardless of political affiliation\". His information commissioner urged parties and candidates in the northern and central senatorial zones to avoid \"politics of bitterness\", and asked the public not to link the attacks to the state government.",
+   why:"The statement does not say what happened, where, or who was hurt. It follows the Governors' Forum warning on political violence."},
+  {id:'nrm-okereke-women-wage-pledge',at:'2026-12-10T03:22:00+01:00',img:'news/n480.jpg',tag:'Manifesto',pri:1,outlet:'Tribune',url:'https://tribuneonlineng.com/give-women-chance-to-lead-nigeria-nrm-candidate-tells-voters/',people:['nkem-esther-okereke'],
+   h:"NRM's Okereke: \"Let us give a woman a chance\", and a ₦500,000 minimum wage",
+   d:"In a BBC Pidgin interview, NRM candidate Nkem Esther Okereke asked voters to give a woman the chance to lead, saying \"men have been in charge\" for over 20 years. She proposed raising the minimum wage from ₦70,000 to ₦500,000, ruled out bringing back the old fuel subsidy, and promised a technology-based \"smart subsidy\" paid directly to Nigerians.",
+   why:"She did not say how a ₦500,000 wage would be paid for. She and Ada Okwori (NDP) are the two women on the 16 January ballot."},
+  {id:'okpebholo-edo-north-rally',at:'2026-12-10T02:50:00+01:00',img:'news/n481.jpg',tag:'Campaign',pri:1,outlet:'Tribune',url:'https://tribuneonlineng.com/tinubus-re-election-ll-secure-future-of-nigerian-youths-okpebholo/',people:['tinubu'],
+   h:"Okpebholo targets 2.5 million Edo votes for Tinubu",
+   d:"At an APC rally in Afuze, Edo North, Governor Monday Okpebholo said Tinubu's reforms would \"transform the lives\" of Nigerians and that young people's future is secure with his re-election. He asked supporters to help deliver 2.5 million votes for Tinubu in Edo. NAN reported the rally.",
+   why:"A campaign target, not a forecast."},
+  {id:'adeleke-osun-backs-tinubu',at:'2026-12-10T02:20:00+01:00',img:'news/n482.jpg',tag:'Campaign',pri:2,outlet:'Tribune',url:'https://tribuneonlineng.com/shettima-adeleke-akande-basiru-rally-behind-tinubu-promise-1-5-million-votes-in-osun/',people:['tinubu'],
+   h:"Osun governor Adeleke backs Tinubu for president, promises 1.5 million votes",
+   d:"At the APC presidential campaign flag-off in Osogbo, Governor Ademola Adeleke, who is not in the APC, endorsed Tinubu: \"Our goal is to deliver 1.5 million votes to President Tinubu.\" He said his coalition's deal with the APC covers \"the presidency and the presidency only\", and urged voters to back Accord Party candidates for the Senate and House. Vice-President Shettima thanked him for the endorsement.",
+   why:"Adeleke said on 6 December that he would not join the APC. A governor's endorsement does not decide how his state's voters choose."},
   {id:'rubio-tinubu-govt-christians',at:'2026-12-09T23:22:00+01:00',img:'news/n473.jpg',tag:'Security',pri:2,outlet:'Tribune',url:'https://tribuneonlineng.com/video-tinubus-govt-taking-action-against-those-targeting-christians-in-nigeria-us-secretary-of-state/',people:['tinubu'],
    h:"Rubio: Tinubu's government is acting against groups that target Christians",
    d:"US Secretary of State Marco Rubio told journalists that Nigeria's government \"wants to go after these groups that are targeting Christians and has asked us for help in doing so\". He said Nigeria differs from countries where governments themselves persecute religious groups, and that the US is ready to help.",
