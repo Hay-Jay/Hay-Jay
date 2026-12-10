@@ -3,8 +3,32 @@
    2 = notable, 1 = routine), h (headline), d (summary), why (why it matters), outlet, url,
    people (candidate ids), claim (true when it rests on someone's allegation).
    Order on the site = newest first, with pressing stories boosted. Updated every 5 hours. */
-const NEWS_META = { updated: '2026-12-10T06:30:00+01:00', everyHours: 5 };
+const NEWS_META = { updated: '2026-12-10T11:30:00+01:00', everyHours: 5 };
 const NEWS_ITEMS = [
+  {id:'atiku-rescue-plan-next-week',at:'2026-12-10T10:49:00+01:00',img:'news/n483.jpg',tag:'Manifesto',pri:1,outlet:'Punch',url:'https://punchng.com/2027-atiku-to-unveil-plan-to-restore-fuel-electricity-subsidies/',people:['atiku'],
+   h:"Atiku to publish \"The Atiku Rescue Plan\" next week, on how he would restore fuel and power subsidies",
+   d:"A statement from his adviser Phrank Shaibu said the document will explain how Atiku (ADC) would bring back subsidies on petroleum products and electricity to cut the cost of living, and will include a \"Police Dignity Guarantee Plan\" on police welfare, pensions and equipment. It is meant to sit alongside the ADC's \"Green Book\" manifesto.",
+   why:"Obi's manifesto also pledges to restore the fuel subsidy; the APC says restoring it is unaffordable."},
+  {id:'obi-kwankwaso-jigawa-weather',at:'2026-12-10T10:47:00+01:00',img:'news/n484.jpg',tag:'Campaign',pri:1,outlet:'Daily Post',url:'https://dailypost.ng/2026/12/10/obi-kwankwaso-cancel-jigawa-visit-over-bad-weather/',people:['obi'],
+   h:"Obi and Kwankwaso call off Thursday's Jigawa town hall after bad weather turns their plane back",
+   d:"Their aircraft could not land in Kano because of poor weather, and conditions in Jigawa were also unsafe, so it returned to Abuja, a Kwankwasiyya statement said. The NDC apologised to Jigawa residents and said a new date for the town hall will be announced.",
+   why:"Postponed, not dropped: the campaign says it will name a new date."},
+  {id:'sowore-obasanjo-biafra',at:'2026-12-10T10:18:00+01:00',img:'news/n485.jpg',tag:'Campaign',pri:1,outlet:'Daily Post',url:'https://dailypost.ng/2026/12/10/obi-if-obasanjo-wanted-igbo-presidency-why-kill-them-in-biafra-war-sowore/',people:['omoyele-sowore','obi'],claim:true,
+   h:"Sowore questions Obasanjo's endorsement of Obi, citing his civil-war role",
+   d:"On Arise TV, Sowore (AAC) said: \"If you really want an Igbo man to be president of Nigeria, why starve them in 1967, why kill three million people only to turn around and say that we love them now.\" He linked the issue to Nnamdi Kanu's continued detention.",
+   why:"Sowore is himself running against Obi. The Tinubu and Atiku camps have also criticised Obasanjo's endorsement."},
+  {id:'soyinka-journalists-ai-lies',at:'2026-12-10T09:27:00+01:00',img:'news/n486.jpg',tag:'Campaign',pri:1,outlet:'Punch',url:'https://punchng.com/2027-soyinka-warns-journalists-against-election-lies-ai-driven-deception/',people:[],
+   h:"Soyinka warns of election lies and AI fakes: \"The lies are coming fast and furiously\"",
+   d:"At the Wole Soyinka Award for Investigative Reporting in Lagos, the Nobel laureate urged journalists to step up their watchdog role before the 2027 elections, to stop impersonating others to back a candidate, and to expose identity theft. He said advertisers had used AI to fake his image and voice to sell dubious medicines.",
+   why:"Before sharing a clip or quote, check where it came from."},
+  {id:'bauchi-pdp-convoy-clash',at:'2026-12-10T08:29:00+01:00',img:'news/n487.jpg',tag:'Security',pri:2,outlet:'Tribune',url:'https://tribuneonlineng.com/bauchi-six-injured-vehicles-vandalised-as-hoodlums-attack-pdp-campaign-convoy/',people:[],claim:true,
+   h:"Six hurt in clash involving Bauchi PDP governorship convoy; party and police give different accounts",
+   d:"The PDP says suspected thugs with machetes, sticks and stones attacked candidate Usman Suphi's entourage at Kafin Madaki, Ganjuwa LGA, on Wednesday, injuring six team members and damaging vehicles. Police say a convoy member first attacked a roadside butcher with a machete, and the butcher's relatives then attacked the team. Police say people from both sides will be arrested.",
+   why:"Governorship race. It follows the Governors' Forum's call this week for peaceful campaigns."},
+  {id:'alake-tinubu-us-forfeiture',at:'2026-12-10T07:53:00+01:00',img:'news/n488.jpg',tag:'Campaign',pri:2,outlet:'Tribune',url:'https://tribuneonlineng.com/not-proof-of-guilt-or-innocence-apc-pcc-defends-tinubus-us-forfeiture/',people:['tinubu'],claim:true,
+   h:"Tinubu campaign spokesman: US forfeiture is \"not proof of guilt or innocence\"",
+   d:"On Channels TV, Dele Alake, spokesman for the APC campaign council, said the forfeiture of funds linked to Tinubu in the US does not establish guilt in the drug-related allegations against him: \"You can forfeit funds if you know the US system pretty well. That doesn't mean that you are innocent. No, it doesn't mean that you are guilty at all.\" He also said vehicles given to APC youth leaders were campaign donations, not government purchases.",
+   why:"A US records case backed by Atiku's camp concerns the same history."},
   {id:'nwifuru-ebonyi-violence-arrests',at:'2026-12-10T05:48:00+01:00',img:'news/n479.jpg',tag:'Security',pri:2,outlet:'Premium Times',url:'https://www.premiumtimesng.com/news/top-news/931385-2027-nwifuru-condemns-violence-in-ebonyi-orders-arrest-prosecution-of-perpetrators.html',people:[],
    h:"Ebonyi governor orders arrest and prosecution over campaign violence",
    d:"Governor Francis Nwifuru condemned recent violence in parts of Ebonyi and told security agencies to arrest and prosecute those responsible, \"regardless of political affiliation\". His information commissioner urged parties and candidates in the northern and central senatorial zones to avoid \"politics of bitterness\", and asked the public not to link the attacks to the state government.",
