@@ -34,7 +34,9 @@ for (const [id, q] of Object.entries(Q)) {
     const a = new Date(end - i * 864e5), b = new Date(end - (i - 1) * 864e5);
     const url = 'https://news.google.com/rss/search?q=' + encodeURIComponent(`${q} ${PARTY[id] || ''} ${CTX} after:${day(a)} before:${day(b)}`) + '&hl=en-NG&gl=NG&ceid=NG:en';
     let xml = '';
-    for (let t = 0; t < 3 && !xml; t++) { try { xml = execFileSync('curl', ['-sS', '-m', '30', url], { encoding: 'utf8' }); } catch { sleep(3000); } }
+    for (let t = 0; t < 3 && !xml; t++) { try { xml = execFileSync('curl', ['-sS', '-m', '30', url], { encoding: 'utf8' }); } catch { sleep(3000); } if (xml && !xml.includes('<rss')) { xml = ''; sleep(5000); } }
+    // A missing or non-RSS reply (e.g. Google's "Sorry" rate-limit page) would count as 0 stories: stop without writing.
+    if (!xml) { console.error(`Google News did not return a feed for ${id} on ${day(a)}; momentum left unchanged.`); process.exit(2); }
     for (const m of xml.matchAll(/<item>[\s\S]*?<link>([^<]+)<\/link>/g)) links.add(m[1]);
     sleep(1200);
   }
