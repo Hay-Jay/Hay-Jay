@@ -571,8 +571,32 @@ MONEY.forEach((m, i) => m.img = MIMG[i]);
    2 = notable, 1 = routine), h (headline), d (summary), why (why it matters), outlet, url,
    people (candidate ids), claim (true when it rests on someone's allegation).
    Order on the site = newest first, with pressing stories boosted. Updated every 5 hours. */
-const NEWS_META = { updated: '2026-12-09T21:25:00+01:00', everyHours: 5 };
+const NEWS_META = { updated: '2026-12-10T01:50:00+01:00', everyHours: 5 };
 const NEWS_ITEMS = [
+  {id:'rubio-tinubu-govt-christians',at:'2026-12-09T23:22:00+01:00',img:'news/n473.jpg',tag:'Security',pri:2,outlet:'Tribune',url:'https://tribuneonlineng.com/video-tinubus-govt-taking-action-against-those-targeting-christians-in-nigeria-us-secretary-of-state/',people:['tinubu'],
+   h:"Rubio: Tinubu's government is acting against groups that target Christians",
+   d:"US Secretary of State Marco Rubio told journalists that Nigeria's government \"wants to go after these groups that are targeting Christians and has asked us for help in doing so\". He said Nigeria differs from countries where governments themselves persecute religious groups, and that the US is ready to help.",
+   why:"Insecurity is a central campaign issue. This is how Washington currently describes the government's response."},
+  {id:'alake-obasanjo-unqualified',at:'2026-12-09T22:00:00+01:00',img:'news/n474.jpg',tag:'Campaign',pri:1,outlet:'The Sun',url:'https://thesun.ng/2027-politics-alake-faults-obasanjo-for-asking-tinubu-atiku-to-step-aside/',people:['tinubu','atiku','obi'],claim:true,
+   h:"Alake: Obasanjo is \"the most unqualified\" to judge Tinubu",
+   d:"On Channels TV's Politics Tonight, Solid Minerals Minister Dele Alake criticised former President Olusegun Obasanjo for urging Tinubu and Atiku to withdraw from the race while backing Obi (NDC). He called Obasanjo \"the most unqualified individual in Nigeria to make any assertion about the competence or capability of anybody to rule Nigeria\".",
+   why:"Obasanjo's endorsement of Obi and his call on Tinubu and Atiku to step aside keep drawing replies. This one comes from inside Tinubu's cabinet."},
+  {id:'kebbi-apc-billboards',at:'2026-12-09T21:52:00+01:00',img:'news/n475.jpg',tag:'Campaign',pri:1,outlet:'The Sun',url:'https://thesun.ng/apc-alleges-opposition-parties-behind-destruction-of-its-campaign-billboards-across-kebbi/',people:[],claim:true,
+   h:"Kebbi APC accuses opposition of destroying its campaign billboards",
+   d:"At a rally in Koko/Besse LGA, Kebbi APC chairman Abubakar Kana-Zuru accused opposition parties, which he did not name, of destroying APC billboards across the state. He said no APC supporter had destroyed opposition billboards and called for peaceful, issue-based campaigns.",
+   why:"Damage to campaign materials is an early sign of local tension. The report names no party and carries no reply from the opposition."},
+  {id:'cislac-illicit-election-funding',at:'2026-12-09T21:49:00+01:00',img:'news/n476.jpg',tag:'Campaign',pri:1,outlet:'Premium Times',url:'https://www.premiumtimesng.com/news/top-news/931370-international-anti-corruption-day-cislac-expresses-worry-over-graft-in-public-finance-illicit-election-funding.html',people:[],
+   h:"CISLAC warns crime money could fund vote-buying in 2027",
+   d:"Marking International Anti-Corruption Day, CISLAC executive director Auwal Ibrahim Musa (Rafsanjani) warned that proceeds from oil theft, kidnapping and fraud could finance vote-buying and political thuggery ahead of the elections. He called on governments at every level to publish budget performance reports, audited accounts and procurement records.",
+   why:"Vote-buying and illicit campaign money are among the biggest risks to a clean election."},
+  {id:'ohanaeze-state-police',at:'2026-12-09T21:24:00+01:00',img:'news/n477.jpg',tag:'Security',pri:1,outlet:'Premium Times',url:'https://www.premiumtimesng.com/news/top-news/931362-ohanaeze-lauds-tinubu-over-assent-to-state-police-bill.html',people:['tinubu'],
+   h:"Ohanaeze praises Tinubu for signing the state police law",
+   d:"Ohanaeze Ndigbo Worldwide, through spokesperson Ezechi Chukwu, called the amendment \"a landmark development\" and a step towards \"true federalism\". It also warned: \"State Police must not be used by any governor as an instrument for political intimidation or victimisation of his opponents.\"",
+   why:"Support from the main Igbo socio-cultural group adds to the reactions to the law. Its warning about governors echoes the main worry critics have raised."},
+  {id:'dig-ochalla-police-neutrality',at:'2026-12-09T21:17:00+01:00',img:'news/n478.jpg',tag:'Security',pri:1,outlet:'Daily Post',url:'https://dailypost.ng/2026/12/09/2027-police-warn-officers-against-partisanship-intimidation/',people:[],
+   h:"Police deputy chief warns officers against taking sides",
+   d:"DIG Margaret Agebe Ochalla, who coordinates the South-South zone, told officers in Akwa Ibom to stay impartial so that voters can vote \"without intimidation or fear\". She said any officer found wanting would face disciplinary action.",
+   why:"Police neutrality on election day is one of the main safeguards for voters."},
   {id:'keyamo-mmia-atiku-subsidy', at:'2026-12-09T21:06:00+01:00', img:'news/n471.jpg', tag:'Campaign', pri:1, outlet:'Channels TV', url:'https://www.channelstv.com/2026/12/09/mmia-upgrade-this-is-the-project-atiku-wants-to-stop-by-reintroducing-subsidy-says-keyamo/', people:['atiku','tinubu'], claim:true,
     h:'Keyamo: Lagos airport rebuild is "the project Atiku wants to stop" with subsidy',
     d:'Inspecting the reconstruction of the old terminal at Murtala Muhammed International Airport, Lagos, Aviation Minister Festus Keyamo said the work is paid for from fuel-subsidy savings through the Renewed Hope Infrastructure Fund, "without borrowing a kobo". He said Atiku\'s plan to bring back subsidy would stop projects like it. Atiku has proposed "transparent, production-based" subsidies on petrol and diesel tied to local refining.',
