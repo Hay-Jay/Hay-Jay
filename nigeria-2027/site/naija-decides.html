@@ -571,8 +571,32 @@ MONEY.forEach((m, i) => m.img = MIMG[i]);
    2 = notable, 1 = routine), h (headline), d (summary), why (why it matters), outlet, url,
    people (candidate ids), claim (true when it rests on someone's allegation).
    Order on the site = newest first, with pressing stories boosted. Updated every 5 hours. */
-const NEWS_META = { updated: '2026-12-10T11:30:00+01:00', everyHours: 5 };
+const NEWS_META = { updated: '2026-12-10T16:30:00+01:00', everyHours: 5 };
 const NEWS_ITEMS = [
+  {id:'makinde-iru-ekun-atiku-duke-ibadan',at:'2026-12-10T15:42:00+01:00',img:'news/n490.jpg',tag:'Security',pri:2,outlet:'Daily Post',url:'https://dailypost.ng/2026/12/10/dont-destroy-south-west-because-of-2027-makinde-warns-tinubu/',people:['seyi-makinde','tinubu','atiku','donald-duke'],claim:true,
+   h:"Makinde, with Atiku and Duke in the audience, tells the federal government to rein in Iru Ekun",
+   d:"Commissioning a 32.2km stretch of the Ladoja Circular Road in Ibadan, Makinde (APM) called Iru Ekun's activities unlawful and said: \"The system that does not allow Amotekun to have an AK-47 is the one allowing non-state actors to carry guns.\" He asked the federal government to stop non-state actors disrupting the South West because of the 2027 elections. Atiku (ADC) and Duke (PRP) attended the event.",
+   why:"On Wednesday he told Oyo's new police commissioner to act against Iru Ekun."},
+  {id:'dig-police-act-without-inec',at:'2026-12-10T15:21:00+01:00',img:'news/n491.jpg',tag:'Security',pri:1,outlet:'The Sun',url:'https://thesun.ng/police-can-act-on-electoral-offences-without-inec-approval-dig/',people:[],
+   h:"Police don't need INEC's go-ahead to stop ballot snatching or violence on election day, says DIG",
+   d:"At the launch of Amnesty International's election report in Abuja, DIG Kenechukwu Onwuemelie said officers who see any offence at a polling unit, including ballot-box snatching, assault or killing, are expected to act: arrest suspects and gather evidence. He said some officers wrongly believe they must wait for the electoral officer's instruction.",
+   why:"Police at a polling unit are expected to act on violence without waiting for INEC."},
+  {id:'tinubu-sends-adviser-plateau',at:'2026-12-10T14:56:00+01:00',img:'news/n492.jpg',tag:'Security',pri:2,outlet:'Premium Times',url:'https://www.premiumtimesng.com/news/top-news/931498-plateau-killings-tinubu-sends-security-adviser-to-affected-communities.html',people:['tinubu'],
+   h:"Tinubu sends his homeland security adviser to Plateau after attacks that killed 98",
+   d:"Retired Maj-Gen Adeyinka Famadewa arrived in Jos on Thursday to visit affected communities in Gashish and Ropp districts and meet traditional, religious and community leaders on restoring peace. A local youth group put the toll from the attacks at 98 dead, more than 2,000 houses destroyed and 11 people missing.",
+   why:"Tinubu is in the US for the G20. Sowore has said the killings show Tinubu \"has failed\"."},
+  {id:'amnesty-election-threats-report',at:'2026-12-10T14:50:00+01:00',img:'news/n493.jpg',tag:'Security',pri:2,outlet:'The Sun',url:'https://thesun.ng/2027-amnesty-flags-omo-ageges-rig-and-die-threat-igbohos-alleged-threats/',people:[],claim:true,
+   h:"Amnesty flags election threats, quoting NDC Senate candidate Omo-Agege: \"It is rig and die\"",
+   d:"In a briefing on human rights and the 2027 elections, Amnesty International quoted Ovie Omo-Agege, an NDC Senate candidate: \"Anybody who rigs the election on that day, we will kill him!\" It also cited threats attributed to Sunday Igboho against opposition campaigners in the South West, and his reported claim that Tinubu told him to continue security operations, and asked the authorities to explain.",
+   why:"Amnesty says the failure to prosecute past election violence is creating fear among voters."},
+  {id:'action-alliance-backs-tinubu',at:'2026-12-10T14:40:00+01:00',img:'news/n489.jpg',tag:'Party',pri:3,outlet:'Punch',url:'https://punchng.com/2027-aa-collapses-structures-for-tinubu-joins-rainbow-coalition/',people:['rufai-adekunle-omo-aje','tinubu','atiku','obi'],
+   h:"Action Alliance under Kenneth Udeze folds its presidential campaign and backs Tinubu",
+   d:"At a special national convention in Abuja, chairman Kenneth Udeze said the AA was joining Nyesom Wike's \"Rainbow Coalition\" as a full partner and endorsing Tinubu's re-election, citing what he called a Supreme Court victory in the party's long leadership dispute. Rufai Omo-Aje, the AA candidate on the ballot, disputes Udeze's leadership; the reports do not say whether he has stepped down. At the event, Wike questioned Atiku's privatisation record and said Obi \"ran away\" from Labour Party crises.",
+   why:"Omo-Aje did not comment in these reports. In November, a Federal High Court ruling was reported to affirm him as the party's candidate."},
+  {id:'obi-gudu-market-energy',at:'2026-12-10T14:29:00+01:00',img:'news/n494.jpg',tag:'Campaign',pri:1,outlet:'Daily Post',url:'https://dailypost.ng/2026/12/10/2027-if-youre-tired-go-home-and-rest-peter-obi-storms-abuja-market-video/',people:['obi'],
+   h:"Obi at Abuja's Gudu Market: \"This job requires energy. If you're tired, go home and rest\"",
+   d:"Speaking to traders, Obi (NDC) listed his week: Adamawa on Monday, Katsina on Tuesday, Enugu, Onitsha and Awka on Wednesday, Abuja on Thursday, then the South-South and Lagos, Ogun on Saturday and Kano on Sunday.",
+   why:"His planned Jigawa town hall on Thursday was called off because of bad weather."},
   {id:'atiku-rescue-plan-next-week',at:'2026-12-10T10:49:00+01:00',img:'news/n483.jpg',tag:'Manifesto',pri:1,outlet:'Punch',url:'https://punchng.com/2027-atiku-to-unveil-plan-to-restore-fuel-electricity-subsidies/',people:['atiku'],
    h:"Atiku to publish \"The Atiku Rescue Plan\" next week, on how he would restore fuel and power subsidies",
    d:"A statement from his adviser Phrank Shaibu said the document will explain how Atiku (ADC) would bring back subsidies on petroleum products and electricity to cut the cost of living, and will include a \"Police Dignity Guarantee Plan\" on police welfare, pensions and equipment. It is meant to sit alongside the ADC's \"Green Book\" manifesto.",
