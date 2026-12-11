@@ -3,8 +3,20 @@
    2 = notable, 1 = routine), h (headline), d (summary), why (why it matters), outlet, url,
    people (candidate ids), claim (true when it rests on someone's allegation).
    Order on the site = newest first, with pressing stories boosted. Updated every 5 hours. */
-const NEWS_META = { updated: '2026-12-11T01:30:00+01:00', everyHours: 5 };
+const NEWS_META = { updated: '2026-12-11T06:30:00+01:00', everyHours: 5 };
 const NEWS_ITEMS = [
+  {id:'inec-no-postponement-ballot-logos',at:'2026-12-11T05:33:00+01:00',img:'news/n502.jpg',tag:'INEC',pri:2,outlet:'Punch',url:'https://punchng.com/no-plan-to-postpone-2027-election-inec-counters-adc-fears/',people:[],
+   h:"INEC says it has no plan to postpone the 16 January election, and all 18 parties' logos are on the ballot",
+   d:"National commissioner Mohammed Haruna told Punch that about 97% of non-sensitive materials have been delivered, and sensitive materials have reached the CBN in nine or ten states. To stop court cases over candidates delaying printing, ballot papers carry the logos of all 18 parties: \"whatever way the court decides, it doesn't make any difference,\" he said.",
+   why:"He was replying to the ADC, which said on Thursday that INEC's missed deadlines could be used to justify a delay."},
+  {id:'igp-electoral-offences-penalties',at:'2026-12-11T01:04:00+01:00',img:'news/n504.jpg',tag:'Security',pri:1,outlet:'The Sun',url:'https://thesun.ng/igp-threatens-politicians-supporters-with-prosecution-over-electoral-offences/',people:[],
+   h:"Police chief warns that vote buying and result manipulation can mean up to two years in jail",
+   d:"Speaking through an AIG at a Lagos security summit, IGP Olatunji Disu said the Electoral Act 2026 sets penalties of up to two years' imprisonment, fines of ₦500,000 to ₦2 million, or both, for offences such as vote buying, impersonation and result manipulation. He named deepfakes and fake audio recordings as a major threat and asked religious leaders to keep campaigns out of places of worship.",
+   why:"On Thursday a deputy inspector-general said police can act on electoral offences without waiting for INEC."},
+  {id:'inec-nuc-nonpartisan-academics',at:'2026-12-11T00:56:00+01:00',img:'news/n503.jpg',tag:'INEC',pri:1,outlet:'Punch',url:'https://punchng.com/2027-countdown-inec-nuc-move-to-bar-partisan-vcs-lecturers/',people:[],
+   h:"INEC and the universities regulator move to keep partisan lecturers out of result collation",
+   d:"Meeting INEC chairman Joash Amupitan, NUC executive secretary Abdullahi Ribadu said vice-chancellors will be asked to nominate only non-partisan academics as collation and returning officers. He proposed an oath of neutrality for them and a break of up to four weeks in universities around the elections.",
+   why:"University staff often serve as the collation and returning officers who declare results. The Electoral Act 2026 already requires election officials to swear an oath of neutrality."},
   {id:'apc-rescue-movement-northeast-warning',at:'2026-12-11T00:32:00+01:00',img:'news/n501.jpg',tag:'Party',pri:1,outlet:'Punch',url:'https://punchng.com/tinubu-risks-losing-3-million-votes-in-2027-group-warns/',people:['tinubu'],claim:true,
    h:"APC group in the North-East warns Tinubu could lose up to 3 million votes over party infighting",
    d:"At a press conference in Damaturu, the APC Rescue Movement (North-East) said it backs Tinubu and the party, but accused national chairman Nentawe Yilwatda of ignoring the grievances of founding members and former aspirants. \"The greatest threat to APC's 2027 ambition may not necessarily come from opposition political parties, but from avoidable internal divisions,\" its coordinator, Sadiq Muhammad Bulama, said. It called for a national reconciliation process.",
