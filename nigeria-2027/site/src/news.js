@@ -3,8 +3,28 @@
    2 = notable, 1 = routine), h (headline), d (summary), why (why it matters), outlet, url,
    people (candidate ids), claim (true when it rests on someone's allegation).
    Order on the site = newest first, with pressing stories boosted. Updated every 5 hours. */
-const NEWS_META = { updated: '2026-12-11T16:30:00+01:00', everyHours: 5 };
+const NEWS_META = { updated: '2026-12-11T21:30:00+01:00', everyHours: 5 };
 const NEWS_ITEMS = [
+  {id:'obi-port-harcourt-return-governance',at:'2026-12-11T19:30:00+01:00',img:'news/n522.jpg',tag:'Campaign',pri:1,outlet:'The Sun',url:'https://thesun.ng/2027-i-will-return-governance-to-nigerians-peter-obi/',people:['obi'],
+   h:"Obi in Port Harcourt: \"We want to return governance to the people\"",
+   d:"Addressing supporters during his road show, the NDC candidate said Nigeria has been governed \"for a few select people, who have reduced the people to beggars\". He promised to cut corruption and waste and spend the savings on education, healthcare and security, including free and compulsory primary education, and asked for \"a free and credible election\".",
+   why:"Channels, reporting earlier from the walk, said he made no major speech; The Sun and Daily Post report these remarks to supporters."},
+  {id:'atiku-ughelli-neiti-revenue-gap',at:'2026-12-11T19:04:00+01:00',img:'news/n521.jpg',tag:'Campaign',pri:1,outlet:'Punch',url:'https://punchng.com/atiku-demands-explanation-for-n9-91tn-oil-revenue-gap/',people:['atiku','tinubu'],claim:true,
+   h:"Atiku asks the government to explain a ₦9.91tn gap in 2024 oil revenue",
+   d:"At the ADC's rally in Ughelli, Delta, Atiku cited a NEITI finding of a ₦9.91tn difference between oil and gas revenue recorded in 2024 and what reached the Federation Account, and said NNPC declared ₦4.33tn in dividends but remitted ₦243.5bn. \"Who approved the deductions? Who received the money?\" he asked, and promised to develop Warri and other Niger Delta ports.",
+   why:"The figures are Atiku's campaign's reading of NEITI's audit. The report carries no response from the government or NNPC."},
+  {id:'makinde-abeokuta-me-or-incumbent',at:'2026-12-11T19:03:00+01:00',img:'news/n523.jpg',tag:'Campaign',pri:1,outlet:'Tribune',url:'https://tribuneonlineng.com/2027-makinde-says-presidential-race-will-be-between-him-and-tinubu/',people:['seyi-makinde','tinubu'],
+   h:"Makinde in Abeokuta: \"Nigeria will decide between myself and the incumbent\"",
+   d:"Visiting the Alake of Egbaland with running mate Lawal Musa Daura, the APM candidate said two South-West candidates is nothing unusual, recalling that Obasanjo and Olu Falae, both Yoruba, contested in 1999. He presented copies of his Reset Nigeria manifesto and told Punch his bid would not divide the region.",
+   why:"Sixteen other candidates are also on the 16 January ballot."},
+  {id:'miami-ad-trucks-apc-adc',at:'2026-12-11T18:59:00+01:00',img:'news/n520.jpg',tag:'Campaign',pri:2,outlet:'Punch',url:'https://punchng.com/atikus-anti-tinubu-campaign-in-us-disgrace-to-nigeria-apc/',people:['atiku','tinubu'],claim:true,
+   h:"APC blames Atiku for anti-Tinubu ad trucks in Miami; the ADC says he did not sponsor them",
+   d:"As Tinubu attended the G20 summit, mobile LED trucks carrying allegations against him drove around Miami. APC spokesman Felix Morka called the campaign, which the party linked to Atiku, \"odious, unpatriotic, and a disgrace\". The ADC said Atiku \"did not sponsor the advertising campaign\" and the APC had offered no evidence. A US advocacy firm, Von Batten-Montague-York, said on X that the trucks were its own.",
+   why:"The reports don't say who paid the firm. Tinubu's side was running its own promotional adverts in Miami."},
+  {id:'oyo-petitions-police-igboho',at:'2026-12-11T17:27:00+01:00',img:'news/n524.jpg',tag:'Security',pri:1,outlet:'Tribune',url:'https://tribuneonlineng.com/investigate-sunday-igbohos-threat-against-makinde-oyo-govt-urges-police/',people:['seyi-makinde'],claim:true,
+   h:"Oyo government asks police to investigate Sunday Igboho over threats against Makinde",
+   d:"Through Attorney-General Abiodun Aikomo, the state petitioned the Oyo police command over a circulating video in which Igboho allegedly threatened the governor. It asked police to verify the speaker and the context, and said the matter goes beyond a private disagreement.",
+   why:"In a video, Igboho said he would return from abroad to deal with Makinde over the governor's call to dismantle his Iru Ekun group."},
   {id:'tinubu-welcomes-us-terror-support',at:'2026-12-11T15:59:00+01:00',img:'news/n518.jpg',tag:'Security',pri:1,outlet:'Premium Times',url:'https://www.premiumtimesng.com/news/top-news/931799-tinubu-commends-us-renewed-commitment-to-support-nigerias-fight-against-terrorism.html',people:['tinubu'],
    h:"Tinubu welcomes renewed US offer to help Nigeria fight terrorism",
    d:"Speaking in Miami, Tinubu thanked Donald Trump and Marco Rubio after the US Secretary of State said Nigeria had asked for help against jihadist groups and that Washington would assist where it serves US interests. \"Our security forces are achieving tremendous success,\" Tinubu said, according to his spokesperson Bayo Onanuga.",
