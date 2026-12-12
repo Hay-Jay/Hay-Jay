@@ -571,8 +571,12 @@ MONEY.forEach((m, i) => m.img = MIMG[i]);
    2 = notable, 1 = routine), h (headline), d (summary), why (why it matters), outlet, url,
    people (candidate ids), claim (true when it rests on someone's allegation).
    Order on the site = newest first, with pressing stories boosted. Updated every 5 hours. */
-const NEWS_META = { updated: '2026-12-12T01:30:00+01:00', everyHours: 5 };
+const NEWS_META = { updated: '2026-12-12T06:25:00+01:00', everyHours: 5 };
 const NEWS_ITEMS = [
+  {id:'oyo-apc-apm-office-attack-claims',at:'2026-12-12T01:55:00+01:00',img:'news/n527.jpg',tag:'Security',pri:2,outlet:'The Sun',url:'https://thesun.ng/oyo-2027-campaign-violence-mutual-accusations-threaten-political-peace/',people:['seyi-makinde'],claim:true,
+   h:"Oyo APC and APM trade accusations over attacks on campaign offices",
+   d:"The campaign of APC governorship candidate Sharafadeen Alli accused Governor Seyi Makinde and APM governorship candidate Bimbo Adekanmbi of sponsoring an overnight attack on the APC state campaign office in Mokola, Ibadan, alleging gunshots, destroyed billboards and two suspected bullets recovered. The APM called the claims fabricated and a diversion from the vandalism of its own billboards and offices, and asked for an impartial investigation.",
+   why:"The report cites no police confirmation of either side's account. Both parties have asked the police and DSS to investigate."},
   {id:'ohanaeze-state-police-rigging-warning',at:'2026-12-11T22:26:00+01:00',img:'news/n526.jpg',tag:'Security',pri:1,outlet:'Daily Post',url:'https://dailypost.ng/2026/12/11/2027-ohanaeze-warns-governors-against-using-state-police-for-rigging/',people:['tinubu','atiku','obi'],
    h:"Ohanaeze faction warns governors not to use state police to rig the elections",
    d:"A statement from a faction of Ohanaeze Ndigbo, signed by deputy president-general Okechukwu Isiguzoro, welcomed Tinubu's signing of the state police amendment but questioned its timing weeks before the polls. It warned governors against rushing out state police forces before the elections and against using them to intimidate opposition candidates, naming Atiku and Obi.",
