@@ -1056,6 +1056,77 @@ window.NARRATION['news-2026-12-13'] = [
   ['calm',    'The sources are on screen.'],
 ];
 
+
+/* ---------------- Did you know? Young voters (13 Dec, 19:00 WAT). No candidates: register facts only. ---------------- */
+window.VIDEOS.push({
+  id: 'dyk-youth-register',
+  voice: 'eleven',
+  title: 'Did you know? 29.8 million young voters',
+  caption: 'Did you know? 29.8 million registered voters are aged 18 to 34. That is more than 3x the 8.8 million votes that won in 2023. But the youth share of the register fell from 39.7% to 28.8%. Collect your PVC at your INEC local government office by 31 Dec, then vote on 16 January. Sources: INEC via BusinessPost (Oct 2026), Leadership via allAfrica (Jul 2026), Naija News (Nov 2026). Full facts on Naija Decides: link in bio. 🇳🇬 #Nigeria2027 #NigeriaDecides2027 #GenZ #PVC #INEC',
+  scenes: [
+    { dur: 4, cap: true, cls: 'capd', html: `
+      ${footage('lagos', 624, 2, .7, LAG)}
+      <div class="dyk-tag a" data-a="pop">Did you know?</div>
+      <div class="gap"></div>
+      <div class="dyk-num a" data-a="count" data-to="29777576" data-t=".3"></div>
+      <div class="h2 a" data-a="up" data-t="1.1">registered voters are aged <span class="mark">18 to 34</span></div>
+      <div class="sub a" data-a="up" data-t="1.6">INEC, October 2026</div>` },
+    { dur: 5, cap: true, cls: 'capd', html: `
+      ${photoBg('site/news/n323.jpg')}
+      <div class="dyk-shade"></div>
+      <div class="kicker a" data-a="up">New voters this year</div>
+      <div class="dyk-big a" data-a="pop" data-t="3.2"><span class="y">2</span> in <span class="y">3</span></div>
+      <div class="h2 a" data-a="up" data-t="3.6">were aged 18 to 34</div>
+      <div class="gap-s"></div>
+      ${people(67, 3.9)}
+      <div class="sub a" data-a="up" data-t="4.4">67.4% of new registrants · INEC, July 2026</div>` },
+    { dur: 7, cap: true, cls: 'capd', html: `
+      <div class="kicker a" data-a="up">If they all voted</div>
+      <div class="dyk-vs">
+        <div class="dyk-row sm a" data-a="left" data-t=".3"><div class="dyk-n"><span class="a" data-a="count" data-to="29.8" data-dec="1" data-t=".4" data-suf="M"></span></div><div class="body">young voters<br><b>aged 18–34</b></div></div>
+        <div class="dyk-bar"><i class="a" data-a="bar" data-w="100" data-t=".6"></i></div>
+        <div class="dyk-row sm a" data-a="left" data-t="3.2"><div class="dyk-n red"><span class="a" data-a="count" data-to="8.79" data-dec="2" data-t="3.3" data-suf="M"></span></div><div class="body">votes <b>won it</b><br>in 2023</div></div>
+        <div class="dyk-bar"><i class="a red-bg" data-a="bar" data-w="29.5" data-t="3.5"></i></div>
+      </div>
+      <div class="gap"></div>
+      <div class="a" data-a="stamp" data-t="4.8"><span class="stamp amber">More than 3×</span></div>
+      <div class="sub a" data-a="up" data-t="5.4" style="margin-top:60px">INEC: 29,777,576 voters aged 18–34 · 2023 winner: 8,794,726 votes</div>` },
+    { dur: 8, cap: true, cls: 'capd', html: `
+      ${footage('abuja', 438, 1, .6, ABJ)}
+      <div class="kicker a red" data-a="up">But our share is shrinking</div>
+      <div class="dyk-vs">
+        <div class="dyk-row sm a" data-a="left" data-t="3"><div class="dyk-n"><span class="a" data-a="count" data-to="39.7" data-dec="1" data-t="3.1" data-suf="%"></span></div><div class="body">of voters<br>in <b>2023</b></div></div>
+        <div class="dyk-bar"><i class="a" data-a="bar" data-w="100" data-t="3.3"></i></div>
+        <div class="dyk-row sm a" data-a="left" data-t="5.6"><div class="dyk-n red"><span class="a" data-a="count" data-to="28.8" data-dec="1" data-t="5.7" data-suf="%"></span></div><div class="body">of voters<br><b>now</b></div></div>
+        <div class="dyk-bar"><i class="a red-bg" data-a="bar" data-w="72.5" data-t="5.9"></i></div>
+      </div>
+      <div class="gap-s"></div>
+      <div class="body a" data-a="up" data-t="8.2">INEC: mostly ageing. Many 2023 voters are now <b>35+</b>.</div>` },
+    { dur: 6, cap: true, cls: 'capd', html: `
+      ${footage('lagos', 624, 9, 1, LAG)}
+      <div class="kicker a" data-a="up">16 January 2027</div>
+      <div class="h1 a" data-a="up" data-t=".2">The numbers are there.<br><span class="mark">Only votes count.</span></div>
+      <div class="gap"></div>
+      <div class="card a" data-a="left" data-t="3.4"><div class="small">Collect your PVC by 31 Dec</div><div class="h3">Your INEC local government office</div></div>
+      <div class="gap-s"></div>
+      <div class="a" data-a="stamp" data-t="9.2"><span class="stamp green">Vote · 16 January</span></div>` },
+    sources([
+      '<b>INEC</b> chairman Joash Amupitan, 100 days to the election, via <b>BusinessPost</b>: 29,777,576 voters aged 18–34 (28.79%)',
+      '<b>INEC</b> CVR figures via <b>Leadership</b>/<b>allAfrica</b>, 27 Jul 2026: 67.43% of new registrants aged 18–34',
+      '<b>INEC</b> via <b>Naija News</b>, 3 Nov 2026: youth share 39.65% in 2023; drop mostly due to ageing',
+      '<b>INEC</b>: 2023 presidential result, winner 8,794,726 votes',
+      'Photo: PVCs (as published with an INEC story). Footage: Aduragbemi Akinboye; Abuja Drone Boys (Pexels)',
+    ]),
+  ],
+});
+window.NARRATION['dyk-youth-register'] = [
+  ['urgent',  'Did you know? Almost thirty million registered voters in Nigeria are aged eighteen to thirty-four.'],
+  ['serious', "And in INEC's registration figures from July, two in every three new voters were young people."],
+  ['fired',   "If they all voted, that's more than three times the eight point eight million votes that won the presidency in twenty twenty-three."],
+  ['serious', "But the youth share of the register has dropped, from almost forty percent in twenty twenty-three to under twenty-nine percent now. INEC says that's mostly because many young voters from last time have turned thirty-five."],
+  ['urgent',  'The numbers are there. But only votes count. Collect your voter card at your INEC local government office by December thirty-first, then vote on January sixteenth. Tag a friend who needs to see this.'],
+  ['calm',    'The sources are on screen.'],
+];
 /* Closing promo for the Naija Decides website, added to every video. */
 (function(){
   const faces = [['site/photos/atiku.jpg','var(--adc)'],['site/photos/tinubu.jpg','var(--apc)'],['site/photos/obi.jpg','var(--ndc)']];
