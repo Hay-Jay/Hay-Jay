@@ -40,7 +40,17 @@
         text: n.textContent,
         dots: n.dataset.a === 'people' ? [...n.children] : null,
       }));
-      scenes.push({ el, start: total, dur, mood: s.mood || video.mood || '', anims });
+      // Spoken-word captions (news briefs): cap:true uses the scene's narration line, a string shows that text instead.
+      // Timing is spread over the line by word length, with pauses at punctuation, between the narration lead-in and tail.
+      let caps = null;
+      if (s.cap) {
+        const line = ((window.NARRATION || {})[video.id] || [])[si];
+        const text = typeof s.cap === 'string' ? s.cap : (Array.isArray(line) ? line[1] : line) || '';
+        caps = makeCaps(text, dur, ((window.VO_WORDS || {})[video.id] || [])[si]);
+        const c = document.createElement('div'); c.className = 'cap'; el.appendChild(c); caps.el = c;
+      }
+      scenes.push({ el, start: total, dur, mood: s.mood || video.mood || '', anims, caps,
+        kb: [...el.querySelectorAll('.kb')], flips: [...el.querySelectorAll('.flip')] });
       total += dur;
       const b = document.createElement('div'); b.appendChild(document.createElement('i')); barsEl.appendChild(b);
     });
@@ -73,6 +83,42 @@
     refit();
     // Images change the height once they load, so fit again then (the renderer waits on __fitted).
     return [...fit.querySelectorAll('img')].filter(i => !i.complete).map(i => new Promise(r => { i.addEventListener('load', r, { once: true }); i.addEventListener('error', r, { once: true }); }).then(refit));
+  }
+
+  function makeCaps(text, dur, times) {
+    const words = text.replace(/\.\.\./g, '…').split(/\s+/).filter(Boolean);
+    // Exact word times from the voice engine when we have them (clip starts 0.25s into the scene).
+    const exact = Array.isArray(times) && times.length === words.length + 1;
+    const weight = w => w.replace(/[^\p{L}\p{N}₦%$]/gu, '').length + 1.5 + (/[…]$/.test(w) ? 9 : /[.!?]["”']?$/.test(w) ? 6 : /[,;:]$/.test(w) ? 3 : 0);
+    const total = words.reduce((a, w) => a + weight(w), 0) || 1;
+    const t0 = 0.32, t1 = Math.max(t0 + .5, dur - 0.62);
+    let acc = 0;
+    const timed = words.map((w, i) => { const at = exact ? .25 + times[i] : t0 + (acc / total) * (t1 - t0); acc += weight(w); return { w: w.replace(/…$/, ''), at }; });
+    // Group into chunks of up to 3 words / ~16 letters, breaking after punctuation.
+    const chunks = []; let cur = [];
+    timed.forEach((o, i) => {
+      cur.push(o);
+      const len = cur.reduce((a, x) => a + x.w.length + 1, 0);
+      const pause = exact && i + 1 < timed.length && timed[i + 1].at - o.at > .75;
+      const brk = /[.!?,;:…"”]$/.test(words[i]) || cur.length >= 3 || len >= 16 || pause;
+      if (brk) { chunks.push(cur); cur = []; }
+    });
+    if (cur.length) chunks.push(cur);
+    return { chunks: chunks.map(ws => ({ ws, at: ws[0].at })), end: exact ? .25 + times[words.length] + .3 : t1 + .35, idx: -1 };
+  }
+
+  function drawCaps(c, lt) {
+    let i = -1;
+    for (let j = 0; j < c.chunks.length; j++) if (lt >= c.chunks[j].at - .04) i = j;
+    if (lt > c.end) i = -1;
+    if (i !== c.idx) {
+      c.idx = i;
+      c.el.innerHTML = i < 0 ? '' : c.chunks[i].ws.map(o => `<span>${o.w.replace(/[<>&]/g, '')}</span>`).join(' ');
+    }
+    if (i < 0) return;
+    const ch = c.chunks[i], k = clamp((lt - ch.at) / .14);
+    c.el.style.transform = `scale(${(.86 + .14 * eBack(k)).toFixed(3)})`;
+    [...c.el.children].forEach((sp, j) => sp.classList.toggle('on', lt >= ch.ws[j].at - .04 && (j === ch.ws.length - 1 || lt < ch.ws[j + 1].at - .04)));
   }
 
   function applyAnim(o, lt) {
@@ -127,6 +173,17 @@
         const img = q.firstElementChild, src = q.dataset.src + String(f + 1).padStart(4, '0') + '.jpg';
         if (img.dataset.f !== src) { img.dataset.f = src; img.src = src; }
       });
+      // Photo motion (Ken Burns): a slow push-in and drift across the whole scene. data-kx = drift direction (-1, 0, 1).
+      s.kb.forEach(n => {
+        const p = clamp(lt / s.dur), dx = +(n.dataset.kx || 0);
+        n.style.transform = `scale(${(1.04 + .13 * p).toFixed(4)}) translateX(${(dx * 2.6 * p).toFixed(2)}%)`;
+      });
+      // Fast photo montage: show the children one after another, data-step seconds each.
+      s.flips.forEach(n => {
+        const step = +(n.dataset.step || .45), kids = n.children, on = Math.floor(lt / step) % kids.length;
+        for (let j = 0; j < kids.length; j++) kids[j].style.opacity = j === on ? 1 : 0;
+      });
+      if (s.caps) drawCaps(s.caps, lt);
       stage.classList.toggle('mood-red', s.mood === 'red');
     });
     blobs.forEach((b, i) => {
