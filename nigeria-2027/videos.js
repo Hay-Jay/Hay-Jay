@@ -981,28 +981,28 @@ const NEWS_BRIEF_1 = {
   id: 'news-2026-12-13',
   voice: 'eleven',
   title: 'This week in Naija 2027 · Brief #1',
-  caption: 'Rallies stoned, trucks in Miami, a party split, Makinde vs Iru Ekun, and your last day at the ward. The week in Nigeria\'s election race in two minutes. 🇳🇬 Which story matters most to you? Sources: Daily Post, The Sun, Punch, Tribune, Channels, Premium Times. Footage: Aduragbemi Akinboye, Abuja Drone Boys (Pexels). Full stories on Naija Decides: link in bio. #Nigeria2027 #NigeriaDecides2027 #NaijaNews #Nigeria',
+  caption: 'Rallies stoned, truck wars in Miami, a party split, Makinde vs Iru Ekun, and today is your last day to collect your PVC at your ward. The week in Nigeria\'s election race in two minutes. 🇳🇬 Which story matters most to you? Sources: Daily Post, The Sun, Punch, Daily Trust, Tribune, Channels, Premium Times. Footage: Aduragbemi Akinboye, Abuja Drone Boys (Pexels). Full stories on Naija Decides: link in bio. #Nigeria2027 #NigeriaDecides2027 #NaijaNews #Nigeria',
   scenes: [
     { dur: 4, cls: 'nb', cap: true, html: `${nbBg('site/news/n516.jpg')}
       <div class="brk a" data-a="pop"><i></i>News · Brief #1 · Sun 13 Dec</div>
       <div class="gap-s"></div>
-      <div class="nb-photo flip-card a" data-a="pop" data-t=".05"><div class="flip" data-step=".65">${['n516', 'n504', 'n512', 'n498', 'n502'].map(n => `<img src="site/news/${n}.jpg" alt="">`).join('')}</div></div>
+      <div class="nb-photo flip-card a" data-a="pop" data-t=".05"><div class="flip" data-step=".65">${['n516', 'n534', 'n512', 'n498', 'n502'].map(n => `<img src="site/news/${n}.jpg" alt="">`).join('')}</div></div>
       <div class="h1 a" data-a="up" data-t=".2" style="font-size:112px;margin-top:30px">This week in <span class="mark">Naija 2027</span></div>` },
     { dur: 6, cls: 'nb', cap: true, html: `${nbBg('site/news/n516.jpg')}
       ${nbTop('1', 'Security', 'Borno · Kebbi', 'red')}
       ${nbPhoto('site/news/n516.jpg', 'Photo: Daily Post')}
       ${nbHead('Rallies are <span class="y">turning violent</span>')}
       ${nbPill('Daily Post <span>11 Dec</span>')}` },
-    { dur: 5, cls: 'nb', cap: true, html: `${nbBg('site/news/n504.jpg')}
-      ${nbTop('1', 'The law', 'Electoral Act 2026', 'red')}
-      ${nbPhoto('site/news/n504.jpg', 'Photo: The Sun', -1)}
-      ${nbHead('Vote buying? <span class="y">Up to 2 years in jail</span>')}
-      ${nbPill('The Sun <span>10 & 11 Dec</span>')}` },
+    { dur: 5, cls: 'nb', cap: true, html: `${nbBg('site/news/n534.jpg')}
+      ${nbTop('1', 'Police', 'Nationwide', 'red')}
+      ${nbPhoto('site/news/n534.jpg', 'IGP Olatunji Disu · Photo: Daily Post', -1)}
+      ${nbHead('Illegal guns? <span class="y">Hand them in</span>')}
+      ${nbPill('Daily Post · The Sun <span>11 & 12 Dec</span>')}` },
     { dur: 6, cls: 'nb', cap: true, html: `${nbBg('site/photos/tinubu.jpg')}
-      ${nbTop('2', 'Campaign', 'APC vs ADC')}
-      ${nbDuo('site/photos/tinubu.jpg', 'site/photos/atiku.jpg', 'Bola Tinubu (APC) · Atiku Abubakar (ADC)')}
-      ${nbHead('Anti-Tinubu trucks <span class="y">in Miami</span>')}
-      ${nbPill('Punch <span>11 Dec</span>', true)}` },
+      ${nbTop('2', 'Campaign', 'APC · ADC · NDC')}
+      ${nbDuo('site/photos/tinubu.jpg', 'site/news/n529.jpg', 'Bola Tinubu (APC) · New trucks naming Atiku (ADC) and Obi (NDC), photo: Daily Post')}
+      ${nbHead('Truck wars <span class="y">in Miami</span>')}
+      ${nbPill('Punch · Daily Post <span>11 & 12 Dec</span>', true)}` },
     { dur: 6, cls: 'nb', cap: true, html: `${nbBg('site/news/n512.jpg')}
       ${nbTop('3', 'Party', 'Action Alliance')}
       ${nbDuo('site/news/n512.jpg', 'site/photos/omo-aje.jpg', 'AA logo · Rufai Omo-Aje (AA)')}
@@ -1016,17 +1016,17 @@ const NEWS_BRIEF_1 = {
     { dur: 8, cls: 'nb', cap: true, html: `${nbBg('assets/footage/lagos/0300.jpg')}
       ${nbTop('5', 'On the trail', 'A to Z')}
       <div class="cands" style="gap:14px">
-        ${nbRow('site/photos/atiku.jpg', 'Atiku Abubakar', 'ADC', 'var(--adc)', 'Asks the govt to explain a ₦9.91tn oil money gap', 'Delta', 3.3)}
-        ${nbRow('site/photos/makinde.jpg', 'Seyi Makinde', 'APM', '#9fd3ff', '“Between myself and the incumbent”', 'Ogun', 9.9)}
-        ${nbRow('site/photos/obi.jpg', 'Peter Obi', 'NDC', 'var(--ndc)', 'Road walk through Port Harcourt', 'Rivers', 14.9)}
-        ${nbRow('site/photos/tinubu.jpg', 'Bola Tinubu', 'APC', 'var(--apc)', 'Welcomes US offer to help fight terror', 'Miami', 17.5)}
+        ${nbRow('site/photos/atiku.jpg', 'Atiku Abubakar', 'ADC', 'var(--adc)', 'Says roads to his rally were blocked', 'Rivers', 3.2)}
+        ${nbRow('site/photos/makinde.jpg', 'Seyi Makinde', 'APM', '#9fd3ff', '“Between myself and the incumbent”', 'Ogun', 12.5)}
+        ${nbRow('site/photos/obi.jpg', 'Peter Obi', 'NDC', 'var(--ndc)', 'Road walk through Port Harcourt', 'Rivers', 17.4)}
+        ${nbRow('site/photos/tinubu.jpg', 'Bola Tinubu', 'APC', 'var(--apc)', 'At the G20 as Shettima rallies Kwara', 'Miami · Kwara', 19.8)}
       </div>
-      ${nbPill('Punch · Tribune · Channels · Premium Times <span>11 Dec</span>')}` },
+      ${nbPill('Daily Trust · Tribune · Channels · Daily Post', true).replace('<div class="nb-pill', '<div style="font-size:21px;letter-spacing:.02em" class="nb-pill')}` },
     { dur: 7, cls: 'nb', cap: true, html: `${nbBg('assets/footage/lagos/0120.jpg')}
       ${nbTop('!', 'Your move', 'INEC', 'gold')}
       <div class="nb-photo a" data-a="pop" data-t=".12">${footage('lagos', 624, 4, 1)}<span class="pcred">Lagos · Aduragbemi Akinboye / Pexels</span></div>
-      ${nbHead('Sunday 13 Dec: <span class="y">last day at your ward</span>')}
-      ${nbPill('INEC via Punch <span>11 Dec</span>')}` },
+      ${nbHead('Today: <span class="y">last day at your ward</span>')}
+      ${nbPill('INEC via Punch <span>11 & 12 Dec</span>')}` },
     { dur: 5, cap: true, html: `
       ${footage('abuja', 438, 3, .7, ABJ)}
       <div class="kicker a" data-a="up">Your turn</div>
@@ -1034,10 +1034,10 @@ const NEWS_BRIEF_1 = {
       <div class="gap"></div>
       <div class="body a" data-a="up" data-t="1.6">Tell us in the comments 👇 Next brief: <b>Tuesday 15 Dec</b></div>` },
     sources([
-      '<b>Daily Post</b>, 11 Dec 2026: Damasak APC rally (Amnesty); Kebbi suspects; Action Alliance',
-      '<b>The Sun</b>, 10 & 11 Dec 2026: DIG on police powers; IGP on Electoral Act penalties; Iru Ekun reply',
-      '<b>Punch</b>, 10 & 11 Dec 2026: Miami trucks (APC, ADC, Von Batten-Montague-York); Igboho; Atiku in Ughelli; INEC',
-      '<b>Tribune</b>, <b>Channels</b>, <b>Premium Times</b>, 11 Dec 2026: Makinde; Obi; Tinubu',
+      '<b>Daily Post</b>, 11 & 12 Dec 2026: Damasak APC rally (Amnesty); Kebbi suspects; Action Alliance; IGP on illegal guns; new Miami trucks; Kwara rally',
+      '<b>The Sun</b>, 10 & 11 Dec 2026: IGP on Electoral Act penalties; Iru Ekun reply',
+      '<b>Punch</b>, 10 to 12 Dec 2026: Miami trucks (APC, ADC); fake post on US threat; Igboho; INEC; PVC download',
+      '<b>Daily Trust</b>, 12 Dec 2026: ADC on Port Harcourt rally roads · <b>Tribune</b>, <b>Channels</b>, 11 Dec 2026: Makinde; Obi',
       'Footage: Aduragbemi Akinboye; Abuja Drone Boys (Pexels)',
     ]),
   ],
@@ -1046,12 +1046,12 @@ window.VIDEOS.push(NEWS_BRIEF_1);
 window.NARRATION['news-2026-12-13'] = [
   ['urgent',  "Rallies stoned. Trucks in Miami. A party at war with itself. Here's what went down in Nigeria's election race this week."],
   ['serious', 'Number one. Campaign violence is rising. In Damasak, Borno, youths stoned an APC rally, and Amnesty wants a full probe. In Kebbi, police paraded fourteen suspects after violence at an ADC rally.'],
-  ['serious', "And police say officers don't need INEC's permission to stop ballot snatching. Under the new Electoral Act, vote buying can get you up to two years in jail."],
-  ['serious', "Number two. While Tinubu was in Miami for the G20, LED trucks drove around the city with allegations against him. The APC blamed Atiku. The ADC says he didn't sponsor them, and a US firm says the trucks were its own."],
+  ['serious', 'And the Inspector-General of Police has ordered a nationwide crackdown on illegal guns, and told politicians and their supporters to hand them in. Under the new Electoral Act, vote buying can get you up to two years in jail.'],
+  ['serious', "Number two. Truck wars in Miami. While Tinubu was at the G20, LED trucks drove around the city with allegations against him. The APC blamed Atiku, and the ADC says he didn't sponsor them. Now, new trucks with APC branding list allegations against Atiku and Obi. None of these claims has been proven in court. And that viral post saying Nigeria threatened America? It's fake."],
   ['serious', 'Number three. Drama in the Action Alliance. A faction led by Kenneth Udeze endorsed Tinubu. But Rufai Omo-Aje, the party\'s candidate on the ballot, says that meeting was illegal, and the party never endorsed Tinubu.'],
   ['serious', "Number four. In Oyo, Governor Makinde, who's also running for president, wants Sunday Igboho's group, Iru Ekun, stopped. Amnesty says Igboho must answer for threats. His group says it's a licensed security company, not a militia."],
-  ['calm',    'Number five. On the campaign trail. In Delta, Atiku asked the government to explain a nine point nine trillion naira gap in oil money. In Ogun, Makinde said Nigerians will decide between him and the incumbent. Obi walked the streets of Port Harcourt. And in Miami, Tinubu welcomed a US offer to help fight terrorism.'],
-  ['urgent',  "And your move. Sunday the thirteenth is the last day to collect your voter card at your ward. After that, it's your INEC local government office, until December thirty-first. And INEC says there's no plan to postpone the election."],
+  ['calm',    "Number five. On the campaign trail. In Port Harcourt, Atiku's campaign says roads to its rally were blocked, and blames the pro-Tinubu Rainbow Coalition. There's no word yet from the police. In Ogun, Makinde said Nigerians will decide between him and the incumbent. Obi walked the streets of Port Harcourt. And in Kwara, Shettima told voters they have no reason not to vote APC, while Tinubu is at the G20 in Miami."],
+  ['urgent',  'And your move. Today, Sunday, is the last day to collect your voter card at your ward. After that, go to your INEC local government office, until December thirty-first. Applied online to move or replace your card? You may be able to download it from the INEC portal.'],
   ['hopeful', "That's your brief. Which story matters most to you? Tell us in the comments, and follow, so you don't miss the next one."],
   ['calm',    'The sources are on screen.'],
 ];
