@@ -3,8 +3,20 @@
    2 = notable, 1 = routine), h (headline), d (summary), why (why it matters), outlet, url,
    people (candidate ids), claim (true when it rests on someone's allegation).
    Order on the site = newest first, with pressing stories boosted. Updated every 5 hours. */
-const NEWS_META = { updated: '2026-12-12T11:35:00+01:00', everyHours: 5 };
+const NEWS_META = { updated: '2026-12-12T16:25:00+01:00', everyHours: 5 };
 const NEWS_ITEMS = [
+  {id:'apc-kwara-rally-rainbow-coalition',at:'2026-12-12T15:43:00+01:00',img:'news/n537.jpg',tag:'Campaign',pri:1,outlet:'Daily Post',url:'https://dailypost.ng/2026/12/12/2027-wikes-rainbow-coalition-is-anti-party-in-states-apc-declares/',people:['tinubu'],
+   h:"APC chair at the Kwara rally: the Rainbow Coalition is for Tinubu only, not for state races",
+   d:"At the APC presidential rally in Ilorin led by Vice President Kashim Shettima, national chairman Nentawe Yilwatda said the Rainbow Coalition exists only to back Tinubu's re-election, and that any coalition for governorship, Senate or House seats is anti-party. Shettima told Kwara voters the state had gained from Tinubu's presidency in infrastructure and appointments, naming the Attorney-General and the head of NNPC: \"You have no reason not to vote APC.\"",
+   why:"Governorship and state elections follow on 6 February, three weeks after the presidential vote."},
+  {id:'atiku-rivers-blockade-rainbow-claim',at:'2026-12-12T14:30:00+01:00',img:'news/n536.jpg',tag:'Security',pri:2,outlet:'Daily Trust',url:'https://dailytrust.com/rivers-is-not-a-personal-estate-atiku-kicks-over-road-blockade/',people:['atiku','tinubu'],claim:true,
+   h:"Atiku's campaign blames the pro-Tinubu Rainbow Coalition for blocked roads to its Port Harcourt rally",
+   d:"In a statement by spokesman Phrank Shaibu, Atiku's campaign said roads to the ADC rally at Adokiye Amiesimaka Stadium were blocked, with reports of violence and gunfire, and blamed the Rainbow Coalition of FCT Minister Nyesom Wike, saying local government chairmen were involved. It said an \"emergency environmental sanitation exercise\" was declared that morning, and asked the Inspector-General of Police to remove the barricades and investigate. \"Rivers State is not a private estate,\" it said.",
+   why:"The report carries no response from Wike, the local government chairmen or the police. Earlier on Saturday, Daily Post reported police barricades on a road into Port Harcourt."},
+  {id:'radda-defends-repentant-bandits',at:'2026-12-12T11:49:00+01:00',img:'news/n538.jpg',tag:'Security',pri:1,outlet:'Tribune',url:'https://tribuneonlineng.com/katsina-gov-gives-reason-for-recognising-repentant-bandits-at-apc-rally/',people:['tinubu'],
+   h:"Katsina governor defends welcoming a former bandit leader at an APC rally",
+   d:"Governor Dikko Radda rejected criticism from opposition politicians and Amnesty International over his public welcome of former bandit leader Kachalla Ruga at the APC rally in Safana on 6 December. On the Tinubu/Dikko campaign tour of Jibia, he said reconciliation with people who give up violence has helped restore peace alongside military operations, and that his government will not negotiate from a position of weakness.",
+   why:"Amnesty accuses Ruga and his group of killings and abductions; none of the allegations has been tried in court."},
   {id:'igp-illegal-firearms-crackdown',at:'2026-12-12T10:44:00+01:00',img:'news/n534.jpg',tag:'Security',pri:2,outlet:'Daily Post',url:'https://dailypost.ng/2026/12/12/2027-igp-disu-orders-nationwide-crackdown-on-illegal-firearms-ahead-general-elections/',people:[],
    h:"IGP orders a nationwide crackdown on illegal guns before the elections",
    d:"Inspector-General Olatunji Disu told police commissioners in all 36 states and the FCT to fully enforce the Firearms Act, and warned politicians, their supporters and anyone else holding illegal firearms to hand them in at the nearest police station. The Force said offenders will be arrested and prosecuted, and that officers must respect people's fundamental rights.",
