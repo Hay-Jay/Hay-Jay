@@ -3,8 +3,16 @@
    2 = notable, 1 = routine), h (headline), d (summary), why (why it matters), outlet, url,
    people (candidate ids), claim (true when it rests on someone's allegation).
    Order on the site = newest first, with pressing stories boosted. Updated every 5 hours. */
-const NEWS_META = { updated: '2026-12-11T21:30:00+01:00', everyHours: 5 };
+const NEWS_META = { updated: '2026-12-12T01:30:00+01:00', everyHours: 5 };
 const NEWS_ITEMS = [
+  {id:'ohanaeze-state-police-rigging-warning',at:'2026-12-11T22:26:00+01:00',img:'news/n526.jpg',tag:'Security',pri:1,outlet:'Daily Post',url:'https://dailypost.ng/2026/12/11/2027-ohanaeze-warns-governors-against-using-state-police-for-rigging/',people:['tinubu','atiku','obi'],
+   h:"Ohanaeze faction warns governors not to use state police to rig the elections",
+   d:"A statement from a faction of Ohanaeze Ndigbo, signed by deputy president-general Okechukwu Isiguzoro, welcomed Tinubu's signing of the state police amendment but questioned its timing weeks before the polls. It warned governors against rushing out state police forces before the elections and against using them to intimidate opposition candidates, naming Atiku and Obi.",
+   why:"Each state still has to pass its own law before it can set up a police force."},
+  {id:'morka-obi-atiku-working-for-tinubu',at:'2026-12-11T21:03:00+01:00',img:'news/n525.jpg',tag:'Campaign',pri:1,outlet:'Channels',url:'https://www.channelstv.com/2026/12/11/2027-obi-atiku-are-working-for-tinubu-says-apcs-morka/',people:['obi','atiku','tinubu'],claim:true,
+   h:"APC spokesman Morka: Obi and Atiku \"are working for this president\"",
+   d:"On Channels TV's Politics Today, Felix Morka said Tinubu will win because the opposition offers almost nothing, and that Obi and Atiku help him because \"eight out of every 10 words they utter\" are about him. He predicted Nigerians would give Atiku \"a final conclusive retirement defeat\".",
+   why:"The ADC said on Friday that criticising Tinubu is part of holding an elected officeholder to account."},
   {id:'obi-port-harcourt-return-governance',at:'2026-12-11T19:30:00+01:00',img:'news/n522.jpg',tag:'Campaign',pri:1,outlet:'The Sun',url:'https://thesun.ng/2027-i-will-return-governance-to-nigerians-peter-obi/',people:['obi'],
    h:"Obi in Port Harcourt: \"We want to return governance to the people\"",
    d:"Addressing supporters during his road show, the NDC candidate said Nigeria has been governed \"for a few select people, who have reduced the people to beggars\". He promised to cut corruption and waste and spend the savings on education, healthcare and security, including free and compulsory primary education, and asked for \"a free and credible election\".",
