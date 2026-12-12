@@ -981,7 +981,7 @@ const NEWS_BRIEF_1 = {
   id: 'news-2026-12-13',
   voice: 'eleven',
   title: 'This week in Naija 2027 · Brief #1',
-  caption: 'Rallies stoned, anti-Tinubu trucks in Miami, a party split, Makinde vs Iru Ekun, and your last day at the ward. The week in Nigeria\'s election race in two minutes.',
+  caption: 'Rallies stoned, trucks in Miami, a party split, Makinde vs Iru Ekun, and your last day at the ward. The week in Nigeria\'s election race in two minutes. 🇳🇬 Which story matters most to you? Sources: Daily Post, The Sun, Punch, Tribune, Channels, Premium Times. Footage: Aduragbemi Akinboye, Abuja Drone Boys (Pexels). Full stories on Naija Decides: link in bio. #Nigeria2027 #NigeriaDecides2027 #NaijaNews #Nigeria',
   scenes: [
     { dur: 4, cls: 'nb', cap: true, html: `${nbBg('site/news/n516.jpg')}
       <div class="brk a" data-a="pop"><i></i>News · Brief #1 · Sun 13 Dec</div>
