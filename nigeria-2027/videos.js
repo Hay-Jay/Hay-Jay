@@ -981,7 +981,7 @@ const NEWS_BRIEF_1 = {
   id: 'news-2026-12-13',
   voice: 'eleven',
   title: 'This week in Naija 2027 · Brief #1',
-  caption: 'Rallies stoned, truck wars in Miami, a party split, Makinde vs Iru Ekun, and today is your last day to collect your PVC at your ward. The week in Nigeria\'s election race in two minutes. 🇳🇬 Which story matters most to you? Sources: Daily Post, The Sun, Punch, Daily Trust, Tribune, Channels, Premium Times. Footage: Aduragbemi Akinboye, Abuja Drone Boys (Pexels). Full stories on Naija Decides: link in bio. #Nigeria2027 #NigeriaDecides2027 #NaijaNews #Nigeria',
+  caption: 'Rallies stoned, truck wars in Miami, a party split, Makinde vs Iru Ekun, and today is your last day to collect your PVC at your ward. The week in Nigeria\'s election race in under three minutes. 🇳🇬 Which story matters most to you? Sources: Daily Post, The Sun, Punch, Daily Trust, Tribune, Channels, Premium Times. Footage: Aduragbemi Akinboye, Abuja Drone Boys (Pexels). Full stories on Naija Decides: link in bio. #Nigeria2027 #NigeriaDecides2027 #NaijaNews #Nigeria',
   scenes: [
     { dur: 4, cls: 'nb', cap: true, html: `${nbBg('site/news/n516.jpg')}
       <div class="brk a" data-a="pop"><i></i>News · Brief #1 · Sun 13 Dec</div>
