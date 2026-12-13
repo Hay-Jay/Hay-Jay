@@ -91,7 +91,7 @@ Object.assign(S, {
   oxford:{t:'Oxford-Metro poll via Tribune, Sep 2026',u:'https://tribuneonlineng.com/2027-tinubu-edges-peter-obi-by-1-55-in-oxford-metro-poll/'},
   momentum:{t:'Google News (Nigeria edition), counted by Naija Decides',u:'https://news.google.com/?hl=en-NG&gl=NG&ceid=NG:en'},
   pig:{t:'Politico.ng PIG November map via Vanguard',u:'https://www.vanguardngr.com/2026/11/2027-youth-voters-to-reshape-polls-lai-omotola-predicts/'},
-  strata:{t:'Strata-AF Elections, Nigeria 2027 projection (run of 9 Dec 2026)',u:'https://elections.strata-af.com/nigeria/2027/projection'},
+  strata:{t:'Strata-AF Elections, Nigeria 2027 projection (run of 13 Dec 2026)',u:'https://elections.strata-af.com/nigeria/2027/projection'},
   sbm3:{t:'SBM Voter Sentiment Tracker, Wave 3, via Nairametrics (Dec 2026)',u:'https://nairametrics.com/2026/12/09/peter-obi-gets-49-1-vote-intention-atiku-and-tinubu-trail-in-sbm-survey/'}
 });
 const CATCOL = {sbm:'#3dff9a', harmattan:'#4aa3ff', oxford:'#ffc83d', tmg:'#ff9d3a', pig:'#c792ff', strata:'#5ee6e6', momentum:'#ff6fae'};
