@@ -93,6 +93,10 @@ const sources = (items) => ({
     <div class="body a" data-a="up" data-t="${.2 + items.length * .1}">Share this. <span class="hl">Facts travel when you send them.</span></div>`,
 });
 
+const footage = (name, n, off = 0, rate = 1, credit = '') => `<div class="seq" data-src="assets/footage/${name}/" data-n="${n}" data-off="${off}" data-rate="${rate}"><img alt=""></div><div class="foot-shade"></div>${credit ? `<div class="credit">${credit}</div>` : ''}`;
+const ABJ = 'Abuja · Footage: Abuja Drone Boys / Pexels', LAG = 'Lagos · Footage: Aduragbemi Akinboye / Pexels';
+/* All 18 presidential candidates, alphabetical, for neutral group shots. */
+const FACES18 = ['abbas','adebayo','adebisi','adenuga','agada','atiku','duke','kyusuf','makinde','nkem','nwanyanwu','obi','okereke','okwori','omo-aje','onor','sowore','tinubu'].map(k => `<i style="background-image:url('site/photos/${k}.jpg')"></i>`).join('');
 window.VIDEOS = [
   /* ------------------------------------------------------------------ */
   {
@@ -220,54 +224,68 @@ window.VIDEOS = [
   /* ------------------------------------------------------------------ */
   {
     id: 'rewind-2023',
-    title: '3 · 2023 rewind: the votes that never came',
-    caption: '68.5 million registered Nigerians didn\'t vote in 2023. The winning margin was 1.8 million. Do the maths. 🇳🇬 #Nigeria2027 #Election2023 #PVC #EveryVoteCounts',
+    voice: 'eleven',
+    title: '2023 rewind: the votes that never came',
+    caption: 'In 2023, 68.5 million registered Nigerians did not vote. First and second place were 1.8 million votes apart: less than 3% of the people who stayed home. 2027 is a new race: 18 candidates, 103.4 million registered voters. Collect your PVC at your INEC local government office by 31 Dec, then vote on 16 January. Sources: INEC 2023 declared results; INEC register via TVC News (Oct 2026). Full facts on Naija Decides: link in bio. 🇳🇬 #Nigeria2027 #NigeriaDecides2027 #Election2023 #PVC #INEC',
     scenes: [
-      { dur: 4.2, mood: 'red', html: `
+      { dur: 4, cap: true, cls: 'capd', html: `
+        ${footage('lagos', 624, 4, .7, LAG)}
         <div class="kicker a red" data-a="up">2023 presidential election</div>
-        <div class="big a red" data-a="count" data-t=".1" data-to="68.5" data-dec="1" data-suf="M">68.5M</div>
-        <div class="h2 a" data-a="up" data-t=".7">registered voters<br>didn't vote.</div>
-        <div class="gap"></div>
-        <div class="sub a" data-a="up" data-t="1.3">24.97 million voted out of 93.47 million registered.</div>` },
-      { dur: 7, html: `
-        <div class="kicker a" data-a="up">The official result</div>
-        <div class="h3 a" data-a="up" data-t=".1">Votes · share</div>
+        <div class="dyk-num red a" data-a="count" data-to="68.5" data-dec="1" data-suf="M" data-t="1.3"></div>
+        <div class="h2 a" data-a="up" data-t="3.4">registered Nigerians<br><span class="mark">did not vote</span></div>
+        <div class="dyk-vs">
+          <div class="dyk-row sm a" data-a="left" data-t="6.6"><div class="dyk-n"><span class="a" data-a="count" data-to="24.97" data-dec="2" data-t="6.7" data-suf="M"></span></div><div class="body">turned up</div></div>
+          <div class="dyk-bar"><i class="a" data-a="bar" data-w="26.7" data-t="6.9"></i></div>
+          <div class="dyk-row sm a" data-a="left" data-t="8.2"><div class="dyk-n"><span class="a" data-a="count" data-to="93.47" data-dec="2" data-t="8.3" data-suf="M"></span></div><div class="body">registered</div></div>
+          <div class="dyk-bar"><i class="a" data-a="bar" data-w="100" data-t="8.5"></i></div>
+        </div>` },
+      { dur: 7, cap: true, cls: 'capd', html: `
+        <div class="kicker a" data-a="up">The official result · INEC</div>
         <div class="gap-s"></div>
-        ${hbar('Bola Tinubu · APC', '8.79M · 36.6%', 100, 'var(--apc)', .4)}
-        ${hbar('Atiku Abubakar · PDP', '6.98M · 29.1%', 79.4, 'var(--adc)', .7)}
-        ${hbar('Peter Obi · LP', '6.10M · 25.4%', 69.4, 'var(--ndc)', 1.0)}
-        ${hbar('Rabiu Kwankwaso · NNPP', '1.50M · 6.2%', 17, 'var(--nnpp)', 1.3)}
+        ${hbar('Bola Tinubu · APC', '8.79M · 36.6%', 100, 'var(--apc)', 2.1)}
+        ${hbar('Atiku Abubakar · PDP', '6.98M · 29.1%', 79.4, 'var(--adc)', 5.5)}
+        ${hbar('Peter Obi · LP', '6.10M · 25.4%', 69.4, 'var(--ndc)', 8.0)}
+        ${hbar('Rabiu Kwankwaso · NNPP', '1.50M · 6.2%', 17, 'var(--nnpp)', 10.1)}
+        ${hbar('14 other candidates', '0.65M · 2.7%', 7.4, 'rgba(255,255,255,.45)', 11.2)}
         <div class="gap"></div>
-        <div class="body a" data-a="up" data-t="2.2">States won: Tinubu <b>12</b> · Atiku <b>12</b> · Obi <b>11 + FCT</b> · Kwankwaso <b>1</b></div>` },
-      { dur: 6, html: `
+        <div class="kicker a" data-a="up" data-t="12.6">States won</div>
+        <div class="rw-states">
+          <div class="card a" data-a="pop" data-t="12.8"><div class="h3">12</div><div class="small">Tinubu</div></div>
+          <div class="card a" data-a="pop" data-t="13.4"><div class="h3">12</div><div class="small">Atiku</div></div>
+          <div class="card a" data-a="pop" data-t="15.8"><div class="h3">11 + FCT</div><div class="small">Obi</div></div>
+          <div class="card a" data-a="pop" data-t="18.1"><div class="h3">1</div><div class="small">Kwankwaso</div></div>
+        </div>` },
+      { dur: 6, cap: true, cls: 'capd', html: `
         <div class="kicker a" data-a="up">Do the maths</div>
-        <div class="body a" data-a="up" data-t=".1">Gap between 1st and 2nd place</div>
-        <div class="big a" data-a="count" data-t=".3" data-to="1.81" data-dec="2" data-suf="M">1.81M</div>
+        <div class="body a" data-a="up" data-t="1.9">Gap between 1st and 2nd place</div>
+        <div class="big a" data-a="count" data-t="2.1" data-to="1.81" data-dec="2" data-suf="M">1.81M</div>
         <div class="gap"></div>
-        <div class="body a" data-a="up" data-t="1">Registered voters who stayed home</div>
-        <div class="big a red" data-a="count" data-t="1.2" data-to="68.5" data-dec="1" data-suf="M">68.5M</div>
+        <div class="body a" data-a="up" data-t="5.9">Registered voters who stayed home</div>
+        <div class="big a red" data-a="count" data-t="6.1" data-to="68.5" data-dec="1" data-suf="M">68.5M</div>
         <div class="gap"></div>
-        <div class="h3 a" data-a="up" data-t="2.2">The margin was less than <span class="mark">3%</span> of the people who didn't vote.</div>` },
-      { dur: 5.4, html: `
+        <div class="a" data-a="stamp" data-t="6.9"><span class="stamp amber">Less than 3%</span></div>` },
+      { dur: 6, cap: true, cls: 'capd', html: `
+        ${footage('abuja', 438, 2, .6, ABJ)}
         <div class="kicker a" data-a="up">2027 is a new race</div>
-        <div class="h2 a" data-a="up" data-t=".1">New parties.<br>New tickets.</div>
-        <div class="gap"></div>
-        <div class="card a" data-a="left" data-t=".5"><div class="body">Tinubu: <b>APC</b>, now the incumbent</div></div>
+        <div class="h2 a" data-a="up" data-t="2.8"><span class="mark">18</span> candidates on the ballot</div>
+        <div class="faces18 a" data-a="pop" data-t="3.1">${FACES18}</div>
         <div class="gap-s"></div>
-        <div class="card a" data-a="left" data-t=".8"><div class="body">Atiku: PDP → <b>ADC</b></div></div>
+        <div class="dyk-row sm a" data-a="left" data-t="7.3"><div class="dyk-n"><span class="a" data-a="count" data-to="103.4" data-dec="1" data-t="7.4" data-suf="M"></span></div><div class="body">registered<br>voters</div></div>
         <div class="gap-s"></div>
-        <div class="card a" data-a="left" data-t="1.1"><div class="body">Obi: LP → <b>NDC</b>, with Kwankwaso</div></div>
+        <div class="h3 a" data-a="up" data-t="10.6">2023 results don't carry over. <span class="mark">Turnout decides.</span></div>` },
+      { dur: 6, cap: true, cls: 'capd', html: `
+        ${footage('lagos', 624, 12, 1, LAG)}
+        <div class="h1 a" data-a="up" data-t=".2">Don't let<br>68.5 million<br>stay home <span class="mark">again.</span></div>
         <div class="gap"></div>
-        <div class="h3 a" data-a="up" data-t="1.8">2023 results don't carry over. <span class="mark">Turnout decides.</span></div>` },
-      { dur: 3.6, html: `
-        <div class="h1 a" data-a="up">Don't let<br>68.5 million<br>stay home</div>
-        <div class="gap"></div>
-        <div class="h1 a hl" data-a="pop" data-t=".8">again.</div>` },
+        <div class="card a" data-a="left" data-t="4.0"><div class="small">Collect your PVC by 31 Dec</div><div class="h3">Your INEC local government office</div></div>
+        <div class="gap-s"></div>
+        <div class="a" data-a="stamp" data-t="9.7"><span class="stamp green">Vote · 16 January</span></div>` },
       sources([
-        '<b>INEC</b> declared results, 1 March 2023',
-        '<b>Registered:</b> 93,469,008 · <b>Votes cast:</b> 24,965,218',
-        '<b>Tinubu</b> 8,794,726 · <b>Atiku</b> 6,984,520 · <b>Obi</b> 6,101,533 · <b>Kwankwaso</b> 1,496,687',
-        '<b>2027 tickets:</b> INEC nomination publication, Aug 2026',
+        '<b>INEC</b> declared results, 1 March 2023: 93,469,008 registered · 24,965,218 votes cast · 24,025,940 valid',
+        '<b>Tinubu</b> 8,794,726 · <b>Atiku</b> 6,984,520 · <b>Obi</b> 6,101,533 · <b>Kwankwaso</b> 1,496,687 · 14 others 648,474',
+        '<b>INEC</b> 2027 register, 6 Oct 2026 (via <b>TVC News</b>): 103,428,715 registered voters',
+        '<b>INEC</b>: 18 presidential candidates for 16 January 2027',
+        'Footage: Aduragbemi Akinboye; Abuja Drone Boys (Pexels)',
       ]),
     ],
   },
@@ -551,12 +569,12 @@ window.NARRATION = {
     ['hopeful', 'The sources are on screen. Send this to someone who needs to see it.'],
   ],
   'rewind-2023': [
-    ['grave',   'In twenty twenty-three, sixty-eight and a half million registered Nigerians... did not vote. Only about twenty-five million, out of ninety-three million, turned up.'],
-    ['calm',    'Here is the official result. Tinubu, eight point seven nine million. Atiku, six point nine eight million. Peter Obi, six point one million. Kwankwaso, one point five million. Tinubu and Atiku won twelve states each, Obi won eleven and Abuja, and Kwankwaso won Kano.'],
-    ['urgent',  'Now do the maths. The gap between first and second place was one point eight million votes. That is less than three percent of the people who stayed home!'],
-    ['serious', 'And twenty twenty-seven is a new race. Atiku has moved to the ADC. Obi has moved to the NDC, with Kwankwaso as his running mate. Tinubu runs as the incumbent. Old results don\'t carry over. Turnout decides.'],
-    ['fired',   'Don\'t let sixty-eight million people stay home again!'],
-    ['calm',    'Every number is from INEC. Check it. Then share it.'],
+    ['grave',   'In twenty twenty-three, sixty-eight and a half million registered Nigerians did not vote. Only twenty-five million, out of ninety-three million, turned up.'],
+    ['calm',    "Here's the official result. Tinubu won with eight point eight million votes. Atiku had almost seven million, Peter Obi six point one million, and Kwankwaso one point five million. Tinubu and Atiku won twelve states each, Obi won eleven plus Abuja, and Kwankwaso won Kano."],
+    ['urgent',  "Now do the maths. First and second place were one point eight million votes apart. That's less than three percent of the people who stayed home."],
+    ['serious', "Twenty twenty-seven is a new race. Eighteen candidates are on the ballot, several of them with new parties, and one hundred and three million Nigerians are registered. Old results don't carry over. Turnout decides."],
+    ['fired',   "Don't let sixty-eight million people stay home again. Collect your voter card at your INEC local government office by December thirty-first. Then vote on January sixteenth."],
+    ['calm',    'The sources are on screen.'],
   ],
   'know-the-candidates': [
     ['calm',    'Before you vote, know the candidates. Three leading tickets... and the same questions for all of them.'],
@@ -783,8 +801,6 @@ window.NARRATION['dyk-turnout'] = [
 /* ---------------- Trending explainer: state police (8 Dec 2026), real footage + receipts, ElevenLabs voice ---------------- */
 // Footage is a JPEG sequence made with ffmpeg from free Pexels clips (assets/footage/<name>/, kept out of git):
 //   ffmpeg -i src.mp4 -vf "fps=30,crop=ih*9/16:ih,scale=720:1280" -q:v 4 assets/footage/<name>/%04d.jpg
-const footage = (name, n, off = 0, rate = 1, credit = '') => `<div class="seq" data-src="assets/footage/${name}/" data-n="${n}" data-off="${off}" data-rate="${rate}"><img alt=""></div><div class="foot-shade"></div>${credit ? `<div class="credit">${credit}</div>` : ''}`;
-const ABJ = 'Abuja · Footage: Abuja Drone Boys / Pexels', LAG = 'Lagos · Footage: Aduragbemi Akinboye / Pexels';
 // Same card for every candidate, alphabetical by surname/known name.
 const spCand = (img, name, party, color, text, src, t) => `
   <div class="cand a" data-a="left" data-t="${t}" style="--c:${color};padding:20px 26px;gap:26px">
@@ -1129,11 +1145,10 @@ window.NARRATION['dyk-youth-register'] = [
 ];
 /* Closing promo for the Naija Decides website, added to every video. */
 (function(){
-  const faces = [['site/photos/atiku.jpg','var(--adc)'],['site/photos/tinubu.jpg','var(--apc)'],['site/photos/obi.jpg','var(--ndc)']];
   const PROMO = { dur: 6, html: `
     <div class="promo">
       <div class="kicker a" data-a="up">Get the full picture</div>
-      <div class="trio-v a" data-a="pop" data-t=".15">${faces.map(([f, c]) => `<i style="background-image:url('${f}');--c:${c}"></i>`).join('')}</div>
+      <div class="faces18 a" data-a="pop" data-t=".15">${FACES18}</div>
       <div class="brand-v a" data-a="pop" data-t=".45"><span class="flag-v"><i></i><i></i><i></i></span>NAIJA<br>DECIDES</div>
       <div class="feat a" data-a="up" data-t=".9">${['Compare the candidates','Fact-checks with receipts','News brief every 2 days','The live Naija Decides Rank'].map(x => `<span>${x}</span>`).join('')}</div>
       <div class="a" data-a="stamp" data-t="1.6"><span class="linkbio">Link in bio</span></div>
