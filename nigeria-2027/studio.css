@@ -276,3 +276,13 @@ body.render #stage{transform:none!important}
 .dyk-row.sm{gap:30px;align-items:center}
 .dyk-row.sm .dyk-n{font-size:150px;min-width:0;white-space:nowrap}
 .dyk-row.sm .body{font-size:44px;line-height:1.15}
+
+/* ---- How a candidate wins: 37 tiles (36 states + FCT), 24 lit and a 25th two-thirds full ---- */
+.w37{display:grid;grid-template-columns:repeat(8,1fr);gap:12px;width:100%;margin-top:18px}
+.w37 i{position:relative;aspect-ratio:1.25;border-radius:14px;background:rgba(255,255,255,.1);border:2px solid var(--line);overflow:hidden}
+.w37 i.on{background:var(--green-hi);border-color:var(--green-hi);box-shadow:0 0 26px rgba(61,255,154,.35)}
+.w37 i.part.on{background:rgba(255,255,255,.1);border-color:var(--line);box-shadow:none}
+.w37 i.part b{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--gold)}
+.w37-row{display:flex;align-items:center;gap:34px;margin-top:30px}
+.w37-n{font:400 140px/.9 Anton;color:var(--gold);white-space:nowrap}
+.w37-n small{font-size:60px;color:var(--white)}

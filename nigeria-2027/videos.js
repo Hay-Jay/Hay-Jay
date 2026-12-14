@@ -1072,6 +1072,86 @@ window.NARRATION['news-2026-12-13'] = [
   ['calm',    'The sources are on screen.'],
 ];
 
+/* ---------------- News brief #2 (Tue 15 Dec, 00:00 WAT). Stories since Brief #1, picked by importance. ---------------- */
+window.VIDEOS.push({
+  id: 'news-2026-12-15',
+  voice: 'eleven',
+  title: 'This week in Naija 2027 · Brief #2',
+  caption: 'A gunfire claim at Atiku\'s rally, soldiers told to stay out of politics, Miami trucks round two, an Anambra defection row, and the final voters\' register lands Tuesday. Nigeria\'s election race in about three minutes. 🇳🇬 Which story matters most to you? Sources: Premium Times, Punch, Channels, The Sun, Daily Trust, Daily Post, Tribune, BusinessDay. Footage: Aduragbemi Akinboye, Abuja Drone Boys (Pexels). Full stories on Naija Decides: link in bio. #Nigeria2027 #NigeriaDecides2027 #NaijaNews #Nigeria',
+  scenes: [
+    { dur: 4, cls: 'nb', cap: true, html: `${nbBg('site/news/n563.jpg')}
+      <div class="brk a" data-a="pop"><i></i>News · Brief #2 · Tue 15 Dec</div>
+      <div class="gap-s"></div>
+      <div class="nb-photo flip-card a" data-a="pop" data-t=".05"><div class="flip" data-step=".65">${['n563', 'n560', 'n566', 'n565', 'n561'].map(n => `<img src="site/news/${n}.jpg" alt="">`).join('')}</div></div>
+      <div class="h1 a" data-a="up" data-t=".2" style="font-size:112px;margin-top:30px">This week in <span class="mark">Naija 2027</span></div>` },
+    { dur: 6, cls: 'nb', cap: true, html: `${nbBg('site/news/n563.jpg')}
+      ${nbTop('1', 'Security', 'Rivers', 'red')}
+      ${nbDuo('site/photos/atiku.jpg', 'site/news/n563.jpg', 'Atiku Abubakar (ADC) · Photo released by the ADC campaign, via Premium Times')}
+      ${nbHead('A gunfire claim <span class="y">at Atiku\'s rally</span>')}
+      ${nbPill('Premium Times · Punch · Channels <span>12 to 14 Dec</span>', true)}` },
+    { dur: 6, cls: 'nb', cap: true, html: `${nbBg('site/news/n560.jpg')}
+      ${nbTop('1', 'Security', 'Nationwide', 'red')}
+      ${nbPhoto('site/news/n560.jpg', 'Photo: Daily Trust')}
+      ${nbHead('<span class="y">31 deaths</span> from election violence')}
+      ${nbPill('KDI via Daily Trust · Amnesty via Daily Post <span>14 Dec</span>')}` },
+    { dur: 5, cls: 'nb', cap: true, html: `${nbBg('site/news/n566.jpg')}
+      ${nbTop('2', 'Security', 'Armed forces')}
+      ${nbPhoto('site/news/n566.jpg', 'Vice-President Kashim Shettima in Lokoja · Photo: Punch', -1)}
+      ${nbHead('Soldiers: <span class="y">stay out of politics</span>')}
+      ${nbPill('Punch · Premium Times · Channels <span>14 Dec</span>')}` },
+    { dur: 6, cls: 'nb', cap: true, html: `${nbBg('site/photos/tinubu.jpg')}
+      ${nbTop('3', 'Campaign', 'APC · ADC')}
+      ${nbDuo('site/photos/tinubu.jpg', 'site/photos/atiku.jpg', 'Bola Tinubu (APC) · Atiku Abubakar (ADC)')}
+      ${nbHead('Miami trucks, <span class="y">round two</span>')}
+      ${nbPill('Premium Times · Tribune · The Sun <span>13 Dec</span>', true)}` },
+    { dur: 6, cls: 'nb', cap: true, html: `${nbBg('site/news/n557.jpg')}
+      ${nbTop('4', 'Party', 'Anambra')}
+      ${nbDuo('site/news/n557.jpg', 'site/photos/obi.jpg', 'NDC flag, photo: Premium Times · Peter Obi (NDC)')}
+      ${nbHead('Defection <span class="y">or impostor?</span>')}
+      ${nbPill('Premium Times · Punch <span>13 & 14 Dec</span>', true)}` },
+    { dur: 8, cls: 'nb', cap: true, html: `${nbBg('assets/footage/lagos/0300.jpg')}
+      ${nbTop('5', 'On the trail', 'A to Z')}
+      <div class="cands" style="gap:12px">
+        ${nbRow('site/photos/adebayo.jpg', 'Adewole Adebayo', 'SDP', '#ffd84a', 'Miami trucks “embarrass Nigeria”', 'Abuja', 2.9)}
+        ${nbRow('site/photos/atiku.jpg', 'Atiku Abubakar', 'ADC', 'var(--adc)', 'Niger Delta ministry to Port Harcourt', 'Rivers', 6.7)}
+        ${nbRow('site/photos/obi.jpg', 'Peter Obi', 'NDC', 'var(--ndc)', 'Reject vote-buying, now in Bauchi', 'Ogun · Bauchi', 10.5)}
+        ${nbRow('site/photos/sowore.jpg', 'Omoyele Sowore', 'AAC', '#ff7ab8', 'Wants equal TV airtime', 'ARISE TV row', 16.2)}
+        ${nbRow('site/photos/tinubu.jpg', 'Bola Tinubu', 'APC', 'var(--apc)', 'At the G20; Shettima rallies Yola', 'Miami · Adamawa', 20.3)}
+      </div>
+      ${nbPill('Punch · BusinessDay · Daily Post', false).replace('<div class="nb-pill', '<div style="font-size:21px;letter-spacing:.02em" class="nb-pill')}` },
+    { dur: 7, cls: 'nb', cap: true, html: `${nbBg('site/news/n561.jpg')}
+      ${nbTop('!', 'Your move', 'INEC', 'gold')}
+      ${nbPhoto('site/news/n561.jpg', 'Photo: Daily Trust')}
+      ${nbHead('Final register: <span class="y">Tuesday</span>')}
+      ${nbPill('INEC via Daily Trust · Punch <span>14 Dec</span>')}` },
+    { dur: 5, cap: true, html: `
+      ${footage('abuja', 438, 3, .7, ABJ)}
+      <div class="kicker a" data-a="up">Your turn</div>
+      <div class="h2 a" data-a="up" data-t=".3" style="font-size:96px">Which story matters <span class="mark">most</span> to you?</div>
+      <div class="gap"></div>
+      <div class="body a" data-a="up" data-t="1.6">Tell us in the comments 👇 Next brief: <b>Thursday 17 Dec</b></div>` },
+    sources([
+      '<b>Premium Times</b>, 13 & 14 Dec 2026: ADC photos and probe demand; Onanuga on the Miami trucks; Anambra NDC defection; Tinubu to the military',
+      '<b>Punch</b>, 12 to 14 Dec 2026: Rivers police statement; NDC on Anambra; Obi in Abeokuta; Adebayo; Sowore; final register',
+      '<b>Channels</b>, 12 & 14 Dec 2026: APC campaign on the Rivers attack; Tinubu to the armed forces · <b>The Sun</b>, 13 Dec 2026: ADC petition; lobbying firm claims',
+      '<b>Daily Trust</b>, 14 Dec 2026: KDI report; register; PVC collection; INEC on ballot snatching · <b>Daily Post</b>, 14 Dec 2026: Amnesty; Obi in Bauchi; Shettima in Yola',
+      '<b>Tribune</b>, 13 Dec 2026: Atiku camp reply · <b>BusinessDay</b>, 12 Dec 2026: Atiku pledges · Footage: Aduragbemi Akinboye; Abuja Drone Boys (Pexels)',
+    ]),
+  ],
+});
+window.NARRATION['news-2026-12-15'] = [
+  ['urgent',  "A gunfire claim at Atiku's rally. Soldiers told to stay out of politics. And the register that decides who votes lands on Tuesday. Here's your brief."],
+  ['serious', "Number one. Rivers. Atiku's campaign says gunmen fired on his convoy in Port Harcourt on Saturday, and killed two supporters. Rivers police say they got no report and found no evidence. The campaign has released photos, and wants police from outside Rivers to investigate. Tinubu's campaign condemned any attack and asked for arrests, and Obi called for a probe. The deaths have not been independently confirmed."],
+  ['serious', 'Zoom out. A monitoring group, KDI, counted thirty-one deaths from election violence this year, up to December sixth. Incidents are up eighty-six point five percent since late October. And Amnesty International says it will publish a list of politicians behind threats and violence.'],
+  ['serious', 'Number two. Tinubu has ordered the armed forces to stay strictly apolitical through the election. Speaking through Vice-President Shettima, he said the military must not become an instrument of partisan interests.'],
+  ['serious', "Number three. The Miami trucks row isn't over. Tinubu's spokesman, Bayo Onanuga, says Atiku paid an agent one point two million dollars to run the anti-Tinubu campaign in the US. Atiku's camp says, publish the invoice. Neither side has published documents. And the US lobbying firm behind the trucks made new drug-money claims about Tinubu. It published no documents either, and Tinubu has always denied such claims."],
+  ['serious', "Number four. Drama in Anambra, Obi's home state. David Chukwudifu says he led the NDC there into Atiku's ADC. The NDC says he's an impostor who was never its chairman, and its state leaders say nobody defected."],
+  ['calm',    "Number five. On the trail. Adebayo says the Miami trucks embarrass Nigeria. Atiku promised to move the Niger Delta ministry to Port Harcourt. Obi told an Abeokuta town hall to reject vote-buying, and is now campaigning in Bauchi. Sowore wants the same TV airtime as the bigger parties. And with Tinubu at the G20 in Miami, Shettima took the APC rally to Yola, Atiku's home state."],
+  ['urgent',  "Your move. The final voters' register comes out Tuesday. INEC says it removed over one point six million invalid registrations. Collect your PVC at your INEC local government office by December thirty-first. Nobody can collect it for you. And if anyone pays you to snatch a ballot box, INEC's advice: tell them to do it themselves."],
+  ['hopeful', "That's your brief. Which story matters most to you? Tell us in the comments, and follow, so you don't miss the next one."],
+  ['calm',    'The sources are on screen.'],
+];
+
 
 /* ---------------- Did you know? Young voters (13 Dec, 19:00 WAT). No candidates: register facts only. ---------------- */
 window.VIDEOS.push({
@@ -1141,6 +1221,90 @@ window.NARRATION['dyk-youth-register'] = [
   ['fired',   "If they all voted, that's more than three times the eight point eight million votes that won the presidency in twenty twenty-three."],
   ['serious', "But the youth share of the register has dropped, from almost forty percent in twenty twenty-three to under twenty-nine percent now. INEC says that's mostly because many young voters from last time have turned thirty-five."],
   ['urgent',  'The numbers are there. But only votes count. Collect your voter card at your INEC local government office by December thirty-first, then vote on January sixteenth. Tag a friend who needs to see this.'],
+  ['calm',    'The sources are on screen.'],
+];
+/* ---------------- Did you know? How a candidate wins (15 Dec, 19:00 WAT). No candidates: constitution and court rulings only. ---------------- */
+window.VIDEOS.push({
+  id: 'how-to-win',
+  voice: 'eleven',
+  title: 'Did you know? Most votes isn’t enough',
+  caption: "Getting the most votes is not enough to become Nigeria's president. 🇳🇬 Rule 1: the most votes nationwide. Rule 2: at least 25% of the votes in two-thirds of the 36 states and Abuja (24⅔ of 37). Nobody passes both? A runoff within 7 days. It hasn't happened since 1999. Collect your PVC at your INEC local government office by 31 Dec, then vote on 16 January. Sources: 1999 Constitution, s.134 and s.179; Supreme Court, Awolowo v Shagari (1979); Presidential Election Petition Court and Supreme Court (Sept and Oct 2023) via Daily Trust and Legit.ng; Legit.ng (Dec 2026). Full facts on Naija Decides: link in bio. #Nigeria2027 #NigeriaDecides2027 #GenZ #INEC #Nigeria",
+  scenes: [
+    { dur: 5, cap: true, cls: 'capd', html: `
+      ${footage('abuja', 438, 3, .7, ABJ)}
+      <div class="dyk-tag a" data-a="pop">Did you know?</div>
+      <div class="gap"></div>
+      <div class="h1 a" data-a="up" data-t=".3">Most votes<br><span class="mark">isn’t enough</span></div>
+      <div class="gap-s"></div>
+      <div class="sub a" data-a="up" data-t="4.4">How Nigeria picks a president · 16 Jan 2027</div>` },
+    { dur: 6, cap: true, cls: 'capd', html: `
+      <div class="kicker a" data-a="up">Rule 1</div>
+      <div class="h2 a" data-a="up" data-t="1.4">The most votes<br><span class="mark">nationwide</span></div>
+      <div class="gap"></div>
+      <div class="body a" data-a="up" data-t="4.2">Not more than half of all votes. Just <b class="hl">more than each of the other 17.</b></div>
+      <div class="gap"></div>
+      <div class="dyk-row sm a" data-a="left" data-t="6.2"><div class="dyk-n"><span class="a" data-a="count" data-to="18" data-t="6.3"></span></div><div class="body">candidates<br><b>on the ballot</b></div></div>` },
+    { dur: 12, cap: true, cls: 'capd', html: `
+      <div class="kicker a" data-a="up">Rule 2 · The spread rule</div>
+      <div class="h3 a" data-a="up" data-t="2.8">At least <span class="gold">25%</span> of the votes in <span class="gold">⅔</span> of the 36 states + Abuja</div>
+      <div class="gap-s"></div>
+      <div class="a" data-a="up" data-t="6.6"><div class="w37 a" data-a="people" data-t="16.7" data-d="2.2" data-n="24">${'<i></i>'.repeat(24)}<i class="part"><b class="a" data-a="bar" data-w="66.7" data-t="19.85" data-d=".9"></b></i>${'<i></i>'.repeat(12)}</div></div>
+      <div class="w37-row">
+        <div class="w37-n a" data-a="pop" data-t="18.9">24⅔ <small>of 37</small></div>
+        <div class="small a" data-a="up" data-t="10.4">Abuja counts like any state<br>Supreme Court, Oct 2023</div>
+      </div>` },
+    { dur: 12, cap: true, cls: 'capd', html: `
+      <div class="kicker a" data-a="up">It’s happened before</div>
+      <div class="dyk-big a" data-a="pop" data-t="1.8"><span class="y">1979</span></div>
+      <div class="gap-s"></div>
+      <div class="dyk-row sm a" data-a="left" data-t="4"><div class="dyk-n"><span class="a" data-a="count" data-to="19" data-t="4.1"></span></div><div class="body">states<br><b>⅔ of 19 = 12⅔</b></div></div>
+      <div class="gap-s"></div>
+      <div class="card a" data-a="left" data-t="9"><div class="small">The winner</div><div class="h3">25% in 12 states, <span class="red">less in a 13th</span></div></div>
+      <div class="gap"></div>
+      <div class="a" data-a="stamp" data-t="15.5"><span class="stamp amber">Court: enough</span></div>
+      <div class="small a" data-a="up" data-t="15.9" style="margin-top:84px">Supreme Court, Awolowo v Shagari, 26 Sep 1979</div>` },
+    { dur: 12, cap: true, cls: 'capd', html: `
+      <div class="kicker a red" data-a="up">Nobody passes both?</div>
+      <div class="card a" data-a="left" data-t="2.6"><div class="small">Runoff · within 7 days</div><div class="h3">Top vote-getter <span class="gold">vs</span> whoever led in the most states</div></div>
+      <div class="body a" data-a="up" data-t="9.2" style="margin:22px 0 0 10px">Same two rules ↓</div>
+      <div class="gap-s"></div>
+      <div class="card a" data-a="left" data-t="10.5"><div class="small">Still no winner? · within 7 days</div><div class="h3">One more vote</div></div>
+      <div class="gap"></div>
+      <div class="a" data-a="stamp" data-t="14.8"><span class="stamp green">Most votes wins</span></div>` },
+    { dur: 12, cap: true, cls: 'capd', html: `
+      ${footage('lagos', 624, 5, .8, LAG)}
+      <div class="kicker a" data-a="up">Since 1999</div>
+      <div class="dyk-big a" data-a="pop" data-t=".3"><span class="y">0</span></div>
+      <div class="h2 a" data-a="up" data-t=".9">presidential runoffs</div>
+      <div class="gap"></div>
+      <div class="card a" data-a="left" data-t="5.7"><div class="small">This time</div><div class="h3"><span class="gold">18</span> candidates on the ballot</div></div>
+      <div class="gap-s"></div>
+      <div class="body a" data-a="up" data-t="8">Governors, 6 Feb: <b class="hl">25% in ⅔ of the state’s local governments</b></div>` },
+    { dur: 8, cap: true, cls: 'capd', html: `
+      ${footage('lagos', 624, 9, 1, LAG)}
+      <div class="kicker a" data-a="up">16 January 2027</div>
+      <div class="h1 a" data-a="up" data-t=".2">Every state counts.<br><span class="mark">So does your vote.</span></div>
+      <div class="gap"></div>
+      <div class="card a" data-a="left" data-t="3.7"><div class="small">Collect your PVC by 31 Dec</div><div class="h3">Your INEC local government office</div></div>
+      <div class="gap-s"></div>
+      <div class="a" data-a="stamp" data-t="9.3"><span class="stamp green">Vote · 16 January</span></div>` },
+    sources([
+      '<b>1999 Constitution</b> (as amended), s.134 (President) and s.179 (Governor)',
+      '<b>Presidential Election Petition Court</b>, 6 Sep 2023, and <b>Supreme Court</b>, 26 Oct 2023: the FCT has no special status (via <b>Daily Trust</b>, <b>Legit.ng</b>)',
+      '<b>Supreme Court</b>, Awolowo v Shagari (SC.62/1979), 26 Sep 1979, via <b>NigeriaLII</b>',
+      '<b>Legit.ng</b>, 10 Dec 2026 (citing BBC): no presidential runoff since 1999; 18 candidates (INEC)',
+      'Footage: Aduragbemi Akinboye; Abuja Drone Boys (Pexels)',
+    ]),
+  ],
+});
+window.NARRATION['how-to-win'] = [
+  ['urgent',  "Getting the most votes is not enough to become Nigeria's president. Here's what it actually takes on January sixteenth."],
+  ['serious', 'Rule one. Get the most votes, nationwide. Not more than half of all votes. Just more than each of the other seventeen candidates.'],
+  ['serious', 'Rule two. The spread rule. You also need at least a quarter of the votes in two-thirds of the thirty-six states and Abuja. In twenty twenty-three, the Supreme Court ruled that Abuja counts like any state, not as an extra must-win. So that is two-thirds of thirty-seven. Twenty-four and two-thirds. Yes, a fraction of a state.'],
+  ['fired',   "It's happened before. In nineteen seventy-nine, Nigeria had nineteen states, and two-thirds of nineteen is twelve and two-thirds. The winner had a quarter of the votes in twelve states, but not in a thirteenth. It went to the Supreme Court, and the court ruled that was enough."],
+  ['serious', 'If nobody passes both rules, there is a runoff within seven days. The top vote-getter faces whoever led in the most states among the rest. Same two rules. Still no winner? One more vote within seven days, and this time, the most votes wins.'],
+  ['calm',    'Nigeria has never had a presidential runoff since nineteen ninety-nine. This time, eighteen candidates are on the ballot. And governors, on February sixth? Same idea, with a quarter of the votes in two-thirds of the state’s local governments.'],
+  ['urgent',  'So every state counts, and so does your vote. Collect your PVC at your INEC local government office by December thirty-first, then vote on January sixteenth. Send this to someone who thinks the most votes is enough.'],
   ['calm',    'The sources are on screen.'],
 ];
 /* Closing promo for the Naija Decides website, added to every video. */
