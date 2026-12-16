@@ -283,7 +283,7 @@ const daysLeft = () => Math.max(0, Math.ceil((ELECTION - new Date()) / 864e5));
 // Latest short videos (also posted on TikTok and Instagram). Newest first.
 const WATCH = [
   {src:'videos/dyk-turnout.mp4', poster:'videos/dyk-turnout.jpg', title:'Did you know? 68 million registered voters stayed home in 2023',
-   d:'INEC announced 103,428,715 registered voters in October; after a clean-up it is now more than 100 million. In 2023 turnout was 26.7%, and the winner got 8,794,726 votes.', srcs:['voters','voters2','wiki23']},
+   d:'INEC announced 103,428,715 registered voters in October; its final register, presented on 15 December, has 100,679,324. In 2023 turnout was 26.7%, and the winner got 8,794,726 votes.', srcs:['voters','voters3','wiki23']},
 ];
 const watchGrid = list => `<div class="watch">${list.map(w => `<div class="card vid"><video controls playsinline preload="none" poster="${w.poster}" src="${w.src}"></video><h3>${w.title}</h3><p class="muted small">${w.d}</p><div class="src">${w.srcs.map(src).join(' · ')}</div></div>`).join('')}</div>`;
 
