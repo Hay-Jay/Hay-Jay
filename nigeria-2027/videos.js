@@ -226,7 +226,7 @@ window.VIDEOS = [
     id: 'rewind-2023',
     voice: 'eleven',
     title: '2023 rewind: the votes that never came',
-    caption: 'In 2023, 68.5 million registered Nigerians did not vote. First and second place were 1.8 million votes apart: less than 3% of the people who stayed home. 2027 is a new race: 18 candidates, 103.4 million registered voters. Collect your PVC at your INEC local government office by 31 Dec, then vote on 16 January. Sources: INEC 2023 declared results; INEC register via TVC News (Oct 2026). Full facts on Naija Decides: link in bio. 🇳🇬 #Nigeria2027 #NigeriaDecides2027 #Election2023 #PVC #INEC',
+    caption: 'In 2023, 68.5 million registered Nigerians did not vote. First and second place were 1.8 million votes apart: less than 3% of the people who stayed home. 2027 is a new race: 18 candidates, 100.7 million registered voters. Collect your PVC at your INEC local government office by 31 Dec, then vote on 16 January. Sources: INEC 2023 declared results; INEC final register via Daily Trust (Dec 2026). Full facts on Naija Decides: link in bio. 🇳🇬 #Nigeria2027 #NigeriaDecides2027 #Election2023 #PVC #INEC',
     scenes: [
       { dur: 4, cap: true, cls: 'capd', html: `
         ${footage('lagos', 624, 4, .7, LAG)}
@@ -270,7 +270,7 @@ window.VIDEOS = [
         <div class="h2 a" data-a="up" data-t="2.8"><span class="mark">18</span> candidates on the ballot</div>
         <div class="faces18 a" data-a="pop" data-t="3.1">${FACES18}</div>
         <div class="gap-s"></div>
-        <div class="dyk-row sm a" data-a="left" data-t="7.3"><div class="dyk-n"><span class="a" data-a="count" data-to="103.4" data-dec="1" data-t="7.4" data-suf="M"></span></div><div class="body">registered<br>voters</div></div>
+        <div class="dyk-row sm a" data-a="left" data-t="7.3"><div class="dyk-n"><span class="a" data-a="count" data-to="100.7" data-dec="1" data-t="7.4" data-suf="M"></span></div><div class="body">registered<br>voters</div></div>
         <div class="gap-s"></div>
         <div class="h3 a" data-a="up" data-t="10.6">2023 results don't carry over. <span class="mark">Turnout decides.</span></div>` },
       { dur: 6, cap: true, cls: 'capd', html: `
@@ -283,7 +283,7 @@ window.VIDEOS = [
       sources([
         '<b>INEC</b> declared results, 1 March 2023: 93,469,008 registered · 24,965,218 votes cast · 24,025,940 valid',
         '<b>Tinubu</b> 8,794,726 · <b>Atiku</b> 6,984,520 · <b>Obi</b> 6,101,533 · <b>Kwankwaso</b> 1,496,687 · 14 others 648,474',
-        '<b>INEC</b> 2027 register, 6 Oct 2026 (via <b>TVC News</b>): 103,428,715 registered voters',
+        '<b>INEC</b> final 2027 register, 15 Dec 2026 (via <b>Daily Trust</b>): 100,679,324 registered voters',
         '<b>INEC</b>: 18 presidential candidates for 16 January 2027',
         'Footage: Aduragbemi Akinboye; Abuja Drone Boys (Pexels)',
       ]),
@@ -572,7 +572,7 @@ window.NARRATION = {
     ['grave',   'In twenty twenty-three, sixty-eight and a half million registered Nigerians did not vote. Only twenty-five million, out of ninety-three million, turned up.'],
     ['calm',    "Here's the official result. Tinubu won with eight point eight million votes. Atiku had almost seven million, Peter Obi six point one million, and Kwankwaso one point five million. Tinubu and Atiku won twelve states each, Obi won eleven plus Abuja, and Kwankwaso won Kano."],
     ['urgent',  "Now do the maths. First and second place were one point eight million votes apart. That's less than three percent of the people who stayed home."],
-    ['serious', "Twenty twenty-seven is a new race. Eighteen candidates are on the ballot, several of them with new parties, and one hundred and three million Nigerians are registered. Old results don't carry over. Turnout decides."],
+    ['serious', "Twenty twenty-seven is a new race. Eighteen candidates are on the ballot, several of them with new parties, and over one hundred million Nigerians are registered. Old results don't carry over. Turnout decides."],
     ['fired',   "Don't let sixty-eight million people stay home again. Collect your voter card at your INEC local government office by December thirty-first. Then vote on January sixteenth."],
     ['calm',    'The sources are on screen.'],
   ],
@@ -1077,10 +1077,10 @@ window.VIDEOS.push({
   id: 'news-2026-12-15',
   voice: 'eleven',
   title: 'This week in Naija 2027 · Brief #2',
-  caption: 'A gunfire claim at Atiku\'s rally, soldiers told to stay out of politics, Miami trucks round two, an Anambra defection row, and the final voters\' register lands Tuesday. Nigeria\'s election race in about three minutes. 🇳🇬 Which story matters most to you? Sources: Premium Times, Punch, Channels, The Sun, Daily Trust, Daily Post, Tribune, BusinessDay. Footage: Aduragbemi Akinboye, Abuja Drone Boys (Pexels). Full stories on Naija Decides: link in bio. #Nigeria2027 #NigeriaDecides2027 #NaijaNews #Nigeria',
+  caption: 'A gunfire claim at Atiku\'s rally, soldiers told to stay out of politics, Miami trucks round two, an Anambra defection row, and the final voters\' register is out: 100.7 million voters. Nigeria\'s election race in about three minutes. 🇳🇬 Which story matters most to you? Sources: Premium Times, Punch, Channels, The Sun, Daily Trust, Daily Post, Tribune, BusinessDay. Footage: Aduragbemi Akinboye, Abuja Drone Boys (Pexels). Full stories on Naija Decides: link in bio. #Nigeria2027 #NigeriaDecides2027 #NaijaNews #Nigeria',
   scenes: [
     { dur: 4, cls: 'nb', cap: true, html: `${nbBg('site/news/n563.jpg')}
-      <div class="brk a" data-a="pop"><i></i>News · Brief #2 · Tue 15 Dec</div>
+      <div class="brk a" data-a="pop"><i></i>News · Brief #2 · Thu 17 Dec</div>
       <div class="gap-s"></div>
       <div class="nb-photo flip-card a" data-a="pop" data-t=".05"><div class="flip" data-step=".65">${['n563', 'n560', 'n566', 'n565', 'n561'].map(n => `<img src="site/news/${n}.jpg" alt="">`).join('')}</div></div>
       <div class="h1 a" data-a="up" data-t=".2" style="font-size:112px;margin-top:30px">This week in <span class="mark">Naija 2027</span></div>` },
@@ -1122,32 +1122,32 @@ window.VIDEOS.push({
     { dur: 7, cls: 'nb', cap: true, html: `${nbBg('site/news/n561.jpg')}
       ${nbTop('!', 'Your move', 'INEC', 'gold')}
       ${nbPhoto('site/news/n561.jpg', 'Photo: Daily Trust')}
-      ${nbHead('Final register: <span class="y">Tuesday</span>')}
-      ${nbPill('INEC via Daily Trust · Punch <span>14 Dec</span>')}` },
+      ${nbHead('Final register: <span class="y">100.7M voters</span>')}
+      ${nbPill('INEC via Daily Trust <span>15 & 16 Dec</span>')}` },
     { dur: 5, cap: true, html: `
       ${footage('abuja', 438, 3, .7, ABJ)}
       <div class="kicker a" data-a="up">Your turn</div>
       <div class="h2 a" data-a="up" data-t=".3" style="font-size:96px">Which story matters <span class="mark">most</span> to you?</div>
       <div class="gap"></div>
-      <div class="body a" data-a="up" data-t="1.6">Tell us in the comments 👇 Next brief: <b>Thursday 17 Dec</b></div>` },
+      <div class="body a" data-a="up" data-t="1.6">Tell us in the comments 👇 Next brief: <b>Saturday 19 Dec</b></div>` },
     sources([
       '<b>Premium Times</b>, 13 & 14 Dec 2026: ADC photos and probe demand; Onanuga on the Miami trucks; Anambra NDC defection; Tinubu to the military',
-      '<b>Punch</b>, 12 to 14 Dec 2026: Rivers police statement; NDC on Anambra; Obi in Abeokuta; Adebayo; Sowore; final register',
+      '<b>Punch</b>, 12 to 14 Dec 2026: Rivers police statement; ADC two-day pause; NDC on Anambra; Obi in Abeokuta; Adebayo; Sowore',
       '<b>Channels</b>, 12 & 14 Dec 2026: APC campaign on the Rivers attack; Tinubu to the armed forces · <b>The Sun</b>, 13 Dec 2026: ADC petition; lobbying firm claims',
-      '<b>Daily Trust</b>, 14 Dec 2026: KDI report; register; PVC collection; INEC on ballot snatching · <b>Daily Post</b>, 14 Dec 2026: Amnesty; Obi in Bauchi; Shettima in Yola',
+      '<b>Daily Trust</b>, 14 & 16 Dec 2026: KDI report; final register (INEC, 15 Dec); PVC collection; INEC on ballot snatching · <b>Daily Post</b>, 14 Dec 2026: Amnesty; Obi in Bauchi; Shettima in Yola',
       '<b>Tribune</b>, 13 Dec 2026: Atiku camp reply · <b>BusinessDay</b>, 12 Dec 2026: Atiku pledges · Footage: Aduragbemi Akinboye; Abuja Drone Boys (Pexels)',
     ]),
   ],
 });
 window.NARRATION['news-2026-12-15'] = [
-  ['urgent',  "A gunfire claim at Atiku's rally. Soldiers told to stay out of politics. And the register that decides who votes lands on Tuesday. Here's your brief."],
-  ['serious', "Number one. Rivers. Atiku's campaign says gunmen fired on his convoy in Port Harcourt on Saturday, and killed two supporters. Rivers police say they got no report and found no evidence. The campaign has released photos, and wants police from outside Rivers to investigate. Tinubu's campaign condemned any attack and asked for arrests, and Obi called for a probe. The deaths have not been independently confirmed."],
+  ['urgent',  "A gunfire claim at Atiku's rally, and his campaign hits pause. Soldiers told to stay out of politics. And the final voters' register is out. Here's your brief."],
+  ['serious', "Number one. Rivers. Atiku's campaign says gunmen fired on his convoy in Port Harcourt on Saturday, and killed two supporters. Rivers police say they got no report of any attack, and found no evidence. The campaign paused campaigning for two days in honour of the dead, and says it will give their names to investigators privately. Tinubu's campaign condemned any attack and asked for arrests, and Obi called for a probe. The deaths have not been independently confirmed."],
   ['serious', 'Zoom out. A monitoring group, KDI, counted thirty-one deaths from election violence this year, up to December sixth. Incidents are up eighty-six point five percent since late October. And Amnesty International says it will publish a list of politicians behind threats and violence.'],
   ['serious', 'Number two. Tinubu has ordered the armed forces to stay strictly apolitical through the election. Speaking through Vice-President Shettima, he said the military must not become an instrument of partisan interests.'],
   ['serious', "Number three. The Miami trucks row isn't over. Tinubu's spokesman, Bayo Onanuga, says Atiku paid an agent one point two million dollars to run the anti-Tinubu campaign in the US. Atiku's camp says, publish the invoice. Neither side has published documents. And the US lobbying firm behind the trucks made new drug-money claims about Tinubu. It published no documents either, and Tinubu has always denied such claims."],
   ['serious', "Number four. Drama in Anambra, Obi's home state. David Chukwudifu says he led the NDC there into Atiku's ADC. The NDC says he's an impostor who was never its chairman, and its state leaders say nobody defected."],
   ['calm',    "Number five. On the trail. Adebayo says the Miami trucks embarrass Nigeria. Atiku promised to move the Niger Delta ministry to Port Harcourt. Obi told an Abeokuta town hall to reject vote-buying, and is now campaigning in Bauchi. Sowore wants the same TV airtime as the bigger parties. And with Tinubu at the G20 in Miami, Shettima took the APC rally to Yola, Atiku's home state."],
-  ['urgent',  "Your move. The final voters' register comes out Tuesday. INEC says it removed over one point six million invalid registrations. Collect your PVC at your INEC local government office by December thirty-first. Nobody can collect it for you. And if anyone pays you to snatch a ballot box, INEC's advice: tell them to do it themselves."],
+  ['urgent',  "Your move. The final voters' register is out: one hundred point seven million voters, after INEC removed over four million invalid registrations. Nearly twenty-nine million of them are aged eighteen to thirty-four. Collect your PVC at your INEC local government office by December thirty-first. Nobody can collect it for you. And if anyone pays you to snatch a ballot box, INEC's advice: tell them to do it themselves."],
   ['hopeful', "That's your brief. Which story matters most to you? Tell us in the comments, and follow, so you don't miss the next one."],
   ['calm',    'The sources are on screen.'],
 ];
