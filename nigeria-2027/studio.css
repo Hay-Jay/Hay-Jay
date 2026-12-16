@@ -286,3 +286,12 @@ body.render #stage{transform:none!important}
 .w37-row{display:flex;align-items:center;gap:34px;margin-top:30px}
 .w37-n{font:400 140px/.9 Anton;color:var(--gold);white-space:nowrap}
 .w37-n small{font-size:60px;color:var(--white)}
+/* How your vote is counted */
+.check .n.tick{font:900 64px/96px Inter}
+.hvc-flow{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.hvc-flow span{font:400 76px/1 Anton;background:var(--card);border:2px solid var(--line);border-radius:24px;padding:18px 26px}
+.hvc-flow i{font:900 60px/1 Inter;font-style:normal;color:var(--gold)}
+.hvc-ne{font:900 130px/1 Inter;color:var(--red);text-align:center;margin:6px 0}
+.dyk-num.hvc{font-size:190px}
+.dyk-shade.hvc-dark{background:linear-gradient(180deg,rgba(3,12,8,.86),rgba(3,12,8,.78) 60%,rgba(3,12,8,.9))}
+.dyk-bg:has(+ .dyk-shade.hvc-dark){filter:blur(9px)}

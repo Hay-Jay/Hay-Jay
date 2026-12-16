@@ -1307,6 +1307,109 @@ window.NARRATION['how-to-win'] = [
   ['urgent',  'So every state counts, and so does your vote. Collect your PVC at your INEC local government office by December thirty-first, then vote on January sixteenth. Send this to someone who thinks the most votes is enough.'],
   ['calm',    'The sources are on screen.'],
 ];
+/* ---------------- How your vote is counted: BVAS and IReV (17 Dec, 19:00 WAT). No candidates: INEC process, mock-test findings, open questions with INEC's replies. ---------------- */
+window.VIDEOS.push({
+  id: 'how-votes-counted',
+  voice: 'eleven',
+  title: 'How your vote is counted',
+  caption: "How your vote is counted, from your polling unit to IReV. 🇳🇬 1️⃣ The BVAS checks your PVC and your fingerprint or face, then you vote on paper. 2️⃣ Ballots are counted in the open and the totals go on Form EC8A, signed by party agents. 3️⃣ New this time: officials type the figures into the BVAS, and INEC says the upload is blocked if they don't match accreditation. 4️⃣ A photo of the sheet goes on IReV for anyone to check. At November's mock test, INEC says Sokoto sent 97.5% of results online; Yiaga Africa saw some BVAS breakdowns and failed uploads. Collect your PVC by 31 Dec, vote on 16 January, stay until your unit's result is posted, then check it on IReV. Sources: INEC via Premium Times, Daily Post, Daily Trust and Punch; Yiaga Africa via Premium Times. Full facts on Naija Decides: link in bio. #Nigeria2027 #NigeriaDecides2027 #INEC #IReV #BVAS",
+  scenes: [
+    { dur: 5, cap: true, cls: 'capd', html: `
+      ${footage('abuja', 438, 6, .7, ABJ)}
+      <div class="dyk-tag a" data-a="pop">How it works</div>
+      <div class="gap"></div>
+      <div class="h1 a" data-a="up" data-t=".3">Your vote,<br><span class="mark">counted</span></div>
+      <div class="gap-s"></div>
+      <div class="body a" data-a="up" data-t="2.1">Your polling unit’s result goes <b class="hl">online</b> for anyone to check</div>
+      <div class="gap"></div>
+      <div class="hvc-flow a" data-a="up" data-t="7.6"><span>BVAS</span><i>→</i><span>EC8A</span><i>→</i><span>IReV</span></div>` },
+    { dur: 5, cap: true, cls: 'capd', html: `
+      ${photoBg('site/news/n196.jpg')}
+      <div class="dyk-shade"></div>
+      <div class="step a" data-a="left"><b>1</b><span>Accreditation</span></div>
+      <div class="gap-s"></div>
+      <div class="h2 a" data-a="up" data-t="3">The <span class="mark">BVAS</span> checks</div>
+      <div class="gap-s"></div>
+      <div class="check a" data-a="left" data-t="4.9"><div class="n tick">✓</div><div class="t">Your PVC</div></div>
+      <div class="check a" data-a="left" data-t="6.5"><div class="n tick">✓</div><div class="t">Your fingerprint or face</div></div>
+      <div class="gap-s"></div>
+      <div class="card a" data-a="left" data-t="8.4"><div class="small">Then</div><div class="h3">You vote <span class="gold">on paper</span></div></div>` },
+    { dur: 5, cap: true, cls: 'capd', html: `
+      ${photoBg('site/news/n345.jpg')}
+      <div class="dyk-shade"></div>
+      <div class="step a" data-a="left"><b>2</b><span>The count</span></div>
+      <div class="gap-s"></div>
+      <div class="h2 a" data-a="up" data-t="3.5">Counted <span class="mark">in the open</span></div>
+      <div class="sub a" data-a="up" data-t="5.1">Right there, at your polling unit</div>
+      <div class="gap"></div>
+      <div class="card a" data-a="left" data-t="7.3"><div class="small">Paper result sheet</div><div class="h3">Form <span class="gold">EC8A</span></div></div>
+      <div class="gap"></div>
+      <div class="a" data-a="stamp" data-t="10.7"><span class="stamp green">Party agents sign</span></div>` },
+    { dur: 5, cap: true, cls: 'capd', html: `
+      <div class="step gold a" data-a="left"><b>3</b><span>New: the e-check</span></div>
+      <div class="gap"></div>
+      <div class="card a" data-a="left" data-t="2.9"><div class="small">Typed into the BVAS</div><div class="h3">The result sheet’s figures</div></div>
+      <div class="hvc-ne a" data-a="pop" data-t="7.9">≠</div>
+      <div class="card a" data-a="left" data-t="8.5"><div class="small">From accreditation</div><div class="h3">Voters checked in</div></div>
+      <div class="gap"></div>
+      <div class="a" data-a="stamp" data-t="10.9"><span class="stamp">Upload blocked</span></div>
+      <div class="small a" data-a="up" data-t="11.4" style="margin-top:70px">INEC’s electronic result sheet (EEC8A)</div>` },
+    { dur: 5, cap: true, cls: 'capd', html: `
+      ${photoBg('site/news/n277.jpg', 'top')}
+      <div class="dyk-shade hvc-dark"></div>
+      <div class="step a" data-a="left"><b>4</b><span>Online</span></div>
+      <div class="gap-s"></div>
+      <div class="h2 a" data-a="up" data-t="1.5">A photo of the signed sheet goes on <span class="mark">IReV</span></div>
+      <div class="sub a" data-a="up" data-t="5.2">INEC Result Viewing portal</div>
+      <div class="gap"></div>
+      <div class="dyk-num hvc a" data-a="count" data-to="177299" data-t="7.6"></div>
+      <div class="h3 a" data-a="up" data-t="8.6">polling units. <span class="hl">Anyone can check any of them.</span></div>` },
+    { dur: 5, cap: true, cls: 'capd', html: `
+      ${photoBg('site/news/n200.jpg')}
+      <div class="dyk-shade hvc-dark"></div>
+      <div class="kicker a" data-a="up">Did it work? · Mock test, November</div>
+      <div class="dyk-vs">
+        <div class="dyk-row sm a" data-a="left" data-t="4.4"><div class="dyk-n"><span class="a" data-a="count" data-to="97.5" data-dec="1" data-t="5.2" data-suf="%"></span></div><div class="body">of Sokoto’s results<br><b>sent online</b> · INEC</div></div>
+        <div class="dyk-row sm a" data-a="left" data-t="12.4"><div class="dyk-n"><span class="a" data-a="count" data-to="68" data-t="13.5" data-suf="%"></span></div><div class="body">of units: voters checked<br><b>in under 2 min</b> · Yiaga</div></div>
+      </div>
+      <div class="gap-s"></div>
+      <div class="card a" data-a="left" data-t="16.4"><div class="small">But</div><div class="h3">Breakdowns of <span class="red">up to an hour</span>, some <span class="red">failed uploads</span></div></div>` },
+    { dur: 5, cap: true, cls: 'capd', html: `
+      <div class="kicker a red" data-a="up">Questions remain</div>
+      <div class="dyk-row sm a" data-a="left" data-t="4.9"><div class="dyk-n red"><span class="a" data-a="count" data-to="453" data-t="5.4"></span></div><div class="body">fewer polling units on IReV<br>than <b>INEC’s count</b><br>Yiaga · November</div></div>
+      <div class="gap"></div>
+      <div class="card a" data-a="left" data-t="10.4"><div class="small">Opposition claim</div><div class="h3">Mock result images had <span class="red">no time or location data</span></div></div>
+      <div class="gap-s"></div>
+      <div class="card a" data-a="left" data-t="15.4"><div class="small">INEC’s reply</div><div class="h3">That data will be kept in January. False uploads are <span class="hl">“practically impossible”</span></div></div>` },
+    { dur: 5, cap: true, cls: 'capd', html: `
+      ${footage('lagos', 624, 7, .8, LAG)}
+      <div class="kicker a" data-a="up">Your move</div>
+      <div class="check a" data-a="left" data-t="1.3"><div class="n">1</div><div class="t">Collect your PVC<span>By 31 December · your INEC local government office</span></div></div>
+      <div class="check a" data-a="left" data-t="6"><div class="n">2</div><div class="t">Vote on 16 January<span>Then stay until your unit’s result is posted</span></div></div>
+      <div class="check a" data-a="left" data-t="10.1"><div class="n">3</div><div class="t">Check it on IReV<span>Same numbers? That’s your vote, counted.</span></div></div>
+      <div class="gap"></div>
+      <div class="a" data-a="stamp" data-t="12.4"><span class="stamp green">Your vote counts</span></div>` },
+    sources([
+      '<b>INEC</b> voter education director Victoria Eta-Messi via <b>Premium Times</b>, 27 Nov 2026: electronic EC8A on the BVAS; upload blocked if figures don’t tally',
+      '<b>INEC</b> chairman Joash Amupitan via <b>Daily Trust</b>, 2 Dec, and <b>Daily Post</b>, 6 Dec 2026: false uploads “practically impossible”',
+      '<b>INEC</b> Sokoto REC Umar Yusuf Garba via <b>Punch</b>, 4 Dec 2026: 97.5% of mock results sent electronically',
+      '<b>Yiaga Africa</b> via <b>Premium Times</b>, 28–29 Nov 2026: mock-test findings; IReV lists 176,846 polling units vs INEC’s 177,299',
+      '<b>ADC</b> via <b>Punch</b>, 29 Nov 2026 (metadata claim); <b>INEC</b> ICT director Lawrence Bayode via <b>Daily Post</b>, 1 Dec 2026',
+      'Photos as published with reports in Vanguard, Punch, Daily Trust and Premium Times. Footage: Aduragbemi Akinboye; Abuja Drone Boys (Pexels)',
+    ]),
+  ],
+});
+window.NARRATION['how-votes-counted'] = [
+  ['urgent',  "On January sixteenth, your polling unit's result goes online for anyone to check. Here's how your vote gets counted, step by step."],
+  ['serious', 'Step one. At your polling unit, a BVAS machine checks your voter card, then your fingerprint or face. Then you vote on paper.'],
+  ['serious', 'Step two. When voting ends, the ballots are counted in the open, right there. The totals go on a paper result sheet, Form EC8A, and party agents sign it.'],
+  ['fired',   "Step three. New this time: officials type those figures into the BVAS. INEC says if they don't match the number of accredited voters, the upload is blocked."],
+  ['serious', "Step four. A photo of the signed sheet goes up on IReV, INEC's results website. Anyone, anywhere, can check any polling unit's result."],
+  ['serious', "Did it work? At November's mock test, INEC says Sokoto sent ninety-seven point five percent of its results online. Yiaga Africa's observers saw BVAS check voters in under two minutes in about two-thirds of the units they watched. But some machines broke down for up to an hour, and some uploads failed."],
+  ['serious', "Questions remain. In November, Yiaga found IReV listed four hundred and fifty-three fewer polling units than INEC's official count. Opposition figures said mock result images had no time or location data. INEC says it will keep that data in January, and that uploading false results is practically impossible."],
+  ['urgent',  "Your move. Collect your PVC by December thirty-first. On January sixteenth, vote, stay until your unit's result is counted and posted, then check it on IReV. Send this to someone who thinks their vote doesn't count."],
+  ['calm',    'The sources are on screen.'],
+];
 /* Closing promo for the Naija Decides website, added to every video. */
 (function(){
   const PROMO = { dur: 6, html: `
