@@ -1410,6 +1410,136 @@ window.NARRATION['how-votes-counted'] = [
   ['urgent',  "Your move. Collect your PVC by December thirty-first. On January sixteenth, vote, stay until your unit's result is counted and posted, then check it on IReV. Send this to someone who thinks their vote doesn't count."],
   ['calm',    'The sources are on screen.'],
 ];
+/* ---------------- Naija Decides Rank, all 18 (18 Dec, 19:00 WAT). Data: rank snapshot of 17 Dec 10:48 UTC vs 11 Dec 10:47 UTC. Not a poll, not a forecast. ---------------- */
+(function () {
+  // [rank, photo, first names, surname, party, colour, points, places moved since 11 Dec]
+  const RK = [
+    [1, 'obi', 'Peter', 'Obi', 'NDC', '#3dff9a', 379.9, 0],
+    [2, 'atiku', 'Atiku', 'Abubakar', 'ADC', '#ff9d3a', 324.0, 0],
+    [3, 'tinubu', 'Bola', 'Tinubu', 'APC', '#4aa3ff', 300.5, 0],
+    [4, 'makinde', 'Seyi', 'Makinde', 'APM', '#9fd3ff', 38.7, 0],
+    [5, 'adebayo', 'Adewole', 'Adebayo', 'SDP', '#ff7ac8', 5.2, 2],
+    [6, 'duke', 'Donald', 'Duke', 'PRP', '#ff5050', 4.9, -1],
+    [7, 'sowore', 'Omoyele', 'Sowore', 'AAC', '#ff3b3b', 4.8, -1],
+    [8, 'omo-aje', 'Rufai', 'Omo-Aje', 'AA', '#c6a7ff', 1.9, 4],
+    [9, 'onor', 'Sandy Ojang', 'Onor', 'PDP', '#e8443a', 1.6, -1],
+    [10, 'nwanyanwu', 'Daniel', 'Nwanyanwu', 'ZLP', '#b0b0ff', 1.5, -1],
+    [11, 'abbas', 'Aliyu', 'Abbas-Bin', 'ADP', '#ffd27a', 1.0, 0],
+    [12, 'nkem', 'Nkem', 'Okereke', 'NRM', '#7ab6ff', 0.6, -2],
+    [13, 'agada', 'Peter', 'Agada', 'YPP', '#ffcf3d', 0.5, 2],
+    [14, 'okereke', 'Sunday', 'Okereke', 'LP', '#d9e021', 0.3, 0],
+    [15, 'okwori', 'Ada', 'Okwori', 'NDP', '#ffa4a4', 0.3, -2],
+    [16, 'kyusuf', 'Kabiru', 'Yusuf', 'APP', '#7affd7', 0.2, 0],
+    [17, 'adenuga', 'Sunday', 'Adenuga', 'BP', '#d4b483', 0.2, 0],
+    [18, 'adebisi', 'Moses', 'Adebisi', 'DLA', '#a0ffa0', 0.1, 0],
+  ];
+  const by = k => RK.find(r => r[1] === k);
+  const ph = k => `<i class="ph" style="background-image:url('site/photos/${k}.jpg');--c:${by(k)[5]}"></i>`;
+  const mv = m => m > 0 ? `<b class="mv up">↑${m}</b>` : m < 0 ? `<b class="mv dn">↓${-m}</b>` : `<b class="mv eq">–</b>`;
+  const who = r => `<div class="who"><div class="fn"><span class="party">${r[4]}</span>${r[2]}</div><div class="nm">${r[3]}</div></div>`;
+  const row = (no, t) => { const r = RK[no - 1]; return `
+    <div class="rk a" data-a="left" data-t="${t}" style="--c:${r[5]}"><b class="no">${r[0]}</b>${ph(r[1])}${who(r)}<div class="pts">${r[6].toFixed(1)}<small>points</small></div>${mv(r[7])}</div>`; };
+  const big = (no, t, tc) => { const r = RK[no - 1]; return `
+    <div class="rk big a" data-a="left" data-t="${t}" style="--c:${r[5]}"><b class="no">${r[0]}</b>${ph(r[1])}${who(r)}<div class="pts a" data-a="fade" data-t="${tc}"><span class="a" data-a="count" data-to="${r[6]}" data-dec="1" data-t="${tc}"></span><small>of 450</small></div></div>
+    <div class="rk-bar a" data-a="fade" data-t="${t}"><i class="a" data-a="bar" data-w="${(r[6] / 450 * 100).toFixed(1)}" data-t="${tc}" style="background:${r[5]}"></i></div>`; };
+  const vs = (t, src, sub, win) => `
+    <div class="rk-vs a" data-a="left" data-t="${t}"><div class="src">${src}<small>${sub}</small></div><div class="win">${win}</div></div>`;
+  const w1 = k => `${ph(k)}<span>${by(k)[3]}</span>`;
+  const mover = (t, k, txt, cls) => `
+    <div class="rk-mv a" data-a="left" data-t="${t}">${ph(k)}<div class="who"><div class="fn"><span class="party" style="--c:${by(k)[5]}">${by(k)[4]}</span>${by(k)[2]}</div><div class="nm">${by(k)[3]}</div></div><b class="${cls}">${txt}</b></div>`;
+
+  window.VIDEOS.push({
+    id: 'rank-2026-12-18',
+    voice: 'eleven',
+    title: 'The Naija Decides Rank: all 18, in order',
+    caption: "Who's leading the Naija Decides Rank? 🇳🇬 All 18 presidential candidates, in order, as of 17 Dec. 1️⃣ Peter Obi (NDC) 379.9 points of 450 2️⃣ Atiku Abubakar (ADC) 324.0 3️⃣ Bola Tinubu (APC) 300.5. Then Makinde (APM), Adebayo (SDP), Duke (PRP), Sowore (AAC), Omo-Aje (AA), Onor (PDP), Nwanyanwu (ZLP), Abbas-Bin (ADP), Nkem Okereke (NRM), Agada (YPP), Sunday Okereke (LP), Okwori (NDP), Yusuf (APP), Adenuga (BP), Adebisi (DLA). The rank is not a poll and not a forecast. It adds up 2 voter surveys at full weight, plus 2 online polls, 2 analyst projections and news coverage at half weight, and the sources disagree on who is first. The only count that matters is on 16 January: collect your PVC by 31 Dec. Who moves next? Tell us in the comments. Live rank, updated twice a day: link in bio. Sources: SBM Intelligence (Dec 2026), Harmattan Intelligence (30 Nov), Oxford-Metro poll (closed 7 Sep), \"Tinubu Must Go\" online poll (24–25 Sep, partisan), Politico.ng (15 Dec), Strata-AF (17 Dec), Google News 10–16 Dec. #Nigeria2027 #NigeriaDecides2027 #Election #PVC #INEC",
+    scenes: [
+      { dur: 5, cap: true, cls: 'capd', html: `
+        ${footage('abuja', 438, 12, .7, ABJ)}
+        <div class="kicker a" data-a="up">Less than a month to 16 January</div>
+        <div class="h1 a" data-a="up" data-t="1.9">Who’s<br><span class="mark">leading?</span></div>
+        <div class="sub a" data-a="up" data-t="2.9">The Naija Decides Rank · as of 17 Dec</div>
+        <div class="faces18 a" data-a="pop" data-t="4.4" style="margin:30px 0 56px;justify-content:start">${FACES18}</div>
+        <div class="a" data-a="stamp" data-t="5.6"><span class="stamp amber" style="font-size:72px">All 18, in order</span></div>` },
+      { dur: 5, cap: true, cls: 'capd', html: `
+        <div class="kicker a" data-a="up">How the rank works</div>
+        <div class="rk-stamps"><div class="a" data-a="stamp" data-t="2.4"><span class="stamp" style="font-size:56px">Not a poll</span></div><div class="a" data-a="stamp" data-t="3.9"><span class="stamp" style="font-size:56px">Not a forecast</span></div></div>
+        <div class="gap-s"></div>
+        <div class="h3 a" data-a="up" data-t="5.2"><span class="gold">7 sources</span>, added up</div>
+        <div class="rk-src a" data-a="left" data-t="7.3"><b>×1</b><span>2 voter surveys<small>SBM Intelligence · Harmattan Intelligence</small></span></div>
+        <div class="rk-src half a" data-a="left" data-t="9.4"><b>×½</b><span>2 online polls<small>Oxford-Metro · “Tinubu Must Go” (partisan)</small></span></div>
+        <div class="rk-src half a" data-a="left" data-t="10.8"><b>×½</b><span>2 analyst projections<small>Politico.ng map · Strata-AF model</small></span></div>
+        <div class="rk-src half a" data-a="left" data-t="12.4"><b>×½</b><span>News coverage<small>Attention, not support</small></span></div>
+        <div class="small a" data-a="up" data-t="13.4" style="margin-top:20px">The leader in each source gets 100 points, or 50 at half weight. Most possible: <b>450</b>.</div>` },
+      { dur: 5, cap: true, cls: 'capd', html: `
+        <div class="kicker a" data-a="up">The top three · points out of 450</div>
+        ${big(1, 1.1, 3.0)}
+        ${big(2, 7.2, 9.9)}
+        ${big(3, 12.2, 14.8)}
+        <div class="small a" data-a="up" data-t="15.6" style="margin-top:18px">As of 17 Dec 2026 · <span class="hl">not a forecast</span></div>` },
+      { dur: 5, cap: true, cls: 'capd', html: `
+        <div class="kicker a" data-a="up">Who’s first? Depends on the source</div>
+        ${vs(2.5, 'Voter surveys', 'SBM · Harmattan', w1('obi'))}
+        ${vs(4.7, 'Strata-AF model', 'Analyst projection', w1('tinubu'))}
+        ${vs(6.4, 'News coverage', 'Attention, not support', w1('tinubu'))}
+        ${vs(9.3, 'Oxford-Metro poll', 'Online, open to all', w1('tinubu'))}
+        ${vs(11.3, '“Tinubu Must Go” poll', 'Online, partisan', w1('atiku'))}
+        ${vs(12.5, 'Politico.ng map', 'States projected (of 37)', `<span class="tie">${ph('obi')}${ph('atiku')}${ph('tinubu')}</span><span>12 · 12 · 12</span>`)}` },
+      { dur: 5, cap: true, cls: 'capd', html: `
+        <div class="kicker a" data-a="up">4th to 8th</div>
+        <div class="rk-list">${row(4, 2.5)}${row(5, 5.2)}${row(6, 8.2)}${row(7, 9.8)}${row(8, 12.8)}</div>
+        <div class="small a" data-a="up" data-t="3.4" style="margin-top:18px"><b class="up-c">↑</b><b class="dn-c">↓</b> places since 11 Dec</div>` },
+      { dur: 5, cap: true, cls: 'capd', html: `
+        <div class="kicker a" data-a="up">9th to 13th</div>
+        <div class="rk-list">${row(9, 1.8)}${row(10, 4.8)}${row(11, 7.2)}${row(12, 9.7)}${row(13, 12.1)}</div>
+        <div class="small a" data-a="up" data-t="2.6" style="margin-top:18px"><b class="up-c">↑</b><b class="dn-c">↓</b> places since 11 Dec</div>` },
+      { dur: 5, cap: true, cls: 'capd', html: `
+        <div class="kicker a" data-a="up">14th to 18th · all under 1 point</div>
+        <div class="rk-list">${row(14, 3.6)}${row(15, 5.1)}${row(16, 7.1)}${row(17, 10.1)}${row(18, 12.1)}</div>
+        <div class="small a" data-a="up" data-t="4.4" style="margin-top:18px"><b class="up-c">↑</b><b class="dn-c">↓</b> places since 11 Dec</div>` },
+      { dur: 5, cap: true, cls: 'capd', html: `
+        <div class="kicker a" data-a="up">The movers since 11 Dec</div>
+        <div class="rk-h up-c a" data-a="up" data-t="2">Up</div>
+        ${mover(2.1, 'makinde', '15.2 <i class="ar">→</i> 38.7 pts', 'up-c')}
+        ${mover(4.8, 'omo-aje', '<i class="ar">↑</i>4 places', 'up-c')}
+        ${mover(7.5, 'adebayo', '<i class="ar">↑</i>2 places', 'up-c')}
+        ${mover(8.3, 'agada', '<i class="ar">↑</i>2 places', 'up-c')}
+        <div class="rk-h dn-c a" data-a="up" data-t="9.6">Down</div>
+        ${mover(9.7, 'obi', '400.6 <i class="ar">→</i> 379.9 pts', 'dn-c')}
+        ${mover(13.6, 'nkem', '<i class="ar">↓</i>2 places', 'dn-c')}
+        ${mover(14.8, 'okwori', '<i class="ar">↓</i>2 places', 'dn-c')}` },
+      { dur: 5, cap: true, cls: 'capd', html: `
+        ${footage('lagos', 624, 3, .8, LAG)}
+        <div class="kicker a" data-a="up">Your move</div>
+        <div class="h2 a" data-a="up" data-t=".9">The only count that matters: <span class="mark">16 Jan</span></div>
+        <div class="gap"></div>
+        <div class="check a" data-a="left" data-t="5"><div class="n">1</div><div class="t">Collect your PVC<span>By 31 December · your INEC local government office</span></div></div>
+        <div class="check a" data-a="left" data-t="8"><div class="n">2</div><div class="t">Who moves next?<span>Tell us in the comments</span></div></div>
+        <div class="gap-s"></div>
+        <div class="card a" data-a="left" data-t="9.3"><div class="small">The live rank, updated twice a day</div><div class="h3">Link in <span class="gold">bio</span></div></div>` },
+      sources([
+        '<b>Naija Decides Rank</b> snapshots of 11 Dec (10:47 UTC) and 17 Dec 2026 (10:48 UTC): total of weighted points, most possible 450',
+        '<b>Surveys (×1):</b> SBM Intelligence Voter Sentiment Tracker, Wave 3 (Dec 2026); Harmattan Intelligence, Wave 2 (30 Nov 2026)',
+        '<b>Online polls (×½):</b> Oxford-Metro National Trust Poll (closed 7 Sep 2026); “Tinubu Must Go” online poll (24–25 Sep 2026, partisan)',
+        '<b>Projections (×½):</b> Politico.ng December map (15 Dec 2026); Strata-AF model (run of 17 Dec 2026)',
+        '<b>News coverage (×½):</b> stories per candidate on Google News Nigeria, 10–16 Dec 2026. Attention, not support',
+        'Candidate photos as published by the candidates and their parties. Footage: Abuja Drone Boys; Aduragbemi Akinboye (Pexels)',
+      ]),
+    ],
+  });
+  window.NARRATION['rank-2026-12-18'] = [
+    ['urgent',  "Less than a month to the vote. Who's leading the Naija Decides Rank? All eighteen presidential candidates, in order."],
+    ['serious', "First, what it is. It's not a poll, and it's not a forecast. It adds up seven sources. Two voter surveys count in full. Two online polls, two analyst projections and a count of news coverage count half."],
+    ['serious', "At the top, Peter Obi of the NDC, on three hundred and eighty points out of four hundred and fifty. Second, Atiku Abubakar of the ADC, on three hundred and twenty-four. Third, President Bola Tinubu of the APC, on just over three hundred."],
+    ['serious', "But the sources don't agree. Both surveys put Obi first. The Strata-AF model and the news count put Tinubu first. The two online polls split between Tinubu and Atiku. And Politico dot N G's map gives each of the top three twelve states."],
+    ['serious', "Fourth, and well clear of the rest, Seyi Makinde of the APM. Then Adewole Adebayo of the SDP, Donald Duke of the PRP, Omoyele Sowore of the AAC, and Rufai Omo-Aje of the AA."],
+    ['serious', "Ninth to thirteenth: Sandy Ojang Onor of the PDP, Daniel Nwanyanwu of the ZLP, Aliyu Abbas-Bin of the ADP, Nkem Okereke of the NRM, and Peter Agada of the YPP."],
+    ['serious', "And the last five, all under one point: Sunday Okereke of Labour, Ada Okwori of the NDP, Kabiru Yusuf of the APP, Sunday Adenuga of the BP, and Moses Adebisi of the DLA."],
+    ['fired',   "The movers since December eleventh. Makinde's points more than doubled. Omo-Aje jumped four places, and Adebayo and Agada climbed two. Obi still leads, but lost about twenty points. And Nkem Okereke and Ada Okwori each fell two places."],
+    ['urgent',  "Remember: the only count that really matters is on January sixteenth. Collect your PVC by December thirty-first. Who moves next? Tell us in the comments."],
+    ['calm',    'The sources are on screen.'],
+  ];
+})();
 /* Closing promo for the Naija Decides website, added to every video. */
 (function(){
   const PROMO = { dur: 6, html: `
