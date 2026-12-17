@@ -1112,11 +1112,11 @@ window.VIDEOS.push({
     { dur: 8, cls: 'nb', cap: true, html: `${nbBg('assets/footage/lagos/0300.jpg')}
       ${nbTop('5', 'On the trail', 'A to Z')}
       <div class="cands" style="gap:12px">
-        ${nbRow('site/photos/adebayo.jpg', 'Adewole Adebayo', 'SDP', '#ffd84a', 'Miami trucks “embarrass Nigeria”', 'Abuja', 2.9)}
+        ${nbRow('site/photos/adebayo.jpg', 'Adewole Adebayo', 'SDP', '#ffd84a', 'Miami trucks “embarrass Nigeria”', 'Abuja', 2.95)}
         ${nbRow('site/photos/atiku.jpg', 'Atiku Abubakar', 'ADC', 'var(--adc)', 'Niger Delta ministry to Port Harcourt', 'Rivers', 6.7)}
-        ${nbRow('site/photos/obi.jpg', 'Peter Obi', 'NDC', 'var(--ndc)', 'Reject vote-buying, now in Bauchi', 'Ogun · Bauchi', 10.5)}
-        ${nbRow('site/photos/sowore.jpg', 'Omoyele Sowore', 'AAC', '#ff7ab8', 'Wants equal TV airtime', 'ARISE TV row', 16.2)}
-        ${nbRow('site/photos/tinubu.jpg', 'Bola Tinubu', 'APC', 'var(--apc)', 'At the G20; Shettima rallies Yola', 'Miami · Adamawa', 20.3)}
+        ${nbRow('site/photos/obi.jpg', 'Peter Obi', 'NDC', 'var(--ndc)', 'Reject vote-buying; on to Bauchi', 'Ogun · Bauchi', 10.7)}
+        ${nbRow('site/photos/sowore.jpg', 'Omoyele Sowore', 'AAC', '#ff7ab8', 'Wants equal TV airtime', 'ARISE TV row', 16.45)}
+        ${nbRow('site/photos/tinubu.jpg', 'Bola Tinubu', 'APC', 'var(--apc)', 'Was at the G20; Shettima rallied Yola', 'Miami · Adamawa', 20.3)}
       </div>
       ${nbPill('Punch · BusinessDay · Daily Post', false).replace('<div class="nb-pill', '<div style="font-size:21px;letter-spacing:.02em" class="nb-pill')}` },
     { dur: 7, cls: 'nb', cap: true, html: `${nbBg('site/news/n561.jpg')}
@@ -1140,13 +1140,13 @@ window.VIDEOS.push({
   ],
 });
 window.NARRATION['news-2026-12-15'] = [
-  ['urgent',  "A gunfire claim at Atiku's rally, and his campaign hits pause. Soldiers told to stay out of politics. And the final voters' register is out. Here's your brief."],
+  ['urgent',  "A gunfire claim at Atiku's rally, and a two-day pause. Soldiers told to stay out of politics. And the final voters' register is out. Here's your brief."],
   ['serious', "Number one. Rivers. Atiku's campaign says gunmen fired on his convoy in Port Harcourt on Saturday, and killed two supporters. Rivers police say they got no report of any attack, and found no evidence. The campaign paused campaigning for two days in honour of the dead, and says it will give their names to investigators privately. Tinubu's campaign condemned any attack and asked for arrests, and Obi called for a probe. The deaths have not been independently confirmed."],
   ['serious', 'Zoom out. A monitoring group, KDI, counted thirty-one deaths from election violence this year, up to December sixth. Incidents are up eighty-six point five percent since late October. And Amnesty International says it will publish a list of politicians behind threats and violence.'],
   ['serious', 'Number two. Tinubu has ordered the armed forces to stay strictly apolitical through the election. Speaking through Vice-President Shettima, he said the military must not become an instrument of partisan interests.'],
   ['serious', "Number three. The Miami trucks row isn't over. Tinubu's spokesman, Bayo Onanuga, says Atiku paid an agent one point two million dollars to run the anti-Tinubu campaign in the US. Atiku's camp says, publish the invoice. Neither side has published documents. And the US lobbying firm behind the trucks made new drug-money claims about Tinubu. It published no documents either, and Tinubu has always denied such claims."],
   ['serious', "Number four. Drama in Anambra, Obi's home state. David Chukwudifu says he led the NDC there into Atiku's ADC. The NDC says he's an impostor who was never its chairman, and its state leaders say nobody defected."],
-  ['calm',    "Number five. On the trail. Adebayo says the Miami trucks embarrass Nigeria. Atiku promised to move the Niger Delta ministry to Port Harcourt. Obi told an Abeokuta town hall to reject vote-buying, and is now campaigning in Bauchi. Sowore wants the same TV airtime as the bigger parties. And with Tinubu at the G20 in Miami, Shettima took the APC rally to Yola, Atiku's home state."],
+  ['calm',    "Number five. On the trail. Adebayo says the Miami trucks embarrass Nigeria. Atiku promised to move the Niger Delta ministry to Port Harcourt. Obi told an Abeokuta town hall to reject vote-buying, then took his campaign to Bauchi. Sowore wants the same TV airtime as the bigger parties. And while Tinubu was at the G20 in Miami, Shettima took the APC rally to Yola, Atiku's home state."],
   ['urgent',  "Your move. The final voters' register is out: one hundred point seven million voters, after INEC removed over four million invalid registrations. Nearly twenty-nine million of them are aged eighteen to thirty-four. Collect your PVC at your INEC local government office by December thirty-first. Nobody can collect it for you. And if anyone pays you to snatch a ballot box, INEC's advice: tell them to do it themselves."],
   ['hopeful', "That's your brief. Which story matters most to you? Tell us in the comments, and follow, so you don't miss the next one."],
   ['calm',    'The sources are on screen.'],
