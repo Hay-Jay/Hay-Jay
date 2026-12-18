@@ -162,61 +162,86 @@ window.VIDEOS = [
   /* ------------------------------------------------------------------ */
   {
     id: 'your-money',
-    title: '2 · Your money: 2023 vs now',
-    caption: 'Petrol: ₦185 → ₦1,335. Dollar: ₦461 → ~₦1,350. Poverty: 56% → 63%. Prices don\'t vote. You do. 🇳🇬 #Nigeria2027 #CostOfLiving #Naira #Fuel #NigeriaDecides2027',
+    voice: 'eleven',
+    title: 'Your money: May 2023 vs now',
+    caption: 'Petrol: ₦184 → about ₦1,100. Dollar: about ₦460 → ₦1,405. Inflation down 6 months in a row, but food still up almost 18%. Poverty: 56% → 63% (World Bank). What happened to your money since May 2023, and what changed this year. 🇳🇬 Prices don\'t vote. You do: Saturday 16 January. Which number hits you hardest? Sources: S&P Global, WithinNigeria, Legit, Nairametrics, NBS via Daily Trust, World Bank via Nairametrics, Presidency via allAfrica. Footage: Aduragbemi Akinboye, Abuja Drone Boys (Pexels). Compare the candidates\' plans on Naija Decides: link in bio. #Nigeria2027 #NigeriaDecides2027 #CostOfLiving #Naira #Fuel',
     scenes: [
-      { dur: 3.4, html: `
-        <div class="kicker a" data-a="up">May 2023 → today</div>
-        <div class="h1 a" data-a="up" data-t=".1">What<br>happened<br>to your<br><span class="mark">money?</span></div>
-        <div class="gap"></div>
-        <div class="sub a" data-a="up" data-t=".9">4 numbers every Nigerian should know before Jan 16.</div>` },
-      { dur: 5.4, mood: 'red', html: `
-        <div class="kicker a" data-a="up">01 · Petrol, per litre</div>
-        <div class="cmp">
-          <div class="col"><div class="val a" data-a="count" data-t=".3" data-to="185" data-pre="₦">₦185</div><div class="pillar a" data-a="pillar" data-t=".3" data-h="13.9" style="background:rgba(255,255,255,.35)"></div><div class="when">Before May 2023</div></div>
-          <div class="col"><div class="val a red" data-a="count" data-t=".7" data-to="1335" data-pre="₦">₦1,335</div><div class="pillar a" data-a="pillar" data-t=".7" data-h="100" style="background:var(--red)"></div><div class="when">Nov 2026</div></div>
+      { dur: 6, cap: true, cls: 'capd', html: `
+        ${footage('lagos', 624, 15, .7, LAG)}
+        <div class="kicker a" data-a="up">Petrol in Lagos · per litre</div>
+        <div class="dyk-vs">
+          <div class="dyk-row sm a" data-a="left" data-t="4.3"><div class="dyk-n"><span class="a" data-a="count" data-to="184" data-pre="₦" data-t="4.3"></span></div><div class="body">before<br>May 2023</div></div>
+          <div class="dyk-row sm a" data-a="left" data-t="7.75"><div class="dyk-n red"><span class="a" data-a="count" data-to="1100" data-pre="~₦" data-t="7.75"></span></div><div class="body">December<br>2026</div></div>
         </div>
         <div class="gap"></div>
-        <div class="a" data-a="stamp" data-t="2.2"><span class="stamp">7× more</span></div>` },
-      { dur: 5.4, mood: 'red', html: `
+        <div class="h2 a" data-a="up" data-t="9.85">What happened to <span class="mark">your money?</span></div>
+        <div class="gap-s"></div>
+        <div class="a" data-a="stamp" data-t="11.75"><span class="stamp amber">4 numbers</span></div>` },
+      { dur: 6, cap: true, cls: 'capd', mood: 'red', html: `
+        <div class="kicker a" data-a="up">01 · Petrol, per litre · Lagos</div>
+        <div class="cmp" style="height:520px">
+          <div class="col"><div class="val a" data-a="count" data-t="4.15" data-to="184" data-pre="₦">₦184</div><div class="pillar a" data-a="pillar" data-t="4.15" data-h="16" style="background:rgba(255,255,255,.35)"></div><div class="when">Before May 2023</div></div>
+          <div class="col"><div class="val a red" data-a="count" data-t="6.4" data-to="1149" data-pre="₦">₦1,149</div><div class="pillar a" data-a="pillar" data-t="6.4" data-h="100" style="background:var(--red)"></div><div class="when">NNPC · mid-Dec 2026</div></div>
+        </div>
+        <div class="gap-s"></div>
+        <div class="a" data-a="stamp" data-t="7.2"><span class="stamp">About 6×</span></div>
+        <div class="gap-s"></div>
+        <div class="card a" data-a="left" data-t="8.55"><div class="small">Since late November</div><div class="h3 green">Prices falling ↓</div></div>` },
+      { dur: 6, cap: true, cls: 'capd', mood: 'red', html: `
         <div class="kicker a" data-a="up">02 · Naira per US dollar</div>
         <div class="row">
-          <div class="card a" data-a="up" data-t=".2" style="flex:1"><div class="small">Mid-2023</div><div class="h2">₦461</div></div>
-          <div class="card a" data-a="up" data-t=".5" style="flex:1;border-color:var(--red)"><div class="small">2026</div><div class="h2 red">~₦1,350</div></div>
+          <div class="card a" data-a="up" data-t="2.9" style="flex:1"><div class="small">May 2023</div><div class="h2">~₦460</div></div>
+          <div class="card a" data-a="up" data-t="8.55" style="flex:1;border-color:var(--red)"><div class="small">15 Dec 2026</div><div class="h2 red">₦1,405</div></div>
         </div>
+        <div class="gap"></div>
+        <div class="body a" data-a="up" data-t="12.9">Your naira now buys about</div>
+        <div class="mega a red" data-a="pop" data-t="14.4">⅓</div>
+        <div class="h3 a" data-a="up" data-t="14.9">of the dollars it used to.</div>
+        <div class="gap"></div>
+        <div class="card a" data-a="left" data-t="16.6"><div class="small">This year</div><div class="h3">₦1,431 on 2 Jan → ₦1,405 on 15 Dec</div></div>` },
+      { dur: 6, cap: true, cls: 'capd', html: `
+        <div class="kicker a" data-a="up">03 · Inflation, November 2026</div>
+        <div class="body a" data-a="up" data-t="2.45">Headline inflation</div>
+        <div class="h1 a" data-a="count" data-t="5.6" data-to="13.92" data-dec="2" data-suf="%">13.92%</div>
+        <div class="gap-s"></div>
+        <div class="a" data-a="stamp" data-t="4.2"><span class="stamp green">6th fall in a row</span></div>
         <div class="gap-l"></div>
-        <div class="body a" data-a="up" data-t="1.1">Your naira now buys</div>
-        <div class="mega a red" data-a="count" data-t="1.2" data-to="66" data-suf="%">66%</div>
-        <div class="h3 a" data-a="up" data-t="1.8">fewer dollars.</div>` },
-      { dur: 6, mood: 'red', html: `
-        <div class="kicker a" data-a="up">03 · Nigerians in poverty</div>
+        <div class="body a" data-a="up" data-t="8.45">…but food inflation</div>
+        <div class="mega a red" data-a="count" data-t="9.9" data-to="17.94" data-dec="2" data-suf="%">17.94%</div>
+        <div class="gap-s"></div>
+        <div class="sub a" data-a="up" data-t="12.1">Slower rises are not lower prices.</div>` },
+      { dur: 6, cap: true, cls: 'capd', mood: 'red', html: `
+        <div class="kicker a" data-a="up">04 · Nigerians in poverty</div>
         <div class="row" style="align-items:baseline;gap:40px">
-          <div class="a" data-a="up" data-t=".1"><div class="small">2023</div><div class="h2">56%</div></div>
-          <div class="a" data-a="up" data-t=".3"><div class="small">2025</div><div class="big red">63%</div></div>
+          <div class="a" data-a="up" data-t="11.5"><div class="small">2023</div><div class="h2">56%</div></div>
+          <div class="a" data-a="up" data-t="3.85"><div class="small">2025</div><div class="big red">63%</div></div>
         </div>
-        ${people(63, .6)}
+        ${people(63, 4.1)}
+        <div class="gap-s"></div>
+        <div class="body a" data-a="up" data-t="8.1">About <span class="mark-red">140 million</span> people</div>
+        <div class="gap-s"></div>
+        <div class="card a" data-a="left" data-t="14.1"><div class="small">The government, on the bank's Oct 2026 update</div><div class="h3">“Poverty has stabilised”</div></div>` },
+      { dur: 6, cap: true, cls: 'capd', html: `
+        ${footage('abuja', 438, 20, .6, ABJ)}
+        <div class="kicker a" data-a="up">Two sides</div>
+        <div class="card a" data-a="left" data-t=".3"><div class="small">The government</div><div class="h3">Ending the subsidy and floating the naira were needed to fix the economy</div></div>
+        <div class="gap-s"></div>
+        <div class="card a" data-a="left" data-t="5.9"><div class="small">Critics</div><div class="h3">Ordinary people paid the price</div></div>
         <div class="gap"></div>
-        <div class="body a" data-a="up" data-t="2">That's about <span class="mark-red">140 million</span> people.</div>
-        <div class="src a" data-a="fade" data-t="2.2">World Bank, Nigeria Development Update, Apr 2026</div>` },
-      { dur: 5.4, html: `
-        <div class="kicker a" data-a="up">04 · Inflation, Sept 2026</div>
-        <div class="body a" data-a="up" data-t=".1">Headline inflation is down to</div>
-        <div class="h1 a" data-a="count" data-t=".3" data-to="14.63" data-dec="2" data-suf="%">14.63%</div>
+        <div class="h2 a" data-a="up" data-t="9.45">Who has the better plan <span class="mark">for your money?</span></div>` },
+      { dur: 5, cap: true, cls: 'capd', html: `
+        ${footage('lagos', 624, 30, 1, LAG)}
+        <div class="h1 a" data-a="up" data-t=".2">Prices<br>don't vote.</div>
         <div class="gap"></div>
-        <div class="body a" data-a="up" data-t="1">…but food prices are still up</div>
-        <div class="mega a red" data-a="count" data-t="1.2" data-to="19.59" data-dec="1" data-suf="%">19.6%</div>
-        <div class="sub a" data-a="up" data-t="1.9">year on year. Slower rises are not lower prices.</div>` },
-      { dur: 4, html: `
-        <div class="h1 a" data-a="up">Prices<br>don't vote.</div>
-        <div class="gap"></div>
-        <div class="mega a hl" data-a="pop" data-t=".7">You do.</div>
-        <div class="gap"></div>
-        <div class="body a" data-a="up" data-t="1.4">Saturday, 16 January 2027.</div>` },
+        <div class="mega a hl" data-a="pop" data-t="2.25">You do.</div>
+        <div class="gap-l"></div>
+        <div class="a" data-a="stamp" data-t="3.7"><span class="stamp green">Vote · 16 Jan</span></div>` },
       sources([
-        '<b>Petrol:</b> pre-subsidy pump price ~₦185 (May 2023); ₦1,335 avg, Nov 2026 (dailyfuels.com)',
-        '<b>Naira:</b> ~₦461/$ official, May 2023; ₦1,330–1,358/$ official, Aug–Sep 2026',
-        '<b>Poverty:</b> World Bank Nigeria Development Update, Apr 2026',
-        '<b>Inflation:</b> NBS CPI, Sept 2026 (released 15 Oct 2026)',
+        '<b>Petrol:</b> ₦184/litre in Lagos before the 31 May 2023 increase (S&P Global, 31 May 2023) · NNPC Lagos ₦1,149, 15 Dec 2026 (WithinNigeria) · cuts by Dangote and MRS from 21 Nov 2026 (Legit)',
+        '<b>Naira:</b> official rate about ₦460/$ in May 2023 (official window; Reuters via Al Jazeera, KPMG) · ₦1,431/$ on 2 Jan 2026 and ₦1,405/$ at the 15 Dec 2026 close (Nairametrics)',
+        '<b>Inflation:</b> NBS CPI for November 2026, released 15 Dec 2026: headline 13.92%, food 17.94% (via Daily Trust, Legit)',
+        '<b>Poverty:</b> World Bank Nigeria Development Update, Apr 2026: 56% (2023), 63% (2025), about 140 million (via Nairametrics, Guardian) · Presidency on the Oct 2026 update (via allAfrica, 12 Oct 2026)',
+        'Footage: Aduragbemi Akinboye; Abuja Drone Boys (Pexels)',
       ]),
     ],
   },
@@ -560,13 +585,14 @@ window.NARRATION = {
     ['hopeful', 'Every number here has a source. Share this video. Facts travel when you send them.'],
   ],
   'your-money': [
-    ['serious', 'What has happened to your money since May twenty twenty-three? Four numbers. Every Nigerian needs to hear them.'],
-    ['grave',   'Number one. Petrol. Before May twenty twenty-three, about one hundred and eighty-five naira a litre. Today? Around one thousand, three hundred and thirty-five. Seven times more.'],
-    ['grave',   'Number two. The naira. About four hundred and sixty-one to the dollar in twenty twenty-three. Now, around one thousand, three hundred and fifty. Your money buys sixty-six percent fewer dollars.'],
-    ['grave',   'Number three. Poverty. The World Bank says it climbed from fifty-six percent... to sixty-three percent. That is about one hundred and forty million Nigerians.'],
-    ['serious', 'Number four. Yes, inflation has slowed, to about fourteen point six percent. But food prices are still rising almost twenty percent a year. Slower rises... are not lower prices.'],
-    ['fired',   'Prices don\'t vote. You do! Saturday, January sixteenth, twenty twenty-seven.'],
-    ['hopeful', 'The sources are on screen. Send this to someone who needs to see it.'],
+    ['urgent',  "Before May twenty twenty-three, a litre of petrol in Lagos cost one hundred and eighty-four naira. This December, it's about one thousand, one hundred. Here's what happened to your money, in four numbers."],
+    ['serious', "Number one. Petrol. The fuel subsidy ended in May twenty twenty-three, and the price rose about six times. But since late November, prices have been falling, as Dangote's refinery and other sellers cut their rates. NNPC stations in Lagos were at one thousand, one hundred and forty-nine naira in mid-December."],
+    ['serious', "Number two. The dollar. In May twenty twenty-three, the official rate was about four hundred and sixty naira to the dollar. On December fifteenth, it closed at one thousand, four hundred and five. So your naira buys about a third of the dollars it used to. This year, though, the rate has barely moved."],
+    ['serious', "Number three. Prices. Inflation fell for the sixth month in a row in November, to thirteen point nine percent. But food inflation is higher, at almost eighteen percent. Slower rises don't mean lower prices."],
+    ['grave',   "Number four. Poverty. The World Bank says sixty-three percent of Nigerians were poor in twenty twenty-five, about one hundred and forty million people. That's up from fifty-six percent in twenty twenty-three. The government says the bank's latest update shows the rise has now stopped."],
+    ['calm',    "The government says ending the subsidy and floating the naira were needed to fix the economy. Critics say ordinary people paid the price. So who has the better plan for your money? Compare the candidates on Naija Decides."],
+    ['fired',   "Prices don't vote. You do. Saturday, January sixteenth."],
+    ['calm',    'The sources are on screen.'],
   ],
   'rewind-2023': [
     ['grave',   'In twenty twenty-three, sixty-eight and a half million registered Nigerians did not vote. Only twenty-five million, out of ninety-three million, turned up.'],
@@ -1151,6 +1177,92 @@ window.NARRATION['news-2026-12-15'] = [
   ['hopeful', "That's your brief. Which story matters most to you? Tell us in the comments, and follow, so you don't miss the next one."],
   ['calm',    'The sources are on screen.'],
 ];
+
+/* ---------------- News brief #3 (Sat 19 Dec, 00:00 WAT). Stories since Brief #2, picked by importance. ---------------- */
+window.VIDEOS.push({
+  id: 'news-2026-12-19',
+  voice: 'eleven',
+  title: 'This week in Naija 2027 · Brief #3',
+  caption: 'A peace committee counts 23 deaths, a new survey shakes up the race, the Supreme Court settles the NDC case, and a disputed bank account. Nigeria\'s election race in under four minutes. 🇳🇬 Which story matters most to you? Sources: Channels, Punch, Premium Times, Daily Trust, The Sun, Daily Post, Naija News, Tribune, TheCable. Footage: Abuja Drone Boys (Pexels). Full stories on Naija Decides: link in bio. #Nigeria2027 #NigeriaDecides2027 #NaijaNews #Nigeria',
+  scenes: [
+    { dur: 4, cls: 'nb', cap: true, html: `${nbBg('site/news/n593.jpg')}
+      <div class="brk a" data-a="pop"><i></i>News · Brief #3 · Sat 19 Dec</div>
+      <div class="gap-s"></div>
+      <div class="nb-photo flip-card a" data-a="pop" data-t=".05"><div class="flip" data-step=".65">${['n593', 'n595', 'n598', 'n596', 'n600'].map(n => `<img src="site/news/${n}.jpg" alt="">`).join('')}</div></div>
+      <div class="h1 a" data-a="up" data-t=".2" style="font-size:112px;margin-top:30px">This week in <span class="mark">Naija 2027</span></div>` },
+    { dur: 6, cls: 'nb', cap: true, html: `${nbBg('site/news/n593.jpg')}
+      ${nbTop('1', 'Security', 'Nationwide', 'red')}
+      ${nbPhoto('site/news/n593.jpg', 'National Peace Committee meeting · Photo: Channels')}
+      ${nbHead('<span class="y">23 killed</span> in 241 incidents')}
+      ${nbPill('Peace Committee via Channels · The Sun <span>17 Dec</span>')}` },
+    { dur: 6, cls: 'nb', cap: true, html: `${nbBg('site/news/n596.jpg')}
+      ${nbTop('1', 'Security', 'Borno · Kaduna · 22 states', 'red')}
+      ${nbDuo('site/news/n579.jpg', 'site/news/n596.jpg', 'Map: Daily Trust · Photo: Punch')}
+      ${nbHead('<span class="y">22 states</span> on a Dutch warning list')}
+      ${nbPill('Daily Trust · Naija News · Punch <span>16 to 18 Dec</span>', true)}` },
+    { dur: 6, cls: 'nb', cap: true, html: `${nbBg('site/news/n595.jpg')}
+      ${nbTop('2', 'Polls', '774 Elections survey')}
+      ${nbPhoto('site/news/n595.jpg', 'Voters in a past election · Photo: Punch', -1)}
+      ${nbHead('Tinubu <span class="y">30.8%</span> · Obi <span class="y">20.7%</span> · Atiku <span class="y">16.2%</span>')}
+      ${nbPill('774 Elections via Punch · 12,799 adults <span>17 & 18 Dec</span>')}` },
+    { dur: 6, cls: 'nb', cap: true, html: `${nbBg('site/news/n598.jpg')}
+      ${nbTop('3', 'Court', 'NDC · ADP · AAC')}
+      ${nbDuo('site/news/n598.jpg', 'site/news/n581.jpg', 'NDC flag · Omoyele Sowore (AAC) · Photos: Premium Times')}
+      ${nbHead('Supreme Court: <span class="y">NDC stays</span>')}
+      ${nbPill('Premium Times · Daily Trust <span>16 to 18 Dec</span>')}` },
+    { dur: 7, cls: 'nb', cap: true, html: `${nbBg('site/news/n599.jpg')}
+      ${nbTop('4', 'Claims', 'NDC · APC · ADC')}
+      ${nbDuo('site/news/n599.jpg', 'site/news/n601.jpg', 'Peter Obi (NDC), photo: Premium Times · Nyesom Wike, photo: Channels')}
+      ${nbHead('Claims and <span class="y">counterclaims</span>')}
+      ${nbPill('Premium Times · Channels · Punch <span>17 & 18 Dec</span>', true)}` },
+    { dur: 6, cls: 'nb', cap: true, html: `${nbBg('site/news/n600.jpg')}
+      ${nbTop('5', 'INEC', 'Results · Register')}
+      ${nbPhoto('site/news/n600.jpg', 'INEC chairman Joash Amupitan · Photo: Punch')}
+      ${nbHead('e-result sheet is <span class="y">a check</span>')}
+      ${nbPill('Punch · The Sun <span>17 & 18 Dec</span>', true)}` },
+    { dur: 7, cls: 'nb', cap: true, html: `${nbBg('site/news/n585.jpg')}
+      ${nbTop('+', 'On the trail', 'A to Z')}
+      <div class="cands" style="gap:12px">
+        ${nbRow('site/photos/atiku.jpg', 'Atiku Abubakar', 'ADC', 'var(--adc)', 'New power line; fuel subsidy back', 'Ebonyi', 1.69)}
+        ${nbRow('site/photos/makinde.jpg', 'Seyi Makinde', 'APM', '#9fd3ff', 'Visited Barkin Ladi attack victims', 'Plateau', 7.05)}
+        ${nbRow('site/photos/obi.jpg', 'Peter Obi', 'NDC', 'var(--ndc)', 'Visited Barkin Ladi survivors', 'Plateau', 7.85)}
+        ${nbRow('site/photos/tinubu.jpg', 'Bola Tinubu', 'APC', 'var(--apc)', 'APC rally in Kano today', 'Kano', 12.29)}
+      </div>
+      ${nbPill('Punch · Daily Post · Premium Times · Tribune', false).replace('<div class="nb-pill', '<div style="font-size:21px;letter-spacing:.02em" class="nb-pill')}` },
+    { dur: 7, cls: 'nb', cap: true, html: `${nbBg('site/news/n383.jpg')}
+      ${nbTop('!', 'Your move', 'INEC', 'gold')}
+      ${nbPhoto('site/news/n383.jpg', 'Photo: Punch')}
+      ${nbHead('<span class="y">13 days</span> to get your PVC')}
+      ${nbPill('INEC via Punch · 2023 order via TheCable')}` },
+    { dur: 5, cap: true, html: `
+      ${footage('abuja', 438, 9, .7, ABJ)}
+      <div class="kicker a" data-a="up">Your turn</div>
+      <div class="h2 a" data-a="up" data-t=".3" style="font-size:96px">Which story matters <span class="mark">most</span> to you?</div>
+      <div class="gap"></div>
+      <div class="body a" data-a="up" data-t="1.6">Tell us in the comments 👇 Next brief: <b>Monday 21 Dec</b></div>` },
+    sources([
+      '<b>Channels</b>, 17 & 18 Dec 2026: National Peace Committee (241 incidents, 23 deaths); Wike on the ADC · <b>The Sun</b>, 17 & 18 Dec 2026: Peace Committee; INEC suspends 54 staff',
+      '<b>Daily Trust</b>, 16 & 17 Dec 2026: Gwoza clash; ADP candidate suit · <b>Naija News</b>, 17 Dec 2026: Kaduna rally · <b>Daily Post</b>, 16 & 17 Dec 2026: Peace Committee; Makinde in Jos',
+      '<b>Punch</b>, 17 & 18 Dec 2026: Netherlands advisory; 774 Elections survey; e-result sheet; Atiku in Ebonyi; NDC on the register; Ribadu and the ADC',
+      '<b>Premium Times</b>, 16 to 18 Dec 2026: Supreme Court on the NDC; Obi asset declaration report and APC demand; Sowore trial; Obi in Plateau · <b>Tribune</b>, 18 Dec 2026: Tinubu in Kano',
+      '<b>TheCable</b>, Feb 2023: police order keeping vehicles off the roads from 12am to 6pm on election day · Footage: Abuja Drone Boys (Pexels)',
+    ]),
+  ],
+});
+window.NARRATION['news-2026-12-19'] = [
+  ['urgent',  "Twenty-three dead, a new survey that shakes up the race, a Supreme Court ruling, and a disputed bank account. Here's your brief."],
+  ['serious', 'Number one. The National Peace Committee, led by former head of state Abdulsalami Abubakar, has counted two hundred and forty-one election-related incidents since August, and twenty-three deaths. Kaduna had the most incidents, then Edo and Lagos.'],
+  ['serious', "Zoom in. In Gwoza, Borno, a man died after gunfire around an APC rally. The ADC wants arrests, and the deputy governor's office denies any link. Suspected thugs broke up an ADC rally in Kaduna. And the Netherlands has warned its citizens about violence risk in twenty-two states, and told them to stock up on food, water and cash for election week."],
+  ['serious', "Number two. A new survey by Seven-Seven-Four Elections, of nearly thirteen thousand people, puts Tinubu first on thirty point eight percent, Obi on twenty point seven, and Atiku on sixteen point two. It's the first of the three voter surveys in our rank to put Tinubu ahead, and it moved him up to second. Almost a third of people didn't name a candidate, and the cost of living was the biggest worry."],
+  ['serious', "Number three. In court. The Supreme Court has upheld the registration of Obi's party, the NDC. That's final: the party stays on the ballot. A court threw out a suit to remove the ADP's candidate, Aliyu Bin Abbas, his lawyer says. And in Sowore's cyberbullying trial, the court closed his defence before he testified. Final addresses are set for January eleventh, five days before the vote."],
+  ['serious', "Number four. Claims and counterclaims. Premium Times reports that a bank account Obi declared as Anambra governor doesn't exist, and that the EFCC is looking into it. Tinubu's campaign wants him investigated. Obi's camp had not given a detailed reply by Friday night, and no agency has announced any finding. Wike says the ADC can't name the two supporters it says died going to its Port Harcourt rally. And the ADC wants Ribadu to show the data behind his claim that sixty to seventy percent of security problems are fixed."],
+  ['serious', "Number five. INEC. Chairman Joash Amupitan says the electronic result sheet is a way to check results, not a replacement for the paper one. INEC suspended fifty-four staff over registration offences, and handed them to the police. And Obi's party says far more names were removed from its strongholds than from APC areas. INEC says the four million names it removed were invalid."],
+  ['calm',    "On the trail. Atiku promised Ebonyi a new power line, and said he'd bring back the fuel subsidy. Makinde and Obi both visited survivors of the Barkin Ladi attacks in Plateau. And Tinubu holds an APC rally in Kano today. Seven opposition parties plan their own rally there on Tuesday."],
+  ['urgent',  "Your move. Thirteen days left to collect your PVC, at your INEC local government office, by December thirty-first. Nobody can collect it for you. And in twenty twenty-three, vehicles were kept off the roads until six p.m. on election day, so know where your polling unit is before the day."],
+  ['hopeful', "That's your brief. Which story matters most to you? Tell us in the comments, and follow, so you don't miss the next one."],
+  ['calm',    'The sources are on screen.'],
+];
+
 
 
 /* ---------------- Did you know? Young voters (13 Dec, 19:00 WAT). No candidates: register facts only. ---------------- */
