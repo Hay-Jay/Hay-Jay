@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__vidIQ__vidiq_social_post_publish",
+      "mcp__vidIQ__vidiq_social_post_draft_create",
+      "mcp__vidIQ__vidiq_social_post_draft_update",
+      "mcp__vidIQ__vidiq_video_upload"
+    ]
+  }
+}

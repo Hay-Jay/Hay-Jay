@@ -1,0 +1,1557 @@
+/* Content for the Naija 2027 videos.
+   Edit the words/numbers here, then re-render with:  node render.mjs
+   Every number has a source listed on the video's last scene and in README.md.
+   Put your TikTok / IG handle here so it shows on every frame: */
+window.HANDLE = 'Naija Decides · #Nigeria2027';
+
+/* Narrator voice (Microsoft Edge neural TTS). Nigerian English options:
+   'en-NG-AbeoNeural' (male) or 'en-NG-EzinneNeural' (female). */
+window.VOICE = { name: 'en-NG-AbeoNeural', rate: '+10%' };
+// voice:'eleven' = ElevenLabs narration made beforehand (voice: Olakunle, id 8P18CIVcRlwP98FOjZDm, model eleven_v4) and saved as vo/<id>/NN.mp3.
+// Named voices a video (voice:'abeo') or a single narration line ([mood, text, 'andrew']) can pick.
+window.VOICES = {
+  abeo:   { name: 'en-NG-AbeoNeural', rate: '-6%', pitch: -3 },
+  andrew: { name: 'en-US-AndrewMultilingualNeural', rate: '+0%', pitch: 0, pitchScale: 0.5 },
+};
+
+const IMG = {
+  // Every candidate is shown the same way (initials, no photo) to keep the videos neutral.
+  // To use photos, add a freely licensed one for EACH candidate and set all three paths.
+  tinubu: '',
+  atiku: '',
+  obi: '',
+};
+
+const hbar = (label, value, w, color, t) => `
+  <div class="hbar a" data-a="up" data-t="${t}">
+    <div class="lab"><span>${label}</span><b>${value}</b></div>
+    <div class="track"><div class="fill a" data-a="bar" data-t="${t + .15}" data-w="${w}" style="background:${color}"></div></div>
+  </div>`;
+
+const people = (n, t) => `<div class="people a" data-a="people" data-t="${t}" data-n="${n}">${'<i></i>'.repeat(100)}</div>`;
+
+const cand = (img, initials, name, party, color, meta, t, star) => `
+  <div class="cand a ${star ? 'star' : ''}" data-a="left" data-t="${t}" style="--c:${color}">
+    <div class="ph"${img ? ` style="background-image:url('${img}')"` : ''}>${img ? '' : initials}</div>
+    <div><div class="nm">${name}</div><div class="meta"><span class="party">${party}</span>${meta}</div></div>
+  </div>`;
+
+const profile = (initials, name, party, color, facts) => ({
+  dur: 5.6,
+  html: `
+    <div class="row a" data-a="up" style="align-items:center;gap:36px">
+      <div class="cand" style="--c:${color};padding:0;border:0;background:none"><div class="ph" style="width:220px;height:220px;font-size:96px">${initials}</div></div>
+      <div><span class="pill" style="background:${color};color:#021;border-color:transparent">${party}</span><div class="h2" style="margin-top:18px">${name}</div></div>
+    </div>
+    <div class="gap"></div>
+    ${facts.map(([k, v, note], i) => `<div class="card a" data-a="left" data-t="${.4 + i * .3}" style="margin-bottom:22px"><div class="small">${k}</div><div class="h3">${v}</div>${note ? `<div class="sub" style="margin-top:6px">${note}</div>` : ''}</div>`).join('')}`,
+});
+
+/* A real article clipping (made by clip.mjs) shown as a paper cutout with an animated highlighter. */
+const fmtDate = d => { if (!d || d.length < 7) return d || ''; const m = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']; const [y, mo, da] = d.split('-'); return (da ? +da + ' ' : '') + m[+mo - 1] + ' ' + y; };
+const marksHtml = (c, t) => c.marks.map((m, i) => `<div class="hlw" style="left:${m.x * 100}%;top:${(m.y * 100) - .4}%;width:${m.w * 100}%;height:${(m.h * 100) + .8}%"><i class="a" data-a="bar" data-t="${t + i * .28}" data-d=".45" data-w="100"></i></div>`).join('');
+const receipt = (id, { kind = 'real', label, t = .3, stamp, stampCls = '', tall, note } = {}) => {
+  const c = (window.CLIPS || {})[id];
+  if (!c) return `<div class="card"><div class="body">[missing clipping: ${id}. Run node clip.mjs]</div></div>`;
+  const onHead = c.marksOn === 'head';
+  return `
+    <div class="a" data-a="up" data-t="${t - .2}"><span class="srcpill ${kind === 'prom' || stampCls === 'green' ? 'prom' : 'real'}">${label || (kind === 'prom' ? 'Promised' : 'Reality')} <span>${c.outlet} · ${fmtDate(c.date)}</span></span></div>
+    <div class="rcpt">
+      <div class="paper head ${tall || onHead ? 'tall' : ''} a" data-a="up" data-t="${t}"><img src="assets/clips/${id}-head.png" alt="">${onHead ? marksHtml(c, t + .8) : ''}</div>
+      ${onHead ? '' : `<div class="paper quote a" data-a="right" data-t="${t + .5}"><img src="assets/clips/${id}-quote.png" alt="">${marksHtml(c, t + 1.1)}</div>`}
+    </div>
+    ${stamp ? `<div class="verdict"><div class="h3 a" data-a="up" data-t="${t + 2}">${note || ''}</div><div class="a" data-a="stamp" data-t="${t + 2.4}"><span class="stamp ${stampCls}">${stamp}</span></div></div>` : ''}`;
+};
+const promiseCard = (text, src) => `
+  <div class="a" data-a="up" data-t=".1"><span class="srcpill prom">Promised <span>${src}</span></span></div>
+  <div class="gap"></div>
+  <div class="h2 a" data-a="up" data-t=".3">“${text}”</div>`;
+
+const claimCard = (text, who, label = 'Claim') => `
+  <div class="a" data-a="up" data-t=".1"><span class="srcpill">${label} <span>${who}</span></span></div>
+  <div class="gap"></div>
+  <div class="h2 a" data-a="up" data-t=".3" style="font-size:88px">“${text}”</div>`;
+
+const trio = (kicker, rows) => ({
+  dur: 6.5,
+  html: `
+    <div class="kicker a" data-a="up">${kicker}</div>
+    <div class="cands">${rows.map(([name, party, color, text], i) => `
+      <div class="cand a" data-a="left" data-t="${.3 + i * .45}" style="--c:${color}">
+        <div class="ph" style="width:130px;height:130px;font-size:56px">${name.split(' ').map(w => w[0]).join('')}</div>
+        <div><div class="meta" style="margin:0 0 6px"><span class="party">${party}</span>${name}</div><div class="h3" style="font-size:58px">${text}</div></div>
+      </div>`).join('')}
+    </div>`,
+});
+
+const sources = (items) => ({
+  dur: 3.2,
+  html: `
+    <div class="kicker a" data-a="up">Sources · check the facts</div>
+    <ul class="srcs">${items.map((s, i) => `<li class="a" data-a="up" data-t="${.12 + i * .1}">${s}</li>`).join('')}</ul>
+    <div class="gap"></div>
+    <div class="body a" data-a="up" data-t="${.2 + items.length * .1}">Share this. <span class="hl">Facts travel when you send them.</span></div>`,
+});
+
+const footage = (name, n, off = 0, rate = 1, credit = '') => `<div class="seq" data-src="assets/footage/${name}/" data-n="${n}" data-off="${off}" data-rate="${rate}"><img alt=""></div><div class="foot-shade"></div>${credit ? `<div class="credit">${credit}</div>` : ''}`;
+const ABJ = 'Abuja · Footage: Abuja Drone Boys / Pexels', LAG = 'Lagos · Footage: Aduragbemi Akinboye / Pexels';
+/* All 18 presidential candidates, alphabetical, for neutral group shots. */
+const FACES18 = ['abbas','adebayo','adebisi','adenuga','agada','atiku','duke','kyusuf','makinde','nkem','nwanyanwu','obi','okereke','okwori','omo-aje','onor','sowore','tinubu'].map(k => `<i style="background-image:url('site/photos/${k}.jpg')"></i>`).join('');
+window.VIDEOS = [
+  /* ------------------------------------------------------------------ */
+  {
+    id: 'countdown',
+    title: '1 · Nigeria 2027: what you need to know',
+    caption: 'Nigeria votes on 16 January 2027. 103 million registered voters. Three big names. In 2023 only 26.7% of us showed up. Not this time. 🇳🇬 #Nigeria2027 #NigeriaDecides2027 #INEC #PVC #Election',
+    scenes: [
+      { dur: 4, html: `
+        <div class="kicker a" data-a="up">Nigeria decides</div>
+        <div class="mega a" data-a="pop" data-t=".15">JAN 16</div>
+        <div class="h2 a hl" data-a="up" data-t=".45">2027</div>
+        <div class="gap"></div>
+        <div class="body a" data-a="up" data-t=".8">Presidential &amp; National Assembly elections</div>
+        <div class="gap-s"></div>
+        <div class="sub a" data-a="up" data-t="1.1">Governorship &amp; State Assembly: <b style="color:#fff">Feb 6, 2027</b></div>
+        <div class="gap"></div>
+        <div class="a" data-a="pop" data-t="1.6"><span class="pill"><span class="count a hl" data-a="count" data-t="1.6" data-to="74">74</span> days to go · as of 3 Nov 2026</span></div>` },
+      { dur: 5, html: `
+        <div class="kicker a" data-a="up">Registered voters</div>
+        <div class="big a" data-a="count" data-t=".1" data-to="103.4" data-dec="1" data-suf="M">103.4M</div>
+        <div class="body a" data-a="up" data-t=".6">Nigerians on INEC's voter register</div>
+        <div class="gap-l"></div>
+        <div class="small a" data-a="up" data-t="1">Biggest states</div>
+        ${hbar('Lagos', '7.49M', 100, 'var(--green)', 1.2)}
+        ${hbar('Kano', '6.57M', 87.7, 'var(--green)', 1.45)}
+        ${hbar('Kaduna', '4.66M', 62.3, 'var(--green)', 1.7)}` },
+      { dur: 6, html: `
+        <div class="kicker a" data-a="up">The big three</div>
+        <div class="h2 a" data-a="up" data-t=".1">Who's on<br>the ballot</div>
+        <div class="gap"></div>
+        <div class="cands">
+          ${cand(IMG.tinubu, 'BT', 'Bola Tinubu', 'APC', 'var(--apc)', 'Incumbent · VP: Kashim Shettima', .5)}
+          ${cand(IMG.atiku, 'AA', 'Atiku Abubakar', 'ADC', 'var(--adc)', 'Running mate: Rotimi Amaechi', .8)}
+          ${cand(IMG.obi, 'PO', 'Peter Obi', 'NDC', 'var(--ndc)', 'Running mate: Rabiu Kwankwaso', 1.1)}
+        </div>
+        <div class="small a" data-a="up" data-t="1.6" style="margin-top:28px">+ other parties' candidates on the INEC list</div>` },
+      { dur: 5, mood: 'red', html: `
+        <div class="kicker a red" data-a="up">2023 turnout</div>
+        <div class="ringwrap a" data-a="pop" data-t=".1">
+          <svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="86" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="22"/>
+          <circle class="a" data-a="ring" data-t=".3" data-p="26.7" cx="100" cy="100" r="86" fill="none" stroke="#ff5a4e" stroke-width="22" stroke-linecap="round"/></svg>
+          <div class="c"><div class="big a" data-a="count" data-t=".3" data-to="26.7" data-dec="1" data-suf="%">26.7%</div><div class="small">of registered voters voted</div></div>
+        </div>
+        <div class="gap"></div>
+        <div class="h3 a" data-a="up" data-t="1.4">Nearly <span class="mark-red">7 in 10</span><br>stayed home.</div>` },
+      { dur: 5, html: `
+        <div class="kicker a" data-a="up">Your move</div>
+        <div class="check a" data-a="left" data-t=".1"><div class="n">1</div><div class="t">Collect your PVC</div></div>
+        <div class="check a" data-a="left" data-t=".4"><div class="n">2</div><div class="t">Know your polling unit</div></div>
+        <div class="check a" data-a="left" data-t=".7"><div class="n">3</div><div class="t">Vote on Jan 16</div></div>
+        <div class="check a" data-a="left" data-t="1"><div class="n">4</div><div class="t">Stay till it's counted</div></div>
+        <div class="gap"></div>
+        <div class="h2 a hl" data-a="pop" data-t="1.6">Show up.</div>` },
+      sources([
+        '<b>INEC</b> revised timetable, Feb 2026 (Jan 16 / Feb 6)',
+        '<b>INEC</b>, 6 Oct 2026 (via TVC News): 103,428,715 voters, state totals',
+        '<b>INEC</b> candidate list · Wikipedia: 2027 Nigerian general election',
+        '<b>INEC</b> 2023 results: 24.97M votes of 93.47M registered',
+      ]),
+    ],
+  },
+
+  /* ------------------------------------------------------------------ */
+  {
+    id: 'your-money',
+    title: '2 · Your money: 2023 vs now',
+    caption: 'Petrol: ₦185 → ₦1,335. Dollar: ₦461 → ~₦1,350. Poverty: 56% → 63%. Prices don\'t vote. You do. 🇳🇬 #Nigeria2027 #CostOfLiving #Naira #Fuel #NigeriaDecides2027',
+    scenes: [
+      { dur: 3.4, html: `
+        <div class="kicker a" data-a="up">May 2023 → today</div>
+        <div class="h1 a" data-a="up" data-t=".1">What<br>happened<br>to your<br><span class="mark">money?</span></div>
+        <div class="gap"></div>
+        <div class="sub a" data-a="up" data-t=".9">4 numbers every Nigerian should know before Jan 16.</div>` },
+      { dur: 5.4, mood: 'red', html: `
+        <div class="kicker a" data-a="up">01 · Petrol, per litre</div>
+        <div class="cmp">
+          <div class="col"><div class="val a" data-a="count" data-t=".3" data-to="185" data-pre="₦">₦185</div><div class="pillar a" data-a="pillar" data-t=".3" data-h="13.9" style="background:rgba(255,255,255,.35)"></div><div class="when">Before May 2023</div></div>
+          <div class="col"><div class="val a red" data-a="count" data-t=".7" data-to="1335" data-pre="₦">₦1,335</div><div class="pillar a" data-a="pillar" data-t=".7" data-h="100" style="background:var(--red)"></div><div class="when">Nov 2026</div></div>
+        </div>
+        <div class="gap"></div>
+        <div class="a" data-a="stamp" data-t="2.2"><span class="stamp">7× more</span></div>` },
+      { dur: 5.4, mood: 'red', html: `
+        <div class="kicker a" data-a="up">02 · Naira per US dollar</div>
+        <div class="row">
+          <div class="card a" data-a="up" data-t=".2" style="flex:1"><div class="small">Mid-2023</div><div class="h2">₦461</div></div>
+          <div class="card a" data-a="up" data-t=".5" style="flex:1;border-color:var(--red)"><div class="small">2026</div><div class="h2 red">~₦1,350</div></div>
+        </div>
+        <div class="gap-l"></div>
+        <div class="body a" data-a="up" data-t="1.1">Your naira now buys</div>
+        <div class="mega a red" data-a="count" data-t="1.2" data-to="66" data-suf="%">66%</div>
+        <div class="h3 a" data-a="up" data-t="1.8">fewer dollars.</div>` },
+      { dur: 6, mood: 'red', html: `
+        <div class="kicker a" data-a="up">03 · Nigerians in poverty</div>
+        <div class="row" style="align-items:baseline;gap:40px">
+          <div class="a" data-a="up" data-t=".1"><div class="small">2023</div><div class="h2">56%</div></div>
+          <div class="a" data-a="up" data-t=".3"><div class="small">2025</div><div class="big red">63%</div></div>
+        </div>
+        ${people(63, .6)}
+        <div class="gap"></div>
+        <div class="body a" data-a="up" data-t="2">That's about <span class="mark-red">140 million</span> people.</div>
+        <div class="src a" data-a="fade" data-t="2.2">World Bank, Nigeria Development Update, Apr 2026</div>` },
+      { dur: 5.4, html: `
+        <div class="kicker a" data-a="up">04 · Inflation, Sept 2026</div>
+        <div class="body a" data-a="up" data-t=".1">Headline inflation is down to</div>
+        <div class="h1 a" data-a="count" data-t=".3" data-to="14.63" data-dec="2" data-suf="%">14.63%</div>
+        <div class="gap"></div>
+        <div class="body a" data-a="up" data-t="1">…but food prices are still up</div>
+        <div class="mega a red" data-a="count" data-t="1.2" data-to="19.59" data-dec="1" data-suf="%">19.6%</div>
+        <div class="sub a" data-a="up" data-t="1.9">year on year. Slower rises are not lower prices.</div>` },
+      { dur: 4, html: `
+        <div class="h1 a" data-a="up">Prices<br>don't vote.</div>
+        <div class="gap"></div>
+        <div class="mega a hl" data-a="pop" data-t=".7">You do.</div>
+        <div class="gap"></div>
+        <div class="body a" data-a="up" data-t="1.4">Saturday, 16 January 2027.</div>` },
+      sources([
+        '<b>Petrol:</b> pre-subsidy pump price ~₦185 (May 2023); ₦1,335 avg, Nov 2026 (dailyfuels.com)',
+        '<b>Naira:</b> ~₦461/$ official, May 2023; ₦1,330–1,358/$ official, Aug–Sep 2026',
+        '<b>Poverty:</b> World Bank Nigeria Development Update, Apr 2026',
+        '<b>Inflation:</b> NBS CPI, Sept 2026 (released 15 Oct 2026)',
+      ]),
+    ],
+  },
+
+  /* ------------------------------------------------------------------ */
+  {
+    id: 'rewind-2023',
+    voice: 'eleven',
+    title: '2023 rewind: the votes that never came',
+    caption: 'In 2023, 68.5 million registered Nigerians did not vote. First and second place were 1.8 million votes apart: less than 3% of the people who stayed home. 2027 is a new race: 18 candidates, 100.7 million registered voters. Collect your PVC at your INEC local government office by 31 Dec, then vote on 16 January. Sources: INEC 2023 declared results; INEC final register via Daily Trust (Dec 2026). Full facts on Naija Decides: link in bio. 🇳🇬 #Nigeria2027 #NigeriaDecides2027 #Election2023 #PVC #INEC',
+    scenes: [
+      { dur: 4, cap: true, cls: 'capd', html: `
+        ${footage('lagos', 624, 4, .7, LAG)}
+        <div class="kicker a red" data-a="up">2023 presidential election</div>
+        <div class="dyk-num red a" data-a="count" data-to="68.5" data-dec="1" data-suf="M" data-t="1.3"></div>
+        <div class="h2 a" data-a="up" data-t="3.4">registered Nigerians<br><span class="mark">did not vote</span></div>
+        <div class="dyk-vs">
+          <div class="dyk-row sm a" data-a="left" data-t="6.6"><div class="dyk-n"><span class="a" data-a="count" data-to="24.97" data-dec="2" data-t="6.7" data-suf="M"></span></div><div class="body">turned up</div></div>
+          <div class="dyk-bar"><i class="a" data-a="bar" data-w="26.7" data-t="6.9"></i></div>
+          <div class="dyk-row sm a" data-a="left" data-t="8.2"><div class="dyk-n"><span class="a" data-a="count" data-to="93.47" data-dec="2" data-t="8.3" data-suf="M"></span></div><div class="body">registered</div></div>
+          <div class="dyk-bar"><i class="a" data-a="bar" data-w="100" data-t="8.5"></i></div>
+        </div>` },
+      { dur: 7, cap: true, cls: 'capd', html: `
+        <div class="kicker a" data-a="up">The official result · INEC</div>
+        <div class="gap-s"></div>
+        ${hbar('Bola Tinubu · APC', '8.79M · 36.6%', 100, 'var(--apc)', 2.1)}
+        ${hbar('Atiku Abubakar · PDP', '6.98M · 29.1%', 79.4, 'var(--adc)', 5.5)}
+        ${hbar('Peter Obi · LP', '6.10M · 25.4%', 69.4, 'var(--ndc)', 8.0)}
+        ${hbar('Rabiu Kwankwaso · NNPP', '1.50M · 6.2%', 17, 'var(--nnpp)', 10.1)}
+        ${hbar('14 other candidates', '0.65M · 2.7%', 7.4, 'rgba(255,255,255,.45)', 11.2)}
+        <div class="gap"></div>
+        <div class="kicker a" data-a="up" data-t="12.6">States won</div>
+        <div class="rw-states">
+          <div class="card a" data-a="pop" data-t="12.8"><div class="h3">12</div><div class="small">Tinubu</div></div>
+          <div class="card a" data-a="pop" data-t="13.4"><div class="h3">12</div><div class="small">Atiku</div></div>
+          <div class="card a" data-a="pop" data-t="15.8"><div class="h3">11 + FCT</div><div class="small">Obi</div></div>
+          <div class="card a" data-a="pop" data-t="18.1"><div class="h3">1</div><div class="small">Kwankwaso</div></div>
+        </div>` },
+      { dur: 6, cap: true, cls: 'capd', html: `
+        <div class="kicker a" data-a="up">Do the maths</div>
+        <div class="body a" data-a="up" data-t="1.9">Gap between 1st and 2nd place</div>
+        <div class="big a" data-a="count" data-t="2.1" data-to="1.81" data-dec="2" data-suf="M">1.81M</div>
+        <div class="gap"></div>
+        <div class="body a" data-a="up" data-t="5.9">Registered voters who stayed home</div>
+        <div class="big a red" data-a="count" data-t="6.1" data-to="68.5" data-dec="1" data-suf="M">68.5M</div>
+        <div class="gap"></div>
+        <div class="a" data-a="stamp" data-t="6.9"><span class="stamp amber">Less than 3%</span></div>` },
+      { dur: 6, cap: true, cls: 'capd', html: `
+        ${footage('abuja', 438, 2, .6, ABJ)}
+        <div class="kicker a" data-a="up">2027 is a new race</div>
+        <div class="h2 a" data-a="up" data-t="2.8"><span class="mark">18</span> candidates on the ballot</div>
+        <div class="faces18 a" data-a="pop" data-t="3.1">${FACES18}</div>
+        <div class="gap-s"></div>
+        <div class="dyk-row sm a" data-a="left" data-t="7.3"><div class="dyk-n"><span class="a" data-a="count" data-to="100.7" data-dec="1" data-t="7.4" data-suf="M"></span></div><div class="body">registered<br>voters</div></div>
+        <div class="gap-s"></div>
+        <div class="h3 a" data-a="up" data-t="10.6">2023 results don't carry over. <span class="mark">Turnout decides.</span></div>` },
+      { dur: 6, cap: true, cls: 'capd', html: `
+        ${footage('lagos', 624, 12, 1, LAG)}
+        <div class="h1 a" data-a="up" data-t=".2">Don't let<br>68.5 million<br>stay home <span class="mark">again.</span></div>
+        <div class="gap"></div>
+        <div class="card a" data-a="left" data-t="4.0"><div class="small">Collect your PVC by 31 Dec</div><div class="h3">Your INEC local government office</div></div>
+        <div class="gap-s"></div>
+        <div class="a" data-a="stamp" data-t="9.7"><span class="stamp green">Vote · 16 January</span></div>` },
+      sources([
+        '<b>INEC</b> declared results, 1 March 2023: 93,469,008 registered · 24,965,218 votes cast · 24,025,940 valid',
+        '<b>Tinubu</b> 8,794,726 · <b>Atiku</b> 6,984,520 · <b>Obi</b> 6,101,533 · <b>Kwankwaso</b> 1,496,687 · 14 others 648,474',
+        '<b>INEC</b> final 2027 register, 15 Dec 2026 (via <b>Daily Trust</b>): 100,679,324 registered voters',
+        '<b>INEC</b>: 18 presidential candidates for 16 January 2027',
+        'Footage: Aduragbemi Akinboye; Abuja Drone Boys (Pexels)',
+      ]),
+    ],
+  },
+
+  /* ------------------------------------------------------------------ */
+  {
+    id: 'know-the-candidates',
+    title: '4 · Know the candidates',
+    caption: 'Three leading tickets for 16 January 2027: their records, side by side. Compare them, ask hard questions, then choose for yourself. 🇳🇬 #Nigeria2027 #NigeriaDecides2027 #KnowYourCandidates #INEC',
+    scenes: [
+      { dur: 4, html: `
+        <div class="kicker a" data-a="up">Before you vote</div>
+        <div class="h1 a" data-a="up" data-t=".1">Know the<br><span class="mark">candidates</span></div>
+        <div class="gap"></div>
+        <div class="body a" data-a="up" data-t=".8">Three leading tickets. The same questions for all of them.</div>
+        <div class="sub a" data-a="up" data-t="1.1">Listed by their 2023 vote totals.</div>` },
+      profile('BT', 'Bola Tinubu', 'APC', 'var(--apc)', [
+        ['President', 'since May 2023'],
+        ['Governor of Lagos', '1999 – 2007'],
+        ['Running mate', 'Kashim Shettima', 'Vice President, former Borno governor'],
+      ]),
+      profile('AA', 'Atiku Abubakar', 'ADC', 'var(--adc)', [
+        ['Vice President', '1999 – 2007'],
+        ['PDP presidential candidate', '2019 and 2023'],
+        ['Running mate', 'Rotimi Amaechi', 'Former Rivers governor and transport minister'],
+      ]),
+      profile('PO', 'Peter Obi', 'NDC', 'var(--ndc)', [
+        ['Governor of Anambra', '2006 – 2014'],
+        ['Labour Party presidential candidate', '2023'],
+        ['Running mate', 'Rabiu Kwankwaso', 'Former Kano governor, 2023 NNPP candidate'],
+      ]),
+      { dur: 6, mood: 'red', html: `
+        <div class="kicker a red" data-a="up">Why we need change</div>
+        <div class="card a" data-a="left" data-t=".2"><div class="row" style="justify-content:space-between;align-items:center"><div class="body">Poverty</div><div class="h3 red">56% → 63%</div></div></div>
+        <div class="gap-s"></div>
+        <div class="card a" data-a="left" data-t=".5"><div class="row" style="justify-content:space-between;align-items:center"><div class="body">Petrol / litre</div><div class="h3 red">₦185 → ₦1,335</div></div></div>
+        <div class="gap-s"></div>
+        <div class="card a" data-a="left" data-t=".8"><div class="row" style="justify-content:space-between;align-items:center"><div class="body">₦ per $1</div><div class="h3 red">₦461 → ₦1,350</div></div></div>
+        <div class="gap-s"></div>
+        <div class="card a" data-a="left" data-t="1.1"><div class="row" style="justify-content:space-between;align-items:center"><div class="body">Food inflation</div><div class="h3 red">19.6%</div></div></div>
+        <div class="gap"></div>
+        <div class="h3 a" data-a="up" data-t="1.8">Ask every candidate: <span class="mark">what is your plan?</span></div>` },
+      { dur: 4.4, html: `
+        <div class="kicker a" data-a="up">16 January 2027</div>
+        <div class="h1 a" data-a="up" data-t=".1">Compare.<br>Question.</div>
+        <div class="h1 a hl" data-a="pop" data-t=".7">Choose for yourself.</div>
+        <div class="gap"></div>
+        <div class="body a" data-a="up" data-t="1.3">Then vote, and protect your vote.</div>` },
+      sources([
+        '<b>INEC</b> nomination publication, Aug 2026 (tickets and parties)',
+        '<b>Wikipedia:</b> Bola Tinubu · Atiku Abubakar · Peter Obi (offices held)',
+        '<b>World Bank</b> Apr 2026 · <b>NBS</b> CPI Sept 2026',
+      ]),
+    ],
+  },
+
+  /* ------------------------------------------------------------------ */
+  {
+    id: 'protect-your-vote',
+    title: '5 · How to make your vote count',
+    caption: 'PVC ✅ Polling unit ✅ Go early ✅ Stay till the count ✅ Check IReV ✅ Save this and send it to 5 people. 🇳🇬 #Nigeria2027 #PVC #INEC #IReV #ProtectYourVote',
+    scenes: [
+      { dur: 3.4, html: `
+        <div class="kicker a" data-a="up">Save this for Jan 16</div>
+        <div class="h1 a" data-a="up" data-t=".1">How to<br>make your<br>vote <span class="mark">count</span></div>
+        <div class="gap"></div>
+        <div class="sub a" data-a="up" data-t=".8">5 steps. 30 seconds.</div>` },
+      { dur: 4.2, html: `
+        <div class="check a" data-a="left"><div class="n">1</div><div class="t">Get your PVC<span>No PVC, no vote. Collect it from INEC before election day.</span></div></div>
+        <div class="gap"></div>
+        <div class="check a" data-a="left" data-t=".7"><div class="n">2</div><div class="t">Know your polling unit<span>Check it on INEC's voter portal, then go and see it before the day.</span></div></div>` },
+      { dur: 4.2, html: `
+        <div class="check a" data-a="left"><div class="n">3</div><div class="t">Go early<span>Queue, get accredited, vote. Bring water and patience.</span></div></div>
+        <div class="gap"></div>
+        <div class="check a" data-a="left" data-t=".7"><div class="n">4</div><div class="t">Stay for the count<span>Results are counted and posted at your unit. Watch it happen.</span></div></div>` },
+      { dur: 4.2, html: `
+        <div class="check a" data-a="left"><div class="n">5</div><div class="t">Check it on IReV<span>INEC's Result Viewing portal shows each polling unit's result sheet. Compare it with what was posted.</span></div></div>
+        <div class="gap-l"></div>
+        <div class="h3 a" data-a="up" data-t="1">Bring 5 people with you.</div>` },
+      { dur: 4, html: `
+        <div class="body a" data-a="up">In 2023 the winner got</div>
+        <div class="big a" data-a="count" data-t=".2" data-to="8.79" data-dec="2" data-suf="M">8.79M</div>
+        <div class="body a" data-a="up" data-t=".8">There are</div>
+        <div class="big a hl" data-a="count" data-t="1" data-to="103.4" data-dec="1" data-suf="M">103.4M</div>
+        <div class="body a" data-a="up" data-t="1.6">registered voters now. <b>We are the majority.</b></div>` },
+      sources([
+        '<b>INEC:</b> voter registration, polling units, IReV portal',
+        '<b>INEC</b> 2023 results · <b>INEC</b> voter register, Oct 2026',
+      ]),
+    ],
+  },
+  /* ------------------------------------------------------------------ */
+  {
+    id: 'promise-vs-reality',
+    title: '6 · Promise vs reality: 3 years in',
+    caption: 'In 2022 the promises were big: 12% growth, 15,000MW of power, meters for all, an end to extreme poverty. Here are the receipts 3 years later, including what did improve. Judge for yourself. 🇳🇬 #Nigeria2027 #PromiseVsReality #FactCheck #NigeriaDecides2027',
+    scenes: [
+      { dur: 4, html: `
+        <div class="kicker a" data-a="up">2022 promises → 2026 data</div>
+        <div class="h1 a" data-a="up" data-t=".1">Promise<br>vs<br><span class="mark">reality</span></div>
+        <div class="gap"></div>
+        <div class="body a" data-a="up" data-t=".8">President Tinubu's campaign promises, checked against the receipts.</div>` },
+      { dur: 5, html: `<div class="kicker a" data-a="up">Promise 1 · The economy</div>${receipt('promise-growth', { kind: 'prom' })}` },
+      { dur: 6, html: `<div class="kicker a" data-a="up">Promise 1 · The economy</div>${receipt('reality-growth', { stamp: 'Far behind', stampCls: 'amber', note: '4.43% vs 12% promised' })}` },
+      { dur: 5, html: `<div class="kicker a" data-a="up">Promise 2 · Electricity</div>${receipt('promise-power', { kind: 'prom' })}` },
+      { dur: 6, mood: 'red', html: `<div class="kicker a" data-a="up">Promise 2 · Electricity</div>${receipt('reality-power', { stamp: 'Not delivered', note: '5,802 MW of 15,000 promised' })}` },
+      { dur: 4.5, html: `<div class="kicker a" data-a="up">Promise 3 · Electricity bills</div>${promiseCard('All electricity bills will be meter-based.', 'Renewed Hope Agenda, p.30')}` },
+      { dur: 6, html: `<div class="kicker a" data-a="up">Promise 3 · Electricity bills</div>${receipt('reality-meters', { stamp: 'Not yet', stampCls: 'amber', note: '4.8M homes still unmetered' })}` },
+      { dur: 4.5, html: `<div class="kicker a" data-a="up">Promise 4 · Poverty</div>${promiseCard('End extreme poverty.', 'Renewed Hope Agenda, 2022')}` },
+      { dur: 6, mood: 'red', html: `<div class="kicker a" data-a="up">Promise 4 · Poverty</div>${receipt('reality-poverty', { stamp: 'Worse', note: '56% → 63% in poverty' })}` },
+      { dur: 6, mood: 'red', html: `<div class="kicker a" data-a="up">Promise 5 · Refineries</div>${receipt('reality-refinery', { label: 'Reality', stamp: 'Failed so far', note: 'Shut down after a $1.5bn rehab' })}` },
+      { dur: 7, html: `
+        <div class="kicker a" data-a="up">To be fair: what improved</div>
+        <div class="vs">
+          <div class="card a" data-a="left" data-t=".2"><div class="small hl">Inflation</div><div class="h3">Down from 34.8% (Dec 2024) to 14.6%</div></div>
+          <div class="card a" data-a="left" data-t=".5"><div class="small hl">Foreign reserves</div><div class="h3">$35.1bn → $54.9bn</div></div>
+          <div class="card a" data-a="left" data-t=".8"><div class="small hl">Oil theft</div><div class="h3">Lowest since 2009</div></div>
+          <div class="card a" data-a="left" data-t="1.1"><div class="small hl">Non-oil exports</div><div class="h3">Record $6.1bn in 2025</div></div>
+        </div>
+        <div class="src a" data-a="fade" data-t="1.6">Rated TRUE by FactCheckHub, 2 Oct 2026 · CBN reserve data</div>` },
+      { dur: 5, html: `
+        <div class="kicker a" data-a="up">The scorecard</div>
+        <div class="row a" data-a="up" data-t=".1" style="gap:22px">
+          <div class="card" style="flex:1;text-align:center"><div class="big red" style="font-size:160px">0</div><div class="small">Fully kept</div></div>
+          <div class="card" style="flex:1;text-align:center"><div class="big gold" style="font-size:160px">2</div><div class="small">Behind / not yet</div></div>
+          <div class="card" style="flex:1;text-align:center"><div class="big red" style="font-size:160px">3</div><div class="small">Not delivered / worse / failed</div></div>
+        </div>
+        <div class="gap"></div>
+        <div class="h3 a" data-a="up" data-t=".9">Some numbers are up. The big promises are not met.</div>
+        <div class="gap-s"></div>
+        <div class="h2 a hl" data-a="pop" data-t="1.5">Judge the record.</div>` },
+      sources([
+        '<b>Promises:</b> BusinessDay, 9 Jun 2022 · Nairametrics, 10 Jun 2022 · Renewed Hope Agenda',
+        '<b>Growth:</b> NBS via Nairametrics, 31 Aug 2026',
+        '<b>Power:</b> TCN via Nairametrics, 6 Mar 2025 · <b>Meters:</b> Nairametrics, 2 Oct 2026',
+        '<b>Poverty:</b> World Bank via Nairametrics, 10 Apr 2026',
+        '<b>Refineries:</b> NNPC via Nairametrics, 5 Feb 2026 · <b>Fair check:</b> FactCheckHub, 2 Oct 2026',
+      ]),
+    ],
+  },
+  /* ------------------------------------------------------------------ */
+  {
+    id: 'fact-check',
+    title: '7 · Fact-check: what the presidency said',
+    caption: '"$30 billion in foreign investment." "Ways and Means debt cleared." Independent fact-checkers looked at the presidency\'s claims: here are the verdicts, the ones that were TRUE, and fakes about the President you should not share either. 🇳🇬 #Nigeria2027 #FactCheck #Dubawa #FactCheckHub',
+    scenes: [
+      { dur: 4, html: `
+        <div class="kicker a" data-a="up">Independent fact-checkers</div>
+        <div class="h1 a" data-a="up" data-t=".1">Fact-check:<br>what the<br><span class="mark">presidency</span><br>said</div>
+        <div class="gap"></div>
+        <div class="body a" data-a="up" data-t=".8">Claims from official speeches and accounts, and the verdicts.</div>` },
+      { dur: 4.5, html: `<div class="kicker a" data-a="up">Claim 1 · Investment</div>${claimCard('Nigeria attracted foreign direct investments worth more than $30 billion in the last year.', 'President Tinubu · Independence Day broadcast, 1 Oct 2024')}` },
+      { dur: 6.5, mood: 'red', html: `<div class="kicker a" data-a="up">Claim 1 · Investment</div>${receipt('fc-fdi', { label: 'Verdict', stamp: 'False', note: 'NBS: about $363M in 9 months' })}` },
+      { dur: 4.5, html: `<div class="kicker a" data-a="up">Claim 2 · Debt</div>${claimCard('We have cleared the Ways and Means debt of over ₦30 trillion.', 'President Tinubu · Independence Day broadcast, 1 Oct 2024')}` },
+      { dur: 6.5, mood: 'red', html: `<div class="kicker a" data-a="up">Claim 2 · Debt</div>${receipt('fc-waysmeans', { label: 'Verdict', stamp: 'Misleading', stampCls: 'amber', note: 'Turned into a 40-year loan, not paid off' })}` },
+      { dur: 4.5, html: `<div class="kicker a" data-a="up">Claim 3 · A "new" message</div>${claimCard('A video of the President asking Nigerians to look beyond temporary pains, posted during the #EndBadGovernance protests.', '@NGRPresident and @officialABAT on X · 7 Aug 2024', 'Posted')}` },
+      { dur: 6.5, mood: 'red', html: `<div class="kicker a" data-a="up">Claim 3 · A "new" message</div>${receipt('fc-oldvideo', { label: 'Verdict', stamp: 'Misleading', stampCls: 'amber', note: 'Old July 2023 video, not new' })}` },
+      { dur: 6.5, html: `<div class="kicker a" data-a="up">To be fair: claims rated TRUE</div>${receipt('factcheck-economy', { label: 'Verdict', stamp: 'True', stampCls: 'green', note: 'Growth, inflation, oil theft, exports (Oct 2026)' })}` },
+      { dur: 6, html: `
+        <div class="kicker a" data-a="up">Fakes about the President: don't share them</div>
+        <div class="vs">
+          <div class="card a" data-a="left" data-t=".2"><div class="small red">Misleading</div><div class="h3">"Named the world's 3rd most corrupt person"</div><div class="sub" style="margin-top:6px">He got the 3rd most nominations in an OCCRP reader poll. Not a ranking. (Dubawa)</div></div>
+          <div class="card a" data-a="left" data-t=".6"><div class="small gold">Unproven</div><div class="h3">"He lives in France and rules remotely"</div><div class="sub" style="margin-top:6px">No evidence. Two trips to France in 2026. (FactCheckHub)</div></div>
+        </div>
+        <div class="gap"></div>
+        <div class="h3 a" data-a="up" data-t="1.4">Fakes make the real facts easier to dismiss.</div>` },
+      { dur: 4.5, html: `
+        <div class="kicker a" data-a="up">The rule</div>
+        <div class="h1 a" data-a="up" data-t=".1">Check<br>every claim.</div>
+        <div class="h1 a hl" data-a="pop" data-t=".7">From every side.</div>
+        <div class="gap"></div>
+        <div class="body a" data-a="up" data-t="1.3">Then vote on January 16.</div>` },
+      sources([
+        '<b>Claims 1–2:</b> FactCheckHub, “Fact-checking Tinubu’s independence day speech”, Oct 2024',
+        '<b>Claim 3:</b> Dubawa, 10 Aug 2024 (presidency X pages, old video)',
+        '<b>TRUE claims:</b> FactCheckHub, 2 Oct 2026',
+        '<b>Fakes:</b> Dubawa (OCCRP “3rd most corrupt”) · FactCheckHub (France claim)',
+      ]),
+    ],
+  },
+  /* ------------------------------------------------------------------ */
+  {
+    id: 'where-the-money-went',
+    title: '8 · Where did the money go?',
+    caption: 'The Auditor-General flagged ₦1.34 trillion in lapses. ₦33.75bn in cash transfers could not be verified. Big trials are still dragging. Here are the receipts, with the agencies\' replies. Allegations are not convictions, so demand the trials finish. 🇳🇬 #Nigeria2027 #Accountability #AuditorGeneral #EFCC',
+    scenes: [
+      { dur: 4.5, html: `
+        <div class="kicker a" data-a="up">Audits · court cases · spending</div>
+        <div class="h1 a" data-a="up" data-t=".1">Where did<br>the <span class="mark">money</span><br>go?</div>
+        <div class="gap"></div>
+        <div class="body a" data-a="up" data-t=".8">Only official reports, court records and verified facts. An allegation is not a conviction.</div>` },
+      { dur: 6.5, mood: 'red', html: `<div class="kicker a" data-a="up">1 · The Auditor-General's report</div>${receipt('m-audit', { label: 'Official audit', stamp: '₦1.34tn', note: 'Irregularities and lapses across ministries and agencies' })}` },
+      { dur: 6.5, mood: 'red', html: `<div class="kicker a" data-a="up">2 · Cash transfers to the poor</div>${receipt('m-cashtransfer', { label: 'Official audit', stamp: 'Unverified', stampCls: 'amber', note: '₦33.75bn. The office disputes part of the finding' })}` },
+      { dur: 6.5, mood: 'red', html: `<div class="kicker a" data-a="up">3 · Humanitarian ministry</div>${receipt('m-bettaedu', { label: 'Reported', stamp: 'Suspended', stampCls: 'amber', note: '₦585M memo to a private account. EFCC probe' })}` },
+      { dur: 6.5, html: `<div class="kicker a" data-a="up">4 · Ex-CBN governor</div>${receipt('m-emefiele', { label: 'In court', stamp: 'On trial', stampCls: 'amber', note: 'Emefiele: 20 counts. Denies the charges' })}` },
+      { dur: 6.5, html: `<div class="kicker a" data-a="up">5 · Ex-Kogi governor</div>${receipt('m-bello', { label: 'In court', stamp: 'On trial', stampCls: 'amber', note: 'Yahaya Bello: ₦80bn. Denies it, and is an APC Senate candidate' })}` },
+      { dur: 6.5, mood: 'red', html: `<div class="kicker a" data-a="up">6 · Spending choices</div>${receipt('m-suvs', { label: 'Verified', stamp: 'True', stampCls: 'green', note: '₦70bn for SUVs for 469 lawmakers, during a cost-of-living crisis' })}` },
+      { dur: 5.5, html: `
+        <div class="kicker a" data-a="up">What we should demand</div>
+        <div class="check a" data-a="left" data-t=".1"><div class="n">1</div><div class="t">Finish the trials<span>Courts, not TikTok, decide guilt. Years of delay help nobody.</span></div></div>
+        <div class="check a" data-a="left" data-t=".5"><div class="n">2</div><div class="t">Answer the audit<span>Agencies must appear before the Public Accounts Committees.</span></div></div>
+        <div class="check a" data-a="left" data-t=".9"><div class="n">3</div><div class="t">Sign the Audit Service Bill<span>Give the Auditor-General real independence.</span></div></div>` },
+      { dur: 4, html: `
+        <div class="h1 a" data-a="up">It's our<br>money.</div>
+        <div class="h1 a hl" data-a="pop" data-t=".7">Ask where it went.</div>` },
+      sources([
+        '<b>Audit:</b> Auditor-General report to NASS, Jul 2026, via Daily Trust · StatePress',
+        '<b>Edu:</b> ICIR, Jan 2024 · <b>Emefiele:</b> Naija News, 20 Oct 2026',
+        '<b>Bello:</b> Nairametrics, 24 Apr 2026 · allAfrica, May 2026',
+        '<b>SUVs:</b> Dubawa, 11 Aug 2024 (rated TRUE)',
+        'Everyone named is presumed innocent unless convicted by a court.',
+      ]),
+    ],
+  },
+
+  /* ------------------------------------------------------------------ */
+  {
+    id: 'candidate-scorecard',
+    title: '9 · Candidate scorecard',
+    caption: 'Tinubu, Atiku, Obi: same questions, same rules. Experience, 2027 pitch, what is on the record (with their own replies), and the question each one must answer. Score them yourself. 🇳🇬 #Nigeria2027 #Tinubu #Atiku #PeterObi #KnowYourCandidates',
+    scenes: [
+      { dur: 4, html: `
+        <div class="kicker a" data-a="up">Same questions · same rules</div>
+        <div class="h1 a" data-a="up" data-t=".1">Candidate<br><span class="mark">scorecard</span></div>
+        <div class="gap"></div>
+        <div class="body a" data-a="up" data-t=".8">Tinubu. Atiku. Obi. Every claim has a source. Every allegation comes with their reply.</div>` },
+      trio('Round 1 · Experience', [
+        ['Bola Tinubu', 'APC', 'var(--apc)', 'Lagos governor 8 yrs · President since 2023'],
+        ['Atiku Abubakar', 'ADC', 'var(--adc)', 'Vice President 8 yrs (1999–2007) · businessman'],
+        ['Peter Obi', 'NDC', 'var(--ndc)', 'Anambra governor ~8 yrs (2006–2014) · businessman'],
+      ]),
+      trio('Round 2 · The 2027 pitch', [
+        ['Bola Tinubu', 'APC', 'var(--apc)', 'Continue reforms: a $1 trillion economy by 2030'],
+        ['Atiku Abubakar', 'ADC', 'var(--adc)', 'Restore a form of fuel subsidy · restructure the federation'],
+        ['Peter Obi', 'NDC', 'var(--ndc)', 'Move Nigeria from consumption to production'],
+      ]),
+      { dur: 7, html: `<div class="kicker a" data-a="up">Round 3 · On the record · Tinubu</div>${receipt('s-tinubu', { label: 'On record', stamp: '$460,000', stampCls: 'amber', note: '1993 US case. Tribunal (2023): not a conviction' })}` },
+      { dur: 7, html: `<div class="kicker a" data-a="up">Round 3 · On the record · Atiku</div>${receipt('s-atiku', { label: 'On record', stamp: '$40M', stampCls: 'amber', note: '2010 US Senate report. He denies wrongdoing' })}` },
+      { dur: 7, html: `<div class="kicker a" data-a="up">Round 3 · On the record · Obi</div>${receipt('s-obi', { label: 'On record', stamp: 'Undeclared', stampCls: 'amber', note: 'Pandora Papers, 2021. Says he broke no law' })}` },
+      trio('Round 4 · The question each must answer', [
+        ['Bola Tinubu', 'APC', 'var(--apc)', 'Your 2022 targets were missed. Why trust the 2030 ones?'],
+        ['Atiku Abubakar', 'ADC', 'var(--adc)', 'How will you pay for a fuel subsidy, and stop the leakages this time?'],
+        ['Peter Obi', 'NDC', 'var(--ndc)', 'How, how fast, and with what money will production replace imports?'],
+      ]),
+      { dur: 4.5, html: `
+        <div class="h1 a" data-a="up">No perfect<br>candidate.</div>
+        <div class="h1 a hl" data-a="pop" data-t=".7">Score them yourself.</div>
+        <div class="gap"></div>
+        <div class="body a" data-a="up" data-t="1.3">Then vote on January 16.</div>` },
+      sources([
+        '<b>Offices and tickets:</b> INEC 2026 · Wikipedia',
+        '<b>Pitches:</b> Renewed Hope plan 2026–2030 · Atiku/ADC screening speech, Arise TV · Obi manifesto launch, VON',
+        '<b>Tinubu:</b> Vanguard, 11 Apr 2023 · <b>Atiku:</b> US Senate PSI report 2010, via Vanguard',
+        '<b>Obi:</b> ICIR/Premium Times Pandora Papers, Oct 2021 · ThisDay, 7 Oct 2021',
+        'Allegations are not convictions. None of the three has been convicted.',
+      ]),
+    ],
+  },
+];
+/* Narration: one line per scene, in order, as [emotion, words].
+   Emotions: 'calm' 'serious' 'grave' 'urgent' 'hopeful' 'fired'
+   (render.mjs turns these into delivery settings for the voice engine).
+   Write numbers the way they should be SAID. Commas, full stops and "..." become pauses.
+   A scene stretches automatically if its line runs longer than the scene. */
+window.NARRATION = {
+  'countdown': [
+    ['urgent',  'Nigerians... mark this date. January sixteenth, twenty twenty-seven. That is when we choose our next president. Governorship elections follow, on February sixth.'],
+    ['serious', 'One hundred and three million of us are registered to vote. Lagos, Kano and Kaduna lead the list.'],
+    ['calm',    'Three names stand out. President Bola Tinubu, APC. Atiku Abubakar, ADC. And Peter Obi, NDC... with Rabiu Kwankwaso as his running mate.'],
+    ['grave',   'But listen to this. In twenty twenty-three, only twenty-six point seven percent of registered voters actually voted. Nearly seven out of ten... stayed at home.'],
+    ['fired',   'Not this time. Collect your PVC. Know your polling unit. Vote on January sixteenth, and stay until every vote is counted. Show up!'],
+    ['hopeful', 'Every number here has a source. Share this video. Facts travel when you send them.'],
+  ],
+  'your-money': [
+    ['serious', 'What has happened to your money since May twenty twenty-three? Four numbers. Every Nigerian needs to hear them.'],
+    ['grave',   'Number one. Petrol. Before May twenty twenty-three, about one hundred and eighty-five naira a litre. Today? Around one thousand, three hundred and thirty-five. Seven times more.'],
+    ['grave',   'Number two. The naira. About four hundred and sixty-one to the dollar in twenty twenty-three. Now, around one thousand, three hundred and fifty. Your money buys sixty-six percent fewer dollars.'],
+    ['grave',   'Number three. Poverty. The World Bank says it climbed from fifty-six percent... to sixty-three percent. That is about one hundred and forty million Nigerians.'],
+    ['serious', 'Number four. Yes, inflation has slowed, to about fourteen point six percent. But food prices are still rising almost twenty percent a year. Slower rises... are not lower prices.'],
+    ['fired',   'Prices don\'t vote. You do! Saturday, January sixteenth, twenty twenty-seven.'],
+    ['hopeful', 'The sources are on screen. Send this to someone who needs to see it.'],
+  ],
+  'rewind-2023': [
+    ['grave',   'In twenty twenty-three, sixty-eight and a half million registered Nigerians did not vote. Only twenty-five million, out of ninety-three million, turned up.'],
+    ['calm',    "Here's the official result. Tinubu won with eight point eight million votes. Atiku had almost seven million, Peter Obi six point one million, and Kwankwaso one point five million. Tinubu and Atiku won twelve states each, Obi won eleven plus Abuja, and Kwankwaso won Kano."],
+    ['urgent',  "Now do the maths. First and second place were one point eight million votes apart. That's less than three percent of the people who stayed home."],
+    ['serious', "Twenty twenty-seven is a new race. Eighteen candidates are on the ballot, several of them with new parties, and over one hundred million Nigerians are registered. Old results don't carry over. Turnout decides."],
+    ['fired',   "Don't let sixty-eight million people stay home again. Collect your voter card at your INEC local government office by December thirty-first. Then vote on January sixteenth."],
+    ['calm',    'The sources are on screen.'],
+  ],
+  'know-the-candidates': [
+    ['calm',    'Before you vote, know the candidates. Three leading tickets... and the same questions for all of them.'],
+    ['serious', 'Bola Tinubu, APC. President since May twenty twenty-three, and governor of Lagos State from nineteen ninety-nine to two thousand and seven. His running mate is Vice President Kashim Shettima.'],
+    ['serious', 'Atiku Abubakar, ADC. Vice President from nineteen ninety-nine to two thousand and seven, and the PDP candidate in twenty nineteen and twenty twenty-three. His running mate is Rotimi Amaechi.'],
+    ['serious', 'Peter Obi, NDC. Governor of Anambra State from two thousand and six to twenty fourteen, and the Labour Party candidate in twenty twenty-three. His running mate is Rabiu Kwankwaso.'],
+    ['grave',   'Why do we need change? Poverty, up to sixty-three percent. Petrol, seven times more expensive. The naira has lost two thirds of its value. So ask every candidate... what is your plan?'],
+    ['fired',   'Compare them. Question them. Then choose for yourself. Vote on January sixteenth, and protect your vote!'],
+    ['calm',    'The sources are on screen. Share this, and let the facts travel.'],
+  ],
+  'protect-your-vote': [
+    ['urgent',  'Save this for January sixteenth. Here is how to make your vote count, in five steps.'],
+    ['serious', 'One. Get your PVC. No PVC, no vote. Two. Know your polling unit, and go and see it before election day.'],
+    ['serious', 'Three. Go early. Bring water, and bring patience. Four. Stay for the count. Results are counted and posted right there at your unit.'],
+    ['urgent',  'Five. Check your unit\'s result on INEC\'s I-Rev portal, and make sure it matches what was posted. And bring five people with you!'],
+    ['fired',   'In twenty twenty-three, the winner got eight point seven nine million votes. Today, one hundred and three million of us are registered. We are the majority!'],
+    ['hopeful', 'Share this with everyone you know.'],
+  ],
+  'promise-vs-reality': [
+    ['serious', 'In twenty twenty-two, candidate Tinubu made big promises. Three years into his presidency... here are the receipts.'],
+    ['serious', 'Promise one: the economy. His agenda targeted twelve percent growth.'],
+    ['serious', 'Reality? The best quarter so far was four point four three percent. Far behind.'],
+    ['serious', 'Promise two: fifteen thousand megawatts of electricity.'],
+    ['grave',   'Reality: the highest the national grid has ever reached is about five thousand eight hundred megawatts. Not delivered.'],
+    ['serious', 'Promise three: every electricity bill based on a meter. No more estimated bills.'],
+    ['serious', 'Reality: four point eight million customers still have no meter. Not yet.'],
+    ['serious', 'Promise four: end extreme poverty.'],
+    ['grave',   'Reality: the World Bank says poverty rose to sixty-three percent in twenty twenty-five. That is worse.'],
+    ['grave',   'And the refineries? NNPC shut down the state-owned refineries, after the Port Harcourt rehab. Failed, so far.'],
+    ['calm',    'To be fair, some things improved. Inflation is down from its peak. Foreign reserves are up. Oil theft is the lowest since two thousand and nine. And non-oil exports hit a record. Fact-checkers rated these claims true.'],
+    ['fired',   'The scorecard. Five big promises. None fully kept. Some numbers are up, but the big promises are not met. Judge the record, and vote on January sixteenth!'],
+    ['calm',    'Every article is on screen. Look them up, then share this.'],
+  ],
+  'fact-check': [
+    ['serious', 'What has the presidency told Nigerians... and what did independent fact-checkers find?'],
+    ['serious', 'Claim one. On Independence Day twenty twenty-four, the President said Nigeria attracted more than thirty billion dollars in foreign direct investment in a year.'],
+    ['grave',   'The verdict: false. Official NBS data shows about three hundred and sixty-three million dollars over nine months. Not thirty billion.'],
+    ['serious', 'Claim two. In the same speech: we have cleared the Ways and Means debt of over thirty trillion naira.'],
+    ['grave',   'The verdict: misleading. The debt was not paid off. It was turned into a forty-year loan that Nigerians will keep paying.'],
+    ['serious', 'Claim three. During the hunger protests in August twenty twenty-four, the presidency posted a video of the President asking Nigerians to look beyond temporary pains.'],
+    ['grave',   'The verdict: misleading. It was an old video from July twenty twenty-three, posted without saying so.'],
+    ['calm',    'To be fair, some claims checked out. In October twenty twenty-six, fact-checkers rated his claims on growth, inflation, oil theft and exports... true.'],
+    ['urgent',  'And fakes about the President? Don\'t share them. He was never named the world\'s third most corrupt person. And there is no evidence he lives in France. Fakes make the real facts easier to dismiss.'],
+    ['fired',   'So check every claim. From every side. Then vote on January sixteenth!'],
+    ['calm',    'Every fact-check is on screen. Look them up, then share this.'],
+  ],
+  'where-the-money-went': [
+    ['serious', 'Where did the money go? Only official reports, court records and verified facts here. And remember: an allegation is not a conviction.'],
+    ['grave',   'One. The Auditor-General\'s latest report flagged irregularities and lapses worth over one point three four trillion naira, across ministries and agencies.'],
+    ['grave',   'Two. Thirty-three point seven five billion naira in cash transfers to poor households. The auditors could not confirm it reached real beneficiaries. The office disputes part of this.'],
+    ['serious', 'Three. In January twenty twenty-four, the humanitarian minister was suspended after a memo asked for five hundred and eighty-five million naira to be paid into a private account. The EFCC investigated.'],
+    ['serious', 'Four. The former Central Bank governor, Godwin Emefiele, is on trial on twenty counts. He denies the charges.'],
+    ['serious', 'Five. Former Kogi governor Yahaya Bello is on trial over eighty billion naira. He denies it... and he is now an APC Senate candidate.'],
+    ['grave',   'Six. Seventy billion naira for SUVs for four hundred and sixty-nine lawmakers. Verified true. During a cost-of-living crisis.'],
+    ['urgent',  'So what should we demand? Finish the trials. Make the agencies answer the audit. And sign the Audit Service Bill, so the Auditor-General is truly independent.'],
+    ['fired',   'It is our money. Ask where it went!'],
+    ['calm',    'Every source is on screen. Everyone named is presumed innocent unless convicted by a court.'],
+  ],
+  'candidate-scorecard': [
+    ['calm',    'Tinubu. Atiku. Obi. Same questions, same rules. Every claim has a source, and every allegation comes with their reply.'],
+    ['serious', 'Round one: experience. Tinubu governed Lagos for eight years and has been President since twenty twenty-three. Atiku was Vice President for eight years. Obi governed Anambra for about eight years.'],
+    ['serious', 'Round two: the pitch. Tinubu wants to continue his reforms, toward a one trillion dollar economy by twenty thirty. Atiku promises to restore a form of fuel subsidy and restructure the federation. Obi wants to move Nigeria from consumption to production.'],
+    ['serious', 'Round three: what is on the record. Tinubu forfeited four hundred and sixty thousand dollars in a US case in nineteen ninety-three. His side says it was a civil settlement, not a conviction, and a tribunal agreed in twenty twenty-three.'],
+    ['serious', 'Atiku: a twenty ten US Senate report said over forty million dollars in suspect funds entered the US through his wife\'s accounts. He says no court has ever found him guilty.'],
+    ['serious', 'Obi: the Pandora Papers said he did not declare offshore companies while governor. He says he broke no law.'],
+    ['urgent',  'Round four: the question each must answer. Tinubu: your targets were missed... why trust the next ones? Atiku: how will you pay for a fuel subsidy? Obi: how, how fast, and with what money?'],
+    ['fired',   'There is no perfect candidate. Score them yourself. Then vote on January sixteenth!'],
+    ['calm',    'All sources are on screen. None of the three has been convicted of a crime.'],
+  ],
+};
+
+/* ---------------- "Meet the 18": one candidate per video ----------------
+   Same structure for every candidate: who, path, record, questions, pitch, judge.
+   Facts from Premium Times' Oct 2026 candidate profiles unless stated. */
+const spotHero = (photo, name, party, color, part, hook) => ({ dur: 5, html: `
+  <div class="kicker a" data-a="up">Meet the 18 · part ${part}</div>
+  <div class="gap-s"></div>
+  <div class="a" data-a="pop" data-t=".15" style="width:560px;height:560px;border-radius:50%;background:#0d3a24 center 20%/cover no-repeat url('${photo}');box-shadow:0 0 0 14px ${color},0 0 0 28px rgba(2,15,8,.9),0 40px 90px rgba(0,0,0,.55)"></div>
+  <div class="gap"></div>
+  <div class="a" data-a="up" data-t=".5"><span class="pill" style="background:${color};color:#021;border-color:transparent">${party}</span></div>
+  <div class="h1 a" data-a="up" data-t=".7" style="margin-top:18px">${name}</div>
+  <div class="body a" data-a="up" data-t="1.1">${hook}</div>` });
+const factCards = (kicker, rows, extra = '') => ({ dur: 5.6, html: `
+  <div class="kicker a" data-a="up">${kicker}</div>
+  ${rows.map(([k, v, note], i) => `<div class="card a" data-a="left" data-t="${.3 + i * .35}" style="margin-bottom:22px"><div class="small">${k}</div><div class="h3">${v}</div>${note ? `<div class="sub" style="margin-top:6px">${note}</div>` : ''}</div>`).join('')}${extra}` });
+const judge = (q) => ({ dur: 4.6, html: `
+  <div class="kicker a" data-a="up">Your call</div>
+  <div class="h2 a" data-a="up" data-t=".2">${q}</div>
+  <div class="gap"></div>
+  <div class="h1 a hl" data-a="pop" data-t=".9">Judge for yourself.</div>
+  <div class="gap"></div>
+  <div class="body a" data-a="up" data-t="1.4">Then vote on <span class="mark">16 January 2027</span>.</div>` });
+
+window.VIDEOS.push(
+  {
+    id: 'spotlight-seyi-makinde',
+    title: 'Meet the 18: Seyi Makinde (APM)',
+    caption: 'Meet the 18, part 1: Seyi Makinde, APM. Engineer, two-term Oyo governor, first run for president. His record, the questions, his pitch. Judge for yourself. Full fact file on Naija Decides: link in bio. 🇳🇬 #Nigeria2027 #NigeriaDecides2027 #SeyiMakinde #MeetThe18',
+    scenes: [
+      spotHero('site/photos/makinde.jpg', 'Seyi Makinde', 'APM', '#9fd3ff', 1, 'Governor of Oyo State. Now he wants to be president.'),
+      factCards('Who is he?', [['Age', '58', 'Born 25 December 1967, Ibadan'], ['Studied', 'Electrical Engineering', 'University of Lagos'], ['Before politics', 'Engineer & businessman', 'Founded Makon Engineering']]),
+      factCards('The road here', [['2015', 'Lost the Oyo governorship'], ['2019', 'Elected Oyo governor'], ['2023', 'Re-elected'], ['May 2026', 'APM presidential nominee']]),
+      factCards('What he has done in Oyo', [['Schools', 'Scrapped the ₦3,000 school levy'], ['LAUTECH', 'Took sole ownership for Oyo State'], ['Roads', 'Large road-building programme']]),
+      { dur: 5.4, mood: 'red', html: `
+        <div class="kicker a red" data-a="up">The question</div>
+        <div class="h2 a" data-a="up" data-t=".2">His running mate:<br><span class="mark">Lawal Daura</span></div>
+        <div class="gap"></div>
+        <div class="card a" data-a="left" data-t=".7"><div class="small">August 2018</div><div class="h3">Sacked as DSS chief</div><div class="sub" style="margin-top:6px">After masked agents blocked the National Assembly</div></div>
+        <div class="gap"></div>
+        <div class="body a" data-a="up" data-t="1.4">Ask why he chose him.</div>` },
+      factCards('His 2027 pitch', [['Security', 'Decentralised policing'], ['Government', 'A 4-year transitional Government of National Unity']]),
+      judge('Is this the plan Nigeria needs?'),
+      sources(['<b>Premium Times</b> candidate profiles, Oct 2026', '<b>Wikipedia:</b> Seyi Makinde', '<b>INEC</b> final list of candidates, 2026']),
+    ],
+  },
+  {
+    id: 'spotlight-donald-duke',
+    title: 'Meet the 18: Donald Duke (PRP)',
+    caption: 'Meet the 18, part 2: Donald Duke, PRP. Former Cross River governor behind Obudu Ranch, Carnival Calabar and Tinapa. His record, the questions, his ₦300 petrol promise. Judge for yourself. Full fact file on Naija Decides: link in bio. 🇳🇬 #Nigeria2027 #NigeriaDecides2027 #DonaldDuke #MeetThe18',
+    scenes: [
+      spotHero('site/photos/duke.jpg', 'Donald Duke', 'PRP', '#ff5050', 2, 'The man behind Obudu, Carnival Calabar and Tinapa wants to be president.'),
+      factCards('Who is he?', [['Age', '65', 'Born 30 September 1961, Calabar'], ['Studied', 'Law', 'Ahmadu Bello University; master\'s, University of Pennsylvania']]),
+      factCards('The road here', [['Before 1999', 'Cross River finance commissioner'], ['1999 – 2007', 'Governor of Cross River'], ['2019', 'SDP presidential candidate', '34,746 votes'], ['June 2026', 'Cleared as PRP candidate']]),
+      factCards('What he built', [['Obudu Ranch', 'Revived as a tourist resort'], ['Carnival Calabar', 'Launched the yearly festival'], ['Tinapa', 'Business & leisure resort']]),
+      { dur: 5.4, mood: 'red', html: `
+        <div class="kicker a red" data-a="up">The questions</div>
+        <div class="card a" data-a="left" data-t=".3"><div class="small">Tinapa</div><div class="h3">Valued at ₦58.7bn</div><div class="sub" style="margin-top:6px">In Cross River's 2024 accounts. His successor disputes the debts it left.</div></div>
+        <div class="gap-s"></div>
+        <div class="card a" data-a="left" data-t=".7"><div class="small">His nomination</div><div class="h3">Challenged in court</div><div class="sub" style="margin-top:6px">A PRP aspirant sued. The suit was dismissed.</div></div>` },
+      { dur: 5.2, html: `
+        <div class="kicker a" data-a="up">His 2027 pitch</div>
+        <div class="h2 a" data-a="up" data-t=".2">Security and growth, and…</div>
+        <div class="gap"></div>
+        <div class="a" data-a="stamp" data-t=".8"><span class="stamp amber">Petrol at ₦300</span></div>
+        <div class="gap"></div><div class="gap"></div>
+        <div class="body a" data-a="up" data-t="1.4">Today it is about ₦1,335 a litre. <span class="hl">Ask him to show how.</span></div>` },
+      judge('Can he deliver it?'),
+      sources(['<b>Premium Times</b> candidate profiles, Oct 2026', '<b>Ripples Nigeria</b> / <b>Arise TV</b> (PRP nomination and court case)', '<b>Wikipedia:</b> Donald Duke']),
+    ],
+  },
+);
+Object.assign(window.NARRATION, {
+  'spotlight-seyi-makinde': [
+    ['urgent',  'Meet the eighteen, part one. Seyi Makinde, APM. Governor of Oyo State... and now he wants to be president.'],
+    ['calm',    'He is fifty-eight, born in Ibadan. He studied electrical engineering at the University of Lagos, and built his own company, Makon Engineering, before politics.'],
+    ['serious', 'He lost the Oyo governorship in twenty fifteen. Won it in twenty nineteen. Won again in twenty twenty-three. In May twenty twenty-six, the APM made him its presidential candidate.'],
+    ['hopeful', 'In Oyo, he scrapped the three thousand naira school levy, took full ownership of LAUTECH for the state, and ran a big road-building programme.'],
+    ['grave',   'Now the question. His running mate is Lawal Daura... who was sacked as head of the DSS in twenty eighteen, after masked agents blocked the National Assembly. Ask him why.'],
+    ['serious', 'His pitch for twenty twenty-seven: decentralised policing, and a four-year transitional government of national unity.'],
+    ['fired',   'Is this the plan Nigeria needs? Judge for yourself. Then vote on January sixteenth!'],
+    ['calm',    'The sources are on screen.'],
+  ],
+  'spotlight-donald-duke': [
+    ['urgent',  'Meet the eighteen, part two. Donald Duke, PRP. The man behind Obudu, Carnival Calabar and Tinapa... wants to be president.'],
+    ['calm',    'He is sixty-five, born in Calabar. He studied law at Ahmadu Bello University, then got a master\'s degree in the United States.'],
+    ['serious', 'He was Cross River\'s finance commissioner, then governor from nineteen ninety-nine to two thousand and seven. He ran for president in twenty nineteen, and got about thirty-five thousand votes. In twenty twenty-six, the PRP cleared him as its candidate.'],
+    ['hopeful', 'As governor, he revived Obudu Ranch, launched Carnival Calabar, and built Tinapa, a business and leisure resort.'],
+    ['grave',   'The questions. Tinapa is valued at fifty-eight point seven billion naira in the state\'s accounts, and his successor disputes the debts it left. A party member also challenged his nomination in court. That suit was dismissed.'],
+    ['serious', 'His pitch: security, growth... and petrol at about three hundred naira a litre. Today it is around one thousand, three hundred. So ask him to show exactly how.'],
+    ['fired',   'Can he deliver it? Judge for yourself. Then vote on January sixteenth!'],
+    ['calm',    'The sources are on screen.'],
+  ],
+});
+
+/* ---------------- "Did you know?" series: one jaw-drop fact, ~30s, creator's cloned voice ---------------- */
+const photoBg = (img, pos = 'center') => `<div class="dyk-bg a" data-a="zoom" style="background-image:url('${img}');background-position:${pos}"></div>`;
+window.VIDEOS.push({
+  id: 'dyk-turnout',
+  voice: 'clone',
+  title: 'Did you know? 68 million stayed home',
+  caption: 'Did you know? 68 million registered Nigerians did not vote in 2023. The winner got 8.8 million votes. 103 million of us are registered for 16 January 2027. Get your PVC. Sources: INEC. Full facts on Naija Decides: link in bio. 🇳🇬 #Nigeria2027 #NigeriaDecides2027 #PVC #DidYouKnow',
+  scenes: [
+    { dur: 4.2, html: `
+      <div class="dyk-tag a" data-a="pop">Did you know?</div>
+      <div class="gap"></div>
+      <div class="dyk-num a" data-a="count" data-to="103428715" data-t=".3"></div>
+      <div class="h2 a" data-a="up" data-t="1.1">Nigerians are registered to vote</div>
+      <div class="sub a" data-a="up" data-t="1.5">INEC, October 2026</div>` },
+    { dur: 5, mood: 'red', html: `
+      ${photoBg('site/news/n38.jpg')}
+      <div class="dyk-shade"></div>
+      <div class="kicker a red" data-a="up">The 2023 election</div>
+      <div class="dyk-big a" data-a="pop" data-t=".3"><span class="red">1</span> in <span class="red">4</span></div>
+      <div class="h2 a" data-a="up" data-t=".8">actually voted</div>
+      <div class="gap-s"></div>
+      ${people(27, 1.1)}
+      <div class="sub a" data-a="up" data-t="1.6">26.7% turnout · INEC</div>` },
+    { dur: 7, html: `
+      <div class="kicker a" data-a="up">Let that sink in</div>
+      <div class="dyk-vs">
+        <div class="dyk-row a" data-a="left" data-t=".3"><div class="dyk-n red" ><span class="a" data-a="count" data-to="68.5" data-dec="1" data-t=".4" data-suf="M"></span></div><div class="body">registered voters <b>stayed home</b></div></div>
+        <div class="dyk-bar"><i class="a red-bg" data-a="bar" data-w="100" data-t=".6"></i></div>
+        <div class="dyk-row a" data-a="left" data-t="1.4"><div class="dyk-n"><span class="a" data-a="count" data-to="8.79" data-dec="2" data-t="1.5" data-suf="M"></span></div><div class="body">votes <b>won the presidency</b></div></div>
+        <div class="dyk-bar"><i class="a" data-a="bar" data-w="12.8" data-t="1.7"></i></div>
+      </div>
+      <div class="gap"></div>
+      <div class="a" data-a="stamp" data-t="2.6"><span class="stamp amber">Nearly 8×</span></div>
+      <div class="sub a" data-a="up" data-t="3" style="margin-top:70px">INEC 2023: 93.5M registered, 26.7% turnout, winner 8,794,726 votes</div>` },
+    { dur: 4.6, html: `
+      ${photoBg('site/news/n39.jpg', 'center 30%')}
+      <div class="dyk-shade"></div>
+      <div class="kicker a" data-a="up">16 January 2027</div>
+      <div class="h1 a" data-a="up" data-t=".2">Your vote<br><span class="mark">is the majority.</span></div>
+      <div class="gap"></div>
+      <div class="body a" data-a="up" data-t=".9">Get your PVC. Find your polling unit. Show up.</div>` },
+  ],
+});
+window.NARRATION['dyk-turnout'] = [
+  ['urgent',  'Did you know? One hundred and three million Nigerians are now registered to vote.'],
+  ['grave',   'But in the last election, only about one in four people actually voted.'],
+  ['fired',   'Sixty-eight million registered voters stayed home. The winner got less than nine million votes. The people who stayed home could have decided it... nearly eight times over.'],
+  ['hopeful', 'January sixteenth is coming. Get your PVC, find your polling unit, and show up.'],
+];
+
+/* Same "Did you know?" video in the two voices the creator picked, plus a two-voice version. */
+(function(){
+  const base = window.VIDEOS.find(v => v.id === 'dyk-turnout'), lines = window.NARRATION['dyk-turnout'];
+  [['dyk-turnout-andrew', 'andrew', null], ['dyk-turnout-abeo', 'abeo', null], ['dyk-turnout-duo', 'abeo', ['andrew', 'abeo', 'andrew', 'abeo']], ['dyk-turnout-el', 'eleven', null]].forEach(([id, voice, who]) => {
+    window.VIDEOS.push({ ...base, id, voice, scenes: base.scenes.slice() });
+    window.NARRATION[id] = lines.map(([m, t], i) => who ? [m, t, who[i]] : [m, t]);
+  });
+})();
+
+/* ---------------- Trending explainer: state police (8 Dec 2026), real footage + receipts, ElevenLabs voice ---------------- */
+// Footage is a JPEG sequence made with ffmpeg from free Pexels clips (assets/footage/<name>/, kept out of git):
+//   ffmpeg -i src.mp4 -vf "fps=30,crop=ih*9/16:ih,scale=720:1280" -q:v 4 assets/footage/<name>/%04d.jpg
+// Same card for every candidate, alphabetical by surname/known name.
+const spCand = (img, name, party, color, text, src, t) => `
+  <div class="cand a" data-a="left" data-t="${t}" style="--c:${color};padding:20px 26px;gap:26px">
+    <div class="ph" style="width:128px;height:128px;background-image:url('${img}')"></div>
+    <div><div class="meta" style="margin:0 0 6px"><span class="party">${party}</span>${name}</div><div class="h3" style="font-size:50px">${text}</div><div class="small" style="font-size:24px;margin-top:6px">${src}</div></div>
+  </div>`;
+window.VIDEOS.push({
+  id: 'trend-state-police',
+  voice: 'eleven',
+  title: 'State police is now law: what changes',
+  caption: 'State police is now law. Tinubu signed the constitutional amendment at 3:17pm on 8 Dec 2026. What changes, what doesn\'t yet, what Lagos says, and where the candidates stand. Ask every candidate: who controls it, and who pays for it? Then vote on 16 January. Sources: The Sun, Vanguard, Premium Times, Punch. Footage: Abuja Drone Boys, Aduragbemi Akinboye (Pexels). Full facts on Naija Decides: link in bio. 🇳🇬 #Nigeria2027 #NigeriaDecides2027 #StatePolice #Nigeria',
+  scenes: [
+    { dur: 5, html: `
+      ${footage('abuja', 438, 0, 1, ABJ)}
+      <div class="brk a" data-a="pop"><i></i>Breaking · 8 Dec 2026</div>
+      <div class="gap"></div>
+      <div class="h1 a" data-a="up" data-t=".3">State police<br><span class="mark">is now law</span></div>
+      <div class="gap-s"></div>
+      <div class="body a" data-a="up" data-t="1.4">States can now set up their own police.</div>` },
+    { dur: 5, html: `
+      <div class="kicker a" data-a="up">Presidential Villa, Abuja · 3:17 pm</div>
+      <div class="a" data-a="up" data-t=".2"><span class="srcpill real">Signed <span>The Sun · 8 Dec 2026</span></span></div>
+      <div class="rcpt"><div class="paper head a" data-a="up" data-t=".4" style="max-height:1060px;margin-top:16px"><img src="assets/clips/sp-signed-head.png" alt="">${marksHtml(window.CLIPS['sp-signed'], 1.2)}</div></div>` },
+    { dur: 6, html: `
+      <div class="kicker a" data-a="up">What changed</div>
+      <div class="card a" data-a="left" data-t=".3"><div class="small">Since 1999</div><div class="h3">Police on the <span class="red">Exclusive List</span></div><div class="sub" style="margin-top:6px">Federal government only</div></div>
+      <div class="ba-arrow a" data-a="pop" data-t="4.9">↓</div>
+      <div class="card a" data-a="left" data-t="5.3" style="border-color:var(--green-hi)"><div class="small">Now</div><div class="h3">Policing on the <span class="hl">Concurrent List</span></div><div class="sub" style="margin-top:6px">Federal <b>and</b> state</div></div>
+      <div class="gap"></div>
+      <div class="row a" data-a="up" data-t="8.4" style="align-items:center;gap:30px"><div class="big"><span class="a hl" data-a="count" data-to="36" data-t="8.5">0</span>/36</div><div class="body">state assemblies<br>approved it</div></div>` },
+    { dur: 6, html: `
+      ${footage('abuja', 438, 6.6, .55, ABJ)}
+      <div class="kicker a" data-a="up">Not on your street tomorrow</div>
+      <div class="step a" data-a="left" data-t="3.3"><b>1</b><span>Each state passes its own law</span></div>
+      <div class="step a" data-a="left" data-t="5.9"><b>2</b><span>National minimum standards</span></div>
+      <div class="step a" data-a="left" data-t="7.3"><b>3</b><span>An independent state police commission</span></div>
+      <div class="step gold a" data-a="left" data-t="9.4"><b>14</b><span>Days for the Attorney-General to draft a national policing bill</span></div>` },
+    { dur: 5, html: `
+      <div class="kicker a" data-a="up">Until then</div>
+      <div class="h2 a" data-a="up" data-t=".3" style="font-size:90px">The federal police stays <span class="mark">in charge</span> in every state</div>
+      <div class="gap"></div>
+      <div class="a" data-a="up" data-t="3.9"><span class="srcpill">Tinubu <span>The Sun · 8 Dec 2026</span></span></div>
+      <div class="rcpt"><div class="paper quote a" data-a="right" data-t="4.2" style="width:100%;margin:18px 0 0"><img src="assets/clips/sp-novacuum-quote.png" alt="">${marksHtml(window.CLIPS['sp-novacuum'], 5.6)}</div></div>` },
+    { dur: 6, html: `
+      ${footage('lagos', 624, 0, 1, LAG)}
+      <div class="kicker a" data-a="up">Lagos says it's almost ready</div>
+      <div class="h3 a" data-a="up" data-t="3.2">About</div>
+      <div class="dyk-num a" data-a="count" data-to="9000" data-t="3.5" style="font-size:200px;margin-bottom:6px">0</div>
+      <div class="h3 a" data-a="up" data-t="4.4">Neighbourhood Watch personnel</div>
+      <div class="gap"></div>
+      <div class="card a" data-a="left" data-t="6.6"><div class="small">Being built</div><div class="h3" style="font-size:60px">A camp that will double as a <span class="hl">training centre</span></div></div>
+      <div class="src" style="margin-top:22px">Governor Sanwo-Olu · Vanguard, 8 Dec 2026</div>` },
+    { dur: 6, mood: 'red', html: `
+      <div class="kicker a red" data-a="up">The big worry</div>
+      <div class="h2 a" data-a="up" data-t=".3" style="font-size:92px">Could a governor use <span class="mark-red">state police</span> against opponents?</div>
+      <div class="gap"></div>
+      <div class="card a" data-a="left" data-t="5.1"><div class="small">The law promises</div><div class="h3" style="font-size:60px">Safeguards, national standards and oversight</div></div>
+      <div class="gap-s"></div>
+      <div class="card a" data-a="left" data-t="7.3" style="border-color:var(--gold)"><div class="small">Lagos governor Sanwo-Olu</div><div class="h3" style="font-size:56px">“Must remain professional and <span class="gold">independent of partisan interests</span>”</div><div class="small" style="font-size:24px;margin-top:8px">Vanguard · 8 Dec 2026</div></div>` },
+    { dur: 7, html: `
+      <div class="kicker a" data-a="up">On the ballot · A to Z</div>
+      <div class="cands" style="gap:18px">
+        ${spCand('site/photos/atiku.jpg', 'Atiku Abubakar', 'ADC', 'var(--adc)', 'State police + 100,000+ extra security personnel', 'Spokesman Kenneth Okonkwo · Premium Times, 8 Dec', 1.5)}
+        ${spCand('site/photos/makinde.jpg', 'Seyi Makinde', 'APM', '#9fd3ff', 'Decentralised policing; backs state police, cites Amotekun', 'Weekly newsletter · Punch, 1 Dec', 8.1)}
+        ${spCand('site/photos/obi.jpg', 'Peter Obi', 'NDC', 'var(--ndc)', 'State police with safeguards against political abuse', 'NDC manifesto · Punch, 8 Dec', 11.4)}
+        ${spCand('site/photos/tinubu.jpg', 'Bola Tinubu', 'APC', 'var(--apc)', 'Signed the amendment into law', 'The Sun, 8 Dec', 16.1)}
+      </div>
+      <div class="small a" data-a="up" data-t="16.8" style="font-size:26px;margin-top:20px">Shown: candidates with a reported position on state police. All 18 are on Naija Decides.</div>` },
+    { dur: 6, html: `
+      ${footage('lagos', 624, 10.4, 1, LAG)}
+      <div class="kicker a" data-a="up">Before you vote, ask</div>
+      <div class="dz-ask a" data-a="left" data-t="3" style="font-size:70px"><b>1</b>Who controls it?</div>
+      <div class="dz-ask a" data-a="left" data-t="4.7" style="font-size:70px"><b>2</b>Who pays for it?</div>
+      <div class="gap"></div>
+      <div class="a" data-a="stamp" data-t="6.6"><span class="stamp green">Vote · 16 January</span></div>` },
+    sources([
+      '<b>The Sun</b>, 8 Dec 2026: Tinubu signs state police bill into law',
+      '<b>Vanguard</b>, 8 Dec 2026: the signing; Lagos readiness (Sanwo-Olu)',
+      '<b>Premium Times</b>, 8 Dec 2026: Kenneth Okonkwo on Atiku\'s plan',
+      '<b>Punch</b>, 8 Dec 2026: NDC manifesto · 1 Dec: Makinde newsletter',
+      'Footage: Abuja Drone Boys; Aduragbemi Akinboye (Pexels)',
+    ]),
+  ],
+});
+window.NARRATION['trend-state-police'] = [
+  ['urgent',  "It's official. Nigeria now has a law that lets states set up their own police."],
+  ['serious', 'President Tinubu signed the constitutional amendment at the Villa in Abuja on Tuesday afternoon, at three-seventeen.'],
+  ['serious', 'Since nineteen ninety-nine, only the federal government could run a police force. Now, policing moves to the concurrent list... and all thirty-six state assemblies approved it.'],
+  ['serious', "But don't expect state police on your street tomorrow. Each state must first pass its own law, with national standards and an independent police commission. And the Attorney-General has fourteen days to draft a national policing bill."],
+  ['calm',    'Until then, the federal police remains in charge in every state. Tinubu says there will be no vacuum, and no gaps.'],
+  ['hopeful', "Lagos says it's almost ready. It already has about nine thousand neighbourhood watch personnel, and it's building a camp that will double as a training centre."],
+  ['grave',   'The big worry: could a governor turn his own police against opponents? The law promises safeguards. Even Lagos governor Sanwo-Olu says officers must stay independent of party politics.'],
+  ['serious', "And on the ballot? Atiku's campaign promises state police, plus more than a hundred thousand extra security personnel. Makinde's pitch is decentralised policing. Obi's manifesto promises state police, with safeguards against abuse. And Tinubu signed it."],
+  ['urgent',  'So ask every candidate two questions. Who controls it? And who pays for it? Then vote on January sixteenth.'],
+  ['calm',    'The sources are on screen.'],
+];
+
+/* Voter card (PVC) explainer, 10 Dec 2026. Facts: INEC statement of 4 Dec (Punch, Daily Trust), INEC notice of 6 Dec
+   (Punch, 7 Dec) and INEC's "Get your downloadable PVC" page. No candidates: the same information for every voter. */
+window.VIDEOS.push({
+  id: 'pvc-deadline',
+  voice: 'eleven',
+  title: 'No PVC, no vote: collect yours by 31 December',
+  caption: 'No PVC, no vote.',
+  scenes: [
+    { dur: 5, html: `
+      ${footage('lagos', 624, 0, 1, LAG)}
+      <div class="brk a" data-a="pop"><i></i>Vote · 16 January 2027</div>
+      <div class="gap"></div>
+      <div class="h1 a" data-a="up" data-t=".3">No PVC,<br><span class="mark">no vote</span></div>
+      <div class="gap-s"></div>
+      <div class="body a" data-a="up" data-t="2.9">You have until <b>31 December</b> to collect yours.</div>` },
+    { dur: 6, html: `
+      <div class="kicker a" data-a="up">This week · until Sunday 13 Dec</div>
+      <div class="h2 a" data-a="up" data-t=".3" style="font-size:96px">Collect it at your <span class="mark">ward</span></div>
+      <div class="gap"></div>
+      <div class="card a" data-a="left" data-t="6.5"><div class="small">Where</div><div class="h3">Your registration area</div></div>
+      <div class="gap-s"></div>
+      <div class="card a" data-a="left" data-t="8.5" style="border-color:var(--gold)"><div class="small">When</div><div class="h3">9am to 3pm, every day</div></div>
+      <div class="gap"></div>
+      <div class="a" data-a="up" data-t="9.6"><span class="srcpill">INEC <span>Punch · Daily Trust, 4 Dec 2026</span></span></div>` },
+    { dur: 6, html: `
+      <div class="kicker a" data-a="up">14 to 31 December</div>
+      <div class="step a" data-a="left" data-t="3.5"><b>1</b><span>Your INEC local government office</span></div>
+      <div class="step a" data-a="left" data-t="6.2"><b>2</b><span>In the FCT: your area council office</span></div>
+      <div class="step gold a" data-a="left" data-t="8.7"><b>!</b><span>Not on public holidays</span></div>
+      <div class="gap"></div>
+      <div class="card a" data-a="pop" data-t="10.8" style="border-color:var(--red)"><div class="small">Collection stops</div><div class="h3"><span class="red">Thursday 31 December</span></div></div>
+      <div class="src" style="margin-top:22px">INEC notice, 6 Dec 2026 · Punch, 7 Dec 2026</div>` },
+    { dur: 5, html: `
+      <div class="kicker a" data-a="up">Go yourself</div>
+      <div class="h2 a" data-a="up" data-t=".3" style="font-size:96px">No one can collect your card <span class="mark">for you</span></div>
+      <div class="gap"></div>
+      <div class="body a" data-a="up" data-t="3.4">INEC: cards are collected <b>in person only</b>.</div>
+      <div class="src" style="margin-top:22px">INEC statement, 4 Dec 2026 · Punch, Daily Trust</div>` },
+    { dur: 7, html: `
+      <div class="kicker a" data-a="up">Moved, updated or replaced?</div>
+      <div class="h3 a" data-a="up" data-t=".3" style="font-size:62px">Applied online for a transfer, an update or a new card? You may be able to <span class="hl">download</span> it.</div>
+      <div class="gap"></div>
+      <div class="step a" data-a="left" data-t="6.9"><b>1</b><span>cvr.inecnigeria.org</span></div>
+      <div class="step a" data-a="left" data-t="9.3"><b>2</b><span>Get Downloadable PVC</span></div>
+      <div class="step a" data-a="left" data-t="11.6"><b>3</b><span>Log in with the email you applied with</span></div>
+      <div class="step gold a" data-a="left" data-t="14.2"><b>4</b><span>Print it. Take it to your polling unit.</span></div>
+      <div class="src" style="margin-top:18px">INEC: Get your downloadable PVC</div>` },
+    { dur: 6, html: `
+      ${footage('abuja', 438, 0, .6, ABJ)}
+      <div class="kicker a" data-a="up">Not sure where to go?</div>
+      <div class="card a" data-a="left" data-t="2"><div class="small">Find your polling unit</div><div class="h3">cvr.inecnigeria.org/pu</div></div>
+      <div class="gap-s"></div>
+      <div class="card a" data-a="left" data-t="5.4" style="border-color:var(--gold)"><div class="small">Call INEC</div><div class="h3">0700-CALL-INEC</div><div class="sub" style="margin-top:6px">0700-2255-4632 · short code 4632</div></div>
+      <div class="src" style="margin-top:22px">INEC · Punch, 7 Dec 2026</div>` },
+    { dur: 5, html: `
+      ${footage('lagos', 624, 10.4, 1, LAG)}
+      <div class="kicker a" data-a="up">Don't wait for election day</div>
+      <div class="h2 a" data-a="up" data-t=".3" style="font-size:100px">Collect it.<br>Then <span class="mark">vote</span>.</div>
+      <div class="gap"></div>
+      <div class="a" data-a="stamp" data-t="4.1"><span class="stamp green">Vote · 16 January</span></div>
+      <div style="height:90px"></div>
+      <div class="body a" data-a="up" data-t="6.4">Send this to someone who hasn't collected theirs.</div>` },
+    sources([
+      '<b>INEC</b> statement, 4 Dec 2026, via <b>Punch</b> and <b>Daily Trust</b>: ward collection, 14 to 31 Dec, in person only',
+      '<b>INEC</b> notice, 6 Dec 2026, via <b>Punch</b>, 7 Dec: collection stops 31 Dec; 0700-CALL-INEC, 4632',
+      '<b>INEC</b>: "Get your downloadable PVC" (inecnigeria.org)',
+      'Footage: Aduragbemi Akinboye; Abuja Drone Boys (Pexels)',
+    ]),
+  ],
+});
+window.NARRATION['pvc-deadline'] = [
+  ['urgent',  'No voter card, no vote. And you have until December thirty-first to collect yours.'],
+  ['serious', 'This week, INEC has moved collection to the wards. Until Sunday the thirteenth, go to your registration area, any day between nine a.m. and three p.m.'],
+  ['serious', 'From the fourteenth to the thirty-first, collect it at your INEC local government office, or your area council office in the FCT. Not on public holidays. And collection stops on Thursday, December thirty-first.'],
+  ['serious', 'Go yourself. INEC says cards are collected in person only. No one can collect yours for you.'],
+  ['calm',    'Did you apply online to move, update or replace your card? You may be able to download it. Go to the INEC voter portal, choose Get Downloadable PVC, and log in with the email you applied with. Then print it, and take it to your polling unit.'],
+  ['calm',    'Not sure where you registered? Check your polling unit on the INEC portal. Or call INEC on oh-seven-hundred, CALL INEC, or the short code forty-six thirty-two.'],
+  ['urgent',  "Collect it now. Don't wait for election day. Then vote on January sixteenth. And send this to someone who still hasn't collected theirs."],
+  ['calm',    'The sources are on screen.'],
+];
+
+/* ---------------- News brief (every other day, 00:00 WAT): the top election stories, Gen Z format ----------------
+   Real news photos (credited to the outlet that published them) with motion, numbered stories, spoken-word captions.
+   Stories are picked by importance, not by candidate; an accusation always carries the other side's reply. */
+const nbBg = img => `<div class="nb-bg"><img src="${img}" alt=""></div><div class="nb-shade"></div>`;
+const nbTop = (num, tag, sub, cls = '') => `<div class="nb-top a" data-a="left"><div class="nb-num ${cls}">${num}</div><div class="nb-tag">${tag}<small>${sub}</small></div></div>`;
+const nbPhoto = (img, credit, kx = 1) => `<div class="nb-photo a" data-a="pop" data-t=".12"><img class="kb" data-kx="${kx}" src="${img}" alt=""><span class="pcred">${credit}</span></div>`;
+const nbDuo = (a, b, credit) => `<div class="nb-photo a" data-a="pop" data-t=".12" style="display:flex"><img class="kb" data-kx="-1" src="${a}" alt="" style="width:50%"><img class="kb" data-kx="1" src="${b}" alt="" style="width:50%;border-left:4px solid #03130b"><span class="pcred">${credit}</span></div>`;
+const nbHead = (html, t = .45) => `<div class="nb-head a" data-a="up" data-t="${t}">${html}</div>`;
+const nbPill = (src, claim) => `<div class="nb-pill a ${claim ? 'claim' : ''}" data-a="up" data-t=".8">${claim ? 'Claim · ' : ''}${src}</div>`;
+const nbRow = (img, name, party, color, text, where, t) => `
+  <div class="cand a" data-a="left" data-t="${t}" style="--c:${color};padding:16px 22px;gap:22px">
+    <div class="ph" style="width:112px;height:112px;background-image:url('${img}')"></div>
+    <div><div class="meta" style="margin:0 0 4px"><span class="party">${party}</span>${name} · ${where}</div><div class="h3" style="font-size:44px">${text}</div></div>
+  </div>`;
+const NEWS_BRIEF_1 = {
+  id: 'news-2026-12-13',
+  voice: 'eleven',
+  title: 'This week in Naija 2027 · Brief #1',
+  caption: 'Rallies stoned, truck wars in Miami, a party split, Makinde vs Iru Ekun, and today is your last day to collect your PVC at your ward. The week in Nigeria\'s election race in under three minutes. 🇳🇬 Which story matters most to you? Sources: Daily Post, The Sun, Punch, Daily Trust, Tribune, Channels, Premium Times. Footage: Aduragbemi Akinboye, Abuja Drone Boys (Pexels). Full stories on Naija Decides: link in bio. #Nigeria2027 #NigeriaDecides2027 #NaijaNews #Nigeria',
+  scenes: [
+    { dur: 4, cls: 'nb', cap: true, html: `${nbBg('site/news/n516.jpg')}
+      <div class="brk a" data-a="pop"><i></i>News · Brief #1 · Sun 13 Dec</div>
+      <div class="gap-s"></div>
+      <div class="nb-photo flip-card a" data-a="pop" data-t=".05"><div class="flip" data-step=".65">${['n516', 'n534', 'n512', 'n498', 'n502'].map(n => `<img src="site/news/${n}.jpg" alt="">`).join('')}</div></div>
+      <div class="h1 a" data-a="up" data-t=".2" style="font-size:112px;margin-top:30px">This week in <span class="mark">Naija 2027</span></div>` },
+    { dur: 6, cls: 'nb', cap: true, html: `${nbBg('site/news/n516.jpg')}
+      ${nbTop('1', 'Security', 'Borno · Kebbi', 'red')}
+      ${nbPhoto('site/news/n516.jpg', 'Photo: Daily Post')}
+      ${nbHead('Rallies are <span class="y">turning violent</span>')}
+      ${nbPill('Daily Post <span>11 Dec</span>')}` },
+    { dur: 5, cls: 'nb', cap: true, html: `${nbBg('site/news/n534.jpg')}
+      ${nbTop('1', 'Police', 'Nationwide', 'red')}
+      ${nbPhoto('site/news/n534.jpg', 'IGP Olatunji Disu · Photo: Daily Post', -1)}
+      ${nbHead('Illegal guns? <span class="y">Hand them in</span>')}
+      ${nbPill('Daily Post · The Sun <span>11 & 12 Dec</span>')}` },
+    { dur: 6, cls: 'nb', cap: true, html: `${nbBg('site/photos/tinubu.jpg')}
+      ${nbTop('2', 'Campaign', 'APC · ADC · NDC')}
+      ${nbDuo('site/photos/tinubu.jpg', 'site/news/n529.jpg', 'Bola Tinubu (APC) · New trucks naming Atiku (ADC) and Obi (NDC), photo: Daily Post')}
+      ${nbHead('Truck wars <span class="y">in Miami</span>')}
+      ${nbPill('Punch · Daily Post <span>11 & 12 Dec</span>', true)}` },
+    { dur: 6, cls: 'nb', cap: true, html: `${nbBg('site/news/n512.jpg')}
+      ${nbTop('3', 'Party', 'Action Alliance')}
+      ${nbDuo('site/news/n512.jpg', 'site/photos/omo-aje.jpg', 'AA logo · Rufai Omo-Aje (AA)')}
+      ${nbHead('A party split <span class="y">over Tinubu</span>')}
+      ${nbPill('Daily Post <span>11 Dec</span>', true)}` },
+    { dur: 6, cls: 'nb', cap: true, html: `${nbBg('site/news/n498.jpg')}
+      ${nbTop('4', 'Security', 'Oyo')}
+      ${nbDuo('site/photos/makinde.jpg', 'site/news/n498.jpg', 'Seyi Makinde (APM) · Sunday Igboho, photo: Punch')}
+      ${nbHead('Makinde vs <span class="y">Iru Ekun</span>')}
+      ${nbPill('Punch · The Sun <span>10 & 11 Dec</span>', true)}` },
+    { dur: 8, cls: 'nb', cap: true, html: `${nbBg('assets/footage/lagos/0300.jpg')}
+      ${nbTop('5', 'On the trail', 'A to Z')}
+      <div class="cands" style="gap:14px">
+        ${nbRow('site/photos/atiku.jpg', 'Atiku Abubakar', 'ADC', 'var(--adc)', 'Says roads to his rally were blocked', 'Rivers', 3.2)}
+        ${nbRow('site/photos/makinde.jpg', 'Seyi Makinde', 'APM', '#9fd3ff', '“Between myself and the incumbent”', 'Ogun', 12.5)}
+        ${nbRow('site/photos/obi.jpg', 'Peter Obi', 'NDC', 'var(--ndc)', 'Road walk through Port Harcourt', 'Rivers', 17.4)}
+        ${nbRow('site/photos/tinubu.jpg', 'Bola Tinubu', 'APC', 'var(--apc)', 'At the G20 as Shettima rallies Kwara', 'Miami · Kwara', 19.8)}
+      </div>
+      ${nbPill('Daily Trust · Tribune · Channels · Daily Post', true).replace('<div class="nb-pill', '<div style="font-size:21px;letter-spacing:.02em" class="nb-pill')}` },
+    { dur: 7, cls: 'nb', cap: true, html: `${nbBg('assets/footage/lagos/0120.jpg')}
+      ${nbTop('!', 'Your move', 'INEC', 'gold')}
+      <div class="nb-photo a" data-a="pop" data-t=".12">${footage('lagos', 624, 4, 1)}<span class="pcred">Lagos · Aduragbemi Akinboye / Pexels</span></div>
+      ${nbHead('Today: <span class="y">last day at your ward</span>')}
+      ${nbPill('INEC via Punch <span>11 & 12 Dec</span>')}` },
+    { dur: 5, cap: true, html: `
+      ${footage('abuja', 438, 3, .7, ABJ)}
+      <div class="kicker a" data-a="up">Your turn</div>
+      <div class="h2 a" data-a="up" data-t=".3" style="font-size:96px">Which story matters <span class="mark">most</span> to you?</div>
+      <div class="gap"></div>
+      <div class="body a" data-a="up" data-t="1.6">Tell us in the comments 👇 Next brief: <b>Tuesday 15 Dec</b></div>` },
+    sources([
+      '<b>Daily Post</b>, 11 & 12 Dec 2026: Damasak APC rally (Amnesty); Kebbi suspects; Action Alliance; IGP on illegal guns; new Miami trucks; Kwara rally',
+      '<b>The Sun</b>, 10 & 11 Dec 2026: IGP on Electoral Act penalties; Iru Ekun reply',
+      '<b>Punch</b>, 10 to 12 Dec 2026: Miami trucks (APC, ADC); fake post on US threat; Igboho; INEC; PVC download',
+      '<b>Daily Trust</b>, 12 Dec 2026: ADC on Port Harcourt rally roads · <b>Tribune</b>, <b>Channels</b>, 11 Dec 2026: Makinde; Obi',
+      'Footage: Aduragbemi Akinboye; Abuja Drone Boys (Pexels)',
+    ]),
+  ],
+};
+window.VIDEOS.push(NEWS_BRIEF_1);
+window.NARRATION['news-2026-12-13'] = [
+  ['urgent',  "Rallies stoned. Trucks in Miami. A party at war with itself. Here's what went down in Nigeria's election race this week."],
+  ['serious', 'Number one. Campaign violence is rising. In Damasak, Borno, youths stoned an APC rally, and Amnesty wants a full probe. In Kebbi, police paraded fourteen suspects after violence at an ADC rally.'],
+  ['serious', 'And the Inspector-General of Police has ordered a nationwide crackdown on illegal guns, and told politicians and their supporters to hand them in. Under the new Electoral Act, vote buying can get you up to two years in jail.'],
+  ['serious', "Number two. Truck wars in Miami. While Tinubu was at the G20, LED trucks drove around the city with allegations against him. The APC blamed Atiku, and the ADC says he didn't sponsor them. Now, new trucks with APC branding list allegations against Atiku and Obi. None of these claims has been proven in court. And that viral post saying Nigeria threatened America? It's fake."],
+  ['serious', 'Number three. Drama in the Action Alliance. A faction led by Kenneth Udeze endorsed Tinubu. But Rufai Omo-Aje, the party\'s candidate on the ballot, says that meeting was illegal, and the party never endorsed Tinubu.'],
+  ['serious', "Number four. In Oyo, Governor Makinde, who's also running for president, wants Sunday Igboho's group, Iru Ekun, stopped. Amnesty says Igboho must answer for threats. His group says it's a licensed security company, not a militia."],
+  ['calm',    "Number five. On the campaign trail. In Port Harcourt, Atiku's campaign says roads to its rally were blocked, and blames the pro-Tinubu Rainbow Coalition. There's no word yet from the police. In Ogun, Makinde said Nigerians will decide between him and the incumbent. Obi walked the streets of Port Harcourt. And in Kwara, Shettima told voters they have no reason not to vote APC, while Tinubu is at the G20 in Miami."],
+  ['urgent',  'And your move. Today, Sunday, is the last day to collect your voter card at your ward. After that, go to your INEC local government office, until December thirty-first. Applied online to move or replace your card? You may be able to download it from the INEC portal.'],
+  ['hopeful', "That's your brief. Which story matters most to you? Tell us in the comments, and follow, so you don't miss the next one."],
+  ['calm',    'The sources are on screen.'],
+];
+
+/* ---------------- News brief #2 (Tue 15 Dec, 00:00 WAT). Stories since Brief #1, picked by importance. ---------------- */
+window.VIDEOS.push({
+  id: 'news-2026-12-15',
+  voice: 'eleven',
+  title: 'This week in Naija 2027 · Brief #2',
+  caption: 'A gunfire claim at Atiku\'s rally, soldiers told to stay out of politics, Miami trucks round two, an Anambra defection row, and the final voters\' register is out: 100.7 million voters. Nigeria\'s election race in about three minutes. 🇳🇬 Which story matters most to you? Sources: Premium Times, Punch, Channels, The Sun, Daily Trust, Daily Post, Tribune, BusinessDay. Footage: Aduragbemi Akinboye, Abuja Drone Boys (Pexels). Full stories on Naija Decides: link in bio. #Nigeria2027 #NigeriaDecides2027 #NaijaNews #Nigeria',
+  scenes: [
+    { dur: 4, cls: 'nb', cap: true, html: `${nbBg('site/news/n563.jpg')}
+      <div class="brk a" data-a="pop"><i></i>News · Brief #2 · Thu 17 Dec</div>
+      <div class="gap-s"></div>
+      <div class="nb-photo flip-card a" data-a="pop" data-t=".05"><div class="flip" data-step=".65">${['n563', 'n560', 'n566', 'n565', 'n561'].map(n => `<img src="site/news/${n}.jpg" alt="">`).join('')}</div></div>
+      <div class="h1 a" data-a="up" data-t=".2" style="font-size:112px;margin-top:30px">This week in <span class="mark">Naija 2027</span></div>` },
+    { dur: 6, cls: 'nb', cap: true, html: `${nbBg('site/news/n563.jpg')}
+      ${nbTop('1', 'Security', 'Rivers', 'red')}
+      ${nbDuo('site/photos/atiku.jpg', 'site/news/n563.jpg', 'Atiku Abubakar (ADC) · Photo released by the ADC campaign, via Premium Times')}
+      ${nbHead('A gunfire claim <span class="y">at Atiku\'s rally</span>')}
+      ${nbPill('Premium Times · Punch · Channels <span>12 to 14 Dec</span>', true)}` },
+    { dur: 6, cls: 'nb', cap: true, html: `${nbBg('site/news/n560.jpg')}
+      ${nbTop('1', 'Security', 'Nationwide', 'red')}
+      ${nbPhoto('site/news/n560.jpg', 'Photo: Daily Trust')}
+      ${nbHead('<span class="y">31 deaths</span> from election violence')}
+      ${nbPill('KDI via Daily Trust · Amnesty via Daily Post <span>14 Dec</span>')}` },
+    { dur: 5, cls: 'nb', cap: true, html: `${nbBg('site/news/n566.jpg')}
+      ${nbTop('2', 'Security', 'Armed forces')}
+      ${nbPhoto('site/news/n566.jpg', 'Vice-President Kashim Shettima in Lokoja · Photo: Punch', -1)}
+      ${nbHead('Soldiers: <span class="y">stay out of politics</span>')}
+      ${nbPill('Punch · Premium Times · Channels <span>14 Dec</span>')}` },
+    { dur: 6, cls: 'nb', cap: true, html: `${nbBg('site/photos/tinubu.jpg')}
+      ${nbTop('3', 'Campaign', 'APC · ADC')}
+      ${nbDuo('site/photos/tinubu.jpg', 'site/photos/atiku.jpg', 'Bola Tinubu (APC) · Atiku Abubakar (ADC)')}
+      ${nbHead('Miami trucks, <span class="y">round two</span>')}
+      ${nbPill('Premium Times · Tribune · The Sun <span>13 Dec</span>', true)}` },
+    { dur: 6, cls: 'nb', cap: true, html: `${nbBg('site/news/n557.jpg')}
+      ${nbTop('4', 'Party', 'Anambra')}
+      ${nbDuo('site/news/n557.jpg', 'site/photos/obi.jpg', 'NDC flag, photo: Premium Times · Peter Obi (NDC)')}
+      ${nbHead('Defection <span class="y">or impostor?</span>')}
+      ${nbPill('Premium Times · Punch <span>13 & 14 Dec</span>', true)}` },
+    { dur: 8, cls: 'nb', cap: true, html: `${nbBg('assets/footage/lagos/0300.jpg')}
+      ${nbTop('5', 'On the trail', 'A to Z')}
+      <div class="cands" style="gap:12px">
+        ${nbRow('site/photos/adebayo.jpg', 'Adewole Adebayo', 'SDP', '#ffd84a', 'Miami trucks “embarrass Nigeria”', 'Abuja', 2.95)}
+        ${nbRow('site/photos/atiku.jpg', 'Atiku Abubakar', 'ADC', 'var(--adc)', 'Niger Delta ministry to Port Harcourt', 'Rivers', 6.7)}
+        ${nbRow('site/photos/obi.jpg', 'Peter Obi', 'NDC', 'var(--ndc)', 'Reject vote-buying; on to Bauchi', 'Ogun · Bauchi', 10.7)}
+        ${nbRow('site/photos/sowore.jpg', 'Omoyele Sowore', 'AAC', '#ff7ab8', 'Wants equal TV airtime', 'ARISE TV row', 16.45)}
+        ${nbRow('site/photos/tinubu.jpg', 'Bola Tinubu', 'APC', 'var(--apc)', 'Was at the G20; Shettima rallied Yola', 'Miami · Adamawa', 20.3)}
+      </div>
+      ${nbPill('Punch · BusinessDay · Daily Post', false).replace('<div class="nb-pill', '<div style="font-size:21px;letter-spacing:.02em" class="nb-pill')}` },
+    { dur: 7, cls: 'nb', cap: true, html: `${nbBg('site/news/n561.jpg')}
+      ${nbTop('!', 'Your move', 'INEC', 'gold')}
+      ${nbPhoto('site/news/n561.jpg', 'Photo: Daily Trust')}
+      ${nbHead('Final register: <span class="y">100.7M voters</span>')}
+      ${nbPill('INEC via Daily Trust <span>15 & 16 Dec</span>')}` },
+    { dur: 5, cap: true, html: `
+      ${footage('abuja', 438, 3, .7, ABJ)}
+      <div class="kicker a" data-a="up">Your turn</div>
+      <div class="h2 a" data-a="up" data-t=".3" style="font-size:96px">Which story matters <span class="mark">most</span> to you?</div>
+      <div class="gap"></div>
+      <div class="body a" data-a="up" data-t="1.6">Tell us in the comments 👇 Next brief: <b>Saturday 19 Dec</b></div>` },
+    sources([
+      '<b>Premium Times</b>, 13 & 14 Dec 2026: ADC photos and probe demand; Onanuga on the Miami trucks; Anambra NDC defection; Tinubu to the military',
+      '<b>Punch</b>, 12 to 14 Dec 2026: Rivers police statement; ADC two-day pause; NDC on Anambra; Obi in Abeokuta; Adebayo; Sowore',
+      '<b>Channels</b>, 12 & 14 Dec 2026: APC campaign on the Rivers attack; Tinubu to the armed forces · <b>The Sun</b>, 13 Dec 2026: ADC petition; lobbying firm claims',
+      '<b>Daily Trust</b>, 14 & 16 Dec 2026: KDI report; final register (INEC, 15 Dec); PVC collection; INEC on ballot snatching · <b>Daily Post</b>, 14 Dec 2026: Amnesty; Obi in Bauchi; Shettima in Yola',
+      '<b>Tribune</b>, 13 Dec 2026: Atiku camp reply · <b>BusinessDay</b>, 12 Dec 2026: Atiku pledges · Footage: Aduragbemi Akinboye; Abuja Drone Boys (Pexels)',
+    ]),
+  ],
+});
+window.NARRATION['news-2026-12-15'] = [
+  ['urgent',  "A gunfire claim at Atiku's rally, and a two-day pause. Soldiers told to stay out of politics. And the final voters' register is out. Here's your brief."],
+  ['serious', "Number one. Rivers. Atiku's campaign says gunmen fired on his convoy in Port Harcourt on Saturday, and killed two supporters. Rivers police say they got no report of any attack, and found no evidence. The campaign paused campaigning for two days in honour of the dead, and says it will give their names to investigators privately. Tinubu's campaign condemned any attack and asked for arrests, and Obi called for a probe. The deaths have not been independently confirmed."],
+  ['serious', 'Zoom out. A monitoring group, KDI, counted thirty-one deaths from election violence this year, up to December sixth. Incidents are up eighty-six point five percent since late October. And Amnesty International says it will publish a list of politicians behind threats and violence.'],
+  ['serious', 'Number two. Tinubu has ordered the armed forces to stay strictly apolitical through the election. Speaking through Vice-President Shettima, he said the military must not become an instrument of partisan interests.'],
+  ['serious', "Number three. The Miami trucks row isn't over. Tinubu's spokesman, Bayo Onanuga, says Atiku paid an agent one point two million dollars to run the anti-Tinubu campaign in the US. Atiku's camp says, publish the invoice. Neither side has published documents. And the US lobbying firm behind the trucks made new drug-money claims about Tinubu. It published no documents either, and Tinubu has always denied such claims."],
+  ['serious', "Number four. Drama in Anambra, Obi's home state. David Chukwudifu says he led the NDC there into Atiku's ADC. The NDC says he's an impostor who was never its chairman, and its state leaders say nobody defected."],
+  ['calm',    "Number five. On the trail. Adebayo says the Miami trucks embarrass Nigeria. Atiku promised to move the Niger Delta ministry to Port Harcourt. Obi told an Abeokuta town hall to reject vote-buying, then took his campaign to Bauchi. Sowore wants the same TV airtime as the bigger parties. And while Tinubu was at the G20 in Miami, Shettima took the APC rally to Yola, Atiku's home state."],
+  ['urgent',  "Your move. The final voters' register is out: one hundred point seven million voters, after INEC removed over four million invalid registrations. Nearly twenty-nine million of them are aged eighteen to thirty-four. Collect your PVC at your INEC local government office by December thirty-first. Nobody can collect it for you. And if anyone pays you to snatch a ballot box, INEC's advice: tell them to do it themselves."],
+  ['hopeful', "That's your brief. Which story matters most to you? Tell us in the comments, and follow, so you don't miss the next one."],
+  ['calm',    'The sources are on screen.'],
+];
+
+
+/* ---------------- Did you know? Young voters (13 Dec, 19:00 WAT). No candidates: register facts only. ---------------- */
+window.VIDEOS.push({
+  id: 'dyk-youth-register',
+  voice: 'eleven',
+  title: 'Did you know? 29.8 million young voters',
+  caption: 'Did you know? 29.8 million registered voters are aged 18 to 34. That is more than 3x the 8.8 million votes that won in 2023. But the youth share of the register fell from 39.7% to 28.8%. Collect your PVC at your INEC local government office by 31 Dec, then vote on 16 January. Sources: INEC via BusinessPost (Oct 2026), Leadership via allAfrica (Jul 2026), Naija News (Nov 2026). Full facts on Naija Decides: link in bio. 🇳🇬 #Nigeria2027 #NigeriaDecides2027 #GenZ #PVC #INEC',
+  scenes: [
+    { dur: 4, cap: true, cls: 'capd', html: `
+      ${footage('lagos', 624, 2, .7, LAG)}
+      <div class="dyk-tag a" data-a="pop">Did you know?</div>
+      <div class="gap"></div>
+      <div class="dyk-num a" data-a="count" data-to="29777576" data-t=".3"></div>
+      <div class="h2 a" data-a="up" data-t="1.1">registered voters are aged <span class="mark">18 to 34</span></div>
+      <div class="sub a" data-a="up" data-t="1.6">INEC, October 2026</div>` },
+    { dur: 5, cap: true, cls: 'capd', html: `
+      ${photoBg('site/news/n323.jpg')}
+      <div class="dyk-shade"></div>
+      <div class="kicker a" data-a="up">New voters this year</div>
+      <div class="dyk-big a" data-a="pop" data-t="3.2"><span class="y">2</span> in <span class="y">3</span></div>
+      <div class="h2 a" data-a="up" data-t="3.6">were aged 18 to 34</div>
+      <div class="gap-s"></div>
+      ${people(67, 3.9)}
+      <div class="sub a" data-a="up" data-t="4.4">67.4% of new registrants · INEC, July 2026</div>` },
+    { dur: 7, cap: true, cls: 'capd', html: `
+      <div class="kicker a" data-a="up">If they all voted</div>
+      <div class="dyk-vs">
+        <div class="dyk-row sm a" data-a="left" data-t=".3"><div class="dyk-n"><span class="a" data-a="count" data-to="29.8" data-dec="1" data-t=".4" data-suf="M"></span></div><div class="body">young voters<br><b>aged 18–34</b></div></div>
+        <div class="dyk-bar"><i class="a" data-a="bar" data-w="100" data-t=".6"></i></div>
+        <div class="dyk-row sm a" data-a="left" data-t="3.2"><div class="dyk-n red"><span class="a" data-a="count" data-to="8.79" data-dec="2" data-t="3.3" data-suf="M"></span></div><div class="body">votes <b>won it</b><br>in 2023</div></div>
+        <div class="dyk-bar"><i class="a red-bg" data-a="bar" data-w="29.5" data-t="3.5"></i></div>
+      </div>
+      <div class="gap"></div>
+      <div class="a" data-a="stamp" data-t="4.8"><span class="stamp amber">More than 3×</span></div>
+      <div class="sub a" data-a="up" data-t="5.4" style="margin-top:60px">INEC: 29,777,576 voters aged 18–34 · 2023 winner: 8,794,726 votes</div>` },
+    { dur: 8, cap: true, cls: 'capd', html: `
+      ${footage('abuja', 438, 1, .6, ABJ)}
+      <div class="kicker a red" data-a="up">But our share is shrinking</div>
+      <div class="dyk-vs">
+        <div class="dyk-row sm a" data-a="left" data-t="3"><div class="dyk-n"><span class="a" data-a="count" data-to="39.7" data-dec="1" data-t="3.1" data-suf="%"></span></div><div class="body">of voters<br>in <b>2023</b></div></div>
+        <div class="dyk-bar"><i class="a" data-a="bar" data-w="100" data-t="3.3"></i></div>
+        <div class="dyk-row sm a" data-a="left" data-t="5.6"><div class="dyk-n red"><span class="a" data-a="count" data-to="28.8" data-dec="1" data-t="5.7" data-suf="%"></span></div><div class="body">of voters<br><b>now</b></div></div>
+        <div class="dyk-bar"><i class="a red-bg" data-a="bar" data-w="72.5" data-t="5.9"></i></div>
+      </div>
+      <div class="gap-s"></div>
+      <div class="body a" data-a="up" data-t="8.2">INEC: mostly ageing. Many 2023 voters are now <b>35+</b>.</div>` },
+    { dur: 6, cap: true, cls: 'capd', html: `
+      ${footage('lagos', 624, 9, 1, LAG)}
+      <div class="kicker a" data-a="up">16 January 2027</div>
+      <div class="h1 a" data-a="up" data-t=".2">The numbers are there.<br><span class="mark">Only votes count.</span></div>
+      <div class="gap"></div>
+      <div class="card a" data-a="left" data-t="3.4"><div class="small">Collect your PVC by 31 Dec</div><div class="h3">Your INEC local government office</div></div>
+      <div class="gap-s"></div>
+      <div class="a" data-a="stamp" data-t="9.2"><span class="stamp green">Vote · 16 January</span></div>` },
+    sources([
+      '<b>INEC</b> chairman Joash Amupitan, 100 days to the election, via <b>BusinessPost</b>: 29,777,576 voters aged 18–34 (28.79%)',
+      '<b>INEC</b> CVR figures via <b>Leadership</b>/<b>allAfrica</b>, 27 Jul 2026: 67.43% of new registrants aged 18–34',
+      '<b>INEC</b> via <b>Naija News</b>, 3 Nov 2026: youth share 39.65% in 2023; drop mostly due to ageing',
+      '<b>INEC</b>: 2023 presidential result, winner 8,794,726 votes',
+      'Photo: PVCs (as published with an INEC story). Footage: Aduragbemi Akinboye; Abuja Drone Boys (Pexels)',
+    ]),
+  ],
+});
+window.NARRATION['dyk-youth-register'] = [
+  ['urgent',  'Did you know? Almost thirty million registered voters in Nigeria are aged eighteen to thirty-four.'],
+  ['serious', "And in INEC's registration figures from July, two in every three new voters were young people."],
+  ['fired',   "If they all voted, that's more than three times the eight point eight million votes that won the presidency in twenty twenty-three."],
+  ['serious', "But the youth share of the register has dropped, from almost forty percent in twenty twenty-three to under twenty-nine percent now. INEC says that's mostly because many young voters from last time have turned thirty-five."],
+  ['urgent',  'The numbers are there. But only votes count. Collect your voter card at your INEC local government office by December thirty-first, then vote on January sixteenth. Tag a friend who needs to see this.'],
+  ['calm',    'The sources are on screen.'],
+];
+/* ---------------- Did you know? How a candidate wins (15 Dec, 19:00 WAT). No candidates: constitution and court rulings only. ---------------- */
+window.VIDEOS.push({
+  id: 'how-to-win',
+  voice: 'eleven',
+  title: 'Did you know? Most votes isn’t enough',
+  caption: "Getting the most votes is not enough to become Nigeria's president. 🇳🇬 Rule 1: the most votes nationwide. Rule 2: at least 25% of the votes in two-thirds of the 36 states and Abuja (24⅔ of 37). Nobody passes both? A runoff within 7 days. It hasn't happened since 1999. Collect your PVC at your INEC local government office by 31 Dec, then vote on 16 January. Sources: 1999 Constitution, s.134 and s.179; Supreme Court, Awolowo v Shagari (1979); Presidential Election Petition Court and Supreme Court (Sept and Oct 2023) via Daily Trust and Legit.ng; Legit.ng (Dec 2026). Full facts on Naija Decides: link in bio. #Nigeria2027 #NigeriaDecides2027 #GenZ #INEC #Nigeria",
+  scenes: [
+    { dur: 5, cap: true, cls: 'capd', html: `
+      ${footage('abuja', 438, 3, .7, ABJ)}
+      <div class="dyk-tag a" data-a="pop">Did you know?</div>
+      <div class="gap"></div>
+      <div class="h1 a" data-a="up" data-t=".3">Most votes<br><span class="mark">isn’t enough</span></div>
+      <div class="gap-s"></div>
+      <div class="sub a" data-a="up" data-t="4.4">How Nigeria picks a president · 16 Jan 2027</div>` },
+    { dur: 6, cap: true, cls: 'capd', html: `
+      <div class="kicker a" data-a="up">Rule 1</div>
+      <div class="h2 a" data-a="up" data-t="1.4">The most votes<br><span class="mark">nationwide</span></div>
+      <div class="gap"></div>
+      <div class="body a" data-a="up" data-t="4.2">Not more than half of all votes. Just <b class="hl">more than each of the other 17.</b></div>
+      <div class="gap"></div>
+      <div class="dyk-row sm a" data-a="left" data-t="6.2"><div class="dyk-n"><span class="a" data-a="count" data-to="18" data-t="6.3"></span></div><div class="body">candidates<br><b>on the ballot</b></div></div>` },
+    { dur: 12, cap: true, cls: 'capd', html: `
+      <div class="kicker a" data-a="up">Rule 2 · The spread rule</div>
+      <div class="h3 a" data-a="up" data-t="2.8">At least <span class="gold">25%</span> of the votes in <span class="gold">⅔</span> of the 36 states + Abuja</div>
+      <div class="gap-s"></div>
+      <div class="a" data-a="up" data-t="6.6"><div class="w37 a" data-a="people" data-t="16.7" data-d="2.2" data-n="24">${'<i></i>'.repeat(24)}<i class="part"><b class="a" data-a="bar" data-w="66.7" data-t="19.85" data-d=".9"></b></i>${'<i></i>'.repeat(12)}</div></div>
+      <div class="w37-row">
+        <div class="w37-n a" data-a="pop" data-t="18.9">24⅔ <small>of 37</small></div>
+        <div class="small a" data-a="up" data-t="10.4">Abuja counts like any state<br>Supreme Court, Oct 2023</div>
+      </div>` },
+    { dur: 12, cap: true, cls: 'capd', html: `
+      <div class="kicker a" data-a="up">It’s happened before</div>
+      <div class="dyk-big a" data-a="pop" data-t="1.8"><span class="y">1979</span></div>
+      <div class="gap-s"></div>
+      <div class="dyk-row sm a" data-a="left" data-t="4"><div class="dyk-n"><span class="a" data-a="count" data-to="19" data-t="4.1"></span></div><div class="body">states<br><b>⅔ of 19 = 12⅔</b></div></div>
+      <div class="gap-s"></div>
+      <div class="card a" data-a="left" data-t="9"><div class="small">The winner</div><div class="h3">25% in 12 states, <span class="red">less in a 13th</span></div></div>
+      <div class="gap"></div>
+      <div class="a" data-a="stamp" data-t="15.5"><span class="stamp amber">Court: enough</span></div>
+      <div class="small a" data-a="up" data-t="15.9" style="margin-top:84px">Supreme Court, Awolowo v Shagari, 26 Sep 1979</div>` },
+    { dur: 12, cap: true, cls: 'capd', html: `
+      <div class="kicker a red" data-a="up">Nobody passes both?</div>
+      <div class="card a" data-a="left" data-t="2.6"><div class="small">Runoff · within 7 days</div><div class="h3">Top vote-getter <span class="gold">vs</span> whoever led in the most states</div></div>
+      <div class="body a" data-a="up" data-t="9.2" style="margin:22px 0 0 10px">Same two rules ↓</div>
+      <div class="gap-s"></div>
+      <div class="card a" data-a="left" data-t="10.5"><div class="small">Still no winner? · within 7 days</div><div class="h3">One more vote</div></div>
+      <div class="gap"></div>
+      <div class="a" data-a="stamp" data-t="14.8"><span class="stamp green">Most votes wins</span></div>` },
+    { dur: 12, cap: true, cls: 'capd', html: `
+      ${footage('lagos', 624, 5, .8, LAG)}
+      <div class="kicker a" data-a="up">Since 1999</div>
+      <div class="dyk-big a" data-a="pop" data-t=".3"><span class="y">0</span></div>
+      <div class="h2 a" data-a="up" data-t=".9">presidential runoffs</div>
+      <div class="gap"></div>
+      <div class="card a" data-a="left" data-t="5.7"><div class="small">This time</div><div class="h3"><span class="gold">18</span> candidates on the ballot</div></div>
+      <div class="gap-s"></div>
+      <div class="body a" data-a="up" data-t="8">Governors, 6 Feb: <b class="hl">25% in ⅔ of the state’s local governments</b></div>` },
+    { dur: 8, cap: true, cls: 'capd', html: `
+      ${footage('lagos', 624, 9, 1, LAG)}
+      <div class="kicker a" data-a="up">16 January 2027</div>
+      <div class="h1 a" data-a="up" data-t=".2">Every state counts.<br><span class="mark">So does your vote.</span></div>
+      <div class="gap"></div>
+      <div class="card a" data-a="left" data-t="3.7"><div class="small">Collect your PVC by 31 Dec</div><div class="h3">Your INEC local government office</div></div>
+      <div class="gap-s"></div>
+      <div class="a" data-a="stamp" data-t="9.3"><span class="stamp green">Vote · 16 January</span></div>` },
+    sources([
+      '<b>1999 Constitution</b> (as amended), s.134 (President) and s.179 (Governor)',
+      '<b>Presidential Election Petition Court</b>, 6 Sep 2023, and <b>Supreme Court</b>, 26 Oct 2023: the FCT has no special status (via <b>Daily Trust</b>, <b>Legit.ng</b>)',
+      '<b>Supreme Court</b>, Awolowo v Shagari (SC.62/1979), 26 Sep 1979, via <b>NigeriaLII</b>',
+      '<b>Legit.ng</b>, 10 Dec 2026 (citing BBC): no presidential runoff since 1999; 18 candidates (INEC)',
+      'Footage: Aduragbemi Akinboye; Abuja Drone Boys (Pexels)',
+    ]),
+  ],
+});
+window.NARRATION['how-to-win'] = [
+  ['urgent',  "Getting the most votes is not enough to become Nigeria's president. Here's what it actually takes on January sixteenth."],
+  ['serious', 'Rule one. Get the most votes, nationwide. Not more than half of all votes. Just more than each of the other seventeen candidates.'],
+  ['serious', 'Rule two. The spread rule. You also need at least a quarter of the votes in two-thirds of the thirty-six states and Abuja. In twenty twenty-three, the Supreme Court ruled that Abuja counts like any state, not as an extra must-win. So that is two-thirds of thirty-seven. Twenty-four and two-thirds. Yes, a fraction of a state.'],
+  ['fired',   "It's happened before. In nineteen seventy-nine, Nigeria had nineteen states, and two-thirds of nineteen is twelve and two-thirds. The winner had a quarter of the votes in twelve states, but not in a thirteenth. It went to the Supreme Court, and the court ruled that was enough."],
+  ['serious', 'If nobody passes both rules, there is a runoff within seven days. The top vote-getter faces whoever led in the most states among the rest. Same two rules. Still no winner? One more vote within seven days, and this time, the most votes wins.'],
+  ['calm',    'Nigeria has never had a presidential runoff since nineteen ninety-nine. This time, eighteen candidates are on the ballot. And governors, on February sixth? Same idea, with a quarter of the votes in two-thirds of the state’s local governments.'],
+  ['urgent',  'So every state counts, and so does your vote. Collect your PVC at your INEC local government office by December thirty-first, then vote on January sixteenth. Send this to someone who thinks the most votes is enough.'],
+  ['calm',    'The sources are on screen.'],
+];
+/* ---------------- How your vote is counted: BVAS and IReV (17 Dec, 19:00 WAT). No candidates: INEC process, mock-test findings, open questions with INEC's replies. ---------------- */
+window.VIDEOS.push({
+  id: 'how-votes-counted',
+  voice: 'eleven',
+  title: 'How your vote is counted',
+  caption: "How your vote is counted, from your polling unit to IReV. 🇳🇬 1️⃣ The BVAS checks your PVC and your fingerprint or face, then you vote on paper. 2️⃣ Ballots are counted in the open and the totals go on Form EC8A, signed by party agents. 3️⃣ New this time: officials type the figures into the BVAS, and INEC says the upload is blocked if they don't match accreditation. 4️⃣ A photo of the sheet goes on IReV for anyone to check. At November's mock test, INEC says Sokoto sent 97.5% of results online; Yiaga Africa saw some BVAS breakdowns and failed uploads. Collect your PVC by 31 Dec, vote on 16 January, stay until your unit's result is posted, then check it on IReV. Sources: INEC via Premium Times, Daily Post, Daily Trust and Punch; Yiaga Africa via Premium Times. Full facts on Naija Decides: link in bio. #Nigeria2027 #NigeriaDecides2027 #INEC #IReV #BVAS",
+  scenes: [
+    { dur: 5, cap: true, cls: 'capd', html: `
+      ${footage('abuja', 438, 6, .7, ABJ)}
+      <div class="dyk-tag a" data-a="pop">How it works</div>
+      <div class="gap"></div>
+      <div class="h1 a" data-a="up" data-t=".3">Your vote,<br><span class="mark">counted</span></div>
+      <div class="gap-s"></div>
+      <div class="body a" data-a="up" data-t="2.1">Your polling unit’s result goes <b class="hl">online</b> for anyone to check</div>
+      <div class="gap"></div>
+      <div class="hvc-flow a" data-a="up" data-t="7.6"><span>BVAS</span><i>→</i><span>EC8A</span><i>→</i><span>IReV</span></div>` },
+    { dur: 5, cap: true, cls: 'capd', html: `
+      ${photoBg('site/news/n196.jpg')}
+      <div class="dyk-shade"></div>
+      <div class="step a" data-a="left"><b>1</b><span>Accreditation</span></div>
+      <div class="gap-s"></div>
+      <div class="h2 a" data-a="up" data-t="3">The <span class="mark">BVAS</span> checks</div>
+      <div class="gap-s"></div>
+      <div class="check a" data-a="left" data-t="4.9"><div class="n tick">✓</div><div class="t">Your PVC</div></div>
+      <div class="check a" data-a="left" data-t="6.5"><div class="n tick">✓</div><div class="t">Your fingerprint or face</div></div>
+      <div class="gap-s"></div>
+      <div class="card a" data-a="left" data-t="8.4"><div class="small">Then</div><div class="h3">You vote <span class="gold">on paper</span></div></div>` },
+    { dur: 5, cap: true, cls: 'capd', html: `
+      ${photoBg('site/news/n345.jpg')}
+      <div class="dyk-shade"></div>
+      <div class="step a" data-a="left"><b>2</b><span>The count</span></div>
+      <div class="gap-s"></div>
+      <div class="h2 a" data-a="up" data-t="3.5">Counted <span class="mark">in the open</span></div>
+      <div class="sub a" data-a="up" data-t="5.1">Right there, at your polling unit</div>
+      <div class="gap"></div>
+      <div class="card a" data-a="left" data-t="7.3"><div class="small">Paper result sheet</div><div class="h3">Form <span class="gold">EC8A</span></div></div>
+      <div class="gap"></div>
+      <div class="a" data-a="stamp" data-t="10.7"><span class="stamp green">Party agents sign</span></div>` },
+    { dur: 5, cap: true, cls: 'capd', html: `
+      <div class="step gold a" data-a="left"><b>3</b><span>New: the e-check</span></div>
+      <div class="gap"></div>
+      <div class="card a" data-a="left" data-t="2.9"><div class="small">Typed into the BVAS</div><div class="h3">The result sheet’s figures</div></div>
+      <div class="hvc-ne a" data-a="pop" data-t="7.9">≠</div>
+      <div class="card a" data-a="left" data-t="8.5"><div class="small">From accreditation</div><div class="h3">Voters checked in</div></div>
+      <div class="gap"></div>
+      <div class="a" data-a="stamp" data-t="10.9"><span class="stamp">Upload blocked</span></div>
+      <div class="small a" data-a="up" data-t="11.4" style="margin-top:70px">INEC’s electronic result sheet (EEC8A)</div>` },
+    { dur: 5, cap: true, cls: 'capd', html: `
+      ${photoBg('site/news/n277.jpg', 'top')}
+      <div class="dyk-shade hvc-dark"></div>
+      <div class="step a" data-a="left"><b>4</b><span>Online</span></div>
+      <div class="gap-s"></div>
+      <div class="h2 a" data-a="up" data-t="1.5">A photo of the signed sheet goes on <span class="mark">IReV</span></div>
+      <div class="sub a" data-a="up" data-t="5.2">INEC Result Viewing portal</div>
+      <div class="gap"></div>
+      <div class="dyk-num hvc a" data-a="count" data-to="177299" data-t="7.6"></div>
+      <div class="h3 a" data-a="up" data-t="8.6">polling units. <span class="hl">Anyone can check any of them.</span></div>` },
+    { dur: 5, cap: true, cls: 'capd', html: `
+      ${photoBg('site/news/n200.jpg')}
+      <div class="dyk-shade hvc-dark"></div>
+      <div class="kicker a" data-a="up">Did it work? · Mock test, November</div>
+      <div class="dyk-vs">
+        <div class="dyk-row sm a" data-a="left" data-t="4.4"><div class="dyk-n"><span class="a" data-a="count" data-to="97.5" data-dec="1" data-t="5.2" data-suf="%"></span></div><div class="body">of Sokoto’s results<br><b>sent online</b> · INEC</div></div>
+        <div class="dyk-row sm a" data-a="left" data-t="12.4"><div class="dyk-n"><span class="a" data-a="count" data-to="68" data-t="13.5" data-suf="%"></span></div><div class="body">of units: voters checked<br><b>in under 2 min</b> · Yiaga</div></div>
+      </div>
+      <div class="gap-s"></div>
+      <div class="card a" data-a="left" data-t="16.4"><div class="small">But</div><div class="h3">Breakdowns of <span class="red">up to an hour</span>, some <span class="red">failed uploads</span></div></div>` },
+    { dur: 5, cap: true, cls: 'capd', html: `
+      <div class="kicker a red" data-a="up">Questions remain</div>
+      <div class="dyk-row sm a" data-a="left" data-t="4.9"><div class="dyk-n red"><span class="a" data-a="count" data-to="453" data-t="5.4"></span></div><div class="body">fewer polling units on IReV<br>than <b>INEC’s count</b><br>Yiaga · November</div></div>
+      <div class="gap"></div>
+      <div class="card a" data-a="left" data-t="10.4"><div class="small">Opposition claim</div><div class="h3">Mock result images had <span class="red">no time or location data</span></div></div>
+      <div class="gap-s"></div>
+      <div class="card a" data-a="left" data-t="15.4"><div class="small">INEC’s reply</div><div class="h3">That data will be kept in January. False uploads are <span class="hl">“practically impossible”</span></div></div>` },
+    { dur: 5, cap: true, cls: 'capd', html: `
+      ${footage('lagos', 624, 7, .8, LAG)}
+      <div class="kicker a" data-a="up">Your move</div>
+      <div class="check a" data-a="left" data-t="1.3"><div class="n">1</div><div class="t">Collect your PVC<span>By 31 December · your INEC local government office</span></div></div>
+      <div class="check a" data-a="left" data-t="6"><div class="n">2</div><div class="t">Vote on 16 January<span>Then stay until your unit’s result is posted</span></div></div>
+      <div class="check a" data-a="left" data-t="10.1"><div class="n">3</div><div class="t">Check it on IReV<span>Same numbers? That’s your vote, counted.</span></div></div>
+      <div class="gap"></div>
+      <div class="a" data-a="stamp" data-t="12.4"><span class="stamp green">Your vote counts</span></div>` },
+    sources([
+      '<b>INEC</b> voter education director Victoria Eta-Messi via <b>Premium Times</b>, 27 Nov 2026: electronic EC8A on the BVAS; upload blocked if figures don’t tally',
+      '<b>INEC</b> chairman Joash Amupitan via <b>Daily Trust</b>, 2 Dec, and <b>Daily Post</b>, 6 Dec 2026: false uploads “practically impossible”',
+      '<b>INEC</b> Sokoto REC Umar Yusuf Garba via <b>Punch</b>, 4 Dec 2026: 97.5% of mock results sent electronically',
+      '<b>Yiaga Africa</b> via <b>Premium Times</b>, 28–29 Nov 2026: mock-test findings; IReV lists 176,846 polling units vs INEC’s 177,299',
+      '<b>ADC</b> via <b>Punch</b>, 29 Nov 2026 (metadata claim); <b>INEC</b> ICT director Lawrence Bayode via <b>Daily Post</b>, 1 Dec 2026',
+      'Photos as published with reports in Vanguard, Punch, Daily Trust and Premium Times. Footage: Aduragbemi Akinboye; Abuja Drone Boys (Pexels)',
+    ]),
+  ],
+});
+window.NARRATION['how-votes-counted'] = [
+  ['urgent',  "On January sixteenth, your polling unit's result goes online for anyone to check. Here's how your vote gets counted, step by step."],
+  ['serious', 'Step one. At your polling unit, a BVAS machine checks your voter card, then your fingerprint or face. Then you vote on paper.'],
+  ['serious', 'Step two. When voting ends, the ballots are counted in the open, right there. The totals go on a paper result sheet, Form EC8A, and party agents sign it.'],
+  ['fired',   "Step three. New this time: officials type those figures into the BVAS. INEC says if they don't match the number of accredited voters, the upload is blocked."],
+  ['serious', "Step four. A photo of the signed sheet goes up on IReV, INEC's results website. Anyone, anywhere, can check any polling unit's result."],
+  ['serious', "Did it work? At November's mock test, INEC says Sokoto sent ninety-seven point five percent of its results online. Yiaga Africa's observers saw BVAS check voters in under two minutes in about two-thirds of the units they watched. But some machines broke down for up to an hour, and some uploads failed."],
+  ['serious', "Questions remain. In November, Yiaga found IReV listed four hundred and fifty-three fewer polling units than INEC's official count. Opposition figures said mock result images had no time or location data. INEC says it will keep that data in January, and that uploading false results is practically impossible."],
+  ['urgent',  "Your move. Collect your PVC by December thirty-first. On January sixteenth, vote, stay until your unit's result is counted and posted, then check it on IReV. Send this to someone who thinks their vote doesn't count."],
+  ['calm',    'The sources are on screen.'],
+];
+/* ---------------- Naija Decides Rank, all 18 (18 Dec, 19:00 WAT). Data: rank snapshot of 18 Dec 01:00 UTC (774 Elections poll added) vs 11 Dec 10:47 UTC. Not a poll, not a forecast. ---------------- */
+(function () {
+  // [rank, photo, first names, surname, party, colour, points, places moved since 11 Dec]
+  const RK = [
+    [1, 'obi', 'Peter', 'Obi', 'NDC', '#3dff9a', 447.4, 0],
+    [2, 'tinubu', 'Bola', 'Tinubu', 'APC', '#4aa3ff', 402.8, 1],
+    [3, 'atiku', 'Atiku', 'Abubakar', 'ADC', '#ff9d3a', 375.4, -1],
+    [4, 'makinde', 'Seyi', 'Makinde', 'APM', '#9fd3ff', 38.5, 0],
+    [5, 'onor', 'Sandy Ojang', 'Onor', 'PDP', '#e8443a', 8.7, 3],
+    [6, 'adebayo', 'Adewole', 'Adebayo', 'SDP', '#ff7ac8', 4.9, 1],
+    [7, 'sowore', 'Omoyele', 'Sowore', 'AAC', '#ff3b3b', 4.4, -1],
+    [8, 'duke', 'Donald', 'Duke', 'PRP', '#ff5050', 4.2, -3],
+    [9, 'omo-aje', 'Rufai', 'Omo-Aje', 'AA', '#c6a7ff', 1.8, 3],
+    [10, 'abbas', 'Aliyu', 'Abbas-Bin', 'ADP', '#ffd27a', 1.4, 1],
+    [11, 'agada', 'Peter', 'Agada', 'YPP', '#ffcf3d', 0.6, 4],
+    [12, 'nwanyanwu', 'Daniel', 'Nwanyanwu', 'ZLP', '#b0b0ff', 0.6, -3],
+    [13, 'okereke', 'Sunday', 'Okereke', 'LP', '#d9e021', 0.4, 1],
+    [14, 'okwori', 'Ada', 'Okwori', 'NDP', '#ffa4a4', 0.4, -1],
+    [15, 'nkem', 'Nkem', 'Okereke', 'NRM', '#7ab6ff', 0.4, -5],
+    [16, 'kyusuf', 'Kabiru', 'Yusuf', 'APP', '#7affd7', 0.2, 0],
+    [17, 'adenuga', 'Sunday', 'Adenuga', 'BP', '#d4b483', 0.2, 0],
+    [18, 'adebisi', 'Moses', 'Adebisi', 'DLA', '#a0ffa0', 0.1, 0],
+  ];
+  const by = k => RK.find(r => r[1] === k);
+  const ph = k => `<i class="ph" style="background-image:url('site/photos/${k}.jpg');--c:${by(k)[5]}"></i>`;
+  const mv = m => m > 0 ? `<b class="mv up">↑${m}</b>` : m < 0 ? `<b class="mv dn">↓${-m}</b>` : `<b class="mv eq">–</b>`;
+  const who = r => `<div class="who"><div class="fn"><span class="party">${r[4]}</span>${r[2]}</div><div class="nm">${r[3]}</div></div>`;
+  const row = (no, t) => { const r = RK[no - 1]; return `
+    <div class="rk a" data-a="left" data-t="${t}" style="--c:${r[5]}"><b class="no">${r[0]}</b>${ph(r[1])}${who(r)}<div class="pts">${r[6].toFixed(1)}<small>points</small></div>${mv(r[7])}</div>`; };
+  const big = (no, t, tc) => { const r = RK[no - 1]; return `
+    <div class="rk big a" data-a="left" data-t="${t}" style="--c:${r[5]}"><b class="no">${r[0]}</b>${ph(r[1])}${who(r)}<div class="pts a" data-a="fade" data-t="${tc}"><span class="a" data-a="count" data-to="${r[6]}" data-dec="1" data-t="${tc}"></span><small>of 550</small></div></div>
+    <div class="rk-bar a" data-a="fade" data-t="${t}"><i class="a" data-a="bar" data-w="${(r[6] / 550 * 100).toFixed(1)}" data-t="${tc}" style="background:${r[5]}"></i></div>`; };
+  const vs = (t, src, sub, win) => `
+    <div class="rk-vs a" data-a="left" data-t="${t}"><div class="src">${src}<small>${sub}</small></div><div class="win">${win}</div></div>`;
+  const w1 = k => `${ph(k)}<span>${by(k)[3]}</span>`;
+  const mover = (t, k, txt, cls) => `
+    <div class="rk-mv a" data-a="left" data-t="${t}">${ph(k)}<div class="who"><div class="fn"><span class="party" style="--c:${by(k)[5]}">${by(k)[4]}</span>${by(k)[2]}</div><div class="nm">${by(k)[3]}</div></div><b class="${cls}">${txt}</b></div>`;
+
+  window.VIDEOS.push({
+    id: 'rank-2026-12-18',
+    voice: 'eleven',
+    title: 'The Naija Decides Rank: all 18, in order',
+    caption: "Who's leading the Naija Decides Rank? 🇳🇬 All 18 presidential candidates, in order, as of 18 Dec. 1️⃣ Peter Obi (NDC) 447.4 points of 550 2️⃣ Bola Tinubu (APC) 402.8 3️⃣ Atiku Abubakar (ADC) 375.4. Then Makinde (APM), Onor (PDP), Adebayo (SDP), Sowore (AAC), Duke (PRP), Omo-Aje (AA), Abbas-Bin (ADP), Agada (YPP), Nwanyanwu (ZLP), Sunday Okereke (LP), Okwori (NDP), Nkem Okereke (NRM), Yusuf (APP), Adenuga (BP), Adebisi (DLA). Tinubu moved up to 2nd after a new 774 Elections survey put him first. The rank is not a poll and not a forecast. It adds up 3 voter surveys at full weight, plus 2 online polls, 2 analyst projections and news coverage at half weight, and the sources disagree on who is first. The only count that matters is on 16 January: collect your PVC by 31 Dec. Who moves next? Tell us in the comments. Live rank, updated twice a day: link in bio. Sources: SBM Intelligence (Dec 2026), Harmattan Intelligence (30 Nov), 774 Elections (Nov fieldwork, published 17 Dec), Oxford-Metro poll (closed 7 Sep), \"Tinubu Must Go\" online poll (24–25 Sep, partisan), Politico.ng (15 Dec), Strata-AF (17 Dec), Google News 11–17 Dec. #Nigeria2027 #NigeriaDecides2027 #Election #PVC #INEC",
+    scenes: [
+      { dur: 5, cap: true, cls: 'capd', html: `
+        ${footage('abuja', 438, 12, .7, ABJ)}
+        <div class="kicker a" data-a="up">Less than a month to 16 January</div>
+        <div class="h1 a" data-a="up" data-t="1.9">Who’s<br><span class="mark">leading?</span></div>
+        <div class="sub a" data-a="up" data-t="2.9">The Naija Decides Rank · as of 18 Dec</div>
+        <div class="faces18 a" data-a="pop" data-t="4.4" style="margin:30px 0 56px;justify-content:start">${FACES18}</div>
+        <div class="a" data-a="stamp" data-t="5.6"><span class="stamp amber" style="font-size:72px">All 18, in order</span></div>` },
+      { dur: 5, cap: true, cls: 'capd', html: `
+        <div class="kicker a" data-a="up">How the rank works</div>
+        <div class="rk-stamps"><div class="a" data-a="stamp" data-t="2.4"><span class="stamp" style="font-size:56px">Not a poll</span></div><div class="a" data-a="stamp" data-t="3.9"><span class="stamp" style="font-size:56px">Not a forecast</span></div></div>
+        <div class="gap-s"></div>
+        <div class="h3 a" data-a="up" data-t="5.7"><span class="gold">8 sources</span>, added up</div>
+        <div class="rk-src a" data-a="left" data-t="6.9"><b>×1</b><span>3 voter surveys<small>SBM Intelligence · Harmattan · 774 Elections</small></span></div>
+        <div class="rk-src half a" data-a="left" data-t="9.2"><b>×½</b><span>2 online polls<small>Oxford-Metro · “Tinubu Must Go” (partisan)</small></span></div>
+        <div class="rk-src half a" data-a="left" data-t="10.7"><b>×½</b><span>2 analyst projections<small>Politico.ng map · Strata-AF model</small></span></div>
+        <div class="rk-src half a" data-a="left" data-t="12.4"><b>×½</b><span>News coverage<small>Attention, not support</small></span></div>
+        <div class="small a" data-a="up" data-t="13.4" style="margin-top:20px">The leader in each source gets 100 points, or 50 at half weight. Most possible: <b>550</b>.</div>` },
+      { dur: 5, cap: true, cls: 'capd', html: `
+        <div class="kicker a" data-a="up">The top three · points out of 550</div>
+        ${big(1, 1.1, 3.1)}
+        ${big(2, 7.1, 10.4)}
+        ${big(3, 12.2, 15.2)}
+        <div class="small a" data-a="up" data-t="16.2" style="margin-top:18px">As of 18 Dec 2026 · <span class="hl">not a forecast</span></div>` },
+      { dur: 5, cap: true, cls: 'capd', html: `
+        <div class="kicker a" data-a="up">Who’s first? Depends on the source</div>
+        ${vs(2.1, '2 voter surveys', 'SBM · Harmattan', w1('obi'))}
+        ${vs(4.4, '774 Elections survey', 'New · 12,799 people · Nov', w1('tinubu'))}
+        ${vs(10.2, 'Strata-AF model', 'Analyst projection', w1('tinubu'))}
+        ${vs(12.0, 'News coverage', 'Attention, not support', w1('tinubu'))}
+        ${vs(13.1, 'Oxford-Metro poll', 'Online, open to all', w1('tinubu'))}
+        ${vs(16.2, '“Tinubu Must Go” poll', 'Online, partisan', w1('atiku'))}
+        ${vs(18.9, 'Politico.ng map', 'States projected (of 37)', `<span class="tie">${ph('obi')}${ph('atiku')}${ph('tinubu')}</span><span>12 · 12 · 12</span>`)}` },
+      { dur: 5, cap: true, cls: 'capd', html: `
+        <div class="kicker a" data-a="up">4th to 8th</div>
+        <div class="rk-list">${row(4, 2.5)}${row(5, 5.5)}${row(6, 8.2)}${row(7, 10.8)}${row(8, 13.6)}</div>
+        <div class="small a" data-a="up" data-t="3.9" style="margin-top:18px"><b class="up-c">↑</b><b class="dn-c">↓</b> places since 11 Dec</div>` },
+      { dur: 5, cap: true, cls: 'capd', html: `
+        <div class="kicker a" data-a="up">9th to 13th</div>
+        <div class="rk-list">${row(9, 1.7)}${row(10, 4.2)}${row(11, 6.9)}${row(12, 9.2)}${row(13, 12.0)}</div>
+        <div class="small a" data-a="up" data-t="2.6" style="margin-top:18px"><b class="up-c">↑</b><b class="dn-c">↓</b> places since 11 Dec</div>` },
+      { dur: 5, cap: true, cls: 'capd', html: `
+        <div class="kicker a" data-a="up">14th to 18th · all under ½ point</div>
+        <div class="rk-list">${row(14, 3.6)}${row(15, 5.7)}${row(16, 8.0)}${row(17, 10.3)}${row(18, 12.7)}</div>
+        <div class="small a" data-a="up" data-t="4.4" style="margin-top:18px"><b class="up-c">↑</b><b class="dn-c">↓</b> places since 11 Dec</div>` },
+      { dur: 5, cap: true, cls: 'capd', html: `
+        <div class="kicker a" data-a="up">The movers since 11 Dec</div>
+        <div class="rk-h up-c a" data-a="up" data-t="2.4">Up</div>
+        ${mover(2.5, 'tinubu', '<i class="ar">↑</i>to 2nd', 'up-c')}
+        ${mover(4.4, 'agada', '<i class="ar">↑</i>4 places', 'up-c')}
+        ${mover(6.9, 'onor', '<i class="ar">↑</i>3 places', 'up-c')}
+        ${mover(7.8, 'omo-aje', '<i class="ar">↑</i>3 places', 'up-c')}
+        <div class="rk-h dn-c a" data-a="up" data-t="10.1">Down</div>
+        ${mover(11.2, 'atiku', '<i class="ar">↓</i>to 3rd', 'dn-c')}
+        ${mover(12.9, 'nkem', '<i class="ar">↓</i>5 places', 'dn-c')}
+        ${mover(15.6, 'duke', '<i class="ar">↓</i>3 places', 'dn-c')}
+        ${mover(16.4, 'nwanyanwu', '<i class="ar">↓</i>3 places', 'dn-c')}` },
+      { dur: 5, cap: true, cls: 'capd', html: `
+        ${footage('lagos', 624, 3, .8, LAG)}
+        <div class="kicker a" data-a="up">Your move</div>
+        <div class="h2 a" data-a="up" data-t=".9">The only count that matters: <span class="mark">16 Jan</span></div>
+        <div class="gap"></div>
+        <div class="check a" data-a="left" data-t="5"><div class="n">1</div><div class="t">Collect your PVC<span>By 31 December · your INEC local government office</span></div></div>
+        <div class="check a" data-a="left" data-t="8"><div class="n">2</div><div class="t">Who moves next?<span>Tell us in the comments</span></div></div>
+        <div class="gap-s"></div>
+        <div class="card a" data-a="left" data-t="9.3"><div class="small">The live rank, updated twice a day</div><div class="h3">Link in <span class="gold">bio</span></div></div>` },
+      sources([
+        '<b>Naija Decides Rank</b> snapshots of 11 Dec (10:47 UTC) and 18 Dec 2026 (01:00 UTC): total of weighted points, most possible 550',
+        '<b>Surveys (×1):</b> SBM Intelligence Voter Sentiment Tracker, Wave 3 (Dec 2026); Harmattan Intelligence, Wave 2 (30 Nov 2026); 774 Elections national poll (12,799 adults, Nov 2026 fieldwork, published 17 Dec 2026; stated vote intention)',
+        '<b>Online polls (×½):</b> Oxford-Metro National Trust Poll (closed 7 Sep 2026); “Tinubu Must Go” online poll (24–25 Sep 2026, partisan)',
+        '<b>Projections (×½):</b> Politico.ng December map (15 Dec 2026); Strata-AF model (run of 17 Dec 2026)',
+        '<b>News coverage (×½):</b> stories per candidate on Google News Nigeria, 11–17 Dec 2026. Attention, not support',
+        'Candidate photos as published by the candidates and their parties. Footage: Abuja Drone Boys; Aduragbemi Akinboye (Pexels)',
+      ]),
+    ],
+  });
+  window.NARRATION['rank-2026-12-18'] = [
+    ['urgent',  "Less than a month to the vote. Who's leading the Naija Decides Rank? All eighteen presidential candidates, in order."],
+    ['serious', "First, what it is. It's not a poll, and it's not a forecast. It adds up eight sources. Three voter surveys count in full. Two online polls, two analyst projections and a count of news coverage count half."],
+    ['serious', "At the top, Peter Obi of the NDC, on four hundred and forty-seven points out of five hundred and fifty. Second, President Bola Tinubu of the APC, on just over four hundred. Third, Atiku Abubakar of the ADC, on three hundred and seventy-five."],
+    ['serious', "But the sources don't agree. Two surveys put Obi first. A new survey from Seven-Seven-Four Elections puts Tinubu first, and that moved him up to second. The Strata-AF model, the news count and one online poll also put Tinubu first. The other online poll puts Atiku first. And Politico dot N G's map gives each of the top three twelve states."],
+    ['serious', "Fourth, and well clear of the rest, Seyi Makinde of the APM. Then Sandy Ojang Onor of the PDP, Adewole Adebayo of the SDP, Omoyele Sowore of the AAC, and Donald Duke of the PRP."],
+    ['serious', "Ninth to thirteenth: Rufai Omo-Aje of the AA, Aliyu Abbas-Bin of the ADP, Peter Agada of the YPP, Daniel Nwanyanwu of the ZLP, and Sunday Okereke of Labour."],
+    ['serious', "And the last five, all under half a point: Ada Okwori of the NDP, Nkem Okereke of the NRM, Kabiru Yusuf of the APP, Sunday Adenuga of the BP, and Moses Adebisi of the DLA."],
+    ['fired',   "The movers since December eleventh. Tinubu moved up to second. Peter Agada climbed four places, and Sandy Onor and Rufai Omo-Aje three each. Going down: Atiku slipped to third, Nkem Okereke fell five places, and Donald Duke and Daniel Nwanyanwu three each."],
+    ['urgent',  "Remember: the only count that really matters is on January sixteenth. Collect your PVC by December thirty-first. Who moves next? Tell us in the comments."],
+    ['calm',    'The sources are on screen.'],
+  ];
+})();
+/* Closing promo for the Naija Decides website, added to every video. */
+(function(){
+  const PROMO = { dur: 6, html: `
+    <div class="promo">
+      <div class="kicker a" data-a="up">Get the full picture</div>
+      <div class="faces18 a" data-a="pop" data-t=".15">${FACES18}</div>
+      <div class="brand-v a" data-a="pop" data-t=".45"><span class="flag-v"><i></i><i></i><i></i></span>NAIJA<br>DECIDES</div>
+      <div class="feat a" data-a="up" data-t=".9">${['Compare the candidates','Fact-checks with receipts','News brief every 2 days','The live Naija Decides Rank'].map(x => `<span>${x}</span>`).join('')}</div>
+      <div class="a" data-a="stamp" data-t="1.6"><span class="linkbio">Link in bio</span></div>
+    </div>` };
+  window.VIDEOS.forEach(v => v.scenes.push(PROMO));
+  Object.keys(window.NARRATION).forEach(id => window.NARRATION[id].push(['fired', 'Want the full facts? Compare the candidates, check the claims, and follow the live rank on Naija Decides. The link is in our bio!']));
+})();
