@@ -2,7 +2,7 @@
    Updated by the twice-daily update task. To add a new poll: add a category,
    then run `node nigeria-2027/site/build.mjs --snapshot` to record movement. */
 const RANK = {
-  updated: '2026-12-18T01:00:37.897Z',     // last time the data was checked (WAT)
+  updated: '2026-12-18T10:46:17.482Z',     // last time the data was checked (WAT)
   changed: '2026-12-18T01:00:37.897Z',     // last time any number changed
   everyHours: 12,
   categories: [
