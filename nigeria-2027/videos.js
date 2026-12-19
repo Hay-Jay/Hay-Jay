@@ -1654,6 +1654,245 @@ window.NARRATION['how-votes-counted'] = [
     ['calm',    'The sources are on screen.'],
   ];
 })();
+/* ---------------- Spot the fake: four fakes already shared this campaign, and how to check (20 Dec, 19:00 WAT). No candidates named: fact-checks by Dubawa, INEC, Punch, Daily Trust; INEC AI unit; police warning. ---------------- */
+window.VIDEOS.push({
+  id: 'spot-the-fake',
+  voice: 'eleven',
+  title: 'Spot the fake: election misinformation',
+  caption: "That shocking clip in the family group chat might be fake. 🇳🇬 Four fakes already shared this election: 1️⃣ A \"final list\" of presidential candidates shared on X left out seven. There are 18 (Dubawa: misleading). 2️⃣ A website posted \"mock election results\". INEC says it isn't linked to the site, and its own test used made-up party names, so no real candidate won anything. 3️⃣ An unsigned \"leaked letter\" from a party chairman asking INEC to declare a winner. The party says it's fake. 4️⃣ A governor's January video reshared with a false reason (Daily Trust fact-check). INEC has set up an AI unit for deepfakes and cloned voices, and says it removed more than 200,000 AI-generated photos from the voter register. Before you forward: who posted it first, when is it from, does INEC, the party or a real outlet confirm it, has a fact-checker checked it? Not sure? Don't send it. Only results declared by INEC returning officers are official. Sources: Dubawa (22 Nov); INEC via Punch (29 Nov); Punch (23 Nov); Daily Trust (4 Dec); INEC via Premium Times (25 Nov) and Tribune (18 Dec); IGP via Punch (4 Dec). Full facts on Naija Decides: link in bio. #Nigeria2027 #NigeriaDecides2027 #FactCheck #INEC #Deepfakes",
+  scenes: [
+    { dur: 5, cap: true, cls: 'capd', html: `
+      <div class="dyk-tag a" data-a="pop">Spot the fake</div>
+      <div class="gap-s"></div>
+      <div class="h2 a" data-a="up" data-t=".05">Before you <span class="mark">forward</span> this…</div>
+      <div class="gap-s"></div>
+      <div class="stf-chat a" data-a="pop" data-t=".15">
+        <div class="stf-fwd">↪ Forwarded many times</div>
+        <div class="stf-vid"><b>▶</b><span class="stf-ex">Example</span></div>
+        <div class="stf-msg">🚨 SHOCKING!! Watch before they delete it 😱</div>
+        <div class="stf-meta">21:47 ✓✓</div>
+      </div>
+      <div class="stf-stamp a" data-a="stamp" data-t="3.36" style="width:fit-content"><span class="stamp amber">Fake?</span></div>
+      <div class="gap-s"></div>
+      <div class="h2 a" data-a="up" data-t="4.76"><span class="mark">4 fakes</span> already shared this election</div>` },
+    { dur: 5, cap: true, cls: 'capd', html: `
+      <div class="step a" data-a="left"><b>1</b><span>The “final list”</span></div>
+      <div class="gap-s"></div>
+      <div class="card a" data-a="left" data-t="1.76"><div class="small">Shared on X as</div><div class="h3">“INEC’s final list of presidential candidates”</div></div>
+      <div class="gap-s"></div>
+      <div class="a" data-a="stamp" data-t="7.2" style="width:fit-content"><span class="stamp">7 missing</span></div>
+      <div class="faces18 a" data-a="pop" data-t="8.64" style="margin:28px 0 10px;justify-content:start">${FACES18}</div>
+      <div class="body a" data-a="up" data-t="8.64">There are <b class="hl">18</b>. Full list on INEC’s website</div>` },
+    { dur: 5, cap: true, cls: 'capd', html: `
+      ${photoBg('site/news/n219.jpg', 'top')}
+      <div class="dyk-shade hvc-dark"></div>
+      <div class="step a" data-a="left"><b>2</b><span>The “mock results”</span></div>
+      <div class="gap-s"></div>
+      <div class="card a" data-a="left" data-t="1.92"><div class="small">A website posted</div><div class="h3">“Mock election results”: who was <span class="red">ahead</span></div></div>
+      <div class="card a" data-a="left" data-t="5.68"><div class="small">INEC</div><div class="h3">Not linked to us. The figures are false.</div></div>
+      <div class="card a" data-a="left" data-t="9.28"><div class="small">INEC’s own test used</div><div class="h3"><span class="gold">Made-up</span> party names</div></div>
+      <div class="gap-s"></div>
+      <div class="a" data-a="stamp" data-t="11.68" style="width:fit-content"><span class="stamp">No real winner</span></div>` },
+    { dur: 5, cap: true, cls: 'capd', html: `
+      <div class="step a" data-a="left"><b>3</b><span>The “leaked letter”</span></div>
+      <div class="gap"></div>
+      <div class="stf-letter a" data-a="up" data-t="1.52">
+        <div class="lh">From: a party chairman<br>To: INEC</div>
+        <i></i><i style="width:88%"></i><i></i><i style="width:64%"></i>
+        <div class="lh">Re: declare a winner</div>
+        <div class="sig">Signed <u></u></div>
+        <div class="nosig a" data-a="pop" data-t="1.76">No signature</div>
+      </div>
+      <div class="gap"></div>
+      <div class="a" data-a="stamp" data-t="9.2" style="width:fit-content"><span class="stamp">Fake</span></div>
+      <div style="padding-top:16px"><div class="small a" data-a="up" data-t="9.4">Says the party itself</div></div>
+      <div class="gap-s"></div>
+      <div class="h3 a" data-a="up" data-t="10.16">Unsigned “leaked letters” are an <span class="hl">old trick</span></div>` },
+    { dur: 5, cap: true, cls: 'capd', html: `
+      ${photoBg('site/news/n325.jpg', 'top')}
+      <div class="dyk-shade hvc-dark"></div>
+      <div class="step a" data-a="left"><b>4</b><span>Old video, new story</span></div>
+      <div class="gap"></div>
+      <div class="card a" data-a="left" data-t="4.32"><div class="small">A governor’s video, filmed</div><div class="h3"><span class="gold">31 January 2026</span></div></div>
+      <div class="card a" data-a="left" data-t="6.36"><div class="small">Shared again with</div><div class="h3">A <span class="red">false reason</span> attached</div></div>
+      <div class="gap-s"></div>
+      <div class="a" data-a="stamp" data-t="9.84" style="width:fit-content"><span class="stamp amber">Check the date</span></div>
+      <div style="padding-top:40px"><div class="small a" data-a="up" data-t="10">Daily Trust fact-check · 4 Dec 2026</div></div>` },
+    { dur: 5, cap: true, cls: 'capd', html: `
+      ${photoBg('site/news/n130.jpg')}
+      <div class="dyk-shade hvc-dark"></div>
+      <div class="kicker a red" data-a="up">Harder to spot</div>
+      <div class="card a" data-a="left" data-t="2.72"><div class="small">INEC’s new AI unit fights</div><div class="h3">Deepfakes · <span class="gold">cloned voices</span> · fake videos</div></div>
+      <div class="gap"></div>
+      <div class="a" data-a="up" data-t="9.44"><div class="dyk-num hvc a" data-a="count" data-to="200000" data-suf="+" data-t="9.44"></div></div>
+      <div class="h3 a" data-a="up" data-t="10.88"><span class="hl">AI-generated photos</span> removed from the voter register</div>
+      <div class="small a" data-a="up" data-t="12.4" style="margin-top:12px">INEC ICT director, 18 Dec 2026</div>` },
+    { dur: 5, cap: true, cls: 'capd', html: `
+      <div class="kicker a" data-a="up">Before you forward, ask</div>
+      <div class="check a" data-a="left" data-t="4.24"><div class="n">?</div><div class="t">Who posted it first?</div></div>
+      <div class="check a" data-a="left" data-t="5.92"><div class="n">?</div><div class="t">When is it from?<span>Old videos get recycled</span></div></div>
+      <div class="check a" data-a="left" data-t="7.2"><div class="n">?</div><div class="t">Does INEC, the party or a real outlet confirm it?</div></div>
+      <div class="check a" data-a="left" data-t="11.52"><div class="n">?</div><div class="t">Has a fact-checker checked it?</div></div>
+      <div class="gap-s"></div>
+      <div class="h3 a" data-a="up" data-t="13.48">Not sure?</div>
+      <div class="a" data-a="stamp" data-t="14.64" style="margin-top:14px;width:fit-content"><span class="stamp">Don’t send it</span></div>` },
+    { dur: 5, cap: true, cls: 'capd', html: `
+      ${footage('lagos', 624, 7, .8, LAG)}
+      <div class="kicker a" data-a="up">Election night</div>
+      <div class="card a" data-a="left" data-t="1.36"><div class="small">Official results come only from</div><div class="h3">INEC’s <span class="gold">returning officers</span></div></div>
+      <div class="gap-s"></div>
+      <div class="check a" data-a="left" data-t="5.68"><div class="n tick">✓</div><div class="t">Check your polling unit on IReV</div></div>
+      <div class="gap"></div>
+      <div class="a" data-a="stamp" data-t="8.64" style="width:fit-content"><span class="stamp green">Send this</span></div>
+      <div style="padding-top:40px"><div class="h3 a" data-a="up" data-t="9.52">to the <span class="hl">group chat</span> that needs it</div></div>` },
+    sources([
+      '<b>Dubawa</b>, 22 Nov 2026: “final list” of presidential candidates shared on X rated misleading; seven candidates missing',
+      '<b>INEC</b> via <b>Punch</b>, 29 Nov 2026: website not linked to INEC; mock exercise used dummy party names',
+      '<b>Punch</b>, 23 Nov 2026: party disowns unsigned letter to INEC; also flagged by <b>Daily Trust</b> and <b>TheCable</b>',
+      '<b>Daily Trust</b> fact-check, 4 Dec 2026: governor’s video dates from 31 Jan 2026',
+      '<b>INEC</b> via <b>Premium Times</b>, 25 Nov 2026 (AI unit), and <b>Tribune</b>, 18 Dec 2026 (200,000+ AI photos removed)',
+      '<b>IGP</b> via <b>Punch</b>, 4 Dec 2026: fake reports, old videos and doctored photos. Photos as published with these reports. Footage: Aduragbemi Akinboye (Pexels)',
+    ]),
+  ],
+});
+window.NARRATION['spot-the-fake'] = [
+  ['urgent',  "That shocking clip in your family WhatsApp group? It might be fake. Here are four fakes already shared this election, and how to catch the next one."],
+  ['serious', "Fake number one. A list shared on X as INEC's final list of presidential candidates. It left out seven. There are eighteen, and the full list is on INEC's website."],
+  ['fired',   "Fake number two. A website posted mock election results showing who was ahead. INEC says the site has nothing to do with it, and its own test used made-up party names. No real candidate won anything."],
+  ['serious', "Fake number three. An unsigned letter, supposedly from a party chairman, asking INEC to declare a winner. The party called it fake. Unsigned leaked letters are an old trick."],
+  ['serious', "Fake number four. An old video with a new story. A governor's video from January was shared again with a false reason attached. Daily Trust checked the date."],
+  ['urgent',  "And fakes are getting harder to spot. INEC has set up an AI unit to fight deepfakes and cloned voices, and says it has removed more than two hundred thousand AI-generated photos from the voter register."],
+  ['serious', "So before you forward anything, ask four questions. Who posted it first? When is it from? Does INEC, the party or a real news outlet confirm it? Has a fact-checker checked it? If you're not sure, don't send it."],
+  ['fired',   "On election night, only results declared by INEC's returning officers are official. Check your polling unit on IReV. Now send this to the group chat that needs it."],
+  ['calm',    'The sources are on screen.'],
+];
+/* Four presidents, by the numbers: Yar'Adua to Tinubu on the same five measures.
+   Data: IMF World Economic Outlook (Oct 2026, via the IMF DataMapper), CBN official rates, published pump prices.
+   The handover year counts for the incoming president. */
+(() => {
+const FPP = {
+  y: ['assets/presidents/yaradua.jpg', 'Yar’Adua', '2007–10', 'center 30%'],
+  j: ['assets/presidents/jonathan.jpg', 'Jonathan', '2010–15', 'center 30%'],
+  b: ['assets/presidents/buhari.jpg', 'Buhari', '2015–23', 'center 22%'],
+  t: ['assets/presidents/tinubu.jpg', 'Tinubu', '2023–', 'center 18%'],
+};
+const face = k => `<i class="ph" style="background-image:url('${FPP[k][0]}');background-position:${FPP[k][3]}"></i>`;
+const row = (k, t, val, w, note = '', cls = '') => `
+      <div class="fp-row ${cls} a" data-a="left" data-t="${t}">${face(k)}<div class="who"><div class="nm">${FPP[k][1]}<small>${FPP[k][2]}</small></div><div class="bar"><i class="a" data-a="bar" data-w="${w}" data-t="${(t + .15).toFixed(2)}"></i></div></div><div class="val">${val}${note ? `<small>${note}</small>` : ''}</div></div>`;
+const bg = (img, pos = 'center') => `${photoBg(img, pos)}<div class="dyk-shade fp-shade"></div>`;
+const head = (n, title, unit) => `
+      <div class="step a" data-a="left"><b>${n}</b><span>${title}</span></div>
+      <div class="fp-unit a" data-a="up" data-t=".3">${unit}</div>`;
+const credit = txt => `<div class="credit">${txt}</div>`;
+
+window.VIDEOS.push({
+  id: 'four-presidents',
+  voice: 'eleven',
+  title: 'Four presidents, by the numbers',
+  caption: "In 2007, $1 cost ₦126. This month it's about ₦1,400. What happened? 🇳🇬 Four presidents, the same five numbers: 💵 Naira (official rate when each took office): Yar'Adua ₦126 · Jonathan ₦148 · Buhari ₦197 · Tinubu ₦461. It peaked at ₦1,688 in 2024 and was ₦1,396 on 18 Dec. ⛽ Petrol: ₦75 a litre in May 2007, cut to ₦65 by 2009 · ₦87 by 2015 · about ₦190 in 2023 · subsidy ended May 2023 · about ₦1,100 in Lagos now. 🛒 Inflation, yearly average: 9.8% · 10.6% · 14.2% · 27.0% (2023–25). The IMF expects 15.6% in 2026. 📈 Growth, yearly average: 7.6% · 6.4% · 0.6% (two recessions) · 3.8% (2023–25). 🏦 Government debt, % of the economy: 6.1% (2009) · 15.8% (2014) · 29.8% (2022) · 39.3% (2024), down to 36.1% in 2025. Context: oil prices crashed in 2014 and in 2020, when COVID hit. The government says ending the subsidy and unifying the naira were needed reforms; critics say ordinary Nigerians paid the price. Only one of these four is on the ballot on 16 January. Compare all 18 candidates on Naija Decides: link in bio. Sources: IMF World Economic Outlook (Oct 2026), CBN official rates, published pump prices. The year a president took over counts for the new president. #Nigeria2027 #NigeriaDecides2027 #Naira #Economy #Election2027",
+  scenes: [
+    { dur: 5, cap: true, cls: 'capd', html: `
+      ${bg('assets/fourp/naira-dollars.jpg', 'center')}
+      ${credit('Photo: Nairametrics')}
+      <div class="fp-fx a" data-a="pop"><div class="lbl">2007</div><div class="num">$1 = ₦126</div></div>
+      <div class="fp-fx now a" data-a="pop" data-t="4.96"><div class="lbl">Today</div><div class="num">$1 = ₦<span class="a" data-a="count" data-from="126" data-to="1400" data-t="5.3">1,400</span></div></div>
+      <div class="a" data-a="stamp" data-t="7.92" style="width:fit-content;margin-top:26px"><span class="stamp amber" style="font-size:76px">What happened?</span></div>
+      <div class="fp-faces a" data-a="pop" data-t="9.12">${['y', 'j', 'b', 't'].map(k => `<i style="background-image:url('${FPP[k][0]}');background-position:${FPP[k][3]}"></i>`).join('')}</div>
+      <div class="h2 a" data-a="up" data-t="9.36">4 presidents, <span class="mark">by the numbers</span></div>` },
+    { dur: 5, cap: true, cls: 'capd', html: `
+      <div class="kicker a" data-a="up">Since 2007 · 4 presidents</div>
+      <div class="fp-grid">
+        <div class="fp-pc a" data-a="pop" data-t="0.4"><div class="im" style="background-image:url('${FPP.y[0]}');background-position:center 25%"></div><div class="tx"><div class="nm">Umaru Yar’Adua</div><div class="mt">PDP · 2007–2010</div></div></div>
+        <div class="fp-pc a" data-a="pop" data-t="0.8"><div class="im" style="background-image:url('${FPP.j[0]}');background-position:center 20%"></div><div class="tx"><div class="nm">Goodluck Jonathan</div><div class="mt">PDP · 2010–2015</div></div></div>
+        <div class="fp-pc a" data-a="pop" data-t="1.2"><div class="im" style="background-image:url('${FPP.b[0]}');background-position:center 15%"></div><div class="tx"><div class="nm">Muhammadu Buhari</div><div class="mt">APC · 2015–2023</div></div></div>
+        <div class="fp-pc a" data-a="pop" data-t="1.6"><div class="im" style="background-image:url('${FPP.t[0]}');background-position:center 12%"></div><div class="tx"><div class="nm">Bola Tinubu</div><div class="mt">APC · 2023–</div><span class="tag a" data-a="pop" data-t="9.48">Running again</span></div></div>
+      </div>
+      <div class="fp-chips a" data-a="up" data-t="10.48"><span>₦ Naira</span><span>⛽ Petrol</span><span>🛒 Prices</span><span>📈 Growth</span><span>🏦 Debt</span></div>` },
+    { dur: 5, cap: true, cls: 'capd', html: `
+      ${bg('assets/fourp/cbn.jpg', 'center')}
+      ${credit('Central Bank of Nigeria · Photo: Nairametrics')}
+      ${head(1, 'The naira', '₦ for $1 · official rate, the month each took office')}
+      ${row('y', 3.44, '₦126', 7.4, 'May 2007')}
+      ${row('j', 6.88, '₦148', 8.7, 'May 2010')}
+      ${row('b', 9.68, '₦197', 11.6, 'May 2015')}
+      ${row('t', 13.84, '₦461', 27.2, 'May 2023')}
+      ${row('t', 18.16, '₦1,688', 99.4, 'Peak · 2024', 'hot')}
+      ${row('t', 21.84, '₦1,396', 82.2, 'Now · 18 Dec 2026', 'hot')}` },
+    { dur: 5, cap: true, cls: 'capd', html: `
+      ${bg('assets/fourp/pump.jpg', 'center')}
+      ${credit('Photo: Nairametrics')}
+      ${head(2, 'Petrol', '₦ per litre at the pump')}
+      ${row('y', 2.16, '₦65', 5.9, 'Cut from ₦75 by 2009')}
+      ${row('j', 9.36, '₦87', 7.9, 'By 2015 · briefly ₦141 in 2012')}
+      ${row('b', 12.88, '~₦190', 17.3, 'When he left · 2023')}
+      <div class="a" data-a="stamp" data-t="15.12" style="width:fit-content;margin:46px 0 16px"><span class="stamp" style="font-size:58px">Subsidy ended · day one</span></div>
+      ${row('t', 19.12, '~₦1,100', 100, 'Lagos · Dec 2026', 'hot')}` },
+    { dur: 5, cap: true, cls: 'capd', html: `
+      ${bg('assets/fourp/market.jpg', 'center')}
+      ${credit('Photo: Nairametrics')}
+      ${head(3, 'Prices', 'Inflation · average per year · IMF')}
+      ${row('y', 3.84, '9.8%', 32.7, '2007–09')}
+      ${row('j', 6.24, '10.6%', 35.3, '2010–14')}
+      ${row('b', 8.08, '14.2%', 47.3, '2015–22')}
+      ${row('t', 12.4, '27.0%', 90, '2023–25', 'hot')}
+      <div class="fp-note green a" data-a="up" data-t="14.88">IMF forecast for 2026: <b>15.6%</b></div>` },
+    { dur: 5, cap: true, cls: 'capd', html: `
+      ${bg('assets/fourp/lagos.jpg', 'center')}
+      ${credit('Lagos · Photo: Nairametrics')}
+      ${head(4, 'Growth', 'Economic growth · average per year · IMF')}
+      ${row('y', 3.68, '7.6%', 95, '2007–09', 'good')}
+      ${row('j', 6.08, '6.4%', 80, '2010–14', 'good')}
+      ${row('b', 9, '0.6%', 7.5, '2015–22', 'good')}
+      <div class="fp-note red a" data-a="up" data-t="10.16"><b>2 recessions</b> · 2016 and 2020</div>
+      ${row('t', 13.44, '3.8%', 47.5, '2023–25', 'good')}` },
+    { dur: 5, cap: true, cls: 'capd', html: `
+      ${bg('assets/fourp/imf.jpg', 'center')}
+      ${credit('IMF headquarters · Photo: Nairametrics')}
+      ${head(5, 'Debt', 'Government debt as % of the economy · IMF')}
+      ${row('y', 5.12, '6.1%', 15.3, '2009')}
+      ${row('j', 7.12, '15.8%', 39.5, '2014')}
+      ${row('b', 9.2, '29.8%', 74.5, '2022')}
+      ${row('t', 12.32, '39.3%', 98.3, '2024', 'hot')}
+      <div class="fp-note green a" data-a="up" data-t="14.8">Down to <b>36.1%</b> in 2025</div>` },
+    { dur: 5, cap: true, cls: 'capd', html: `
+      ${bg('assets/fourp/oil.jpg', 'center')}
+      ${credit('Photo: Nairametrics')}
+      <div class="kicker a" data-a="up">Context matters</div>
+      <div class="card a" data-a="left" data-t="1.84"><div class="small">2014</div><div class="h3"><span class="red">Oil prices crash</span></div></div>
+      <div class="card a" data-a="left" data-t="4.72" style="margin-top:14px"><div class="small">2020</div><div class="h3"><span class="red">Oil crash</span> + COVID</div></div>
+      <div class="fp-side">
+        <div class="card gov a" data-a="up" data-t="7.36"><div class="small">Government says</div><div class="h3">Ending the subsidy and unifying the naira were <span class="gold">needed reforms</span></div></div>
+        <div class="card crit a" data-a="up" data-t="13.2"><div class="small">Critics say</div><div class="h3">Ordinary Nigerians <span class="gold">paid the price</span></div></div>
+      </div>` },
+    { dur: 5, cap: true, cls: 'capd', html: `
+      <div class="h2 a" data-a="up">Only <span class="mark">1 of these 4</span> is on the ballot</div>
+      <div class="fp-faces a" data-a="pop" data-t=".3">${['y', 'j', 'b', 't'].map(k => `<i style="background-image:url('${FPP[k][0]}');background-position:${FPP[k][3]}"></i>`).join('')}</div>
+      <div class="a" data-a="stamp" data-t="2.32" style="width:fit-content;margin:14px 0 34px"><span class="stamp amber" style="font-size:64px">16 January</span></div>
+      <div class="body a" data-a="up" data-t="3.76">Compare all <b class="hl">18</b> candidates</div>
+      <div class="faces18 a" data-a="pop" data-t="4.64" style="margin:20px 0 22px;justify-content:start">${FACES18}</div>
+      <div class="h2 a" data-a="up" data-t="7.6">Numbers don’t vote. <span class="mark">You do.</span></div>` },
+    sources([
+      '<b>IMF World Economic Outlook</b>, Oct 2026 (IMF DataMapper): inflation, growth, government debt. 2026 figures are IMF estimates. The year a president took over counts for the new president',
+      '<b>Central Bank of Nigeria</b> official rates: 30 May 2007 ₦125.73; May 2010 ₦148.31; 25 May 2015 ₦196.50; 30 May 2023 ₦461.10; 2024 high ₦1,688; 18 Dec 2026 ₦1,396.49',
+      '<b>Petrol</b>: published pump-price history (WithinNigeria, Jul 2026); Lagos price Dec 2026 (Nairametrics, Punch)',
+      'Photos: <b>Nairametrics</b>; Wikimedia Commons: World Economic Forum (CC BY-SA 2.0), Bayo Omoboriowo (CC BY-SA 4.0), Nosa Asemota (CC BY-SA 4.0)',
+    ]),
+  ],
+});
+window.NARRATION['four-presidents'] = [
+  ['urgent',  "In twenty oh-seven, one dollar cost about a hundred and twenty-six naira. Today, it's about one thousand, four hundred. What happened? Four presidents, by the numbers."],
+  ['calm',    "Since twenty oh-seven, Nigeria has had four presidents: Umaru Yar'Adua, Goodluck Jonathan, Muhammadu Buhari, and Bola Tinubu, who is running again. Same five numbers for each."],
+  ['serious', "Number one: the naira. A dollar cost a hundred and twenty-six naira when Yar'Adua took office, a hundred and forty-eight when Jonathan took over, and a hundred and ninety-seven when Buhari did. When Tinubu came in, four hundred and sixty-one. After the exchange rate was unified, it peaked near one thousand, seven hundred in twenty twenty-four. Now it's about one thousand, four hundred."],
+  ['serious', "Number two: petrol. Seventy-five naira a litre in May twenty oh-seven, and Yar'Adua cut it to sixty-five. Under Jonathan, it was eighty-seven by twenty fifteen. When Buhari left, about a hundred and ninety. Tinubu ended the fuel subsidy on his first day. This month, it's about one thousand, one hundred in Lagos."],
+  ['serious', "Number three: prices. Inflation averaged about ten percent a year under Yar'Adua, eleven under Jonathan, and fourteen under Buhari. In Tinubu's first three years, it averaged twenty-seven. The IMF expects about sixteen this year."],
+  ['serious', "Number four: growth. The economy grew about eight percent a year under Yar'Adua, and six under Jonathan. Under Buhari, it barely grew, with two recessions. Under Tinubu so far, about four percent a year."],
+  ['serious', "Number five: government debt, as a share of the whole economy. About six percent under Yar'Adua. Sixteen when Jonathan left. Thirty when Buhari left. Under Tinubu, thirty-nine in twenty twenty-four, then down to thirty-six last year."],
+  ['calm',    "Context matters. Oil prices crashed in twenty fourteen and again in twenty twenty, when COVID hit. Tinubu's government says ending the subsidy and unifying the exchange rate were needed reforms. Critics say ordinary Nigerians paid the price."],
+  ['fired',   "Only one of these four is on the ballot on January sixteenth. Compare all eighteen candidates on Naija Decides. Numbers don't vote. You do."],
+  ['calm',    'The sources are on screen.'],
+];
+})();
+
 /* Closing promo for the Naija Decides website, added to every video. */
 (function(){
   const PROMO = { dur: 6, html: `
