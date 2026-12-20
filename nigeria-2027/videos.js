@@ -1265,6 +1265,84 @@ window.NARRATION['news-2026-12-19'] = [
 
 
 
+/* ---------------- News brief #4 (Mon 21 Dec, 00:00 WAT). Stories since Brief #3, picked by importance. ---------------- */
+window.VIDEOS.push({
+  id: 'news-2026-12-21',
+  voice: 'eleven',
+  title: 'This week in Naija 2027 · Brief #4',
+  caption: 'A shooting claim at a Lagos rally, a Kano trip called off and a deleted post, police move Atiku\'s Kaduna rally, INEC on the electronic result sheet, and Sowore\'s manifesto. 🇳🇬 Which story matters most to you? Sources: Punch, Vanguard, Premium Times, Tribune, Channels. Footage: Abuja Drone Boys (Pexels). Full stories on Naija Decides: link in bio. #Nigeria2027 #NigeriaDecides2027 #NaijaNews #Nigeria',
+  scenes: [
+    { dur: 4, cls: 'nb', cap: true, html: `${nbBg('site/news/n603.jpg')}
+      <div class="brk a" data-a="pop"><i></i>News · Brief #4 · Mon 21 Dec</div>
+      <div class="gap-s"></div>
+      <div class="nb-photo flip-card a" data-a="pop" data-t=".05"><div class="flip" data-step=".65">${['n598', 'n603', 'n614', 'n610', 'n608'].map(n => `<img src="site/news/${n}.jpg" alt="">`).join('')}</div></div>
+      <div class="h1 a" data-a="up" data-t=".2" style="font-size:112px;margin-top:30px">This week in <span class="mark">Naija 2027</span></div>` },
+    { dur: 6, cls: 'nb', cap: true, html: `${nbBg('site/news/n598.jpg')}
+      ${nbTop('1', 'Security', 'Amuwo-Odofin, Lagos', 'red')}
+      ${nbDuo('site/news/n598.jpg', 'site/news/n608.jpg', 'NDC flag, photo: Premium Times · Police chief Olatunji Disu, photo: Punch')}
+      ${nbHead('NDC says <span class="y">6 shot</span> at a rally')}
+      ${nbPill('Punch · Vanguard <span>19 & 20 Dec</span>', true)}` },
+    { dur: 6, cls: 'nb', cap: true, html: `${nbBg('site/news/n612.jpg')}
+      ${nbTop('2', 'Campaign', 'Kano')}
+      ${nbPhoto('site/news/n612.jpg', 'Bola Tinubu (APC) · Photo: Premium Times')}
+      ${nbHead('Trip off, then a <span class="y">deleted post</span>')}
+      ${nbPill('Premium Times · Punch <span>19 & 20 Dec</span>', true)}` },
+    { dur: 6, cls: 'nb', cap: true, html: `${nbBg('site/news/n611.jpg')}
+      ${nbTop('3', 'Security', 'Kaduna')}
+      ${nbDuo('site/news/n611.jpg', 'site/news/n603.jpg', 'Atiku Abubakar (ADC), photo: Punch · Photo: Tribune')}
+      ${nbHead('Police ask ADC to <span class="y">move a rally</span>')}
+      ${nbPill('Punch <span>19 Dec</span>')}` },
+    { dur: 6, cls: 'nb', cap: true, html: `${nbBg('site/news/n614.jpg')}
+      ${nbTop('4', 'INEC', 'Results · Materials')}
+      ${nbPhoto('site/news/n614.jpg', 'Photo: Tribune')}
+      ${nbHead('e-result sheet: <span class="y">same legal status</span>')}
+      ${nbPill('Tribune <span>19 Dec</span>')}` },
+    { dur: 6, cls: 'nb', cap: true, html: `${nbBg('site/news/n613.jpg')}
+      ${nbTop('5', 'Promises', 'AAC · Campaign councils')}
+      ${nbDuo('site/news/n613.jpg', 'site/news/n610.jpg', 'Omoyele Sowore (AAC), photo: Punch · Photo: Premium Times')}
+      ${nbHead('<span class="y">₦500k</span> wage pledge · <span class="y">&lt;20%</span> women')}
+      ${nbPill('Punch · Premium Times <span>19 Dec</span>')}` },
+    { dur: 7, cls: 'nb', cap: true, html: `${nbBg('site/news/n616.jpg')}
+      ${nbTop('+', 'On the trail', 'A to Z')}
+      <div class="cands" style="gap:12px">
+        ${nbRow('site/photos/duke.jpg', 'Donald Duke', 'PRP', '#ff5050', 'Met Obasanjo', 'Abeokuta', 1.5)}
+        ${nbRow('site/photos/obi.jpg', 'Peter Obi', 'NDC', 'var(--ndc)', 'Met Obasanjo; account report disputed', 'Abeokuta', 2)}
+        ${nbRow('site/photos/tinubu.jpg', 'Bola Tinubu', 'APC', 'var(--apc)', 'Accord backs him; Abuja rally Mon', 'Abuja', 14.6)}
+      </div>
+      ${nbPill('Channels · Premium Times · Tribune · Punch', false).replace('<div class="nb-pill', '<div style="font-size:21px;letter-spacing:.02em" class="nb-pill')}` },
+    { dur: 7, cls: 'nb', cap: true, html: `${nbBg('site/news/n383.jpg')}
+      ${nbTop('!', 'Your move', 'INEC', 'gold')}
+      ${nbPhoto('site/news/n383.jpg', 'Photo: Punch')}
+      ${nbHead('<span class="y">11 days</span> to get your PVC')}
+      ${nbPill('INEC via Punch · Tribune')}` },
+    { dur: 5, cap: true, html: `
+      ${footage('abuja', 438, 9, .7, ABJ)}
+      <div class="kicker a" data-a="up">Your turn</div>
+      <div class="h2 a" data-a="up" data-t=".3" style="font-size:96px">Which story matters <span class="mark">most</span> to you?</div>
+      <div class="gap"></div>
+      <div class="body a" data-a="up" data-t="1.6">Tell us in the comments 👇 Next brief: <b>Wednesday 23 Dec</b></div>` },
+    sources([
+      '<b>Punch</b>, 19 & 20 Dec 2026: NDC says six shot at Amuwo-Odofin rally; police chief on bandit leaders; police ask the ADC to move its Kaduna rally; Sowore manifesto; Presidency deletes Kano post; Accord backs Tinubu; Wike on the Abuja rally',
+      '<b>Vanguard</b>, 19 Dec 2026: Amuwo-Odofin rally, NDC and council accounts · <b>Premium Times</b>, 19 & 20 Dec 2026: Tinubu calls off Kano trip; women in campaign councils; editor on the Obi report',
+      '<b>Tribune</b>, 18 & 19 Dec 2026: INEC on the electronic result sheet and materials; Obi campaign on his declarations · <b>Channels</b>, 20 Dec 2026: Duke and Obi meet Obasanjo',
+      'Footage: Abuja Drone Boys (Pexels)',
+    ]),
+  ],
+});
+window.NARRATION['news-2026-12-21'] = [
+  ['urgent',  "A shooting claim at a Lagos rally, a trip called off by haze, a deleted post, and what INEC says about your result sheet. Here's your brief."],
+  ['serious', "Number one. Security. Obi's party, the NDC, says six of its supporters were shot at a rally in Amuwo-Odofin, Lagos, on Saturday, and blames APC thugs. The APC-run council says the NDC's account is one-sided, and that trouble started with aggression and torn-down APC banners. Police haven't commented. And the police chief warned bandit leaders who threaten the vote that they might not be alive on polling day."],
+  ['serious', "Number two. Kano. Tinubu called off his Kano trip because of harmattan haze, and Shettima led the APC rally instead. Atiku's camp called the weather an excuse. Then the Presidency deleted a post saying a boy cried because Tinubu didn't come. Some users said he was crying over a stolen phone. In a new video, the boy says he was upset he didn't see Tinubu. Neither account is confirmed."],
+  ['serious', "Number three. Kaduna. Police asked the ADC to move Atiku's rally planned for December twenty-first, because the First Lady has her yearly Christmas food event there the same day. Police say her office told them first. The ADC says it will name a new date."],
+  ['serious', "Number four. INEC. Chairman Joash Amupitan says the electronic result sheet has the same legal status as the paper one. He says over ninety percent of non-sensitive materials are ready, INEC is buying more BVAS machines, and it wants voting to start at eight-thirty a.m."],
+  ['calm',    "Number five. Promises, and who's at the table. Sowore's manifesto promises a five hundred thousand naira minimum wage, the petrol subsidy back, free public education and a million homes. And a Premium Times review found women make up less than twenty percent of the four biggest campaign councils."],
+  ['calm',    "On the trail. Duke and Obi held separate early-morning meetings with Obasanjo in Abeokuta. Premium Times' editor stood by its report on Obi's bank account, and Obi's campaign says his forms were accepted without query. And Accord, the Osun governor's party, endorsed Tinubu, who holds an Abuja rally on Monday at five p.m."],
+  ['urgent',  "Your move. Eleven days left to collect your PVC, at your INEC local government office, by December thirty-first. Nobody can collect it for you. And INEC wants polls to open at eight-thirty on January sixteenth, so plan to get there early."],
+  ['hopeful', "That's your brief. Which story matters most to you? Tell us in the comments, and follow, so you don't miss the next one."],
+  ['calm',    'The sources are on screen.'],
+];
+
+
 /* ---------------- Did you know? Young voters (13 Dec, 19:00 WAT). No candidates: register facts only. ---------------- */
 window.VIDEOS.push({
   id: 'dyk-youth-register',
