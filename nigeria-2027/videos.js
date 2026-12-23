@@ -1347,10 +1347,10 @@ window.VIDEOS.push({
   id: 'news-2026-12-23',
   voice: 'eleven',
   title: 'This week in Naija 2027 · Brief #5',
-  caption: 'Eight million fewer young voters, deaths at a campaign stop, a call to audit the register, and the fight over fake news. 🇳🇬 Which story matters most to you? Tell us in the comments 👇 Claims are marked as claims on screen. Amnesty International\'s account of the Nsukka rally attack, the two accounts of the Kagara deaths, INEC\'s claim of a foreign misinformation plot and Tinubu\'s remarks about Atiku have not been independently confirmed, and the reports carry no reply from the APC or Atiku\'s campaign. Sources: Premium Times; Channels; Daily Post; Punch; Tribune; Daily Trust. Footage: Abuja Drone Boys (Pexels). Full stories on Naija Decides: link in bio. #Nigeria2027 #NigeriaDecides2027 #NaijaNews #Nigeria #PVC',
+  caption: 'Eight million fewer young voters, deaths at a campaign stop, a call to audit the register, and the fight over fake news. 🇳🇬 Which story matters most to you? Tell us in the comments 👇 Claims are marked as claims on screen. Amnesty International\'s account of the Nsukka rally attack and the APC\'s reply, the two accounts of the Kagara deaths, INEC\'s claim of a foreign misinformation plot, the claims about Obi\'s asset declarations and Tinubu\'s remarks about Atiku have not been independently confirmed. Where a report carries a reply, it is in the video. Sources: Premium Times; Channels; Daily Post; Punch; Tribune; The Sun; Daily Trust. Footage: Abuja Drone Boys (Pexels). Full stories on Naija Decides: link in bio. #Nigeria2027 #NigeriaDecides2027 #NaijaNews #Nigeria #PVC',
   scenes: [
     { dur: 4, cls: 'nb', cap: true, html: `${nbBg('site/news/n627.jpg')}
-      <div class="brk a" data-a="pop"><i></i>News · Brief #5 · Wed 23 Dec</div>
+      <div class="brk a" data-a="pop"><i></i>News · Brief #5 · Thu 24 Dec</div>
       <div class="gap-s"></div>
       <div class="nb-photo flip-card a" data-a="pop" data-t=".05"><div class="flip" data-step=".65">${['n627', 'n629', 'n383', 'n561', 'n625'].map(n => `<img src="site/news/${n}.jpg" alt="">`).join('')}</div></div>
       <div class="h1 a" data-a="up" data-t=".2" style="font-size:112px;margin-top:30px">This week in <span class="mark">Naija 2027</span></div>` },
@@ -1368,7 +1368,7 @@ window.VIDEOS.push({
       ${nbTop('3', 'Security', 'Niger · Enugu', 'red')}
       ${nbPhoto('site/news/n629.jpg', 'Photo: Daily Post')}
       ${nbHead('Campaign violence: <span class="y">2 dead</span>')}
-      ${nbPill('Daily Post <span>22 Dec</span>', true)}` },
+      ${nbPill('Daily Post <span>22–23 Dec</span>', true)}` },
     { dur: 6, cls: 'nb', cap: true, html: `${nbBg('site/news/n625.jpg')}
       ${nbTop('4', 'Fake news', 'INEC · ONSA · Police')}
       ${nbPhoto('site/news/n625.jpg', 'Photo: Punch')}
@@ -1378,14 +1378,14 @@ window.VIDEOS.push({
       ${nbTop('+', 'On the trail', 'A to Z')}
       <div class="cands" style="gap:12px">
         ${nbRow('site/photos/atiku.jpg', 'Atiku Abubakar', 'ADC', 'var(--adc)', 'Guard your votes; Yelwata visit', 'Lafia · Benue', 1.4)}
-        ${nbRow('site/photos/obi.jpg', 'Peter Obi', 'NDC', 'var(--ndc)', 'Camp replies to Premium Times', 'Statement', 11.9)}
-        ${nbRow('site/photos/tinubu.jpg', 'Bola Tinubu', 'APC', 'var(--apc)', '"Sold state firms for peanuts"', 'Abuja', 19.9)}
+        ${nbRow('site/photos/obi.jpg', 'Peter Obi', 'NDC', 'var(--ndc)', 'Answers asset claims', 'Abuja', 11.9)}
+        ${nbRow('site/photos/tinubu.jpg', 'Bola Tinubu', 'APC', 'var(--apc)', '"Sold state firms for peanuts"', 'Abuja · ADC replies', 19.9)}
       </div>
-      ${nbPill('Punch · Premium Times', true).replace('<div class="nb-pill', '<div style="font-size:21px;letter-spacing:.02em" class="nb-pill')}` },
+      ${nbPill('Punch · Channels · The Sun', true).replace('<div class="nb-pill', '<div style="font-size:21px;letter-spacing:.02em" class="nb-pill')}` },
     { dur: 7, cls: 'nb', cap: true, html: `${nbBg('site/news/n561.jpg')}
       ${nbTop('!', 'Your move', 'INEC', 'gold')}
       ${nbPhoto('site/news/n561.jpg', 'Photo: Daily Trust')}
-      ${nbHead('<span class="y">8 days</span> to get your PVC')}
+      ${nbHead('<span class="y">7 days</span> to get your PVC')}
       ${nbPill('INEC via Punch · Tribune')}` },
     { dur: 5, cap: true, html: `
       ${footage('abuja', 438, 9, .7, ABJ)}
@@ -1395,8 +1395,8 @@ window.VIDEOS.push({
       <div class="body a" data-a="up" data-t="1.6">Tell us in the comments 👇 Next brief: <b>Friday 25 Dec</b></div>` },
     sources([
       '<b>Premium Times</b>, 21 & 22 Dec 2026: INEC register figures by age group; Obi\'s spokesperson responds to its asset-declaration report · <b>Channels</b>, 22 Dec 2026: Yiaga Africa calls for an independent audit of the register',
-      '<b>Daily Post</b>, 22 Dec 2026: Kagara clash during Gov. Bago\'s campaign tour; Amnesty International on the Nsukka NDC rally; police on young people and elections',
-      '<b>Punch</b>, 21 & 22 Dec 2026: INEC chairman on misinformation; Atiku in Lafia and Yelwata; Tinubu at Eagle Square · <b>Tribune</b>, 22 Dec 2026: ONSA plan against disinformation',
+      '<b>Daily Post</b>, 22 & 23 Dec 2026: Kagara clash during Gov. Bago\'s campaign tour; Amnesty International and the Enugu APC on the Nsukka NDC rally; police on young people and elections',
+      '<b>Punch</b>, 21–23 Dec 2026: INEC chairman on misinformation; Atiku in Lafia and Yelwata; Tinubu at Eagle Square; Obi\'s press conference · <b>Tribune</b>, 22 Dec 2026: ONSA plan against disinformation · <b>The Sun</b>, 23 Dec 2026: ADC campaign on privatisation',
       'PVC collection until 31 Dec: INEC via Punch and Tribune · Photo of PVCs: Daily Trust · Footage: Abuja Drone Boys (Pexels)',
     ]),
   ],
@@ -1405,10 +1405,10 @@ window.NARRATION['news-2026-12-23'] = [
   ['urgent',  "Eight million fewer young voters, deaths at a campaign stop, and a call to audit the register. Here's your brief."],
   ['serious', "Number one. The register. INEC's final list has one hundred point seven million voters, almost eight percent more than in twenty twenty-three. But voters aged eighteen to thirty-four fell by about eight million, to twenty-nine million. They're now twenty-nine percent of the register, down from almost forty."],
   ['serious', "Number two. Election observers Yiaga Africa want an independent audit of that register. INEC removed over four million invalid entries, but Yiaga flagged duplicates, suspected AI-made photos and possible underage voters. It says a quick expert review can finish before January sixteenth, without delaying the vote. The report carries no reply from INEC."],
-  ['serious', "Number three. Security. In Kagara, Niger State, a clash during Governor Bago's campaign tour left two people dead, police say. Witnesses say four. And gunshots broke up an NDC rally in Nsukka, Enugu. Amnesty International blames thugs it says were sponsored by the APC. The APC hasn't responded in the reports."],
+  ['serious', "Number three. Security. In Kagara, Niger State, a clash during Governor Bago's campaign tour left two people dead, police say. Witnesses say four. And gunshots broke up an NDC rally in Nsukka, Enugu. Amnesty International blames thugs it says were sponsored by the APC. The Enugu APC rejects that, and blames the NDC's own internal disputes. Police say no one was hurt, and they're investigating."],
   ['serious', "Number four. The fake news war. INEC's chairman says foreign actors with local partners are spreading misinformation to put people off voting. The National Security Adviser's office is building a plan to answer rumours faster. And police say politicians use young people three ways: as thugs, as online soldiers, and as silent victims."],
-  ['calm',    "On the trail. Atiku told supporters in Lafia to guard their votes, photograph results and check INEC's results portal, and visited bereaved families in Yelwata, Benue. Obi's camp says Premium Times is targeting him; the paper says his reply doesn't address its findings. And at Eagle Square, Tinubu said Atiku sold state firms for peanuts. Those reports carry no reply from Atiku's camp."],
-  ['urgent',  "Your move. Eight days left to collect your PVC, at your INEC local government office, by December thirty-first. Nobody can collect it for you."],
+  ['calm',    "On the trail. Atiku told supporters in Lafia to guard their votes and check INEC's results portal, and visited bereaved families in Yelwata, Benue. Obi answered the asset claims himself: he says the Code of Conduct Bureau cleared his declarations, and he asked his accusers for evidence. And at Eagle Square, Tinubu said Atiku sold state firms for peanuts. Atiku's campaign says his role was only advisory."],
+  ['urgent',  "Your move. Seven days left to collect your PVC, at your INEC local government office, by December thirty-first. Nobody can collect it for you."],
   ['hopeful', "That's your brief. Which story matters most to you? Tell us in the comments, and follow, so you don't miss the next one."],
   ['calm',    'The sources are on screen.'],
 ];
