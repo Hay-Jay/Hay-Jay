@@ -23,7 +23,7 @@
 
   function hero(d, c) {
     const face = d.photo
-      ? `<div class="dz-photo a" data-a="zoom" style="background-image:url('${d.photo}');background-position:${d.pos || 'center 20%'}"></div><div class="dz-shade"></div>`
+      ? `<div class="dz-photo a" data-a="zoom" style="--c:${c};background-image:url('${d.photo}')"></div>`
       : `<div class="dz-mono a" data-a="pop" data-t=".1" style="--c:${c}">${ini(d.name)}</div>`;
     return { dur: 5, cls: d.photo ? 'hero' : '', html: `
       ${face}

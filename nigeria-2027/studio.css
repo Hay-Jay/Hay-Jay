@@ -181,9 +181,10 @@ body.render #stage{transform:none!important}
 .dyk-bar i.red-bg{background:var(--red,#ff5a4e)}
 
 /* ---- The dossier (one video per candidate) ---- */
-.dz-photo{position:absolute;left:0;right:0;top:0;height:1350px;background:center 20%/cover no-repeat}
-.dz-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,19,11,.55) 0%,rgba(3,19,11,0) 22%,rgba(3,19,11,.1) 45%,rgba(3,19,11,.92) 68%,var(--bg) 78%)}
-.scene .dz-photo ~ *:not(.dz-shade){position:relative}
+/* Same round portrait for all 18, always clear of the text. */
+.dz-photo{position:absolute;left:50%;top:150px;width:660px;height:660px;margin-left:-330px;border-radius:50%;background:center/cover no-repeat;box-shadow:0 0 0 9px var(--c),0 30px 80px rgba(0,0,0,.55)}
+.dz-photo ~ .h1,.dz-photo ~ * .h1{font-size:114px;line-height:1.03}
+.scene .dz-photo ~ *{position:relative}
 .dz-mono{width:420px;height:420px;border-radius:50%;display:grid;place-items:center;font:400 190px/1 Anton;color:#021;background:var(--c);box-shadow:0 0 0 14px rgba(2,15,8,.9),0 0 0 22px var(--c),0 40px 90px rgba(0,0,0,.5);margin-bottom:46px}
 .dz-tl{display:grid;gap:0;border-left:6px solid var(--green-hi);margin:10px 0 0 14px}
 .dz-tl>div{position:relative;padding:0 0 34px 46px}
