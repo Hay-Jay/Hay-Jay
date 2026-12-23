@@ -233,7 +233,7 @@ body{margin:0;background:#111;display:grid;gap:40px;padding:40px;justify-items:s
 <style>.rkfaces{display:grid;grid-template-columns:repeat(6,130px);gap:18px}.rkfaces i{width:130px;height:130px;border-radius:50%;background:#0c3022 center 22%/cover no-repeat;box-shadow:0 0 0 5px rgba(255,255,255,.85),0 10px 26px rgba(0,0,0,.45)}</style>
 
 <!-- The dossier covers: one template for all 18, same layout, size and wording for every candidate.
-     Order = the "Meet the 18 · N of 18" series order used in the captions. -->
+     Order = A to Z by surname (the TikTok series, one a day from 23 Dec 2026). -->
 <div id="dz"></div>
 <script>
 (function () {
@@ -245,13 +245,16 @@ body{margin:0;background:#111;display:grid;gap:40px;padding:40px;justify-items:s
     ['peter-ada-agada','Peter Ada Agada','YPP','agada'], ['sunday-chibuzo-okereke','Sunday Chibuzo Okereke','LP','okereke'], ['sunday-adenuga','Sunday Adenuga','BP','adenuga'],
     ['moses-olusoji-adebisi','Moses Olusoji Adebisi','DLA','adebisi'], ['nkem-esther-okereke','Nkem Esther Okereke','NRM','nkem'], ['aliyu-abbas-bin','Aliyu Abbas-Bin','ADP','abbas'],
     ['ada-elizabeth-fredrick-okwori','Ada Elizabeth Fredrick Okwori','NDP','okwori'], ['daniel-nwanyanwu','Daniel Nwanyanwu','ZLP','nwanyanwu'], ['kabiru-yusuf','Kabiru Yusuf','APP','kyusuf']];
+  // TikTok series: A to Z by surname, so the number on the cover is never read as a ranking.
+  const AZ = 'aliyu-abbas-bin,adewole-adebayo,moses-olusoji-adebisi,sunday-adenuga,peter-ada-agada,atiku,donald-duke,seyi-makinde,daniel-nwanyanwu,obi,nkem-esther-okereke,sunday-chibuzo-okereke,ada-elizabeth-fredrick-okwori,rufai-adekunle-omo-aje,sandy-ojang-onor,omoyele-sowore,tinubu,kabiru-yusuf'.split(',');
+  L.sort((a, b) => AZ.indexOf(a[0]) - AZ.indexOf(b[0]));
   document.getElementById('dz').outerHTML = L.map(([id, name, party, photo, pos], i) => {
     const w = name.split(' '), last = w.pop();
     return `<div class="board cover" id="c-dossier-${id}"><div class="top"><span class="pill">Naija Decides · Meet the 18</span></div>
   <div class="face" style="--c:${PC[party]};width:560px;height:560px;background-image:url(../../site/photos/${photo}.jpg)${pos ? ';background-position:' + pos : ''}"></div>
   <div class="anton ttl" style="margin-top:30px"><span class="fit">${w.join(' ')}</span><br><b class="fit">${last}</b></div>
   <div class="sub"><b style="color:${PC[party]}">${party}</b> · What they've done, what they promise, the questions</div>
-  <div class="ep">Meet the 18 · ${i + 1} of 18</div></div>`; }).join('\n');
+  <div class="ep">A to Z · ${i + 1} of 18</div></div>`; }).join('\n');
   // Shrink a name line only when it is wider than the cover allows (long three- and four-part names).
   document.fonts.ready.then(() => document.querySelectorAll('.fit').forEach(el => {
     el.style.display = 'inline-block'; el.style.whiteSpace = 'nowrap'; let s = 140; while (el.scrollWidth > 930 && s > 70) { s -= 4; el.style.fontSize = s + 'px'; } }));

@@ -9,13 +9,14 @@
    the rank card is the closing call to action. */
 (function () {
   const PC = {APC:'#4aa3ff',ADC:'#ff9d3a',NDC:'#3dff9a',PDP:'#e8443a',LP:'#d9e021',SDP:'#ff7ac8',APM:'#9fd3ff',PRP:'#ff5050',AAC:'#ff3b3b',AA:'#c6a7ff',ADP:'#ffd27a',APP:'#7affd7',BP:'#d4b483',DLA:'#a0ffa0',NDP:'#ffa4a4',NRM:'#7ab6ff',YPP:'#ffcf3d',ZLP:'#b0b0ff'};
-  // Naija Decides Rank, snapshot of 9 Dec 2026, 23:45 WAT (polls + 7-day news attention). [id, short name, party, position the day before (8 Dec reading)]
+  // Naija Decides Rank on RANK_DATE (polls + 7-day news attention). [id, short name, party, position a week earlier]. Refresh with: node tools/dossier-rank.mjs
   // The narration no longer says the position (it changes twice a day); only this dated card shows it.
-  const RANK_DATE = '9 Dec 2026';
-  const RANK = [['obi','Obi','NDC',1],['atiku','Atiku','ADC',2],['tinubu','Tinubu','APC',3],['seyi-makinde','Makinde','APM',4],['donald-duke','Duke','PRP',5],
-    ['adewole-adebayo','Adebayo','SDP',6],['omoyele-sowore','Sowore','AAC',7],['sandy-ojang-onor','Onor','PDP',8],['daniel-nwanyanwu','Nwanyanwu','ZLP',10],['aliyu-abbas-bin','Abbas-Bin','ADP',13],
-    ['ada-elizabeth-fredrick-okwori','Okwori','NDP',11],['sunday-chibuzo-okereke','S. Okereke','LP',14],['rufai-adekunle-omo-aje','Omo-Aje','AA',12],['nkem-esther-okereke','N. Okereke','NRM',16],
-    ['peter-ada-agada','Agada','YPP',9],['kabiru-yusuf','K. Yusuf','APP',17],['sunday-adenuga','Adenuga','BP',15],['moses-olusoji-adebisi','Adebisi','DLA',18]];
+  const RANK_DATE = '23 Dec 2026';
+  const RANK = [['obi','Obi','NDC',1],['tinubu','Tinubu','APC',3],['atiku','Atiku','ADC',2],['seyi-makinde','Makinde','APM',4],
+    ['sandy-ojang-onor','Onor','PDP',9],['donald-duke','Duke','PRP',7],['omoyele-sowore','Sowore','AAC',6],['adewole-adebayo','Adebayo','SDP',5],
+    ['rufai-adekunle-omo-aje','Omo-Aje','AA',10],['aliyu-abbas-bin','Abbas-Bin','ADP',15],['peter-ada-agada','Agada','YPP',12],['daniel-nwanyanwu','Nwanyanwu','ZLP',8],
+    ['ada-elizabeth-fredrick-okwori','Okwori','NDP',13],['sunday-chibuzo-okereke','S. Okereke','LP',14],['nkem-esther-okereke','N. Okereke','NRM',11],['kabiru-yusuf','K. Yusuf','APP',16],
+    ['sunday-adenuga','Adenuga','BP',17],['moses-olusoji-adebisi','Adebisi','DLA',18]];
 
   const esc = s => String(s);
   const ini = n => n.split(' ').filter((w, i, a) => i === 0 || i === a.length - 1).map(w => w[0]).join('');
@@ -61,7 +62,7 @@
   // Closing call to action: the live Naija Decides Rank, billboard style.
   function rank(d, c) {
     const pos = RANK.findIndex(r => r[0] === d.id) + 1, prev = RANK[pos - 1][3];
-    const mv = prev > pos ? `<span class="up">▲ up from #${prev}</span>` : prev < pos ? `<span class="down">▼ down from #${prev}</span>` : `<span class="flat">● steady</span>`;
+    const mv = prev > pos ? `<span class="up">▲ up from #${prev} last week</span>` : prev < pos ? `<span class="down">▼ down from #${prev} last week</span>` : `<span class="flat">● steady</span>`;
     const rows = RANK.slice(0, 5).map((r, i) => [i + 1, r]);
     if (pos > 5) rows.push(['…', null], [pos, RANK[pos - 1]]);
     return { dur: 7, html: `
@@ -147,13 +148,14 @@
       road:[['2000','Called to the bar (also New York and California)'],['2006','Liberia Truth Commission member'],['2016','Founded KAFTAN TV'],['2023','SDP candidate: 80,267 votes']],
       done:[['Commissioner, Liberia\'s TRC','2006'],['Founded KAFTAN TV','2016'],['80,267 votes in 2023','SDP']],
       promise:['"Farewell to Poverty and Insecurity"','His blueprint for the economy and security'],
-      q:[['Record','Has never held elected office',''],['The ticket','Running mate Usman Bugaje, 74','']],
+      q:[['Record','Has never held elected office',''],['In court','Court told INEC to process a rival SDP nominee','1 Dec. Adebayo says his mandate stands and is appealing.']],
+      qSrc:'Premium Times and Vanguard, 1 Dec 2026',
       ask:['How is the blueprint paid for?','Who is on his economic team?','What would he do in his first 100 days?'],
       vo:['Adewole Adebayo. A lawyer and TV founder, on his second run for president.',
           'Called to the bar in Nigeria, New York and California. He served on Liberia\'s truth commission, and founded KAFTAN TV in twenty sixteen.',
           'In twenty twenty-three he ran for the SDP and got eighty thousand votes.',
           'His plan is called Farewell to Poverty and Insecurity.',
-          'The questions. He has never held elected office. And his running mate is seventy-four.',
+          'The questions. He has never held elected office. And on the first of December, a court ordered INEC to process a rival\'s nomination for the SDP ticket. Adebayo says his mandate stands, and his lawyers are appealing.',
           'Little of his plan is costed in public. Ask how it is paid for, and who would deliver it.'] },
     { id:'donald-duke', name:'Donald Duke', party:'PRP', age:65, he:'he', photo:'site/photos/duke.jpg',
       hook:'Former Cross River governor. The man behind Obudu, Tinapa and Carnival Calabar.',
@@ -267,14 +269,14 @@
       road:[['Kano','Grew up as an Almajiri pupil'],['2018','Atiku\'s aide on youth groups'],['National Youth Alliance','Founder'],['May 2026','ADP consensus candidate']],
       done:[['Founded the National Youth Alliance',''],['ADP: 43,924 votes in 2023','']],
       promise:['An eight-point agenda','Focus on youth and artificial intelligence'],
-      q:[['In court','His nomination is being challenged','by party member Johnson Chukwuka'],['Split party','A faction named him acting ADP chairman','on 7 Dec. Chairman Yabagi Sani says his suspension is invalid.']],
-      qSrc:'Premium Times profiles; Premium Times, 9 Dec 2026',
-      ask:['What are the eight points?','How does AI create jobs here?','Will the court case end in time?'],
+      q:[['Court case','A suit to take him off the ballot','Dismissed, his lawyer says. The full judgment is still to come.'],['Split party','A faction named him acting ADP chairman','on 7 Dec. Chairman Yabagi Sani says his suspension is invalid.']],
+      qSrc:'Daily Trust, 17 Dec 2026; Premium Times, 9 Dec 2026',
+      ask:['What are the eight points?','How does AI create jobs here?','Who leads the ADP now?'],
       vo:['Aliyu Abbas-Bin. From Almajiri pupil to presidential candidate.',
           'He grew up as an Almajiri pupil in Kano, worked as an aide to Atiku on youth groups, and founded the National Youth Alliance.',
           'His party got about forty-four thousand votes in twenty twenty-three.',
           'He has an eight-point agenda, focused on young people and artificial intelligence.',
-          'The questions. His nomination is being challenged in court by a member of his own party. And the ADP is split: one faction suspended its chairman and named Abbas-Bin acting chairman. The chairman says that is invalid.',
+          'The questions. A suit tried to take his name off the ballot. His lawyer says the court threw it out. And the ADP is split: one faction suspended its chairman and named Abbas-Bin acting chairman. The chairman says that is invalid.',
           'Ask what the eight points are, and how AI creates jobs.'] },
     { id:'ada-elizabeth-fredrick-okwori', name:'Ada Elizabeth Fredrick Okwori', party:'NDP', age:48, he:'she', photo:'site/photos/okwori.jpg',
       hook:'One of two women on the ballot, for a party registered this year.',
