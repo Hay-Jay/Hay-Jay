@@ -95,7 +95,7 @@
       done:[['Chaired the privatisation council','as Vice President, 1999–2007'],['Built big businesses','Intels, ABTI'],['6.98M votes in 2023','came 2nd']],
       promise:['Restructure Nigeria','Private-sector-led growth','Cheaper fuel and a revived Ajaokuta steel mill'],
       promSrc:'Premium Times profiles; Vanguard and Premium Times, 24 Nov 2026',
-      q:[['In court','A court voided his ADC nomination','5 Nov 2026. The ADC has appealed.'],['Arbitration','$500,000 paid to his then-wife','Mambilla case. The tribunal found no evidence he used his office.']],
+      q:[['In court','A court voided his ADC nomination','Upheld on appeal, 23 Dec 2026. The ADC is going to the Supreme Court.'],['Arbitration','$500,000 paid to his then-wife','Mambilla case. The tribunal found no evidence he used his office.']],
       trail:[['site/news/n99.jpg','Vanguard','24 Nov 2026','Atiku takes campaign to Kogi: "Nigerians deserve to live with dignity"','live with dignity'],['site/news/n51.jpg','Vanguard','22 Nov 2026','Atiku: "I have not stepped down"','I have not stepped down']],
       vo:['Atiku Abubakar. Former vice president, the oldest candidate on the ballot, and a presidential candidate for the fourth time.',
           'Twenty years in Customs. Vice president from nineteen ninety-nine to two thousand and seven. He ran for president in two thousand and seven, twenty nineteen and twenty twenty-three.',
