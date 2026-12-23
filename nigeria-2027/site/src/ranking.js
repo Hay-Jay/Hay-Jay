@@ -2,7 +2,7 @@
    Updated by the twice-daily update task. To add a new poll: add a category,
    then run `node nigeria-2027/site/build.mjs --snapshot` to record movement. */
 const RANK = {
-  updated: '2026-12-23T10:44:08.840Z',     // last time the data was checked (WAT)
+  updated: '2026-12-23T22:45:52.990Z',     // last time the data was checked (WAT)
   changed: '2026-12-23T00:21:29.992Z',     // last time any number changed
   everyHours: 12,
   categories: [
@@ -18,8 +18,8 @@ const RANK = {
       note:'Run by an anti-Tinubu group; Tinubu was not an option.', raw:{atiku:73.6, obi:22.3}, fmt:'pct'},
     {id:'pig', label:'Politico.ng projection', kind:'Analyst projection', weight:0.5, date:'15 Dec 2026 (December map)', n:'states projected to win (of 37)', src:'pig',
       note:'Political Intelligence Group December map of states won if the vote is free and fair, presented in Lagos on 15 Dec (November map: Tinubu 13, Atiku 11, Obi 13). It gives Oyo to Makinde. Not a poll.', raw:{tinubu:12, atiku:12, obi:12, 'seyi-makinde':1}, fmt:'states'},
-    {id:'strata', label:'Strata-AF projection', kind:'Analyst projection', weight:0.5, date:'20 Dec 2026 (run of Sun 20 Dec)', n:'projected share of the national vote, 10,000 simulated elections', src:'strata',
-      note:'A model, not a poll. It starts from the 2019 and 2023 state results and adjusts them with checked news reports; for Nigeria it does not pull towards polls. Strata-AF rated its own Nigeria confidence Low in earlier runs (the 19 and 20 Dec pages show no rating) and its ranges are wide (80% range for Tinubu 23–51%). It reruns several times a day; these figures are from the run of Sun 20 Dec as read at 23:45 WAT on 20 Dec (a reading at 11:45 WAT the same day showed Tinubu 36.5% and Atiku 21.0%). It also lists "Okereke 1.4%" without saying which of the two Okereke candidates, so that figure is left out. Others 8%. Published by Strata Publishing Co; no sponsor or party link disclosed.', raw:{tinubu:36.8, obi:28.5, atiku:20.8, 'seyi-makinde':2.4, 'sandy-ojang-onor':0.9, 'adewole-adebayo':0.4, 'donald-duke':0.4, 'omoyele-sowore':0.1}, fmt:'pct'},
+    {id:'strata', label:'Strata-AF projection', kind:'Analyst projection', weight:0.5, date:'23 Dec 2026 (run of Wed 23 Dec)', n:'projected share of the national vote, 10,000 simulated elections', src:'strata',
+      note:'A model, not a poll. It starts from the 2019 and 2023 state results and adjusts them with checked news reports; for Nigeria it does not pull towards polls. Strata-AF rated its own Nigeria confidence Low in earlier runs (the pages since 19 Dec show no rating) and its ranges are wide (80% range for Tinubu 23–51%). It reruns several times a day; these figures are from the run of Wed 23 Dec, read just before midnight WAT that day, and they match the run of Sun 20 Dec. It also lists "Okereke 1.4%" without saying which of the two Okereke candidates, so that figure is left out. Others 8%. Published by Strata Publishing Co; no sponsor or party link disclosed.', raw:{tinubu:36.8, obi:28.5, atiku:20.8, 'seyi-makinde':2.4, 'sandy-ojang-onor':0.9, 'adewole-adebayo':0.4, 'donald-duke':0.4, 'omoyele-sowore':0.1}, fmt:'pct'},
     {id:'momentum', label:'News momentum', kind:'Attention measure', weight:0.5, all:true, date:'2026-12-16 to 2026-12-22', n:'news stories in 7 days (Google News, Nigeria)', src:'momentum',
       note:'How often each candidate was in the news with election words, counted day by day (max 100 a day). Measures attention, good or bad, not support. Refreshed with every rank update.', raw:{'tinubu':695,'atiku':507,'obi':535,'seyi-makinde':83,'donald-duke':69,'sandy-ojang-onor':5,'sunday-chibuzo-okereke':4,'omoyele-sowore':71,'adewole-adebayo':48,'rufai-adekunle-omo-aje':9,'aliyu-abbas-bin':8,'kabiru-yusuf':1,'sunday-adenuga':2,'moses-olusoji-adebisi':0,'ada-elizabeth-fredrick-okwori':6,'nkem-esther-okereke':3,'peter-ada-agada':7,'daniel-nwanyanwu':7}, fmt:'count'}
   ],
