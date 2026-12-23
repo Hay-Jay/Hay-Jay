@@ -97,6 +97,8 @@ const footage = (name, n, off = 0, rate = 1, credit = '') => `<div class="seq" d
 const ABJ = 'Abuja · Footage: Abuja Drone Boys / Pexels', LAG = 'Lagos · Footage: Aduragbemi Akinboye / Pexels';
 /* All 18 presidential candidates, alphabetical, for neutral group shots. */
 const FACES18 = ['abbas','adebayo','adebisi','adenuga','agada','atiku','duke','kyusuf','makinde','nkem','nwanyanwu','obi','okereke','okwori','omo-aje','onor','sowore','tinubu'].map(k => `<i style="background-image:url('site/photos/${k}.jpg')"></i>`).join('');
+/* Photo background for videos defined above photoBg. */
+const photoBgE = (img, pos = 'center') => `<div class="dyk-bg a" data-a="zoom" style="background-image:url('${img}');background-position:${pos}"></div>`;
 window.VIDEOS = [
   /* ------------------------------------------------------------------ */
   {
@@ -370,35 +372,80 @@ window.VIDEOS = [
   /* ------------------------------------------------------------------ */
   {
     id: 'protect-your-vote',
-    title: '5 · How to make your vote count',
-    caption: 'PVC ✅ Polling unit ✅ Go early ✅ Stay till the count ✅ Check IReV ✅ Save this and send it to 5 people. 🇳🇬 #Nigeria2027 #PVC #INEC #IReV #ProtectYourVote',
+    voice: 'eleven',
+    title: '5 things to do before 16 January',
+    caption: 'You can queue for hours on 16 January and still not vote. 🇳🇬 Sort these 5 out first:\n\n1️⃣ Collect your PVC yourself, at your INEC local government office (in the FCT, your area council office), by Thursday 31 December. Not on public holidays.\n2️⃣ Find your polling unit: cvr.inecnigeria.org/pu\n3️⃣ Go early.\n4️⃣ Stay for the count.\n5️⃣ Check your unit\'s result on IReV.\n\nWhich of these have you done already? Tell us 👇\n\nSources: INEC notices via Punch and Daily Trust (Dec 2026); INEC final register via Daily Trust, 16 Dec 2026. Full facts on Naija Decides: link in bio. #Nigeria2027 #NigeriaDecides2027 #PVC #INEC #IReV',
     scenes: [
-      { dur: 3.4, html: `
-        <div class="kicker a" data-a="up">Save this for Jan 16</div>
-        <div class="h1 a" data-a="up" data-t=".1">How to<br>make your<br>vote <span class="mark">count</span></div>
+      { dur: 5, cap: true, cls: 'capd', html: `
+        <div class="a" data-a="zoom" style="width:100%;height:520px;border-radius:30px;background:url('site/news/n577.jpg') 30% center/cover;box-shadow:0 20px 60px rgba(0,0,0,.5)"></div>
+        <div class="small a" data-a="up" style="margin-top:10px">Photo: Channels</div>
+        <div class="gap-s"></div>
+        <div class="h1 a" data-a="up" data-t=".1" style="font-size:124px">Queue for hours</div>
+        <div class="h1 a" data-a="up" data-t="3.3" style="font-size:124px"><span class="mark">and not vote?</span></div>
+        <div class="gap-s"></div>
+        <div class="h3 a" data-a="up" data-t="5.1">5 things so that’s <span class="hl">not you</span></div>` },
+      { dur: 5, cap: true, cls: 'capd', html: `
+        ${photoBgE('site/news/n323.jpg')}
+        <div class="dyk-shade"></div>
+        <div class="step a" data-a="left"><b>1</b><span>Your voter card</span></div>
+        <div class="gap-s"></div>
+        <div class="h2 a" data-a="up" data-t="3.6">No PVC,<br><span class="mark">no vote</span></div>
+        <div class="gap-s"></div>
+        <div class="card a" data-a="left" data-t="5.9"><div class="small">Collect it yourself</div><div class="h3">Your INEC local government office</div><div class="sub" style="margin-top:6px">FCT: your area council office</div></div>
+        <div class="gap-s"></div>
+        <div class="card a" data-a="pop" data-t="9.1" style="border-color:var(--red)"><div class="small">Last day · closed on public holidays</div><div class="h3"><span class="red">Thursday 31 December</span></div></div>` },
+      { dur: 5, cap: true, cls: 'capd', html: `
+        ${photoBgE('site/news/n196.jpg')}
+        <div class="dyk-shade"></div>
+        <div class="step a" data-a="left"><b>2</b><span>Your polling unit</span></div>
+        <div class="gap-s"></div>
+        <div class="h2 a" data-a="up" data-t="2.1">You can only vote at <span class="mark">yours</span></div>
         <div class="gap"></div>
-        <div class="sub a" data-a="up" data-t=".8">5 steps. 30 seconds.</div>` },
-      { dur: 4.2, html: `
-        <div class="check a" data-a="left"><div class="n">1</div><div class="t">Get your PVC<span>No PVC, no vote. Collect it from INEC before election day.</span></div></div>
+        <div class="card a" data-a="left" data-t="5" style="border-color:var(--gold)"><div class="small">Find it now</div><div class="h3">cvr.inecnigeria.org/pu</div></div>
+        <div class="gap-s"></div>
+        <div class="h3 a" data-a="up" data-t="6.3">Then go and see it <span class="hl">before the day</span></div>` },
+      { dur: 5, cap: true, cls: 'capd', html: `
+        ${footage('lagos', 624, 5, .8, LAG)}
+        <div class="step a" data-a="left"><b>3</b><span>Go early</span></div>
+        <div class="gap-s"></div>
+        <div class="h2 a" data-a="up" data-t="2.2">The <span class="mark">BVAS</span> checks</div>
+        <div class="gap-s"></div>
+        <div class="check a" data-a="left" data-t="4.6"><div class="n tick">✓</div><div class="t">Your PVC</div></div>
+        <div class="check a" data-a="left" data-t="5.9"><div class="n tick">✓</div><div class="t">Your fingerprint or face</div></div>
+        <div class="gap-s"></div>
+        <div class="h3 a" data-a="up" data-t="7.7">Bring water. <span class="gold">Bring patience.</span></div>` },
+      { dur: 5, cap: true, cls: 'capd', html: `
+        ${photoBgE('site/news/n345.jpg')}
+        <div class="dyk-shade"></div>
+        <div class="step a" data-a="left"><b>4</b><span>Stay for the count</span></div>
+        <div class="gap-s"></div>
+        <div class="h2 a" data-a="up" data-t="2.5">Counted <span class="mark">in the open</span></div>
+        <div class="sub a" data-a="up" data-t="4">Right there, at your polling unit</div>
+        <div class="gap"></div><div class="gap"></div>
+        <div class="a" data-a="stamp" data-t="6.4"><span class="stamp green">Result posted there</span></div>` },
+      { dur: 5, cap: true, cls: 'capd', html: `
+        ${photoBgE('site/news/n277.jpg', 'top')}
+        <div class="dyk-shade hvc-dark"></div>
+        <div class="step a" data-a="left"><b>5</b><span>Check it online</span></div>
+        <div class="gap-s"></div>
+        <div class="h2 a" data-a="up" data-t="2.4">Find your unit on <span class="mark">IReV</span></div>
+        <div class="sub a" data-a="up" data-t="5">INEC’s results website</div>
         <div class="gap"></div>
-        <div class="check a" data-a="left" data-t=".7"><div class="n">2</div><div class="t">Know your polling unit<span>Check it on INEC's voter portal, then go and see it before the day.</span></div></div>` },
-      { dur: 4.2, html: `
-        <div class="check a" data-a="left"><div class="n">3</div><div class="t">Go early<span>Queue, get accredited, vote. Bring water and patience.</span></div></div>
+        <div class="card a" data-a="left" data-t="7.2"><div class="small">Compare</div><div class="h3">The result online = <span class="hl">the one you saw posted</span>?</div></div>` },
+      { dur: 5, cap: true, cls: 'capd', html: `
+        ${footage('abuja', 438, 2, .7, ABJ)}
+        <div class="big a hl" data-a="count" data-t="0" data-to="100.7" data-dec="1" data-suf="M">100.7M</div>
+        <div class="body a" data-a="up" data-t="1.9">Nigerians on the <b>final register</b></div>
         <div class="gap"></div>
-        <div class="check a" data-a="left" data-t=".7"><div class="n">4</div><div class="t">Stay for the count<span>Results are counted and posted at your unit. Watch it happen.</span></div></div>` },
-      { dur: 4.2, html: `
-        <div class="check a" data-a="left"><div class="n">5</div><div class="t">Check it on IReV<span>INEC's Result Viewing portal shows each polling unit's result sheet. Compare it with what was posted.</span></div></div>
-        <div class="gap-l"></div>
-        <div class="h3 a" data-a="up" data-t="1">Bring 5 people with you.</div>` },
-      { dur: 4, html: `
-        <div class="body a" data-a="up">In 2023 the winner got</div>
-        <div class="big a" data-a="count" data-t=".2" data-to="8.79" data-dec="2" data-suf="M">8.79M</div>
-        <div class="body a" data-a="up" data-t=".8">There are</div>
-        <div class="big a hl" data-a="count" data-t="1" data-to="103.4" data-dec="1" data-suf="M">103.4M</div>
-        <div class="body a" data-a="up" data-t="1.6">registered voters now. <b>We are the majority.</b></div>` },
+        <div class="h2 a" data-a="up" data-t="4.5">Which of the 5 have <span class="mark">you done</span>?</div>
+        <div class="gap-s"></div>
+        <div class="h3 a" data-a="up" data-t="6.8">Save it. Send it to <span class="gold">5 people</span>.</div>` },
       sources([
-        '<b>INEC:</b> voter registration, polling units, IReV portal',
-        '<b>INEC</b> 2023 results · <b>INEC</b> voter register, Oct 2026',
+        '<b>INEC</b> notice via <b>Punch</b>, 7 Dec, and <b>Daily Trust</b>, 4 Dec 2026: PVC collection in person, at local government offices, until 31 December',
+        '<b>INEC</b> voter portal: cvr.inecnigeria.org/pu (polling unit finder)',
+        '<b>INEC</b> via <b>Premium Times</b>, 27 Nov 2026: BVAS accreditation, result sheets and IReV upload',
+        '<b>INEC</b> final register via <b>Daily Trust</b>, 16 Dec 2026: 100,679,324 voters',
+        'Photos as published with reports in Channels, Punch, Vanguard and Daily Trust. Footage: Aduragbemi Akinboye; Abuja Drone Boys (Pexels)',
       ]),
     ],
   },
@@ -612,12 +659,14 @@ window.NARRATION = {
     ['calm',    'The sources are on screen. Share this, and let the facts travel.'],
   ],
   'protect-your-vote': [
-    ['urgent',  'Save this for January sixteenth. Here is how to make your vote count, in five steps.'],
-    ['serious', 'One. Get your PVC. No PVC, no vote. Two. Know your polling unit, and go and see it before election day.'],
-    ['serious', 'Three. Go early. Bring water, and bring patience. Four. Stay for the count. Results are counted and posted right there at your unit.'],
-    ['urgent',  'Five. Check your unit\'s result on INEC\'s I-Rev portal, and make sure it matches what was posted. And bring five people with you!'],
-    ['fired',   'In twenty twenty-three, the winner got eight point seven nine million votes. Today, one hundred and three million of us are registered. We are the majority!'],
-    ['hopeful', 'Share this with everyone you know.'],
+    ['urgent',  "You can queue for hours on January sixteenth... and still not vote. Five things make sure that's not you."],
+    ['serious', 'One. Your voter card, your PVC. No card, no vote. Collect it yourself at your INEC local government office, by December thirty-first.'],
+    ['serious', "Two. Your polling unit. You can only vote at the one you're registered at. So find it now, and go and see it before the day."],
+    ['serious', 'Three. Go early. A machine called BVAS checks your card, then your fingerprint or face. Bring water, and bring patience.'],
+    ['serious', 'Four. Stay for the count. It happens in the open, right there at your unit, and the result is posted for everyone to see.'],
+    ['urgent',  "Five. Check it online. Find your unit on IReV, INEC's results website, and compare it with the result you saw posted."],
+    ['hopeful', 'One hundred point seven million Nigerians are on the final register. Which of these five have you done already? Save this, and send it to five people.'],
+    ['calm',    'The sources are on screen.'],
   ],
   'promise-vs-reality': [
     ['serious', 'In twenty twenty-two, candidate Tinubu made big promises. Three years into his presidency... here are the receipts.'],
