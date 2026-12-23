@@ -70,7 +70,7 @@
       <div class="dz-rk a" data-a="pop" data-t=".2"><b>#${pos}</b><div><span>of 18</span>${mv}</div></div>
       <div class="dz-board">${rows.map(([n, r], i) => r ? `<div class="a ${r[0] === d.id ? 'me' : ''}" data-a="left" data-t="${.6 + i * .12}" style="--c:${PC[r[2]]}"><em>${n}</em><span>${r[1]}</span><small>${r[2]}</small></div>` : `<div class="gapr a" data-a="fade" data-t="${.6 + i * .12}">⋮</div>`).join('')}</div>
       <div class="h3 a" data-a="up" data-t="1.6" style="margin-top:22px">Who's rising? Who's falling?</div>
-      <div class="a" data-a="stamp" data-t="2.1" style="margin-top:20px"><span class="linkbio" style="font-size:72px;padding:14px 40px">Live rank · link in bio</span></div>
+      <div class="a" data-a="stamp" data-t="2.1" style="margin-top:44px"><span class="linkbio" style="font-size:72px;padding:14px 40px">Live rank · link in bio</span></div>
       <div class="src a" data-a="fade" data-t="2.4">Polls + news attention, updated twice a day. Not a prediction.</div>` };
   }
 
