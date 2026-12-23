@@ -1396,13 +1396,18 @@ window.VIDEOS.push({
   id: 'news-2026-12-23',
   voice: 'eleven',
   title: 'This week in Naija 2027 · Brief #5',
-  caption: 'Eight million fewer young voters, deaths at a campaign stop, a call to audit the register, and the fight over fake news. 🇳🇬 Which story matters most to you? Tell us in the comments 👇 Claims are marked as claims on screen. Amnesty International\'s account of the Nsukka rally attack and the APC\'s reply, the two accounts of the Kagara deaths, INEC\'s claim of a foreign misinformation plot, the claims about Obi\'s asset declarations and Tinubu\'s remarks about Atiku have not been independently confirmed. Where a report carries a reply, it is in the video. Sources: Premium Times; Channels; Daily Post; Punch; Tribune; The Sun; Daily Trust. Footage: Abuja Drone Boys (Pexels). Full stories on Naija Decides: link in bio. #Nigeria2027 #NigeriaDecides2027 #NaijaNews #Nigeria #PVC',
+  caption: 'The Court of Appeal rules against Atiku\'s ticket, eight million fewer young voters, deaths at a campaign stop, and a call to audit the register. 🇳🇬 Which story matters most to you? Tell us in the comments 👇 The ADC says Atiku remains its candidate and is going to the Supreme Court. Claims are marked as claims on screen. Who fired at Rotimi Amaechi\'s convoy, Amnesty International\'s account of the Nsukka rally attack and the APC\'s reply, the two accounts of the Kagara deaths, the claims about Obi\'s asset declarations and Tinubu\'s remarks about Atiku have not been independently confirmed. Sources: Punch; Tribune; The Sun; Premium Times; Channels; Daily Post; Daily Trust. Footage: Abuja Drone Boys (Pexels). Full stories on Naija Decides: link in bio. #Nigeria2027 #NigeriaDecides2027 #NaijaNews #Nigeria #PVC',
   scenes: [
-    { dur: 4, cls: 'nb', cap: true, html: `${nbBg('site/news/n627.jpg')}
+    { dur: 4, cls: 'nb', cap: true, html: `${nbBg('site/news/n645.jpg')}
       <div class="brk a" data-a="pop"><i></i>News · Brief #5 · Thu 24 Dec</div>
       <div class="gap-s"></div>
-      <div class="nb-photo flip-card a" data-a="pop" data-t=".05"><div class="flip" data-step=".65">${['n627', 'n629', 'n383', 'n561', 'n625'].map(n => `<img src="site/news/${n}.jpg" alt="">`).join('')}</div></div>
+      <div class="nb-photo flip-card a" data-a="pop" data-t=".05"><div class="flip" data-step=".65">${['n645', 'n383', 'n629', 'n627', 'n561'].map(n => `<img src="site/news/${n}.jpg" alt="">`).join('')}</div></div>
       <div class="h1 a" data-a="up" data-t=".2" style="font-size:112px;margin-top:30px">This week in <span class="mark">Naija 2027</span></div>` },
+    { dur: 6, cls: 'nb', cap: true, html: `${nbBg('site/news/n469.jpg')}
+      ${nbTop('★', 'Top story', 'Abuja · Rivers', 'red')}
+      ${nbDuo('site/news/n645.jpg', 'site/news/n647.jpg', 'Atiku Abubakar, photo: Punch · Amaechi’s car, photo: The Sun')}
+      ${nbHead('Court rules against <span class="y">Atiku’s ticket</span>')}
+      ${nbPill('Punch · Tribune · The Sun <span>23 Dec</span>')}` },
     { dur: 6, cls: 'nb', cap: true, html: `${nbBg('site/news/n383.jpg')}
       ${nbTop('1', 'Register', 'INEC figures')}
       ${nbPhoto('site/news/n383.jpg', 'Photo: Punch')}
@@ -1418,11 +1423,6 @@ window.VIDEOS.push({
       ${nbPhoto('site/news/n629.jpg', 'Photo: Daily Post')}
       ${nbHead('Campaign violence: <span class="y">2 dead</span>')}
       ${nbPill('Daily Post <span>22–23 Dec</span>', true)}` },
-    { dur: 6, cls: 'nb', cap: true, html: `${nbBg('site/news/n625.jpg')}
-      ${nbTop('4', 'Fake news', 'INEC · ONSA · Police')}
-      ${nbPhoto('site/news/n625.jpg', 'Photo: Punch')}
-      ${nbHead('<span class="y">Thugs, online soldiers</span>, victims')}
-      ${nbPill('Punch · Tribune · Daily Post <span>21–22 Dec</span>', true)}` },
     { dur: 7, cls: 'nb', cap: true, html: `${nbBg('site/news/n627.jpg')}
       ${nbTop('+', 'On the trail', 'A to Z')}
       <div class="cands" style="gap:12px">
@@ -1443,19 +1443,20 @@ window.VIDEOS.push({
       <div class="gap"></div>
       <div class="body a" data-a="up" data-t="1.6">Tell us in the comments 👇 Next brief: <b>Friday 25 Dec</b></div>` },
     sources([
-      '<b>Premium Times</b>, 21 & 22 Dec 2026: INEC register figures by age group; Obi\'s spokesperson responds to its asset-declaration report · <b>Channels</b>, 22 Dec 2026: Yiaga Africa calls for an independent audit of the register',
-      '<b>Daily Post</b>, 22 & 23 Dec 2026: Kagara clash during Gov. Bago\'s campaign tour; Amnesty International and the Enugu APC on the Nsukka NDC rally; police on young people and elections',
-      '<b>Punch</b>, 21–23 Dec 2026: INEC chairman on misinformation; Atiku in Lafia and Yelwata; Tinubu at Eagle Square; Obi\'s press conference · <b>Tribune</b>, 22 Dec 2026: ONSA plan against disinformation · <b>The Sun</b>, 23 Dec 2026: ADC campaign on privatisation',
+      '<b>Punch</b>, <b>The Sun</b> and <b>Tribune</b>, 23 Dec 2026: Court of Appeal judgment, ADC statement, shots at Rotimi Amaechi\'s convoy · <b>Punch</b>, 11 Dec 2026: INEC on party logos on the ballot',
+      '<b>Premium Times</b>, 21 & 22 Dec 2026: INEC register figures by age group; Obi\'s asset declarations · <b>Channels</b>, 22 Dec 2026: Yiaga Africa\'s call for an audit',
+      '<b>Daily Post</b>, 22 & 23 Dec 2026: Kagara clash; Amnesty International and the Enugu APC on the Nsukka NDC rally',
+      '<b>Punch</b>, 21–23 Dec 2026: Atiku in Lafia and Yelwata; Tinubu at Eagle Square; Obi\'s press conference · <b>The Sun</b>, 23 Dec 2026: ADC campaign on privatisation',
       'PVC collection until 31 Dec: INEC via Punch and Tribune · Photo of PVCs: Daily Trust · Footage: Abuja Drone Boys (Pexels)',
     ]),
   ],
 });
 window.NARRATION['news-2026-12-23'] = [
-  ['urgent',  "Eight million fewer young voters, deaths at a campaign stop, and a call to audit the register. Here's your brief."],
+  ['urgent',  "A court rules against Atiku's ticket, eight million fewer young voters, and deaths at a campaign stop. Here's your brief."],
+  ['serious', "Top story. On Wednesday, the Court of Appeal upheld the judgment that voids the ADC's leadership, and the primary that Atiku won. The ADC is going to the Supreme Court, and says he's still its candidate. INEC says every party's logo is on the ballot either way. The same day, shots were fired at the convoy of his running mate, Rotimi Amaechi, in Rivers. He was unhurt. It's not clear who did it."],
   ['serious', "Number one. The register. INEC's final list has one hundred point seven million voters, almost eight percent more than in twenty twenty-three. But voters aged eighteen to thirty-four fell by about eight million, to twenty-nine million. They're now twenty-nine percent of the register, down from almost forty."],
   ['serious', "Number two. Election observers Yiaga Africa want an independent audit of that register. INEC removed over four million invalid entries, but Yiaga flagged duplicates, suspected AI-made photos and possible underage voters. It says a quick expert review can finish before January sixteenth, without delaying the vote. The report carries no reply from INEC."],
   ['serious', "Number three. Security. In Kagara, Niger State, a clash during Governor Bago's campaign tour left two people dead, police say. Witnesses say four. And gunshots broke up an NDC rally in Nsukka, Enugu. Amnesty International blames thugs it says were sponsored by the APC. The Enugu APC rejects that, and blames the NDC's own internal disputes. Police say no one was hurt, and they're investigating."],
-  ['serious', "Number four. The fake news war. INEC's chairman says foreign actors with local partners are spreading misinformation to put people off voting. The National Security Adviser's office is building a plan to answer rumours faster. And police say politicians use young people three ways: as thugs, as online soldiers, and as silent victims."],
   ['calm',    "On the trail. Atiku told supporters in Lafia to guard their votes and check INEC's results portal, and visited bereaved families in Yelwata, Benue. Obi answered the asset claims himself: he says the Code of Conduct Bureau cleared his declarations, and he asked his accusers for evidence. And at Eagle Square, Tinubu said Atiku sold state firms for peanuts. Atiku's campaign says his role was only advisory."],
   ['urgent',  "Your move. Seven days left to collect your PVC, at your INEC local government office, by December thirty-first. Nobody can collect it for you."],
   ['hopeful', "That's your brief. Which story matters most to you? Tell us in the comments, and follow, so you don't miss the next one."],
@@ -2087,6 +2088,139 @@ window.NARRATION['four-presidents'] = [
   ['serious', "Number five: government debt, as a share of the whole economy. About six percent under Yar'Adua. Sixteen when Jonathan left. Thirty when Buhari left. Under Tinubu, thirty-nine in twenty twenty-four, then down to thirty-six last year."],
   ['calm',    "Context matters. Oil prices crashed in twenty fourteen and again in twenty twenty, when COVID hit. Tinubu's government says ending the subsidy and unifying the exchange rate were needed reforms. Critics say ordinary Nigerians paid the price."],
   ['fired',   "Only one of these four is on the ballot on January sixteenth. Compare all eighteen candidates on Naija Decides. Numbers don't vote. You do."],
+  ['calm',    'The sources are on screen.'],
+];
+/* ---------------- Is Atiku off the ballot? Court of Appeal ruling of 23 Dec 2026, both sides, INEC's ballot answer. ---------------- */
+const phH = (img, credit, h, pos = 'center', kx = 1) => `<div class="nb-photo a" data-a="pop" data-t=".12" style="aspect-ratio:auto;height:${h}px"><img class="kb" data-kx="${kx}" src="${img}" alt="" style="object-position:${pos}"><span class="pcred">${credit}</span></div>`;
+const pillAt = (t, html, claim) => `<div class="nb-pill a ${claim ? 'claim' : ''}" data-a="up" data-t="${t}" style="font-size:31px">${html}</div>`;
+window.VIDEOS.push({
+  id: 'atiku-ballot',
+  voice: 'eleven',
+  title: 'Is Atiku off the ballot?',
+  caption: "Is Atiku off the ballot? 🇳🇬 On Wednesday 23 December the Court of Appeal upheld the judgment voiding the ADC leadership and the primary he won. The ADC says he remains its candidate and is going to the Supreme Court. INEC says all 18 party logos are already on the ballot paper, whatever the courts decide. No Supreme Court date has been reported yet, so don't share \"he's out\" or \"he's cleared\" until it rules.\n\nWho should have the last word here: the courts, or the voters? 👇\n\nSources: Punch, Channels, The Sun, Premium Times, Tribune (23 Dec 2026); INEC's Mohammed Haruna via Punch (11 Dec 2026). Full facts on all 18 candidates on Naija Decides: link in bio. #Nigeria2027 #NigeriaDecides2027 #Atiku #ADC #INEC",
+  scenes: [
+    { dur: 9, cls: 'nb', cap: true, html: `${nbBg('site/news/n645.jpg')}
+      <div class="brk a" data-a="pop"><i></i>Court ruling · Wed 23 Dec</div>
+      <div class="gap-s"></div>
+      ${phH('site/news/n645.jpg', 'Photo: Punch', 600, 'center 20%')}
+      <div class="h1 a" data-a="up" data-t=".1" style="font-size:118px;margin-top:30px">Is Atiku <span class="mark">off the ballot?</span></div>
+      ${pillAt(2.24, 'Court <span>His ticket is void</span>')}
+      ${pillAt(5.36, 'ADC <span>He’s still running</span>', true)}` },
+    { dur: 16, cls: 'nb', cap: true, html: `${nbBg('site/news/n42.jpg')}
+      ${nbTop('1', 'The ruling', 'Court of Appeal · Abuja', 'red')}
+      ${phH('site/news/n42.jpg', 'David Mark and Atiku Abubakar · Photo: National Update', 500, 'center 30%')}
+      <div class="nb-head a" data-a="up" data-t="4.96">ADC leaders <span class="y">did not take office lawfully</span></div>
+      <div class="gap-s"></div>
+      <div class="check a" data-a="left" data-t="11.4"><div class="n" style="background:var(--red);color:#fff">✕</div><div class="t">The primary Atiku won: <b>void</b></div></div>
+      <div class="check a" data-a="left" data-t="13.04"><div class="n" style="background:var(--red);color:#fff">✕</div><div class="t">INEC <b>should not recognise</b> its candidates</div></div>` },
+    { dur: 16, cls: 'nb', cap: true, html: `${nbBg('site/news/n531.jpg')}
+      ${nbTop('2', 'The fight', 'Who runs the ADC?')}
+      ${phH('site/news/n531.jpg', 'Nafiu Bala Gombe · David Mark · Photo: Daily Post', 470, 'center 20%')}
+      <div class="nb-head a" data-a="up" data-t="3.92"><span class="y">Gombe</span> sued the <span class="y">Mark</span> leadership</div>
+      <div class="a" data-a="stamp" data-t="10.56" style="width:fit-content;margin-top:34px"><span class="stamp amber" style="font-size:60px;white-space:nowrap;transform:rotate(-3deg)">Neither, says the court</span></div>
+      <div class="body a" data-a="up" data-t="13.84" style="margin-top:58px;font-size:38px;white-space:nowrap">Gombe’s tenure <b>ended 11 October</b></div>` },
+    { dur: 17, cls: 'nb', cap: true, html: `${nbBg('site/news/n469.jpg')}
+      ${nbTop('3', 'Who says what?', 'ADC · APC')}
+      <div class="card a" data-a="left" data-t="2.08" style="border-color:var(--adc)"><div class="small">ADC · going to the Supreme Court</div><div class="h3">“Atiku Abubakar remains our presidential candidate”</div><div class="sub a" data-a="up" data-t="5.12" style="margin-top:12px">It says the judges did not rule on individual candidates</div></div>
+      <div class="gap-s"></div>
+      <div class="card a" data-a="left" data-t="10.8" style="border-color:var(--apc)"><div class="small">APC · national secretary Ajibola Basiru</div><div class="h3">Courts have ruled candidates out before. “We must respect it”</div></div>
+      ${pillAt(12.88, 'Tribune · The Sun <span>23 Dec</span>', false).replace('Tribune', 'Claims · Tribune')}` },
+    { dur: 20, cls: 'nb', cap: true, html: `${nbBg('site/news/n469.jpg')}
+      ${nbTop('4', 'Your ballot paper', 'INEC · Supreme Court', 'gold')}
+      ${phH('site/news/n469.jpg', 'Photo: Punch', 310, 'center 35%', -1)}
+      <div class="nb-head a" data-a="up" data-t="4.64"><span class="y">18 of 18</span> party logos already on it</div>
+      <div class="gap-s"></div>
+      <div class="check a" data-a="left" data-t="9.36"><div class="n tick">✓</div><div class="t">You’ll still see the <b>ADC</b></div></div>
+      <div class="check a" data-a="left" data-t="11.76"><div class="n" style="background:var(--gold);color:#021">?</div><div class="t"><b>Not settled:</b> can Atiku stand as its candidate?</div></div>
+      <div class="check a" data-a="left" data-t="15.76"><div class="n" style="background:var(--white);color:#021">⚖</div><div class="t"><b>Supreme Court</b> decides. No date yet</div></div>` },
+    { dur: 13, cap: true, cls: 'capd', html: `
+      ${footage('abuja', 438, 3, .7, ABJ)}
+      <div class="kicker a" data-a="up">Until the Supreme Court rules</div>
+      <div class="h2 a" data-a="up" data-t=".32" style="font-size:92px">Don’t share</div>
+      <div class="check a" data-a="left" data-t="1.12"><div class="n" style="background:var(--red);color:#fff">✕</div><div class="t">“He’s out”</div></div>
+      <div class="check a" data-a="left" data-t="2.4"><div class="n" style="background:var(--red);color:#fff">✕</div><div class="t">“He’s cleared”</div></div>
+      <div class="gap"></div>
+      <div class="h2 a" data-a="up" data-t="5.76" style="font-size:92px">Who should have the <span class="mark">last word?</span></div>
+      <div class="gap-s"></div>
+      <div class="h3 a" data-a="up" data-t="7.92"><span class="gold">The courts</span> or <span class="hl">the voters</span>?</div>` },
+    sources([
+      '<b>Punch</b>, <b>Channels</b>, <b>The Sun</b> and <b>Premium Times</b>, 23 Dec 2026: Court of Appeal judgment on the ADC leadership (lead judgment by Justice Olubukola Banjoko)',
+      '<b>Tribune</b> and <b>Daily Post</b>, 23 Dec 2026: ADC campaign statement; Atiku’s aide Paul Ibe · <b>The Sun</b>, 23 Dec 2026: APC national secretary Ajibola Basiru',
+      '<b>Punch</b>, 11 Dec 2026: INEC commissioner Mohammed Haruna on the ballot papers and pending court cases',
+      'Photos: Punch, National Update, Daily Post · Footage: Abuja Drone Boys (Pexels)',
+    ]),
+  ],
+});
+window.NARRATION['atiku-ballot'] = [
+  ['urgent',  "Is Atiku off the ballot? A court just upheld a ruling that voids his ticket. His party says he's still running. Here's what it means for your vote."],
+  ['serious', "On Wednesday, the Court of Appeal in Abuja backed a judgment from November. It says the ADC leaders who ran the primary Atiku won did not take office lawfully. So everything they did is void, and INEC should not recognise the candidates they named."],
+  ['serious', "At the heart of it is a fight over who runs the party. Nafiu Bala Gombe, a former deputy chairman, sued the leadership of David Mark. But here's the twist. The court says Gombe can't lead the party either. His tenure ended in October."],
+  ['calm',    "So who says what? The ADC is going to the Supreme Court. It says the judges did not rule on individual candidates, and Atiku remains its candidate. The APC's national secretary says courts have ruled candidates out before, and the law must be respected."],
+  ['serious', "Now, your ballot paper. INEC said earlier this month that all eighteen party logos are already on it, whatever the courts decide. So you'll still see the ADC. What's not settled is whether Atiku can stand as its candidate. The Supreme Court has the final word, and no date has been reported yet."],
+  ['urgent',  "So don't share \"he's out\", or \"he's cleared\", until the Supreme Court rules. Who should have the last word here: the courts, or the voters? Tell us in the comments, and follow, so you don't miss the update."],
+  ['calm',    'The sources are on screen.'],
+];
+
+/* ---------------- Is your school closing for the election? NUC, 22 Dec 2026. No candidates. ---------------- */
+window.VIDEOS.push({
+  id: 'school-break',
+  voice: 'eleven',
+  title: 'Is your school closing for the election?',
+  caption: "Seven weeks off school for the election? 🎓🇳🇬 The National Universities Commission says it never ordered that. Each university's senate decides whether to change its own calendar.\n\nWhy it matters: you can only vote at the polling unit where you're registered.\n\n1️⃣ Check your school's official channels, not a WhatsApp forward\n2️⃣ Find your polling unit: cvr.inecnigeria.org/pu\n3️⃣ Collect your PVC by Thursday 31 December, and plan to be in the right town on Saturday 16 January\n\nWhere are you registered: home or campus? 👇 Tag a coursemate.\n\nSources: NUC statement of 22 Dec via The Sun (23 Dec 2026); INEC notices via Punch and Daily Trust (Dec 2026). Full facts on Naija Decides: link in bio. #Nigeria2027 #NigeriaDecides2027 #NigerianStudents #PVC #INEC",
+  scenes: [
+    { dur: 9, cap: true, cls: 'capd', html: `
+      <div class="h1 a" data-a="up" data-t=".02" style="font-size:124px">7 weeks off school <span class="mark">for the election?</span></div>
+      <div class="gap-s"></div>
+      <div class="stf-chat a" data-a="pop" data-t=".5">
+        <div class="stf-fwd">↪ Forwarded many times <span class="stf-ex" style="position:static;margin-left:14px">Example</span></div>
+        <div class="stf-msg">🚨 ALL universities to close for 7 WEEKS because of election!! Start packing 🧳</div>
+        <div class="stf-meta">21:47 ✓✓</div>
+      </div>
+      <div class="gap-s"></div>
+      <div class="stf-stamp a" data-a="stamp" data-t="7.6" style="width:fit-content"><span class="stamp" style="white-space:nowrap;font-size:78px">Never ordered</span></div>` },
+    { dur: 14, cls: 'nb', cap: true, html: `${nbBg('site/news/n639.jpg')}
+      ${nbTop('?', 'So who decides?', 'NUC · 22 Dec')}
+      ${phH('site/news/n639.jpg', 'Photo: The Sun', 600, 'center 40%')}
+      <div class="nb-head a" data-a="up" data-t="6.28">Each university <span class="y">decides for itself</span></div>
+      ${pillAt(11.6, 'Your school <span>may break, or may not</span>', true)}` },
+    { dur: 13, cap: true, cls: 'capd', html: `
+      ${footage('lagos', 624, 11, .8, LAG)}
+      <div class="h2 a" data-a="up" data-t=".1" style="font-size:92px">You can only vote <span class="mark">where you’re registered</span></div>
+      <div class="gap"></div>
+      <div class="card a" data-a="left" data-t="4.8"><div class="small">Registered near campus</div><div class="h3">Home for the break?<br><span class="red">Can’t vote</span></div></div>
+      <div class="gap-s"></div>
+      <div class="card a" data-a="left" data-t="9.52"><div class="small">Registered at home</div><div class="h3">Stuck in school?<br><span class="red">Can’t vote</span></div></div>` },
+    { dur: 17, cap: true, cls: 'capd', html: `
+      ${photoBg('site/news/n561.jpg')}
+      <div class="dyk-shade"></div>
+      <div class="h2 a" data-a="up" data-t=".1">Do this <span class="mark">now</span></div>
+      <div class="gap-s"></div>
+      <div class="card a" data-a="left" data-t="1.84"><div class="small">1 · Your school</div><div class="h3">Check its official channels</div><div class="sub" style="margin-top:6px">Not a WhatsApp forward</div></div>
+      <div class="gap-s"></div>
+      <div class="card a" data-a="left" data-t="6.68"><div class="small">2 · Your polling unit</div><div class="h3">cvr.inecnigeria.org/pu</div></div>
+      <div class="gap-s"></div>
+      <div class="card a" data-a="left" data-t="10.6" style="border-color:var(--gold)"><div class="small">3 · Your PVC</div><div class="h3">By <span class="gold">Thursday 31 December</span></div><div class="sub a" data-a="up" data-t="14.08" style="margin-top:6px">Then be in the right town on <b>16 January</b></div></div>` },
+    { dur: 9, cap: true, cls: 'capd', html: `
+      ${footage('abuja', 438, 6, .7, ABJ)}
+      <div class="kicker a" data-a="up">Where are you registered?</div>
+      <div class="h1 a" data-a="up" data-t="1.6" style="font-size:170px">Home <span class="gold">or</span></div>
+      <div class="h1 a" data-a="up" data-t="2.4" style="font-size:170px"><span class="mark">campus?</span></div>
+      <div class="gap"></div>
+      <div class="h3 a" data-a="up" data-t="4.72">Tag a coursemate 👇</div>` },
+    sources([
+      '<b>The Sun</b>, 23 Dec 2026: NUC statement signed by Rita N. Okonjo, after its 22 December meeting with vice-chancellors',
+      '<b>Punch</b> and <b>Daily Trust</b>, Dec 2026: INEC on PVC collection at local government offices until 31 December, except public holidays',
+      '<b>INEC</b>: polling unit locator, cvr.inecnigeria.org/pu · The WhatsApp message is an example we made, not a real one',
+      'Photos: The Sun, Daily Trust · Footage: Aduragbemi Akinboye, Abuja Drone Boys (Pexels)',
+    ]),
+  ],
+});
+window.NARRATION['school-break'] = [
+  ['urgent',  "Seven weeks off school for the election? If you heard that every university is closing, hold on. The regulator says it never ordered it."],
+  ['serious', "On December twenty-second, the National Universities Commission met vice-chancellors. The decision: each university's senate will decide whether to change its own calendar. So your school may take a break, or it may not."],
+  ['serious', "Why does it matter? You can only vote at the polling unit where you're registered. Registered near campus, but home for the break? You can't vote from home. Registered at home, but stuck in school? Same problem."],
+  ['calm',    "So do this now. One: check your school's official channels, not a WhatsApp forward. Two: find your polling unit on INEC's website. Three: collect your PVC by December thirty-first, and plan to be in the right town on January sixteenth."],
+  ['fired',   "Where are you registered: home, or campus? Tell us in the comments, and tag a coursemate who still thinks school is closing for seven weeks."],
   ['calm',    'The sources are on screen.'],
 ];
 })();
