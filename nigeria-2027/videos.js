@@ -1500,9 +1500,9 @@ window.VIDEOS.push({
       ${nbTop('+', 'On the trail', 'A to Z')}
       <div class="cands" style="gap:12px">
         ${nbRow('site/photos/atiku.jpg', 'Atiku Abubakar', 'ADC', 'var(--adc)', 'Tour paused until Sunday', 'Christmas break', 1.2)}
-        ${nbRow('site/photos/duke.jpg', 'Donald Duke', 'PRP', '#ff5050', 'Jonathan: retract or be sued', '2015 claim', 5.5)}
-        ${nbRow('site/photos/makinde.jpg', 'Seyi Makinde', 'APM', '#9fd3ff', 'Police question Igboho', 'Threat video', 11)}
-        ${nbRow('site/photos/tinubu.jpg', 'Bola Tinubu', 'APC', 'var(--apc)', '"Threshold of a golden era"', 'Christmas message', 16)}
+        ${nbRow('site/photos/duke.jpg', 'Donald Duke', 'PRP', '#ff5050', 'Jonathan: retract or be sued', '2015 claim', 5.8)}
+        ${nbRow('site/photos/makinde.jpg', 'Seyi Makinde', 'APM', '#9fd3ff', 'Police question Igboho', 'Threat video', 12.1)}
+        ${nbRow('site/photos/tinubu.jpg', 'Bola Tinubu', 'APC', 'var(--apc)', '"Threshold of a golden era"', 'Christmas message', 17.7)}
       </div>
       ${nbPill('Tribune · Premium Times · Punch · The Sun', true).replace('<div class="nb-pill', '<div style="font-size:21px;letter-spacing:.02em" class="nb-pill')}` },
     { dur: 7, cls: 'nb', cap: true, html: `${nbBg('site/news/n561.jpg')}
@@ -2420,11 +2420,11 @@ xPush('solutions-power', 'Who would fix your light?',
       ${xC('How many megawatts', '1', 'How many megawatts?')}
       ${xC('By when', '2', 'By when?')}
       ${xC('who pays', '3', 'And <span class="gold">who pays?</span>', '', 1)}`),
-    xAsk(footage('lagos', 624, 3, .8, LAG), 'Be honest', 'How many hours<br>of light <span class="mark">today?</span>', 'Tell us', 'Hours + your state 👇'),
+    xAsk(footage('candle', 360, 0, 0.7, 'Footage: Mixkit'), 'Be honest', 'How many hours<br>of light <span class="mark">today?</span>', 'Tell us', 'Hours + your state 👇'),
     sources([
       '<b>Premium Times</b>, 14 Dec 2026: how Atiku, Makinde, Obi and Tinubu plan to improve power; NERC figures for Q4 2025',
       '<b>Punch</b>, 8 and 19 Dec 2026 (Obi, Sowore) · <b>allAfrica</b>, 17 Nov 2026 (Makinde) · <b>The Guardian</b>, 22 Dec 2026 (grid) · <b>Nairametrics</b>, 2 Oct 2026 (meters)',
-      'Candidates shown in alphabetical order by surname. Footage: Aduragbemi Akinboye (Pexels)',
+      'Candidates shown in alphabetical order by surname. Footage: Mixkit',
     ]),
   ], [
     ['urgent',  "Who would actually fix your light? Eighteen candidates want to be president. Here's what we found in their plans."],
@@ -2512,11 +2512,11 @@ xPush('candidate-scorecard', 'Score them yourself',
       <div class="xsheet a" data-a="pop" data-t=".2">${['Experience','The plan','The money','The record','Hard questions'].map((q, i) => `<div><span>${i + 1}</span>${q}<b>/10</b></div>`).join('')}<div class="tot">Total<b>/50</b></div></div>
       <div class="gap-s"></div>
       <div class="h3 a" data-a="up" data-say="even your favourite">Yes, <span class="gold">even your favourite</span></div>`),
-    xAsk(footage('lagos', 624, 8, .8, LAG), 'Which matters most?', '1, 2, 3, 4<br><span class="mark">or 5?</span>', 'Drop the number', 'Drop the number 👇'),
+    xAsk(footage('phone2', 294, 0, 0.7, 'Footage: Mixkit'), 'Which matters most?', '1, 2, 3, 4<br><span class="mark">or 5?</span>', 'Drop the number', 'Drop the number 👇'),
     sources([
       '<b>Premium Times</b>, Oct 2026: “The men, women seeking to be Nigeria’s president in 2027” (experience of all 18 candidates)',
       'The five questions and the score sheet are ours. We don’t score candidates or tell you who to vote for.',
-      'Photos: Naija News, Wikimedia Commons · Footage: Abuja Drone Boys, Aduragbemi Akinboye (Pexels)',
+      'Photos: Naija News, Wikimedia Commons · Footage: Abuja Drone Boys (Pexels) · Mixkit',
     ]),
   ], [
     ['urgent',  "Would you hire someone without an interview? Eighteen people want the biggest job in Nigeria. So score them. Five questions, ten marks each."],
@@ -2540,7 +2540,7 @@ xPush('pvc-last-call', 'Two days left to get your voter card',
       ${xH('Where and <span class="mark">when</span>', 108)}
       ${xC('Your INEC local', '📍 Where', 'Your INEC local government office', 'In the FCT: your Area Council office')}
       ${xC('Wednesday and', '📅 When', '<span class="gold">Wed 30</span> and <span class="gold">Thu 31 Dec</span>', 'INEC says collection ends on Thursday', 1)}`),
-    xS(`${footage('lagos', 624, 1, .8, LAG)}
+    xS(`${footage('hourglass', 300, 0, 0.8, 'Footage: Mixkit')}
       ${xH('Go <span class="mark">yourself</span>', 120)}
       ${xC('nobody can', '', 'Nobody can collect it <span class="red">for you</span>')}
       ${xC('transfer', 'Asked for a transfer, update or replacement?', 'You may be able to <span class="gold">download it</span>', 'Check INEC’s website', 1)}`),
@@ -2553,7 +2553,7 @@ xPush('pvc-last-call', 'Two days left to get your voter card',
     sources([
       '<b>Daily Trust</b>, 14 Dec 2026: how to collect your PVC as INEC returns to local government offices (14–31 December, except public holidays; in person only; downloadable cards)',
       '<b>Nairametrics</b>, 7 Dec 2026: INEC sets 31 December deadline · 2023 figures: <b>INEC</b>',
-      'Photos: Punch, Premium Times, Vanguard · Footage: Aduragbemi Akinboye (Pexels)',
+      'Photos: Punch, Premium Times, Vanguard · Footage: Mixkit',
     ]),
   ], [
     ['urgent',  "Two days. That's all you have left to collect your voter card."],
@@ -2627,11 +2627,11 @@ xPush('dyk-polling-units', 'Did you know? One minute at every polling unit',
       <div class="gap"></div>
       ${xC('Find it', '1', 'Find it: <span class="gold" style="text-transform:none">cvr.inecnigeria.org/pu</span>', '', 1)}
       ${xC('visit it', '2', 'Visit it before the day')}`),
-    xAsk(footage('lagos', 624, 5, .8, LAG), 'What’s yours?', 'School? Street?<br><span class="mark">Compound?</span>', 'Tell us', 'Tell us 👇'),
+    xAsk(footage('steps', 300, 0, 0.7, 'Footage: Mixkit'), 'What’s yours?', 'School? Street?<br><span class="mark">Compound?</span>', 'Tell us', 'Tell us 👇'),
     sources([
       '<b>Premium Times</b>, 29 Nov 2026: Yiaga Africa on polling units, 177,299 (INEC) and 176,846 (IReV)',
       '<b>Voice of Nigeria</b>, 2026: ad hoc staff, 707,384 for the presidential and National Assembly polls · <b>INEC Regulations 2026</b>, reg. 23 (more than one BVAS)',
-      '177,299 minutes = 123 days. 100,679,324 voters ÷ 177,299 = 568. Photos: Punch, Premium Times, Vanguard · Footage: Pexels',
+      '177,299 minutes = 123 days. 100,679,324 voters ÷ 177,299 = 568. Photos: Punch, Premium Times, Vanguard · Footage: Abuja Drone Boys (Pexels) · Mixkit',
     ]),
   ], [
     ['urgent',  "If you spent just one minute at every polling unit in Nigeria, it would take you four months."],
@@ -2671,11 +2671,11 @@ xPush('solutions-food', 'Who would bring food prices down?',
       ${xC('reach their farms', '1', 'Can farmers reach their farms <span class="gold">safely?</span>')}
       ${xC('get to market', '2', 'Can food get to market <span class="gold">cheaply?</span>')}
       ${xC('who pays', '3', 'And who pays?')}`),
-    xAsk(footage('lagos', 624, 12, .8, LAG), 'Your market', 'What costs<br><span class="mark">too much?</span>', 'Tell us', 'Food + price + city 👇'),
+    xAsk(footage('veg', 360, 0, 0.8, 'Footage: Mixkit'), 'Your market', 'What costs<br><span class="mark">too much?</span>', 'Tell us', 'Food + price + city 👇'),
     sources([
       '<b>Premium Times</b>, Nov–Dec 2026 (Tinubu’s 2027–2031 plan; Atiku; Makinde) · <b>Punch</b>, 8 and 19 Dec 2026 (Obi, Sowore) · <b>Premium Times</b>, Oct 2026: profiles of all 18',
       '<b>NBS</b>: food inflation 19.13% in October 2026, almost 18% in November',
-      'Candidates shown in alphabetical order by surname. Photos: Wikimedia Commons · Footage: Aduragbemi Akinboye (Pexels)',
+      'Candidates shown in alphabetical order by surname. Photos: Wikimedia Commons · Footage: Mixkit',
     ]),
   ], [
     ['urgent',  "What did your Christmas rice cost this year? Here's who says they'd bring food prices down, and how."],
@@ -2764,7 +2764,7 @@ xPush('vote-buying', 'How much is your vote worth?',
 
 const xV = (n, claim, verdict, cls, note, img, credit, sayV, sayN, pos = 'center 25%') => ({ dur: 4, cap: true, cls: 'nb', html: `${nbBg(img)}
       ${nbTop(n, 'Viral claim', credit[1])}
-      ${phH(img, credit[0], 520, pos)}
+      ${phH(img, credit[0], 460, pos)}
       <div class="nb-head a" data-a="up" data-t=".5" style="font-size:66px">${claim}</div>
       <div style="height:58px"></div><div class="a" data-a="stamp" data-say="${sayV}" style="width:fit-content"><span class="stamp ${cls}" style="white-space:nowrap;font-size:76px;padding:10px 28px">${verdict}</span></div>
       <div class="sub a" data-a="up" data-say="${sayN}" style="font-size:36px;margin-top:44px;color:#fff">${note}</div>` });
@@ -2783,17 +2783,17 @@ xPush('fact-check', '4 viral claims. Only one is true',
     xV('1', '“Obi threatened <span class="y">non-Igbo voters</span>”', 'False', '', 'FactCheckHub: his Onitsha speech was twisted', 'site/news/n541.jpg', ['Photo: Punch', 'About Peter Obi'], 'False', 'FactCheckHub'),
     xV('2', '“Nobody will <span class="y">pay rent</span>” – Atiku', 'Fake page', '', 'FactCheck Africa: the front page was made up. His team denies the quote', 'site/news/n314.jpg', ['Photo: Daily Trust', 'About Atiku Abubakar'], 'Fake', 'Fact Check Africa', 'center 15%'),
     xV('3', '“Tinubu runs Nigeria <span class="y">from France</span>”', 'No evidence', '', 'FactCheckHub found nothing to support it', 'site/news/n43.jpg', ['Photo: Naija News', 'About Bola Tinubu'], 'no evidence', 'FactCheckHub', 'center 15%'),
-    xV('4', '“The economy grew by <span class="y">over 4%</span>”', 'True', 'green', '4.43%, but for one quarter, not the whole year · NBS', 'site/news/n261.jpg', ['Photo: Premium Times', 'Said by Bola Tinubu, 1 Oct 2026'], 'True', 'one quarter', 'center 20%'),
+    xV('4', '“The economy grew by <span class="y">over 4%</span>”', 'True', 'green', '4.43%, but for one quarter, not the whole year · NBS', 'assets/presidents/tinubu.jpg', ['Photo: Nosa Asemota, CC BY-SA 4.0', 'Said by Bola Tinubu, 1 Oct 2026'], 'True', 'one quarter', 'center 12%'),
     xS(`${xBg('site/news/n414.jpg')}
       ${xH('Fakes hit <span class="mark">every side</span>', 104)}
       ${xStep('1', 'Who posted', 'Who posted it first?')}
       ${xStep('2', 'When is it', 'When is it from?')}
       ${xStep('3', 'has a fact-checker', 'Has a fact-checker looked at it?', '', 1)}`),
-    xAsk(footage('lagos', 624, 2, .8, LAG), 'Be honest', 'How many did you<br><span class="mark">get right?</span>', 'tag the person', 'Tag the one who forwards everything 👇'),
+    xAsk(footage('phone', 360, 0, 0.8, 'Footage: Mixkit'), 'Be honest', 'How many did you<br><span class="mark">get right?</span>', 'tag the person', 'Tag the one who forwards everything 👇'),
     sources([
       '<b>FactCheckHub</b>: “No, Peter Obi did not threaten non-Igbo voters in Anambra” (Dec 2026); Tinubu and France (2026); Independence Day economic claims (2 Oct 2026)',
       '<b>FactCheck Africa</b>, Sep 2026: “Did Atiku say no Nigerian will pay house rent?”',
-      'Photos: Punch, Daily Trust, Naija News, Premium Times · Footage: Aduragbemi Akinboye (Pexels)',
+      'Photos: Punch, Daily Trust, Naija News, Nosa Asemota (Wikimedia Commons, CC BY-SA 4.0) · Footage: Mixkit',
     ]),
   ], [
     ['urgent',  "Four viral claims about this election. Only one is true. Can you spot it?"],
@@ -2814,7 +2814,7 @@ xPush('running-mates', 'Who is your candidate running with?',
       <div class="h1 a" data-a="up" data-say="Today" style="font-size:130px">2027: <span class="red">rivals</span></div>
       <div class="gap-s"></div>
       <div class="h3 a" data-a="up" data-say="So who's">So who’s with whom now?</div>`),
-    xN('assets/presidents/jonathan.jpg', '', '?', 'Why should you care?', 'The vice president is next in line', [['takes over', 'Dies, resigns or is removed? <span class="y">The VP takes over</span>']], ['twenty ten', 'It happened <span>in 2010</span>'], 'center 30%', 520),
+    xN('assets/presidents/jonathan.jpg', 'Photo: Nairametrics', '?', 'Why should you care?', 'The vice president is next in line', [['takes over', 'Dies, resigns or is removed? <span class="y">The VP takes over</span>']], ['twenty ten', 'It happened <span>in 2010</span>'], 'center 4%', 520),
     xS(`${xH('A <span class="mark">to</span> Z', 92)}
       ${xT([['abbas','Aliyu Abbas-Bin','Chinazam Ike','ADP'],['adebayo','Adewole Adebayo','Usman Bugaje','SDP'],['adebisi','Moses Adebisi','Nafisat Abubakar','DLA'],['adenuga','Sunday Adenuga','Usman Turaki Mustapha','BP'],['agada','Peter Agada','Patience Key','YPP'],['atiku','Atiku Abubakar','Rotimi Amaechi','ADC']])}`),
     xS(`${xH('A <span class="mark">to</span> Z', 92)}
@@ -2825,7 +2825,7 @@ xPush('running-mates', 'Who is your candidate running with?',
     sources([
       '<b>INEC</b> final list of presidential candidates and running mates, 2027 · <b>Premium Times</b>, Oct 2026: profiles of all 18',
       '<b>1999 Constitution</b>, section 146: the vice president takes over if the president dies, resigns, or is removed',
-      'Candidates in alphabetical order by surname. The ADC ticket is before the Supreme Court. Photos: candidates’ campaigns and news outlets · Footage: Abuja Drone Boys (Pexels)',
+      'Candidates in alphabetical order. The ADC’s ticket is still being contested in court. Photos: candidates’ campaigns and news outlets; Goodluck Jonathan: Nairametrics · Footage: Abuja Drone Boys (Pexels)',
     ]),
   ], [
     ['urgent',  "In twenty nineteen, Peter Obi was Atiku's running mate. Today, they're rivals. So who's running with whom now?"],
@@ -2864,7 +2864,7 @@ xPush('dyk-big-three', 'Did you know? 3 states, 18.4 million voters',
     sources([
       '<b>INEC</b> final register, 15 Dec 2026 (100,679,324 voters), by state and zone, via <b>Legit</b> (17 Dec) and <b>Within Nigeria</b> (20 Dec)',
       'Lagos 7,369,636 + Kano 6,426,295 + Kaduna 4,576,640 = 18,372,571, or 18.2%. South-East 11,567,254; North-East 13,477,125 · 2023 turnout: <b>INEC</b>',
-      'Photos: Punch, Wikimedia Commons · Footage: Aduragbemi Akinboye, Abuja Drone Boys (Pexels)',
+      'Photos: Punch, Wikimedia Commons · Footage: Abuja Drone Boys, Aduragbemi Akinboye (Pexels)',
     ]),
   ], [
     ['urgent',  "Three states hold almost one in five of Nigeria's voters. Can you name them?"],
@@ -2901,7 +2901,7 @@ xPush('ballot-paper', 'Don’t thumbprint the wrong logo',
     xAsk(footage('abuja', 438, 8, .6, ABJ), 'Save this', 'Send it to<br><span class="mark">one person</span>', 'the wrong logo', 'who’ll look for the wrong logo'),
     sources([
       LAW + ': regs 21, 29, 30, 34 and 38; Act sections 42, 51 and 63',
-      '<b>INEC</b> final list of candidates, 2027, and 2023 presidential result · The ADC ticket is before the Supreme Court; INEC says every party’s logo stays on the ballot (Tribune, Dec 2026)',
+      '<b>INEC</b> final list of candidates, 2027, and 2023 presidential result · The ADC’s ticket is still being contested in court; INEC says every party’s logo stays on the ballot (Tribune, Dec 2026)',
       'Photos: Punch, Tribune · Footage: Abuja Drone Boys (Pexels)',
     ]),
   ], [
@@ -2935,10 +2935,10 @@ xPush('polling-unit-rules', 'What can you do at your polling unit?',
       ${xH('Someone else’s <span class="red">card?</span>', 104)}
       ${xC('Never', '', 'Never', 'Not even your mum’s')}
       ${xC('arrested', '', 'You could be <span class="red">arrested</span>')}`),
-    xAsk(footage('lagos', 624, 9, .8, LAG), 'Honestly', 'Which rule<br><span class="mark">surprised you?</span>', 'Tell us', 'Tell us 👇'),
+    xAsk(footage('phone2', 294, 0, 0.7, 'Footage: Mixkit'), 'Honestly', 'Which rule<br><span class="mark">surprised you?</span>', 'Tell us', 'Tell us 👇'),
     sources([
       LAW + ': regs 21 and 33 (phones), 25 (another person’s card), 27 (help for voters with disabilities), 36 (staying after voting)',
-      'Photos: Punch, Vanguard, The Sun, Daily Post · Footage: Aduragbemi Akinboye (Pexels)',
+      'Photos: Punch, Vanguard, The Sun, Daily Post · Footage: Mixkit',
     ]),
   ], [
     ['urgent',  "You can take your phone to your polling unit. But there's one place it must never go."],
@@ -2973,10 +2973,10 @@ xPush('priority-voting', 'Who can skip the queue?',
     xS(`${footage('abuja', 438, 6, .6, ABJ)}
       <div class="h1 a" data-a="up" data-t=".05" style="font-size:170px">Not you?</div>
       <div class="h1 a" data-a="up" data-say="make room" style="font-size:170px"><span class="mark">Make room</span></div>`),
-    xAsk(footage('lagos', 624, 13, .8, LAG), 'Who needs this?', 'Mum? Grandma?<br><span class="mark">A friend?</span>', 'Send it', 'Send it to them now'),
+    xAsk(footage('phone', 360, 0, 0.8, 'Footage: Mixkit'), 'Who needs this?', 'Mum? Grandma?<br><span class="mark">A friend?</span>', 'Send it', 'Send it to them now'),
     sources([
       LAW + ': regs 19, 21 and 28 (priority), 27 (help, Braille ballot guide and magnifying glass where available); Act section 54',
-      'Photos: Vanguard, The Sun · Footage: Abuja Drone Boys, Aduragbemi Akinboye (Pexels)',
+      'Photos: Vanguard, The Sun · Footage: Abuja Drone Boys (Pexels) · Mixkit',
     ]),
   ], [
     ['urgent',  "Skip the queue! On election day, you may not have to wait. It's in INEC's own rules."],
@@ -3006,10 +3006,10 @@ xPush('how-to-vote', 'How to vote, step by step',
       ${xStep('6', 'Fold it', 'Fold it. Drop it in the box', '', 1)}
       <div class="gap"></div>
       ${xC('counted out loud', 'After voting ends', 'Votes are counted <span class="gold">out loud, right there</span>', 'You can stay and watch, if you’re orderly')}`),
-    xAsk(footage('abuja', 438, 1, .7, ABJ), 'Save this', 'Send it to a<br><span class="mark">first-timer</span>', 'someone voting', 'They’ll thank you'),
+    xAsk(footage('steps', 300, 0, 0.7, 'Footage: Mixkit'), 'Save this', 'Send it to a<br><span class="mark">first-timer</span>', 'someone voting', 'They’ll thank you'),
     sources([
       LAW + ': regs 19–21, 29, 33, 34, 36, 37 and 39',
-      'Photos: Punch, Vanguard, Tribune · Footage: Abuja Drone Boys (Pexels)',
+      'Photos: Punch, Vanguard, Tribune · Footage: Mixkit',
     ]),
   ], [
     ['urgent',  "How do you actually vote? Six steps, in about a minute. Save this for Saturday."],
@@ -3132,7 +3132,7 @@ xPush('election-day-rules', 'What you wear to vote could cost you ₦500,000',
 xPush('countdown', '2 days to go',
   "⏳ 2 days to go. On Saturday 16 January, Nigeria chooses its next president. Are you ready?\n\n🗳️ 100,679,324 registered voters\n🧑🏾‍💼 18 candidates\n📍 177,299 polling units\n\nIn 2023, only about 27% of registered voters turned out. That's roughly 1 in 4.\n\nTonight, check three things: your voter card, your polling unit, and how you'll get there.\n\nVoting on Saturday? Drop your state 👇\n\nSources: INEC; Yiaga Africa via Premium Times. Compare all 18 on Naija Decides: link in bio. #Nigeria2027 #NigeriaDecides2027 #Vote #INEC #NaijaDecides",
   [
-    xS(`${footage('abuja', 438, 0, .8, ABJ)}
+    xS(`${footage('timer', 330, 0, 1, 'Footage: Mixkit')}
       <div class="big a" data-a="pop" data-t=".02" style="font-size:560px;line-height:.88"><span class="mark">2</span></div>
       <div class="h1 a" data-a="up" data-t=".2" style="font-size:170px">days to go</div>`),
     xS(`${xBg('assets/fourp/lagos.jpg')}
@@ -3155,11 +3155,11 @@ xPush('countdown', '2 days to go',
       <div class="faces18 a" data-a="pop" data-t=".2">${FACES18}</div>
       <div class="gap-s"></div>
       <div class="h3 a" data-a="up" data-say="loudest">Not just the loudest</div>`),
-    xAsk(footage('lagos', 624, 7, .8, LAG), 'Saturday · 8:30am', 'Voting?<br><span class="mark">Say it</span>', 'your state', 'Drop your state 👇'),
+    xAsk(footage('clock', 270, 0, 0.7, 'Footage: Mixkit'), 'Saturday · 8:30am', 'Voting?<br><span class="mark">Say it</span>', 'your state', 'Drop your state 👇'),
     sources([
       '<b>INEC</b> final register (15 Dec 2026), final list of candidates, and 2023 turnout · <b>Premium Times</b>, 29 Nov 2026: 177,299 polling units (INEC)',
       LAW + ': voting starts at 8:30am',
-      'Photos: Punch, Wikimedia Commons · Footage: Abuja Drone Boys, Aduragbemi Akinboye (Pexels)',
+      'Photos: Punch, Wikimedia Commons · Footage: Mixkit',
     ]),
   ], [
     ['urgent',  "Two days. On Saturday, Nigeria chooses its next president. Are you ready?"],
@@ -3193,11 +3193,11 @@ xPush('report-it', 'See something wrong tomorrow? Do this',
     xS(`${xBg('site/news/n161.jpg')}
       ${xH('Facts, not <span class="mark">rumours</span>', 108)}
       ${xC('Publishing a result', 'Publishing a result you know is false', '<span class="red">4 years</span> in prison', 'Electoral Act 2026, section 124')}`),
-    xAsk(footage('abuja', 438, 5, .7, ABJ), 'Save this now', 'Send it to the<br><span class="mark">family group</span>', 'before tomorrow', 'Before tomorrow'),
+    xAsk(footage('phone', 360, 0, 0.8, 'Footage: Mixkit'), 'Save this now', 'Send it to the<br><span class="mark">family group</span>', 'before tomorrow', 'Before tomorrow'),
     sources([
       '<b>Punch</b>, 7 Dec 2026: INEC contact line and short code · <b>State House</b>, Apr 2026: 112 approved as the national emergency number (centres don’t yet cover every state)',
       LAW + ': reg 33; Act section 124(4)',
-      'Photos: The Sun, Vanguard, Punch, Premium Times · Footage: Abuja Drone Boys (Pexels)',
+      'Photos: The Sun, Vanguard, Punch, Premium Times · Footage: Mixkit',
     ]),
   ], [
     ['urgent',  "If you see something wrong at your polling unit tomorrow, here's the first rule: stay safe."],
@@ -3227,10 +3227,10 @@ xPush('election-eve', 'It’s tomorrow. Do these 5 things tonight',
     xS(`${xBg('site/news/n399.jpg')}
       ${xH('“It’s been <span class="red">moved!</span>”', 116)}
       ${xC('Check INEC\'s', '', 'Check INEC’s official pages <span class="gold">first</span>', 'Don’t believe a forward at midnight')}`),
-    xAsk(footage('abuja', 438, 2, .5, ABJ), 'Tomorrow', 'What time are<br><span class="mark">you going?</span>', 'wake up', 'And wake one friend 👇'),
+    xAsk(footage('alarm', 294, 0, 0.7, 'Footage: Mixkit'), 'Tomorrow', 'What time are<br><span class="mark">you going?</span>', 'wake up', 'And wake one friend 👇'),
     sources([
       LAW + ': regs 19 and 37 (voting hours); Act section 130 (party symbols)',
-      'Photos: Punch, Vanguard, Premium Times · Footage: Abuja Drone Boys (Pexels)',
+      'Photos: Punch, Vanguard, Premium Times · Footage: Mixkit',
     ]),
   ], [
     ['urgent',  "It's tomorrow! Do these five things before you sleep tonight."],
@@ -3244,7 +3244,7 @@ xPush('election-eve', 'It’s tomorrow. Do these 5 things tonight',
 xPush('election-day', 'Good morning, Nigeria. Today, you choose',
   "🇳🇬 Good morning, Nigeria. Today, you choose.\n\n🕣 Voting: 8:30am to 2:30pm\n📍 At your own polling unit, with your voter card\n👆🏾 One thumbprint, beside one party. Fold it, drop it in the box\n⏳ In the queue by 2:30pm? They must let you vote\n📵 No phone in the cubicle. No party badges. Stay calm\n\nVoted? Show us your inked finger, never your ballot 👇\n\nSource: INEC Regulations 2026 and Electoral Act 2026 (via PLAC). Follow the day on Naija Decides: link in bio. #NigeriaDecides2027 #Nigeria2027 #ElectionDay #INEC #IVoted",
   [
-    xS(`${footage('lagos', 624, 0, .9, LAG)}
+    xS(`${footage('dawn', 360, 0, 0.8, 'Footage: Mixkit')}
       <div class="kicker a" data-a="up">Saturday 16 January 2027</div>
       <div class="h1 a" data-a="up" data-t=".02" style="font-size:170px">Good morning, <span class="mark">Nigeria</span></div>
       <div class="h2 a" data-a="up" data-say="Today" style="font-size:120px">Today, <span class="gold">you choose</span></div>`),
@@ -3268,7 +3268,7 @@ xPush('election-day', 'Good morning, Nigeria. Today, you choose',
     xAsk(footage('abuja', 438, 6, .7, ABJ), 'Voted?', 'Show us your<br><span class="mark">inked finger</span>', 'Never your ballot', 'Never your ballot 👇'),
     sources([
       LAW + ': regs 19–21, 29, 33, 34 and 37; Act section 130',
-      'Photos: Punch, Vanguard · Footage: Aduragbemi Akinboye, Abuja Drone Boys (Pexels)',
+      'Photos: Punch, Vanguard · Footage: Abuja Drone Boys (Pexels) · Mixkit',
     ]),
   ], [
     ['hopeful', "Good morning, Nigeria! Today, you choose."],
@@ -3304,10 +3304,10 @@ xPush('still-in-queue', 'Still in the queue? Don’t go home',
       ${xStep('🤰🏾', 'Pregnant', 'Pregnant or breastfeeding')}
       ${xStep('👵🏾', 'Older', 'Older')}
       ${xStep('♿', 'living with a', 'Living with a disability', 'Tell an official', 1)}`),
-    xAsk(footage('lagos', 624, 3, .8, LAG), 'Right now', 'How long is<br><span class="mark">your queue?</span>', 'Tell us', 'Tell us 👇'),
+    xAsk(footage('clock', 270, 0, 0.7, 'Footage: Mixkit'), 'Right now', 'How long is<br><span class="mark">your queue?</span>', 'Tell us', 'Tell us 👇'),
     sources([
       LAW + ': regs 19 and 37 (queue at 2:30pm), 26 (BVAS failure), 28 (priority)',
-      'Photos: Vanguard, Punch · Footage: Aduragbemi Akinboye (Pexels)',
+      'Photos: Vanguard, Punch · Footage: Mixkit',
     ]),
   ], [
     ['urgent',  "Still in the queue? Don't go home!"],
@@ -3346,11 +3346,11 @@ xPush('results-night', 'Don’t share that result yet',
       ${xStep('2', 'at least a quarter', 'At least ¼ of the votes', 'in two-thirds of the states and Abuja', 1)}
       <div class="gap-s"></div>
       ${xC('second round', 'If nobody does both', 'There’s a <span class="gold">second round</span>')}`),
-    xAsk(footage('abuja', 438, 7, .6, ABJ), 'Check it yourself', 'Is your unit<br><span class="mark">on IReV?</span>', 'Tell us', 'Tell us 👇'),
+    xAsk(footage('stars', 360, 0, 0.8, 'Footage: Mixkit'), 'Check it yourself', 'Is your unit<br><span class="mark">on IReV?</span>', 'Tell us', 'Tell us 👇'),
     sources([
       LAW + ': regs 39–41; Act sections 60, 65 and 124(4) (false results)',
       '<b>1999 Constitution</b>, section 134 (two rules, and the run-off) · <b>INEC</b>: voting on 25 Feb 2023, winner declared 1 Mar 2023',
-      'The WhatsApp message is an example we made, not a real one. Photos: Premium Times, The Sun, Punch · Footage: Abuja Drone Boys (Pexels)',
+      'The WhatsApp message is an example we made, not a real one. Photos: Premium Times, The Sun, Punch · Footage: Mixkit',
     ]),
   ], [
     ['urgent',  "Someone will send you the result tonight. Don't share it. Not yet."],
