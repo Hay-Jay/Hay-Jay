@@ -1464,6 +1464,81 @@ window.NARRATION['news-2026-12-23'] = [
 ];
 
 
+/* ---------------- News brief #6 (Fri 25 Dec, Christmas Day). Stories since Brief #5, picked by importance. ---------------- */
+window.VIDEOS.push({
+  id: 'news-2026-12-25',
+  voice: 'eleven',
+  title: 'This week in Naija 2027 · Brief #6',
+  caption: 'Two rival leaderships in the ADC, three deaths now confirmed in Kagara, and who would bring back fuel subsidy. 🇳🇬 Which story matters most to you? Tell us in the comments 👇 No PVC collection today or Monday 28 Dec: they are public holidays. The last day is Thursday 31 Dec, at your INEC local government office. Claims are marked as claims on screen. Who fired at Rotimi Amaechi\'s convoy, what happened between him and Charles Wobodo, the Bende clash and the questions about Peter Obi\'s asset forms have not been independently confirmed. In the reports we read, Donald Duke had not replied to Goodluck Jonathan\'s letter. Sources: Punch; Channels; Daily Post; BusinessDay; Tribune; Premium Times; The Sun; Daily Trust. Fuel photo: Nairametrics. Footage: Abuja Drone Boys (Pexels). Full stories on Naija Decides: link in bio. Merry Christmas to everyone celebrating 🎄 #Nigeria2027 #NigeriaDecides2027 #NaijaNews #Nigeria #PVC',
+  scenes: [
+    { dur: 4, cls: 'nb', cap: true, html: `${nbBg('site/news/n658.jpg')}
+      <div class="brk a" data-a="pop"><i></i>News · Brief #6 · Fri 25 Dec</div>
+      <div class="gap-s"></div>
+      <div class="nb-photo flip-card a" data-a="pop" data-t=".05"><div class="flip" data-step=".65">${['site/news/n658', 'assets/brief6/wobodo-amaechi', 'assets/fourp/nozzle', 'assets/brief6/candidates', 'site/news/n561'].map(n => `<img src="${n}.jpg" alt="">`).join('')}</div></div>
+      <div class="h1 a" data-a="up" data-t=".2" style="font-size:112px;margin-top:30px">This week in <span class="mark">Naija 2027</span></div>` },
+    { dur: 6, cls: 'nb', cap: true, html: `${nbBg('site/news/n645.jpg')}
+      ${nbTop('★', 'Top story', 'ADC · Abuja', 'red')}
+      ${nbDuo('site/news/n658.jpg', 'assets/brief6/mark.jpg', 'Nafiu Bala Gombe · David Mark · Photos: Punch').replace('alt="" style="width:50%"', 'alt="" style="width:50%;object-position:66% center"')}
+      ${nbHead('One party, <span class="y">two leaderships</span>')}
+      ${nbPill('Punch <span>23–24 Dec</span>')}` },
+    { dur: 6, cls: 'nb', cap: true, html: `${nbBg('site/news/n629.jpg')}
+      ${nbTop('1', 'Security', 'Niger: 3 deaths · Rivers · Abia', 'red')}
+      ${nbPhoto('assets/brief6/wobodo-amaechi.jpg', 'Charles Wobodo · Rotimi Amaechi · Photo: Channels')}
+      ${nbHead('Violence in <span class="y">3 states</span>')}
+      ${nbPill('Channels · Daily Post <span>24 Dec</span>', true)}` },
+    { dur: 6, cls: 'nb', cap: true, html: `${nbBg('assets/fourp/nozzle.jpg')}
+      ${nbTop('2', 'Cost of living', 'Fuel subsidy')}
+      ${nbPhoto('assets/fourp/nozzle.jpg', 'Photo: Nairametrics')}
+      ${nbHead('Would subsidy <span class="y">come back?</span>')}
+      ${nbPill('BusinessDay · Tribune · The Sun', true)}` },
+    { dur: 6, cls: 'nb', cap: true, html: `${nbBg('assets/brief6/candidates.jpg')}
+      ${nbTop('3', 'Money', 'All 18 candidates, A to Z')}
+      <div class="nb-photo a" data-a="pop" data-t=".12" style="aspect-ratio:2/1"><img src="assets/brief6/candidates.jpg" alt=""></div>
+      ${nbHead('Show us what <span class="y">you own</span>')}
+      ${nbPill('Punch · Premium Times <span>23–24 Dec</span>', true)}` },
+    { dur: 7, cls: 'nb', cap: true, html: `${nbBg('site/news/n627.jpg')}
+      ${nbTop('+', 'On the trail', 'A to Z')}
+      <div class="cands" style="gap:12px">
+        ${nbRow('site/photos/atiku.jpg', 'Atiku Abubakar', 'ADC', 'var(--adc)', 'Tour paused until Sunday', 'Christmas break', 1.2)}
+        ${nbRow('site/photos/duke.jpg', 'Donald Duke', 'PRP', '#ff5050', 'Jonathan: retract or be sued', '2015 claim', 5.5)}
+        ${nbRow('site/photos/makinde.jpg', 'Seyi Makinde', 'APM', '#9fd3ff', 'Police question Igboho', 'Threat video', 11)}
+        ${nbRow('site/photos/tinubu.jpg', 'Bola Tinubu', 'APC', 'var(--apc)', '"Threshold of a golden era"', 'Christmas message', 16)}
+      </div>
+      ${nbPill('Tribune · Premium Times · Punch · The Sun', true).replace('<div class="nb-pill', '<div style="font-size:21px;letter-spacing:.02em" class="nb-pill')}` },
+    { dur: 7, cls: 'nb', cap: true, html: `${nbBg('site/news/n561.jpg')}
+      ${nbTop('!', 'Your move', 'INEC', 'gold')}
+      ${nbPhoto('site/news/n561.jpg', 'Photo: Daily Trust')}
+      ${nbHead('No PVCs <span class="y">today or Monday</span>')}
+      ${nbPill('Last day: Thu 31 Dec <span>INEC via Daily Trust</span>')}` },
+    { dur: 5, cap: true, html: `
+      ${footage('abuja', 438, 4, .7, ABJ)}
+      <div class="kicker a" data-a="up">Your turn</div>
+      <div class="h2 a" data-a="up" data-t=".3" style="font-size:96px">Which story matters <span class="mark">most</span> to you?</div>
+      <div class="gap"></div>
+      <div class="body a" data-a="up" data-t="1.6">Tell us in the comments 👇 Next brief: <b>Sunday 27 Dec</b></div>
+      <div class="body a" data-a="up" data-t="2.6">🎄 Merry Christmas to everyone celebrating</div>` },
+    sources([
+      '<b>Punch</b>, 23 & 24 Dec 2026: Court of Appeal judgment; ADC trustees on Nafiu Bala Gombe; David Mark\'s Christmas message; Sunday Igboho and the police; SERAP on asset declarations',
+      '<b>Channels</b>, 24 Dec 2026: three deaths in Kagara; Charles Wobodo\'s account · <b>Daily Post</b>, 24 Dec 2026: Rivers police investigation; Bende clash',
+      '<b>BusinessDay</b>, 24 Dec, and <b>Tribune</b>, 23 Dec 2026: ADC and NDC on fuel subsidy · <b>The Sun</b>, 24 Dec 2026: President Tinubu\'s Christmas message',
+      '<b>Premium Times</b>, 23 & 24 Dec 2026: Obi\'s asset declarations; Jonathan\'s letter to Duke · <b>Tribune</b>, 24 Dec 2026: ADC campaign break',
+      'Public holidays: Ministry of Interior via Punch and Premium Times, 21 Dec · PVC collection: INEC via Daily Trust, 14 Dec · Footage: Abuja Drone Boys (Pexels)',
+    ]),
+  ],
+});
+window.NARRATION['news-2026-12-25'] = [
+  ['urgent',  "Two rival leaders for one party, a rising death toll, and who'd bring back fuel subsidy. Here's your Christmas brief."],
+  ['serious', "Top story. The ADC has two rival leaderships. On Wednesday, the Court of Appeal ruled against the side led by David Mark, which put Atiku forward. A day later, trustees on the other side gave Nafiu Bala Gombe another year as acting chairman. But the same court had said his term ended in October. Mark says the ADC will be on the ballot, and the party is going to the Supreme Court. No date has been reported yet."],
+  ['serious', "Number one. Violence. Police now say three people died at Governor Bago's rally in Kagara, Niger State, up from two. In Rivers, they're investigating the shots at Rotimi Amaechi's convoy. The ADC blames some police officers and a council chairman, Charles Wobodo. Wobodo gives a different account, and says Amaechi assaulted him. And in Bende, Abia, police say council office windows were broken after APC and Labour Party supporters clashed."],
+  ['calm',    "Number two. Fuel subsidy. President Tinubu ended it in twenty twenty-three. Now the ADC says Atiku would subsidise producing fuel, not the price at the pump. Obi's NDC says it'd bring subsidy back after a study. The reports give no funding plan for either. Tinubu says his reforms are starting to pay off, though not for everyone yet."],
+  ['calm',    "Number three. Money. The rights group SERAP wants every presidential candidate to publish what they own and owe before the vote. It says the Constitution doesn't expressly require that, but voters should be able to check. Meanwhile, Obi and Premium Times still disagree about his old asset forms. He says they were checked and cleared."],
+  ['calm',    "On the trail. Atiku's campaign is paused for Christmas, and restarts on Sunday. Former president Jonathan wants Duke to take back a claim about the twenty fifteen election, or be sued. Police questioned Sunday Igboho over a video said to threaten Makinde, his lawyer says. And Tinubu's Christmas message says Nigeria is on the threshold of a golden era."],
+  ['urgent',  "Your move. There's no PVC collection on public holidays. That's today, and Monday the twenty-eighth. The last day is Thursday, December thirty-first, at your INEC local government office. Go yourself. Nobody can collect it for you."],
+  ['hopeful', "That's your brief. Which story matters most to you? Tell us in the comments, and follow, so you don't miss the next one."],
+  ['calm',    'The sources are on screen.'],
+];
+
+
 /* ---------------- Did you know? Young voters (13 Dec, 19:00 WAT). No candidates: register facts only. ---------------- */
 window.VIDEOS.push({
   id: 'dyk-youth-register',
