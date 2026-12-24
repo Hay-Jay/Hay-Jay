@@ -3495,5 +3495,8 @@ xPush('results-night', 'Don’t share that result yet',
       <div class="a" data-a="stamp" data-t="1.6"><span class="linkbio">Link in bio</span></div>
     </div>` };
   window.VIDEOS.forEach(v => v.scenes.push(PROMO));
+  /* Kabiru Yusuf (APP): site/photos/kyusuf.jpg has no known source and does not match the photo Nairametrics published under his name
+     (as shown by Zikoko, Oct 2026). Videos use the sourced one until ours is confirmed; delete this line if it is. */
+  window.VIDEOS.forEach(v => v.scenes.forEach(s => { s.html = s.html.split('site/photos/kyusuf.jpg').join('assets/b48/kyusuf-app.jpg'); }));
   Object.keys(window.NARRATION).forEach(id => window.NARRATION[id].push(['fired', 'Want the full facts? Compare the candidates, check the claims, and follow the live rank on Naija Decides. The link is in our bio!']));
 })();
