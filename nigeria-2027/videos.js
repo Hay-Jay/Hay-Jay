@@ -96,8 +96,7 @@ const sources = (items) => ({
 const footage = (name, n, off = 0, rate = 1, credit = '') => `<div class="seq" data-src="assets/footage/${name}/" data-n="${n}" data-off="${off}" data-rate="${rate}"><img alt=""></div><div class="foot-shade"></div>${credit ? `<div class="credit">${credit}</div>` : ''}`;
 const ABJ = 'Abuja · Footage: Abuja Drone Boys / Pexels', LAG = 'Lagos · Footage: Aduragbemi Akinboye / Pexels';
 /* All 18 presidential candidates, alphabetical, for neutral group shots. */
-const FACE_KEYS = ['abbas','adebayo','adebisi','adenuga','agada','atiku','duke','kyusuf','makinde','nkem','nwanyanwu','obi','okereke','okwori','omo-aje','onor','sowore','tinubu'];
-const FACES18 = FACE_KEYS.map(k => `<i style="background-image:url('site/photos/${k}.jpg')"></i>`).join('');
+const FACES18 = ['abbas','adebayo','adebisi','adenuga','agada','atiku','duke','kyusuf','makinde','nkem','nwanyanwu','obi','okereke','okwori','omo-aje','onor','sowore','tinubu'].map(k => `<i style="background-image:url('site/photos/${k}.jpg')"></i>`).join('');
 /* Photo background for videos defined above photoBg. */
 const photoBgE = (img, pos = 'center') => `<div class="dyk-bg a" data-a="zoom" style="background-image:url('${img}');background-position:${pos}"></div>`;
 window.VIDEOS = [
@@ -1553,94 +1552,126 @@ window.NARRATION['news-2026-12-25'] = [
       ])] });
   window.NARRATION['news-2026-12-25-short'] = [n[1], n[2], n[7], n[8]]; }
 
-/* <b48> */
-/* ================= 48 HOURS: the news brief look (from Brief #6 on). See the d48 notes in studio.css. =================
-   shot(): one full-width photo with its caption. say = the narrator's words it appears on. */
-const D4 = 'assets/b48/';
-const shot = (img, o = {}) => `<div class="shot"${o.say ? ` data-say="${o.say}"` : ''}${o.t !== undefined ? ` data-t="${o.t}"` : ''}>${img.startsWith('<') ? img : `<img src="${img}" alt="" style="object-position:${o.pos || 'center'}">`}${o.credit ? `<div class="d-credit">${o.foot ? 'Footage' : 'Photo'}: ${o.credit}</div>` : ''}<div class="d-low">${o.name ? `<div class="d-name${o.head ? '' : ' solo'}">${o.name}</div>` : ''}${o.role ? `<div class="d-role">${o.role}</div>` : ''}${o.head ? `<div class="d-head${o.big ? ' xl' : ''}">${o.head}</div>` : ''}</div></div>`;
-/* wide(): a landscape picture whose sides matter (signs, two logos), full width over a blurred copy of itself. */
-const wide = (img, pos = 'center', all = '') => `<div class="d-wide"><img class="bgi" src="${img}" alt=""><img class="fgi ${all}" src="${img}" alt="" style="object-position:${pos}"></div>`;
-/* open: seconds the yellow card stays up (-1 = photo from the first frame, 99 = card for the whole scene); close: words on which it slides back up. */
-const d48 = ({ card = '', shots = [], strip = '', open = 1.7, openSay = '', close = '', src = '', cap = true, dur = 6 }) => ({ dur, cls: 'd48', cap, html: `
-  <div class="d-shots">${shots.join('')}</div>
-  <div class="d-body" data-open="${open}"><div class="d-strip">${strip}</div>${card ? `<div class="d-card${/\bnum\b|d-bar/.test(card) ? ' fix' : ''}">${card}</div>` : ''}${src ? `<div class="d-src">${src}</div>` : ''}</div>
-  <div class="d-skirt"></div>${openSay ? `<i class="d-open" data-say="${openSay}"></i>` : ''}${close ? `<i class="d-close" data-say="${close}"></i>` : ''}` });
-const duo = (a, b, pa = 'center', pb = 'center') => `<div class="d-duo"><img src="${a}" alt="" style="object-position:${pa}"><img src="${b}" alt="" style="object-position:${pb}"></div>`;
-const ADC2 = duo(D4 + 'gombe.jpg', D4 + 'mark.jpg', '66% center', '57% center');
-const CLAIM = t => `<b>Claim</b>${t}`;
+/* <nx> */
+/* ================= LAST 48 HOURS: our green news look at full screen (Brief #6 on). See "LAST 48 HOURS" in studio.css. =================
+   Every scene is a run of shots; say = the narrator's words a shot (or a highlight) appears on.
+   ph() photo · duo2() two people · bands() several photos · stack() several outlets' headlines · art() one real article, quote highlighted.
+   Articles come from assets/art (tools/clip-articles.cjs), word for word. */
+const B4 = 'assets/b48/';
+const ART_ = () => window.ART || {};
+const OUTLET = { 'punchng.com': 'punch', 'thesun.ng': 'sun', 'dailypost.ng': 'dailypost', 'tribuneonlineng.com': 'tribune', 'businessday.ng': 'businessday', 'dailytrust.com': 'dailytrust', 'www.channelstv.com': 'channels' };
+const nxAt = o => (o.say ? ` data-say="${o.say.replace(/'/g, '&#39;')}"` : '') + (o.t !== undefined ? ` data-t="${o.t}"` : '');
+const nxLow = o => (o.name || o.head || o.pill ? `<div class="low">${o.name ? `<div class="nm" data-in="up" data-i="0">${o.name}${o.role ? `<small>${o.role}</small>` : ''}</div>` : ''}${o.head ? `<div class="nb-head${o.xl ? ' xl' : ''}" data-in="up" data-i="${o.name ? 1 : 0}">${o.head}</div>` : ''}${o.pill ? `<div class="nb-pill${o.claim ? ' claim' : ''}" data-in="up" data-i="2">${o.claim ? 'Claim · ' : ''}${o.pill}</div>` : ''}</div>` : '');
+const PIC_H = { mark: [900, 230], gombe: [980, 190], gombe2: [1080, 120], jonathan: [960, 200], obi2: [980, 200], bago: [1080, 140], makinde: [1120, 110], amaechi: [1120, 110], supreme: [640, 330], tinubu2: [1160, 90], pvc: [980, 190], igboho: [1080, 200], obi: [1190, 130], tinubu3: [1180, 140], atiku: [1200, 110], atiku2: [1200, 110], car: [1330, 0] };
+/* Logos and signs: shown whole, full width, no zoom. */
+const STILL = { adc: 569, apclp: 648, serap: 567, inec: 607 };
+const nxBk = img => `<div class="bk"><img src="${img}" alt=""></div>`;
+const nxShot = (kind, body, o) => `<div class="shot ${kind}"${nxAt(o)}>${body}${nxLow(o)}${o.credit ? `<div class="pc">${o.credit}</div>` : ''}</div>`;
+const ph = (img, o0 = {}) => { const f = img.split('/').pop().slice(0, -4), st = STILL[f], d = st ? [st, 350] : PIC_H[f], o = d && (st || !o0.h) && d[1] ? { ...o0, h: d[0], y: d[1] } : o0; return nxShot('photo', `${nxBk(img)}<div class="pic${st ? ' still' : o.h ? ' mid' : ''}" style="${o.h ? `--h:${o.h}px;` : ''}${o.y !== undefined ? `--y:${o.y}px` : ''}"><img src="${img}" alt="" style="object-position:${o.pos || 'center'}"></div>`, o); };
+const duo2 = (a, b, o = {}) => nxShot('duo', `${nxBk(a)}<div class="half l"><img src="${a}" alt="" style="object-position:${o.pa || 'center'}"></div><div class="half r"><img src="${b}" alt="" style="object-position:${o.pb || 'center'}"></div><svg class="slash" viewBox="0 0 1080 1040"><path d="M626 0L452 1040" stroke="#3dff9a" stroke-width="12"/></svg>`, o);
+const bands = (list, o = {}) => { const h = Math.floor((o.h || 980) / list.length); return nxShot('bands', `${nxBk(list[0][0])}${list.map(([img, label, pos], i) => `<div class="band" data-in="${i % 2 ? 'right' : 'left'}" data-i="${i}"${o.says && o.says[i] ? ` data-say="${o.says[i].replace(/'/g, '&#39;')}"` : ''} style="top:${320 + i * h}px;height:${h}px"><img src="${img}" alt="" style="object-position:${pos || 'center'}">${label ? `<b>${label}</b>` : ''}</div>`).join('')}`, o); };
+const mast = (a, d) => { const k = OUTLET[new URL(a.url).host]; return `<div class="mast"><img src="assets/art/logo-${k}.png" alt=""><span>${d} December 2026</span></div>`; };
+const hdImg = (k, a, w = 930, mh = 999) => { const z = Math.min(w / a.h[0], .9, mh / a.h[1]); return `<img class="hd" src="assets/art/${k}-h.jpg" alt="" style="width:${Math.round(a.h[0] * z)}px;height:${Math.round(a.h[1] * z)}px">`; };
+/* stack: [[key, day], ...] */
+const stack = (list, o = {}) => nxShot('stack', `${nxBk(o.bk)}${list.map(([k, d, say], i) => { const a = ART_()[k]; return a ? `<div class="clip" data-in="drop" data-i="${i}" data-r="${[-1.4, 1.1, -.8, 1.3][i % 4]}"${say ? ` data-say="${say.replace(/'/g, '&#39;')}"` : ''} style="top:${(o.top || 322) + i * (o.gap || 300)}px">${mast(a, d)}${hdImg(k, a, 900, 196)}</div>` : ''; }).join('')}`, o);
+/* art: key, day, quote number, hl = words on which the highlighter starts */
+const art = (k, d, q, o = {}) => { const a = ART_()[k]; if (!a) return ''; const p = a.q[q - 1]; return nxShot('art', `${nxBk(o.bk)}<div class="paper">${mast(a, d)}<div class="col"${o.hl ? ` data-say="${o.hl.replace(/'/g, '&#39;')}"` : ''}>${hdImg(k, a)}<div class="par" style="height:${Math.round(930 * p.size[1] / p.size[0])}px"><img src="assets/art/${k}-${q}.jpg" alt="">${p.lines.map(([x, y, w, h]) => `<i class="mk" style="left:${(x * 100 - .6).toFixed(2)}%;top:${(y * 100 - h * 8).toFixed(2)}%;width:${(w * 100 + 1.2).toFixed(2)}%;height:${(h * 116).toFixed(2)}%"></i>`).join('')}</div></div></div>`, o); };
+const nx = (num, tag, sub, cls, shots, x = {}) => ({ dur: 6, cls: 'nx', cap: true, html: `<div class="nx-shots${num ? '' : ' open'}">${shots.join('')}</div>${num ? `<div class="nx-top">${nbTop(num, tag, sub, cls)}</div>` : ''}${x.html || ''}`, ...x.scene });
+const F18K = ['abbas', 'adebayo', 'adebisi', 'adenuga', 'agada', 'atiku', 'duke', 'kyusuf', 'makinde', 'nkem', 'nwanyanwu', 'obi', 'okereke', 'okwori', 'omo-aje', 'onor', 'sowore', 'tinubu'];
+const f18 = (o = {}) => nxShot('faces', `<div class="f18">${F18K.map(k => `<img src="site/photos/${k}.jpg" alt="">`).join('')}</div>`, o);
+/* The opening title: 48 counts up over the pictures of the last two days. */
+const t48 = (say, dates, imgs) => `<div class="shot"${nxAt({ say })}><div class="wall"><div class="flip" data-step=".34">${imgs.map(i => `<img src="${i}" alt="">`).join('')}</div></div><div class="t48"><div data-in="up">The last</div><div class="n"><span data-a="count" data-say="${say.replace(/'/g, '&#39;')}" data-d="1.5" data-from="0" data-to="48">48</span></div><div class="h" data-in="up" data-i="2">hours</div></div><div class="low" style="bottom:640px"><div class="nb-pill" data-in="up" data-i="4">${dates}</div></div></div>`;
 
 window.VIDEOS.push({
   id: 'news-2026-12-25-48h',
-  voice: 'eleven', look: 'd48',
+  voice: 'eleven',
   title: 'The last 48 hours · Brief #6',
   get caption() { return window.VIDEOS.find(v => v.id === 'news-2026-12-25').caption; },
   scenes: [
-    d48({ open: -1, close: "Here's what happened", strip: 'Naija Decides',
-      card: '<div class="num"><span data-a="count" data-say="Here&#39;s what happened" data-d="1.9" data-from="0" data-to="48">48</span></div><div style="font-size:250px">hours</div><div class="sm" style="margin-top:26px">Wed 23 to Thu 24 December</div>',
-      shots: [
-        shot(D4 + 'car.jpg', { head: 'What happened to this car?', big: 1, credit: 'The Sun', pos: '46% center' }),
-        shot(ADC2, { say: "Who's really leading", head: "Who's really leading the ADC?", big: 1, credit: 'Punch, Tribune' }),
-        shot(D4 + 'pump.jpg', { say: 'And could fuel', head: 'Could fuel subsidy come back?', big: 1, credit: 'Nairametrics', pos: '64% center' }),
-      ] }),
-    d48({ card: '<div class="sm">Top story</div>One party, two leaders', strip: 'Punch, 23 and 24 Dec', shots: [
-        shot(ADC2, { name: 'Nafiu Bala Gombe and David Mark', credit: 'Punch, Tribune', head: 'Each side says it leads the ADC' }),
-        shot(D4 + 'mark.jpg', { say: 'the Court of Appeal ruled', name: 'David Mark', credit: 'Tribune', head: 'The court ruled against his side', pos: '62% center' }),
-        shot(D4 + 'atiku.jpg', { say: 'which put Atiku', name: 'Atiku Abubakar', role: 'ADC candidate for president', credit: 'Punch', pos: '44% center' }),
-        shot(D4 + 'gombe.jpg', { say: 'A day later', name: 'Nafiu Bala Gombe', credit: 'Punch', head: 'His side gave him one more year', pos: '62% center' }),
-        shot(D4 + 'gombe2.jpg', { say: 'But the same court', name: 'Nafiu Bala Gombe', credit: 'Premium Times', head: 'Court: his term ended in October', pos: '54% center' }),
-        shot(wide(D4 + 'adc.jpg'), { say: 'Mark says', name: 'David Mark says', head: 'The ADC will be on the ballot' }),
-        shot(wide(D4 + 'supreme.jpg', '47% center'), { say: 'and the party is going', head: 'Next stop: the Supreme Court', credit: 'Punch' }),
-      ] }),
-    d48({ card: '<div class="sm">1. Security</div>Violence in three states', strip: CLAIM('Channels, Daily Post, 24 Dec'), shots: [
-        shot(D4 + 'police.jpg', { name: 'Kagara, Niger State', credit: 'Daily Post', head: 'Police now confirm 3 deaths' }),
-        shot(D4 + 'bago.jpg', { say: 'Governor', name: 'Governor Umaru Bago', role: 'The deaths were at his campaign rally', credit: 'Daily Post', pos: '52% center' }),
-        shot(D4 + 'car.jpg', { say: 'In Rivers', name: 'Rivers State', role: "A car in Amaechi's convoy", credit: 'The Sun', head: 'Police are investigating the shots', pos: '46% center' }),
-        shot(D4 + 'amaechi.jpg', { say: 'Rotimi', name: 'Rotimi Amaechi', role: "Atiku's running mate", credit: 'Daily Post', pos: '48% center' }),
-        shot('assets/brief6/wobodo-amaechi.jpg', { say: 'Charles Wobodo', name: 'Charles Wobodo', role: 'Council chairman, Ikwerre', credit: 'Channels', head: 'He says Amaechi assaulted him', pos: '0% center' }),
-        shot(wide(D4 + 'apclp.jpg', 'center', 'all'), { say: 'And in Bende', name: 'Bende, Abia State', credit: 'Daily Post', head: 'APC and LP supporters clashed' }),
-      ] }),
-    d48({ card: '<div class="sm">2. Fuel subsidy</div>Could it come back?', strip: CLAIM('BusinessDay, Tribune, The Sun'), shots: [
-        shot(D4 + 'tinubu.jpg', { name: 'Bola Tinubu', role: 'President, APC candidate', credit: 'Daily Trust', head: 'He ended it in 2023', pos: '52% center' }),
-        shot(D4 + 'atiku2.jpg', { say: 'Now the ADC', name: 'Atiku Abubakar', role: 'ADC', credit: 'Daily Trust', head: 'Subsidise making fuel', pos: '50% center' }),
-        shot(D4 + 'pump.jpg', { say: 'not the price', head: 'Not the price at the pump', credit: 'Nairametrics', pos: '64% center' }),
-        shot(D4 + 'obi.jpg', { say: "Obi's NDC", name: 'Peter Obi', role: 'NDC', credit: 'Daily Post', head: 'Bring it back, after a study', pos: '54% center' }),
-        shot('assets/fourp/market.jpg', { say: 'The reports give', head: 'Who pays? No plan in the reports', credit: 'Nairametrics', pos: '40% center' }),
-        shot(D4 + 'tinubu2.jpg', { say: 'Tinubu says his reforms', name: 'Bola Tinubu', role: 'APC', credit: 'The Sun', head: 'Says reforms are starting to pay off', pos: '46% center' }),
-      ] }),
-    d48({ card: '<div class="sm">3. Money</div>Show us what you own', strip: CLAIM('Punch, Premium Times, 23 and 24 Dec'), shots: [
-        shot(`<div class="d-faces">${FACE_KEYS.map(k => `<img src="site/photos/${k}.jpg" alt="">`).join('')}</div>`, { head: 'All 18 candidates' }),
-        shot(wide(D4 + 'serap.jpg', 'center', 'all'), { say: 'It says the Constitution', name: 'SERAP says', head: "The Constitution doesn't expressly require it" }),
-        shot(D4 + 'obi2.jpg', { say: 'Meanwhile', name: 'Peter Obi', role: 'Says his asset forms were checked and cleared', credit: 'Punch', pos: '58% center' }),
-      ] }),
-    d48({ card: 'On the trail<div class="sm" style="margin-top:22px">Four candidates, A to Z</div>', open: 1.0, strip: CLAIM('Tribune, Premium Times, Punch, The Sun'), shots: [
-        shot(D4 + 'atiku3.jpg', { name: 'Atiku Abubakar', role: 'ADC', credit: 'Punch', head: 'On a break until Sunday', pos: '56% center' }),
-        shot(D4 + 'jonathan.jpg', { say: 'Former president Jonathan', name: 'Goodluck Jonathan', role: 'Former president', credit: 'Punch', head: 'Take it back, or be sued', pos: '46% center' }),
-        shot(D4 + 'duke.jpg', { say: 'Duke to take', name: 'Donald Duke', role: 'PRP', credit: 'Punch', head: 'His claim is about the 2015 election', pos: '55% center' }),
-        shot(D4 + 'igboho.jpg', { say: 'Police questioned', name: 'Sunday Igboho', credit: 'Punch', head: 'Police questioned him, his lawyer says', pos: '45% center' }),
-        shot(D4 + 'makinde.jpg', { say: 'threaten Makinde', name: 'Seyi Makinde', role: 'APM', credit: 'Daily Post', pos: '54% center' }),
-        shot(D4 + 'tinubu3.jpg', { say: "And Tinubu's", name: 'Bola Tinubu', role: 'APC', credit: 'Daily Trust', head: '"The threshold of a golden era"', pos: '66% center' }),
-      ] }),
-    d48({ card: '<div class="sm">Your move</div>No voter cards today or Monday', strip: 'INEC via Daily Trust, 14 Dec', shots: [
-        shot(D4 + 'pvc.jpg', { head: 'Closed: 25 and 28 December', credit: 'Daily Trust' }),
-        shot(wide(D4 + 'inec.jpg'), { say: 'The last day', head: 'Last day: Thursday 31 December' }),
-        shot(D4 + 'pvc.jpg', { say: 'Go yourself', head: 'Nobody can collect it for you', credit: 'Daily Trust', pos: '70% center' }),
-      ] }),
-    d48({ card: 'Which story matters most to you?', open: 4.6, strip: 'Naija Decides', shots: [
-        shot(`<div class="seq" data-src="assets/footage/abuja/" data-n="438" data-off="4" data-rate=".7"><img alt=""></div>`, { head: 'Merry Christmas to everyone celebrating', foot: 1, credit: 'Abuja, Abuja Drone Boys (Pexels)' }),
-      ] }),
-    d48({ open: 99, cap: false, strip: 'Naija Decides', src: `<h3>Sources</h3>
-      <p><b>Punch</b>, 23 and 24 Dec 2026: Court of Appeal judgment; ADC trustees on Gombe; Mark's message; Igboho and the police; SERAP</p>
-      <p><b>Channels</b>, 24 Dec: deaths in Kagara; Wobodo's account. <b>Daily Post</b>, 24 Dec: Rivers police; Bende clash</p>
-      <p><b>BusinessDay</b>, 24 Dec, and <b>Tribune</b>, 23 Dec: ADC and NDC on fuel subsidy. <b>The Sun</b>, 24 Dec: Tinubu's Christmas message</p>
-      <p><b>Premium Times</b>, 23 and 24 Dec: Obi's asset forms; Jonathan's letter to Duke. <b>Tribune</b>, 24 Dec: ADC campaign break</p>
-      <p>Public holidays: Ministry of Interior via Punch, 21 Dec. Voter cards: INEC via Daily Trust, 14 Dec. Fuel photo: Nairametrics</p>` }),
+    nx('', '', '', '', [
+      ph(B4 + 'car.jpg', { xl: 1, head: 'What happened to <span class="y">this car?</span>', credit: 'Photo: The Sun', pos: '46% center' }),
+      duo2(B4 + 'gombe.jpg', B4 + 'mark.jpg', { say: "Who's really leading", xl: 1, head: 'Who’s really leading <span class="y">the ADC?</span>', credit: 'Photos: Punch, Tribune', pa: '66% center', pb: '57% center' }),
+      ph(B4 + 'pump.jpg', { say: 'And could fuel', xl: 1, head: 'Could fuel subsidy <span class="y">come back?</span>', credit: 'Photo: Nairametrics', pos: '64% center' }),
+      t48("Here's what happened", 'Wed 23 to Thu 24 December', ['tinubu', 'car', 'atiku', 'police', 'obi2', 'gombe', 'pvc', 'makinde', 'supreme', 'duke'].map(k => B4 + k + '.jpg')),
+    ]),
+    nx('★', 'Top story', 'ADC · Abuja', 'red', [
+      duo2(B4 + 'gombe.jpg', B4 + 'mark.jpg', { head: 'One party, <span class="y">two leaderships</span>', name: 'Nafiu Bala Gombe &nbsp;|&nbsp; David Mark', credit: 'Photos: Punch, Tribune', pa: '66% center', pb: '57% center' }),
+      stack([['appeal', 23], ['sunapp', 23], ['adcsc', 23]], { say: 'On Wednesday', bk: B4 + 'supreme.jpg', gap: 318 }),
+      ph(B4 + 'mark.jpg', { say: 'against the side led', name: 'David Mark', head: 'Court ruled <span class="y">against his side</span>', credit: 'Photo: Tribune', pos: '62% center' }),
+      ph(B4 + 'atiku.jpg', { say: 'which put Atiku', name: 'Atiku Abubakar', role: 'His side’s candidate for president', credit: 'Photo: Punch', pos: '44% center' }),
+      ph(B4 + 'gombe.jpg', { say: 'A day later', name: 'Nafiu Bala Gombe', role: 'Acting chairman, the other side', credit: 'Photo: Punch', pos: '62% center' }),
+      art('bot', 24, 1, { say: 'gave Nafiu', hl: 'another year', bk: B4 + 'gombe2.jpg' }),
+      art('appeal', 23, 2, { say: 'But the same court', hl: 'his term ended', bk: B4 + 'gombe2.jpg' }),
+      ph(B4 + 'adc.jpg', { say: 'Mark says', name: 'David Mark says', head: 'The ADC <span class="y">will be on the ballot</span>', h: 640, y: 330 }),
+      art('adcsc', 23, 1, { say: 'and the party is going', hl: 'to the Supreme Court', bk: B4 + 'supreme.jpg' }),
+      ph(B4 + 'supreme.jpg', { say: 'No date', head: 'No date <span class="y">reported yet</span>', name: 'Supreme Court', credit: 'Photo: Punch', pos: '47% center' }),
+    ]),
+    nx('1', 'Violence in three states', 'Niger · Rivers · Abia', 'red', [
+      bands([[B4 + 'police.jpg', 'Niger', '50% 30%'], [B4 + 'car.jpg', 'Rivers', '50% 62%'], [B4 + 'apclp.jpg', 'Abia']], { credit: '' }),
+      ph(B4 + 'bago.jpg', { say: 'three people died', name: 'Governor Umaru Bago', role: 'The deaths were at his rally in Kagara', head: 'Police now say <span class="y">3 died</span>', pill: 'Channels <span>24 Dec</span>', credit: 'Photo: Daily Post', pos: '56% center' }),
+      art('kagara', 22, 1, { say: 'in Kagara', hl: 'Niger State', bk: B4 + 'police.jpg' }),
+      ph(B4 + 'car.jpg', { say: 'In Rivers', name: 'Rivers State', role: 'A car in Rotimi Amaechi’s convoy', credit: 'Photo: The Sun', pos: '46% center' }),
+      art('probe', 24, 1, { say: "they're investigating", hl: 'investigating the shots', bk: B4 + 'amaechi.jpg' }),
+      ph(B4 + 'amaechi.jpg', { say: 'Rotimi', name: 'Rotimi Amaechi', role: 'Atiku’s running mate, ADC', credit: 'Photo: Daily Post', pos: '48% center' }),
+      art('probe', 24, 2, { say: 'The ADC blames', hl: 'blames some', bk: B4 + 'amaechi.jpg', claim: 1, pill: 'by the ADC' }),
+      ph('assets/brief6/wobodo-amaechi.jpg', { say: 'Charles Wobodo', name: 'Charles Wobodo &nbsp;|&nbsp; Rotimi Amaechi', head: 'He tells it <span class="y">differently</span>', credit: 'Photo: Channels', h: 640, y: 330 }),
+      art('wob', 24, 1, { say: 'and says Amaechi', hl: 'Amaechi assaulted', bk: 'assets/brief6/wobodo-amaechi.jpg', claim: 1, pill: 'by Charles Wobodo' }),
+      ph(B4 + 'apclp.jpg', { say: 'And in Bende', name: 'Bende, Abia State', head: 'APC and LP <span class="y">supporters clash</span>', credit: 'Photo: Daily Post', h: 640, y: 330 }),
+      art('bende', 24, 1, { say: 'council office windows', hl: 'windows were broken', bk: B4 + 'apclp.jpg', claim: 1, pill: 'by Abia police' }),
+    ]),
+    nx('2', 'Fuel subsidy', 'Could it come back?', '', [
+      ph(B4 + 'pump.jpg', { head: 'Could it <span class="y">come back?</span>', credit: 'Photo: Nairametrics', pos: '64% center' }),
+      ph(B4 + 'tinubu.jpg', { say: 'President Tinubu', name: 'Bola Tinubu', role: 'President, APC candidate', head: 'He ended it <span class="y">in 2023</span>', credit: 'Photo: Daily Trust', pos: '52% center' }),
+      ph(B4 + 'atiku2.jpg', { say: 'Now the ADC', name: 'Atiku Abubakar', role: 'ADC', credit: 'Photo: Daily Trust', pos: '50% center' }),
+      art('atsub', 24, 1, { say: 'would subsidise producing', hl: 'producing fuel', bk: B4 + 'atiku2.jpg' }),
+      ph(B4 + 'obi.jpg', { say: "Obi's NDC", name: 'Peter Obi', role: 'NDC', credit: 'Photo: Daily Post', pos: '54% center' }),
+      art('ndcsub', 23, 1, { say: "it'd bring", hl: 'after a study', bk: B4 + 'obi.jpg' }),
+      ph('assets/fourp/market.jpg', { say: 'The reports give', head: 'Who pays? <span class="y">No plan given</span>', name: 'ADC and NDC', role: 'In the reports we read', credit: 'Photo: Nairametrics', pos: '40% center' }),
+      ph(B4 + 'tinubu2.jpg', { say: 'Tinubu says his reforms', name: 'Bola Tinubu', role: 'APC', head: 'Reforms <span class="y">starting to pay off</span>', claim: 1, pill: 'his Christmas message', credit: 'Photo: The Sun', pos: '46% center' }),
+      art('xmas', 24, 1, { say: 'though not for', hl: 'though not for', bk: B4 + 'tinubu2.jpg' }),
+    ]),
+    nx('3', 'Money', 'What do they own?', 'gold', [
+      f18({ name: 'All 18 candidates', head: 'Show us <span class="y">what you own</span>' }),
+      art('serap', 24, 1, { say: 'SERAP wants', hl: 'to publish', bk: B4 + 'serap.jpg' }),
+      art('serap', 24, 2, { say: 'It says the', hl: "doesn't expressly", bk: B4 + 'serap.jpg' }),
+      ph(B4 + 'serap.jpg', { say: 'but voters', name: 'SERAP says', head: 'Voters should be <span class="y">able to check</span>', h: 620, y: 330 }),
+      ph(B4 + 'obi2.jpg', { say: 'Meanwhile', name: 'Peter Obi', role: 'NDC', head: 'Still disagrees with <span class="y">Premium Times</span>', credit: 'Photo: Punch', pos: '58% center' }),
+      art('obi', 23, 1, { say: 'He says they were', hl: 'checked and cleared', bk: B4 + 'obi2.jpg', claim: 1, pill: 'by Peter Obi' }),
+    ]),
+    nx('4', 'On the trail', 'Atiku · Duke · Makinde · Tinubu', '', [
+      ph(B4 + 'atiku3.jpg', { name: 'Atiku Abubakar', role: 'ADC', head: 'On a break <span class="y">until Sunday</span>', credit: 'Photo: Punch', pos: '56% center' }),
+      ph(B4 + 'jonathan.jpg', { say: 'Former president', name: 'Goodluck Jonathan', role: 'Former president', credit: 'Photo: Punch', pos: '46% center' }),
+      ph(B4 + 'duke.jpg', { say: 'Duke to take', name: 'Donald Duke', role: 'PRP', credit: 'Photo: Punch', h: 860, y: 280, pos: '55% center' }),
+      art('jona', 23, 1, { say: 'about the twenty', hl: 'about the twenty', bk: B4 + 'jonathan.jpg' }),
+      ph(B4 + 'igboho.jpg', { say: 'Police questioned', name: 'Sunday Igboho', role: 'Questioned by police in Oyo', credit: 'Photo: Punch', pos: '45% center' }),
+      ph(B4 + 'makinde.jpg', { say: 'threaten Makinde', name: 'Seyi Makinde', role: 'APM', credit: 'Photo: Daily Post', pos: '54% center' }),
+      art('igboho', 24, 1, { say: 'his lawyer says', hl: 'his lawyer says', bk: B4 + 'igboho.jpg' }),
+      ph(B4 + 'tinubu3.jpg', { say: "And Tinubu's", name: 'Bola Tinubu', role: 'APC', credit: 'Photo: Daily Trust', pos: '66% center' }),
+      art('xmas', 24, 2, { say: 'says Nigeria is', hl: 'the threshold', bk: B4 + 'tinubu3.jpg' }),
+    ]),
+    nx('!', 'Your move', 'INEC voter cards', 'gold', [
+      ph(B4 + 'pvc.jpg', { head: 'No PVCs <span class="y">today or Monday</span>', credit: 'Photo: Daily Trust' }),
+      art('hol', 21, 1, { say: "That's today", hl: "That's today", bk: B4 + 'pvc.jpg' }),
+      art('pvc', 18, 1, { say: 'The last day', hl: 'Thursday', bk: B4 + 'inec.jpg' }),
+      ph(B4 + 'inec.jpg', { say: 'at your INEC', name: 'Where', head: 'Your INEC <span class="y">local govt office</span>', h: 640, y: 320 }),
+      ph(B4 + 'pvc.jpg', { say: 'Go yourself', head: 'Go yourself. <span class="y">Nobody can collect it for you</span>', credit: 'Photo: Daily Trust', pos: '70% center' }),
+    ]),
+    nx('?', 'Your turn', 'Comment the number', '', [
+      `<div class="shot">${nxBk(B4 + 'tinubu3.jpg')}${[['★', 'red', 'Who leads the ADC?', 'supreme.jpg', '50% 40%'], ['1', 'red', 'Violence', 'car.jpg', '50% 60%'], ['2', '', 'Fuel subsidy', 'pump.jpg', '50% 45%'], ['3', 'gold', 'What they own', 'serap.jpg', '50% 50%']].map(([n, c, t, i, pos], j) => `<div class="pick" data-in="${j % 2 ? 'right' : 'left'}" data-i="${j}" style="top:${326 + j * 236}px;height:236px"><img src="${B4 + i}" alt="" style="object-position:${pos}"><div><span class="nb-num ${c}">${n}</span>${t}</div></div>`).join('')}</div>`,
+    ]),
+    sources([
+      '<b>Punch</b>, 23 & 24 Dec 2026: Court of Appeal judgment; ADC trustees on Nafiu Bala Gombe; David Mark; Obi on his asset forms; SERAP; Sunday Igboho · <b>The Sun</b>, 23 & 24 Dec: Court of Appeal; Amaechi\'s convoy; Tinubu\'s Christmas message',
+      '<b>Channels</b>, 24 Dec: three deaths in Kagara; Charles Wobodo · <b>Daily Post</b>, 22 to 24 Dec: Kagara; Rivers police; Bende; Jonathan and Duke',
+      '<b>BusinessDay</b>, 24 Dec, and <b>Tribune</b>, 23 Dec: ADC and NDC on fuel subsidy · <b>Tribune</b>, 23 & 24 Dec: ADC appeal; campaign break · <b>Premium Times</b>, 23 & 24 Dec: Obi\'s asset forms',
+      'Public holidays: Punch, 21 Dec · Voter cards: INEC via Daily Trust, 18 Dec · Articles are shown as published, highlights are ours',
+    ]),
   ],
 });
 window.NARRATION['news-2026-12-25-48h'] = [
   ['urgent', "What happened to this car? Who's really leading the ADC? And could fuel subsidy come back? Here's what happened in the last forty-eight hours."],
   ...window.NARRATION['news-2026-12-25'].slice(1),
 ];
-/* </b48> */
+/* </nx> */
 
 /* ---------------- Did you know? Young voters (13 Dec, 19:00 WAT). No candidates: register facts only. ---------------- */
 window.VIDEOS.push({
@@ -3451,46 +3482,6 @@ xPush('results-night', 'Don’t share that result yet',
     ['fired',   "Publishing a result you know is false can mean four years in prison. So wait for INEC. Is your polling unit's result up yet? Tell us."],
   ]);
 /* </explainers> */
-/* <ex48> */
-/* Explainers in the same look, in Abuja taxi green with white stripes (news stays danfo yellow). Narration and voice are unchanged. */
-const g48 = o => { const s = d48({ strip: 'Naija Decides', ...o }); s.cls = 'd48 g'; return s; };
-/* Two bars on the card: [label, value, share of the full width, narrator's words]. */
-const bars48 = (title, rows) => `<div class="sm big">${title}</div>${rows.map(([l, v, w, say]) => `<div class="d-bar"><div class="d-bl a" data-a="fade" data-say="${say}">${l}</div><i class="a" data-a="bar" data-w="${w}" data-say="${say}"></i><div class="d-bv a" data-a="fade" data-say="${say}">${v}</div></div>`).join('')}`;
-const look48 = (id, scenes) => { const v = window.VIDEOS.find(x => x.id === id); v.scenes = scenes; v.look = 'd48'; };
-
-look48('promise-vs-reality', [
-  g48({ open: -1, close: 'what did we get', card: 'So what did we get?', shots: [
-    shot(D4 + 'tinubu3.jpg', { head: '12% growth', big: 1, credit: 'Daily Trust', pos: '66% center' }),
-    shot('assets/fourp/lagos.jpg', { say: 'Fifteen thousand', head: '15,000 mega&shy;watts', big: 1, credit: 'Nairametrics', pos: '70% center' }),
-    shot('assets/fourp/market.jpg', { say: 'An end', head: 'An end to extreme poverty', big: 1, credit: 'Nairametrics', pos: '40% center' }),
-  ] }),
-  g48({ open: -1, shots: [
-    shot(D4 + 'tinubu.jpg', { name: 'Bola Tinubu', head: 'What he promised in 2022', credit: 'Daily Trust', pos: '52% center' }),
-    shot(`<div class="d-faces">${FACE_KEYS.map(k => `<img src="site/photos/${k}.jpg" alt="">`).join('')}</div>`, { say: "he's the only", head: 'Only one has been president' }),
-  ] }),
-  g48({ openSay: 'that every bill', strip: 'Nairametrics, TCN, NERC', card: bars48('Power', [['Promised', '15,000 MW', 100, 'fifteen thousand megawatts'], ['The most the grid has carried', '5,802 MW', 39, 'The most the grid']]), shots: [
-    shot('<div class="seq" data-src="assets/footage/candle/" data-n="360" data-off="0" data-rate=".7"><img alt=""></div>', { name: 'Promised: a meter for every bill', head: '4.8 million customers have none', foot: 1, credit: 'Mixkit' }),
-  ] }),
-  g48({ openSay: "That's the fastest", strip: 'BusinessDay, NBS (Q3 2026)', card: bars48('Economic growth', [['Promised, every year', '12%', 100, 'twelve percent'], ['Best quarter so far', '4.99%', 42, 'The best quarter']]), shots: [
-    shot('assets/fourp/lagos.jpg', { head: 'The fastest growth in five years', credit: 'Nairametrics', pos: '60% center' }),
-    shot('assets/fourp/cbn.jpg', { say: "but it's far", head: 'But far behind the target', credit: 'Nairametrics' }),
-  ] }),
-  g48({ open: .9, close: 'But the World Bank', strip: 'World Bank via Nairametrics, Apr 2026', card: bars48('Nigerians in poverty', [['2023', '56%', 56, 'fifty-six'], ['2025', '63%', 63, 'sixty-three']]), shots: [
-    shot('assets/fourp/market.jpg', { name: 'Extreme poverty', head: 'The promise: end it', credit: 'Nairametrics', pos: '40% center' }),
-  ] }),
-  g48({ card: 'What was kept', strip: 'Nairametrics, NELFUND', shots: [
-    shot('site/news/n213.jpg', { name: 'Fuel subsidy', head: 'Ended on his first day', credit: 'Daily Post', pos: '44% center' }),
-    shot('site/news/n639.jpg', { say: 'He promised student', name: 'Student loans', head: '1.6 million paid out', credit: 'The Sun', pos: '48% center' }),
-  ] }),
-  g48({ open: -1, close: "what's your verdict", card: 'Kept, or broken?', shots: [
-    shot(D4 + 'tinubu2.jpg', { name: 'His government says', head: 'The reforms are starting to pay off', credit: 'The Sun', pos: '46% center' }),
-    shot('assets/fourp/market.jpg', { say: 'His critics', name: 'His critics say', head: 'Families paid too high a price', credit: 'Nairametrics', pos: '78% center' }),
-  ] }),
-  g48({ open: 99, cap: false, src: `<h3>Sources</h3>
-    <p>Promises: <b>BusinessDay</b> (12% growth, Jun 2022); <b>Nairametrics</b> (15,000 MW, Jun 2022); <b>ThisDay</b> and <b>TheCable</b> (Oct 2022 manifesto)</p>
-    <p>Record: <b>TCN</b> peak of 5,801.84 MW, Mar 2025; <b>NERC</b> meters, Q2 2026; <b>NBS</b> growth, Q3 2026; <b>World Bank</b> poverty, Apr 2026; <b>NELFUND</b>, Nov 2026. All via Nairametrics</p>` }),
-]);
-/* </ex48> */
 })();
 
 /* Closing promo for the Naija Decides website, added to every video. */
@@ -3503,10 +3494,6 @@ look48('promise-vs-reality', [
       <div class="feat a" data-a="up" data-t=".9">${['Compare the candidates','Fact-checks with receipts','News brief every 2 days','The live Naija Decides Rank'].map(x => `<span>${x}</span>`).join('')}</div>
       <div class="a" data-a="stamp" data-t="1.6"><span class="linkbio">Link in bio</span></div>
     </div>` };
-  const PROMO48 = { dur: 6, cls: 'd48', html: `
-    <div class="d-shots"><div class="shot"><div class="d-faces">${FACE_KEYS.map(k => `<img src="site/photos/${k}.jpg" alt="">`).join('')}</div><div class="d-low"><div class="d-head xl">Naija Decides</div></div></div></div>
-    <div class="d-body" data-open=".5" data-close="99"><div class="d-strip"></div><div class="d-line">Compare all 18.<br>Link in bio.</div></div>
-    <div class="d-skirt"></div>` };
-  window.VIDEOS.forEach(v => v.scenes.push(v.look === 'd48' ? PROMO48 : PROMO));
+  window.VIDEOS.forEach(v => v.scenes.push(PROMO));
   Object.keys(window.NARRATION).forEach(id => window.NARRATION[id].push(['fired', 'Want the full facts? Compare the candidates, check the claims, and follow the live rank on Naija Decides. The link is in our bio!']));
 })();

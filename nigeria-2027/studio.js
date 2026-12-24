@@ -58,45 +58,54 @@
       if (s.cap) {
         const line = ((window.NARRATION || {})[video.id] || [])[si];
         const text = typeof s.cap === 'string' ? s.cap : (Array.isArray(line) ? line[1] : line) || '';
-        caps = makeCaps(text, dur, ((window.VO_WORDS || {})[video.id] || [])[si], /\bd48\b/.test(s.cls || ''));
+        caps = makeCaps(text, dur, ((window.VO_WORDS || {})[video.id] || [])[si]);
         const c = document.createElement('div'); c.className = 'cap'; el.appendChild(c); caps.el = c;
       }
       scenes.push({ el, start: total, dur, mood: s.mood || video.mood || '', anims, caps,
-        d48: el.classList.contains('d48') ? d48Parts(el, dur) : null,
+        nx: el.classList.contains('nx') ? nxParts(el, dur) : null,
         kb: [...el.querySelectorAll('.kb')], flips: [...el.querySelectorAll('.flip')] });
       total += dur;
       const b = document.createElement('div'); b.appendChild(document.createElement('i')); barsEl.appendChild(b);
     });
     window.__duration = total;
-    waits.push(...waits48); waits48 = [];
     window.__fitted = Promise.all(waits);
     seek(0);
   }
 
-  // 48 Hours look: the yellow body slides (closed = covers the screen, open = photo showing) and the shots cut on the narration.
-  let waits48 = [];
-  function d48Parts(el, dur) {
-    const body = el.querySelector('.d-body'), at = n => (n && n.dataset.t !== undefined ? +n.dataset.t : null);
+  // Last-48-hours look: a scene is a run of full-screen shots that cut on the narrator's words (data-say).
+  // Articles start on the headline, scroll to the quoted line and highlight it; [data-in] parts slide in one after another.
+  function nxParts(el, dur) {
     const shots = [...el.querySelectorAll('.shot')].map((n, i) => ({ n, t: i ? +(n.dataset.t || 0) : 0 }));
-    const close = el.querySelector('.d-close'), card = el.querySelector('.d-card:not(.fix)');
-    // The title fills the card: grow it until it would touch the captions or the right edge.
-    if (card) waits48.push(document.fonts.load('800 200px Bricolage').then(() => { for (let f = 340; f > 120; f -= 4) { card.style.fontSize = f + 'px'; if (card.scrollHeight <= 990 && card.scrollWidth <= 920) break; } }));
-    const openAt = el.querySelector('.d-open');
-    return { body, shots, card: [...el.querySelectorAll('.d-card,.d-src')], open: openAt ? at(openAt) : +(body.dataset.open ?? 1.7), close: close ? at(close) : body.dataset.close !== undefined ? +body.dataset.close : dur - .28 };
+    shots.forEach((o, i) => {
+      o.end = shots[i + 1] ? shots[i + 1].t : dur;
+      o.push = [...o.n.querySelectorAll('.pic:not(.still) img,.half img')];
+      o.ins = [...o.n.querySelectorAll('[data-in]')].map(n => ({ n, kind: n.dataset.in, t: n.dataset.t !== undefined ? +n.dataset.t : o.t + .05 + (+n.dataset.i || 0) * .17 }));
+      const col = o.n.querySelector('.col'); if (!col) return;
+      const mk = [...col.querySelectorAll('.mk')], par = col.querySelector('.par');
+      o.col = col; o.mk = mk; o.hl = Math.max(o.t + .15, +(col.dataset.t || o.t + 1.1)); o.hlD = Math.min(1.7, Math.max(.45, (o.end - o.hl) * .6));
+      const y = mk.map(m => parseFloat(m.style.top) / 100 * par.offsetHeight), h = mk.length ? parseFloat(mk[0].style.height) / 100 * par.offsetHeight : 0;
+      const mid = mk.length ? par.offsetTop + (y[0] + y[y.length - 1] + h) / 2 : 0, all = par ? par.offsetTop + par.offsetHeight : 0;
+      o.scroll = all < 760 ? 0 : Math.max(0, Math.min(mid - 330, all - 480));
+    });
+    return shots;
   }
-  const SEAM = 1250;
-  function drawD48(d, lt) {
-    let p = d.open < 0 ? 1 : eInOut(clamp((lt - d.open) / .45));
-    if (lt > d.close) p = Math.min(p, 1 - eInOut(clamp((lt - d.close) / .26)));
-    d.body.style.transform = `translateY(${(p * SEAM).toFixed(1)}px)`;
-    d.card.forEach(n => { n.style.opacity = clamp(1 - p / .3); });
-    let i = 0; d.shots.forEach((o, j) => { if (lt >= o.t) i = j; });
-    d.shots.forEach((o, j) => {
-      o.n.style.visibility = j === i ? 'inherit' : 'hidden';
-      if (j !== i) return;
-      const end = d.shots[j + 1] ? d.shots[j + 1].t : d.close + .3, k = clamp((lt - o.t) / Math.max(.5, end - o.t)), punch = j ? .09 * (1 - eOut(clamp((lt - o.t) / .26))) : 0;
-      const m = o.n.firstElementChild, dx = (j % 2 ? 1 : -1) * +(o.n.dataset.kx || 1);
-      if (m) m.style.transform = `scale(${(1.03 + .07 * k + punch).toFixed(4)}) translateX(${(dx * 1.3 * k).toFixed(2)}%)`;
+  function drawNx(shots, lt) {
+    let i = 0; shots.forEach((o, j) => { if (lt >= o.t) i = j; });
+    shots.forEach((o, j) => {
+      o.n.style.visibility = j === i ? 'inherit' : 'hidden'; if (j !== i) return;
+      const x = lt - o.t, k = clamp(x / Math.max(1.2, o.end - o.t)), punch = .1 * (1 - eOut(clamp(x / .3))), dir = j % 2 ? 1 : -1;
+      o.push.forEach(m => { m.style.transform = `scale(${(1.04 + .08 * k + punch).toFixed(4)}) translateX(${(dir * 1.4 * (k - .5)).toFixed(2)}%)`; });
+      o.ins.forEach(q => {
+        const e = eOut(clamp((lt - q.t) / .42)), v = lt >= q.t ? 1 : 0, r = q.n.dataset.r ? ` rotate(${q.n.dataset.r}deg)` : '';
+        q.n.style.opacity = q.kind === 'up' ? e * v : v;
+        q.n.style.transform = (q.kind === 'left' ? `translateX(${(e - 1) * 1100}px)` : q.kind === 'right' ? `translateX(${(1 - e) * 1100}px)` : q.kind === 'drop' ? `translateY(${(1 - e) * 900}px)` : `translateY(${(1 - e) * 60}px)`) + r;
+      });
+      if (o.col) {
+        const g = eInOut(clamp((lt - (o.hl - .55)) / .5)), z = 1 + .05 * g + .02 * k;
+        o.col.style.transform = `translateY(${(-o.scroll * g + (1 - eOut(clamp(x / .35))) * 420).toFixed(1)}px) scale(${z.toFixed(4)})`;
+        const W = o.mk.map(m => parseFloat(m.style.width)), tot = W.reduce((a, b) => a + b, 0) || 1; let done = eInOut(clamp((lt - o.hl) / o.hlD)) * tot;
+        o.mk.forEach((m, q) => { m.style.transform = `scaleX(${clamp(done / W[q]).toFixed(4)})`; done -= W[q]; });
+      }
     });
   }
 
@@ -127,7 +136,7 @@
   }
 
   const sayKey = w => w.toLowerCase().replace(/[^\p{L}\p{N}₦%$]/gu, '');
-  function makeCaps(text, dur, times, wide) {
+  function makeCaps(text, dur, times) {
     const words = text.replace(/\.\.\./g, '…').split(/\s+/).filter(Boolean);
     // Exact word times from the voice engine when we have them (clip starts 0.25s into the scene).
     const exact = Array.isArray(times) && times.length === words.length + 1;
@@ -142,7 +151,7 @@
       cur.push(o);
       const len = cur.reduce((a, x) => a + x.w.length + 1, 0);
       const pause = exact && i + 1 < timed.length && timed[i + 1].at - o.at > .75;
-      const brk = /[.!?,;:…"”]$/.test(words[i]) || cur.length >= (wide ? 6 : 3) || len >= (wide ? 30 : 16) || pause;
+      const brk = /[.!?,;:…"”]$/.test(words[i]) || cur.length >= 3 || len >= 16 || pause;
       if (brk) { chunks.push(cur); cur = []; }
     });
     if (cur.length) chunks.push(cur);
@@ -160,7 +169,6 @@
     if (i < 0) return;
     const ch = c.chunks[i], k = clamp((lt - ch.at) / .14);
     c.el.style.transform = `scale(${(.86 + .14 * eBack(k)).toFixed(3)})`;
-    [...c.el.children].forEach((sp, j) => sp.classList.toggle('said', lt >= ch.ws[j].at - .04));
     [...c.el.children].forEach((sp, j) => sp.classList.toggle('on', lt >= ch.ws[j].at - .04 && (j === ch.ws.length - 1 || lt < ch.ws[j + 1].at - .04)));
   }
 
@@ -209,8 +217,8 @@
       s.el.style.opacity = clamp(lt / .12) * (1 - kout);
       s.el.style.transform = `scale(${((1 + .08 * (1 - kin)) * (1 + .02 * clamp(lt / s.dur)) * (1 - kout * .05)).toFixed(4)})`;
       flash.style.opacity = i ? (.3 * (1 - clamp(lt / .22))).toFixed(3) : 0;
-      if (s.d48) { s.el.style.opacity = 1; s.el.style.transform = 'none'; flash.style.opacity = 0; drawD48(s.d48, lt); }
       s.anims.forEach(o => applyAnim(o, lt - o.t));
+      if (s.nx) drawNx(s.nx, lt);
       // Real footage as a JPEG sequence (assets/footage/<name>/0001.jpg…), stepped frame by frame so renders stay exact.
       s.el.querySelectorAll('.seq').forEach(q => {
         const n = +q.dataset.n, f = Math.min(n - 1, Math.max(0, Math.floor(((+q.dataset.off || 0) + lt * (+q.dataset.rate || 1)) * 30)));
@@ -244,6 +252,7 @@
   // Sound-effect cue points for the renderer: a whoosh on each cut, a hit when a stamp lands.
   window.__sfx = () => ({
     cuts: scenes.slice(1).map(s => s.start),
+    soft: scenes.flatMap(s => (s.nx || []).slice(1).filter(o => o.t > 0 && /\b(art|stack|bands)\b/.test(o.n.className)).map(o => s.start + o.t)),
     hits: scenes.flatMap(s => s.anims.filter(o => o.a === 'stamp').map(o => s.start + o.t)),
   });
 

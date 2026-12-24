@@ -138,6 +138,7 @@ async function renderVideo(v) {
   if (clips.length && v.sfx !== false) {
     const cues = await page.evaluate(() => window.__sfx());
     cues.cuts.forEach(at => clips.push({ mp3: SFX.whoosh, at: Math.max(0, at - 0.18), gain: 0.35 }));
+    (cues.soft || []).forEach(at => clips.push({ mp3: SFX.whoosh, at: Math.max(0, at - 0.12), gain: 0.16 }));
     cues.hits.forEach(at => clips.push({ mp3: SFX.hit, at, gain: 0.5 }));
   }
   if (clips.length) {
