@@ -13,9 +13,9 @@ async function one(id) {
   const p = await open(id), total = await p.evaluate(() => TOTAL);
   if (frames) { for (const f of frames) { await p.evaluate(f => seek(f), f); await p.screenshot({ path: path.join(out, `${id}-${String(f).padStart(4, '0')}.png`) }); } return p.close(); }
   const wav = path.join(out, `${id}.wav`); execFileSync('python3', [path.join(here, 'beat.py'), total / 16, id === 'election' ? 8 : 4, wav]);
-  const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', '30', '-c:v', 'mjpeg', '-i', '-', '-i', wav, '-vf', 'scale=out_range=tv:out_color_matrix=bt709,format=yuv420p', '-c:v', 'libx264', '-crf', '19', '-preset', 'medium', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv',
+  const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', '30', '-c:v', 'mjpeg', '-i', '-', '-i', wav, '-vf', 'scale=out_range=tv:out_color_matrix=bt709,format=yuv420p', '-c:v', 'libx264', '-crf', '21', '-maxrate', '14M', '-bufsize', '28M', '-preset', 'medium', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv',
     '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', '-t', String(total / 30), '-movflags', '+faststart', path.join(out, `${id}.mp4`)], { stdio: ['pipe', 'inherit', 'inherit'] });
   for (let f = 0; f < total; f++) { await p.evaluate(f => seek(f), f); const j = await p.screenshot({ type: 'jpeg', quality: 93 }); if (!ff.stdin.write(j)) await new Promise(r => ff.stdin.once('drain', r)); }
   ff.stdin.end(); await new Promise((r, x) => ff.on('close', c => c ? x(new Error('ffmpeg ' + c)) : r())); await p.close(); console.log('done', id);
 }
-const queue = [...ids]; await Promise.all([1, 2, 3].map(async () => { while (queue.length) await one(queue.shift()); })); await br.close();
+const queue = [...ids]; await Promise.all([1, 2, 3, 4].map(async () => { while (queue.length) await one(queue.shift()); })); await br.close();

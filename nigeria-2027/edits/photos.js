@@ -1,0 +1,20 @@
+/* Extra photos per candidate, matched by the publisher's own caption or article. eye = [x, y, eye-to-chin] in the square crop, px = crop size, cr = outlet. */
+window.PHOTOS = {
+  'abbas-bin': [{"f": "abbas-bin-1", "eye": [0.5, 0.409, 0.183], "px": 552, "cr": "VON"}, {"f": "abbas-bin-2", "eye": [0.5, 0.297, 0.243], "px": 1063, "cr": "Guardian"}, {"f": "abbas-bin-3", "eye": [0.5, 0.347, 0.267], "px": 450, "cr": "Nigeria Info"}],
+  'adebayo': [{"f": "adebayo-1", "eye": [0.5, 0.339, 0.2], "px": 643, "cr": "Punch"}, {"f": "adebayo-2", "eye": [0.5, 0.357, 0.273], "px": 925, "cr": "Daily Post"}, {"f": "adebayo-3", "eye": [0.5, 0.267, 0.207], "px": 841, "cr": "The Sun"}],
+  'adebisi': [{"f": "adebisi-1", "eye": [0.5, 0.315, 0.258], "px": 759, "cr": "NAN"}, {"f": "adebisi-2", "eye": [0.5, 0.352, 0.22], "px": 325, "cr": "ARISE News"}],
+  'adenuga': [{"f": "adenuga-1", "eye": [0.5, 0.208, 0.188], "px": 237, "cr": "Nairametrics"}],
+  'agada': [{"f": "agada-1", "eye": [0.5, 0.296, 0.267], "px": 982, "cr": "ARISE News"}, {"f": "agada-2", "eye": [0.436, 0.339, 0.206], "px": 584, "cr": "Guardian"}, {"f": "agada-3", "eye": [0.5, 0.319, 0.175], "px": 512, "cr": "NAN"}],
+  'atiku': [{"f": "atiku-1", "eye": [0.5, 0.457, 0.22], "px": 1440, "cr": "Punch"}, {"f": "atiku-2", "eye": [0.5, 0.288, 0.144], "px": 1421, "cr": "Punch"}, {"f": "atiku-3", "eye": [0.5, 0.42, 0.3], "px": 675, "cr": "Premium Times"}],
+  'duke': [{"f": "duke-1", "eye": [0.5, 0.507, 0.287], "px": 1152, "cr": "Premium Times"}, {"f": "duke-2", "eye": [0.5, 0.39, 0.327], "px": 1063, "cr": "Guardian"}, {"f": "duke-3", "eye": [0.5, 0.293, 0.233], "px": 415, "cr": "Peoples Gazette"}],
+  'makinde': [{"f": "makinde-1", "eye": [0.5, 0.36, 0.184], "px": 1137, "cr": "Daily Post"}, {"f": "makinde-2", "eye": [0.5, 0.396, 0.208], "px": 534, "cr": "Premium Times"}, {"f": "makinde-3", "eye": [0.5, 0.317, 0.15], "px": 819, "cr": "The Sun"}],
+  'nkem-okereke': [{"f": "nkem-okereke-1", "eye": [0.5, 0.227, 0.167], "px": 863, "cr": "Tribune"}, {"f": "nkem-okereke-2", "eye": [0.5, 0.364, 0.2], "px": 528, "cr": "ARISE News"}, {"f": "nkem-okereke-3", "eye": [0.5, 0.33, 0.17], "px": 320, "cr": "Daily Trust"}],
+  'nwanyanwu': [{"f": "nwanyanwu-1", "eye": [0.5, 0.463, 0.283], "px": 415, "cr": "Premium Times"}, {"f": "nwanyanwu-2", "eye": [0.5, 0.409, 0.191], "px": 300, "cr": "ARISE News"}, {"f": "nwanyanwu-3", "eye": [0.5, 0.418, 0.2], "px": 302, "cr": "ARISE News"}],
+  'obi': [{"f": "obi-1", "eye": [0.5, 0.28, 0.247], "px": 1066, "cr": "The Sun"}, {"f": "obi-2", "eye": [0.5, 0.317, 0.165], "px": 818, "cr": "Premium Times"}, {"f": "obi-3", "eye": [0.5, 0.333, 0.193], "px": 453, "cr": "The Sun"}],
+  'sunday-okereke': [{"f": "sunday-okereke-1", "eye": [0.5, 0.243, 0.173], "px": 719, "cr": "Guardian"}, {"f": "sunday-okereke-2", "eye": [0.5, 0.367, 0.307], "px": 600, "cr": "ThisDay"}, {"f": "sunday-okereke-3", "eye": [0.5, 0.373, 0.333], "px": 400, "cr": "Peoples Gazette"}],
+  'okwori': [{"f": "okwori-1", "eye": [0.5, 0.42, 0.293], "px": 800, "cr": "Premium Times"}, {"f": "okwori-2", "eye": [0.458, 0.404, 0.267], "px": 864, "cr": "Idoma Voice"}],
+  'omo-aje': [{"f": "omo-aje-1", "eye": [0.5, 0.33, 0.25], "px": 506, "cr": "Guardian"}, {"f": "omo-aje-2", "eye": [0.486, 0.338, 0.162], "px": 740, "cr": "Blueprint"}, {"f": "omo-aje-3", "eye": [0.5, 0.373, 0.191], "px": 1056, "cr": "The Sun"}],
+  'onor': [{"f": "onor-1", "eye": [0.5, 0.31, 0.267], "px": 600, "cr": "ThisDay"}, {"f": "onor-2", "eye": [0.5, 0.383, 0.267], "px": 795, "cr": "Vanguard"}],
+  'sowore': [{"f": "sowore-1", "eye": [0.5, 0.26, 0.26], "px": 800, "cr": "Punch"}, {"f": "sowore-2", "eye": [0.5, 0.263, 0.168], "px": 547, "cr": "Naija News"}, {"f": "sowore-3", "eye": [0.5, 0.443, 0.279], "px": 672, "cr": "Daily Post"}],
+  'tinubu': [{"f": "tinubu-1", "eye": [0.5, 0.356, 0.176], "px": 784, "cr": "Premium Times"}, {"f": "tinubu-2", "eye": [0.5, 0.467, 0.293], "px": 700, "cr": "Tribune"}, {"f": "tinubu-3", "eye": [0.5, 0.307, 0.167], "px": 1102, "cr": "Tribune"}]
+};
