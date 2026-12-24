@@ -400,3 +400,39 @@ body.render #stage{transform:none!important}
 .fp-side .card.crit{border-color:var(--red)}.fp-side .card.crit .small{color:var(--red)}
 .credit.r{left:auto;right:var(--safe-right)}
 .scene .dyk-bg ~ .credit{position:absolute!important;z-index:2}
+/* Explainers (late Dec 2026): promised-vs-real bars, face grid, score sheet, lamp */
+.xb{margin-bottom:26px}
+.xb-l{font:800 34px/1 Inter;color:var(--muted);margin-bottom:12px;text-transform:uppercase;letter-spacing:.05em}
+.xb-t{position:relative;height:118px;border-radius:24px;background:rgba(255,255,255,.08);border:2px solid var(--line);overflow:hidden}
+.xb-t i{position:absolute;left:0;top:0;bottom:0;width:0;display:block}
+.xb-t b{position:absolute;left:30px;top:50%;transform:translateY(-50%);font:400 70px/1 Anton;color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.65)}
+.xf{display:grid;grid-template-columns:repeat(5,148px);gap:18px;margin-bottom:10px}
+.xf i{width:148px;height:148px;border-radius:50%;background:#0d3a24 center 20%/cover no-repeat;box-shadow:0 0 0 5px rgba(255,255,255,.85),0 8px 24px rgba(0,0,0,.45)}
+.xsheet{background:#fdfaf0;color:#0b1f14;border-radius:30px;padding:16px 34px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.xsheet div{display:flex;align-items:center;gap:22px;font:800 50px/1 Inter;padding:24px 0;border-bottom:3px dashed rgba(11,31,20,.2)}
+.xsheet div span{width:64px;height:64px;border-radius:18px;background:#0b8f4d;color:#fff;font:400 42px/64px Anton;text-align:center}
+.xsheet div b{margin-left:auto;font:400 58px/1 Anton;color:rgba(11,31,20,.5)}
+.xsheet .tot{border-bottom:0;font:400 66px/1 Anton;text-transform:uppercase}
+.xsheet .tot b{font-size:74px;color:#0b8f4d}
+.xlamp{position:absolute;inset:0;background:radial-gradient(circle at 50% 24%,rgba(255,205,80,.55),rgba(255,205,80,.12) 28%,rgba(0,0,0,.55) 60%)}
+.dyk-shade.xlite{background:linear-gradient(180deg,rgba(3,19,11,.38),rgba(3,19,11,.5) 32%,rgba(3,19,11,.72) 66%,rgba(3,19,11,.94))}
+.scene:has(.xlite) .h1,.scene:has(.xlite) .h2,.scene:has(.xlite) .h3,.scene:has(.xlite) .big{text-shadow:0 4px 22px rgba(0,0,0,.55)}
+.scene:has(.xlite) .mark,.scene:has(.xgrid) .mark{text-shadow:none}
+.scene:has(.xlite) .card,.scene:has(.xgrid) .card{background:rgba(3,19,11,.66)}
+.scene:has(.xlite) .xb-t,.scene:has(.xgrid) .xb-t{background:rgba(3,19,11,.62)}
+.scene:has(.xgrid) .xb-l,.scene:has(.xlite) .xb-l,.scene:has(.xlite) .card .small,.scene:has(.xgrid) .card .small,.scene:has(.xlite) .sub,.scene:has(.xgrid) .sub{color:rgba(255,255,255,.86)}
+.xgrid{position:absolute;inset:0;width:100%;height:100%}
+.xgrid-sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,19,11,.25),rgba(3,19,11,.42) 60%,rgba(3,19,11,.72))}
+.xt{display:flex;flex-direction:column;gap:16px;margin-top:22px}
+.xt>div{display:flex;align-items:center;gap:22px;background:rgba(255,255,255,.07);border-radius:24px;padding:14px 22px}
+.xt i,.xsw i{width:112px;height:112px;border-radius:50%;background-size:cover;background-position:center top;flex:none}
+.xt span{flex:1;min-width:0}.xt b{display:block;font-size:42px;line-height:1.1;color:#fff}.xt em{display:block;font-style:normal;font-size:34px;color:var(--gold)}
+.xt u{text-decoration:none;font-weight:800;font-size:32px;color:#fff;background:rgba(255,255,255,.14);border-radius:12px;padding:6px 16px}
+.xsw{display:flex;align-items:center;gap:20px;margin:22px 0;background:rgba(255,255,255,.07);border-radius:26px;padding:18px 24px}
+.xsw span{flex:1;font-size:42px;font-weight:700;color:#fff}.xsw b{font-size:52px;color:var(--green)}.xsw b.o{color:rgba(255,255,255,.5);text-decoration:line-through}.xsw em{font-style:normal;font-size:46px;color:#fff}
+.xg{display:grid;grid-template-columns:repeat(5,1fr);gap:22px 12px;margin-top:24px}
+.xg div{text-align:center}.xg i{display:block;width:132px;height:132px;margin:0 auto 8px;border-radius:50%;background-size:cover;background-position:center top}.xg b{font-size:38px;color:#fff}
+.xduo{display:flex;gap:28px}.xduo i{flex:1;height:520px;border-radius:32px;background-size:cover;background-position:center top}
+.xphone{font-size:300px;line-height:1}
+.xppl{display:flex;gap:26px;margin:20px 0}.xppl i{width:130px;height:240px;border-radius:65px 65px 24px 24px;background:rgba(255,255,255,.2)}.xppl i.on{background:var(--gold)}
+.xmoon{width:190px;height:190px;border-radius:50%;box-shadow:inset -46px 18px 0 0 #ffe9a8;margin-bottom:40px}

@@ -34,6 +34,18 @@
       el.innerHTML = s.html;
       scenesEl.appendChild(el);
       waits.push(...fitScene(el));
+      // data-say="phrase": the element appears when the narrator says those words (falls back to an estimate without word times).
+      const said = [...el.querySelectorAll('[data-say]')];
+      if (said.length) {
+        const l0 = ((window.NARRATION || {})[video.id] || [])[si], tx = (Array.isArray(l0) ? l0[1] : l0) || '';
+        const tw = makeCaps(tx, dur, ((window.VO_WORDS || {})[video.id] || [])[si]).timed.map(o => ({ k: sayKey(o.w), at: o.at }));
+        said.forEach(n => {
+          const want = n.dataset.say.split(/\s+/).map(sayKey).filter(Boolean);
+          const at = tw.findIndex((_, i) => want.every((k, j) => tw[i + j] && tw[i + j].k === k));
+          if (at < 0) console.error(`data-say not in narration: ${video.id} scene ${si + 1}: "${n.dataset.say}"`);
+          else n.dataset.t = Math.max(0, tw[at].at - .15).toFixed(2);
+        });
+      }
       const anims = [...el.querySelectorAll('[data-a]')].map(n => ({
         n, a: n.dataset.a, t: +(n.dataset.t || 0),
         d: +(n.dataset.d || ({ count: 1.4, bar: 1.2, pillar: 1.3, ring: 1.6, people: 1.6, type: 1.0 }[n.dataset.a] || .6)),
@@ -85,6 +97,7 @@
     return [...fit.querySelectorAll('img')].filter(i => !i.complete).map(i => new Promise(r => { i.addEventListener('load', r, { once: true }); i.addEventListener('error', r, { once: true }); }).then(refit));
   }
 
+  const sayKey = w => w.toLowerCase().replace(/[^\p{L}\p{N}₦%$]/gu, '');
   function makeCaps(text, dur, times) {
     const words = text.replace(/\.\.\./g, '…').split(/\s+/).filter(Boolean);
     // Exact word times from the voice engine when we have them (clip starts 0.25s into the scene).
@@ -104,7 +117,7 @@
       if (brk) { chunks.push(cur); cur = []; }
     });
     if (cur.length) chunks.push(cur);
-    return { chunks: chunks.map(ws => ({ ws, at: ws[0].at })), end: exact ? .25 + times[words.length] + .3 : t1 + .35, idx: -1 };
+    return { timed, chunks: chunks.map(ws => ({ ws, at: ws[0].at })), end: exact ? .25 + times[words.length] + .3 : t1 + .35, idx: -1 };
   }
 
   function drawCaps(c, lt) {
