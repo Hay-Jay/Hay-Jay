@@ -1539,6 +1539,19 @@ window.NARRATION['news-2026-12-25'] = [
 ];
 
 
+/* Brief #6, short version: only the stories already voiced (top story + security). Backup if the full one can't be voiced in time. */
+{ const full = window.VIDEOS.find(v => v.id === 'news-2026-12-25'), s = full.scenes, n = window.NARRATION['news-2026-12-25'];
+  window.VIDEOS.push({ id: 'news-2026-12-25-short', voice: 'eleven', title: full.title,
+    caption: "Two rival leaderships in the ADC, and three deaths now confirmed in Kagara. 🇳🇬 Which story matters most to you? Tell us in the comments 👇\n\n🗳️ No PVC collection today or Monday 28 Dec: they are public holidays. The last day is Thursday 31 Dec, at your INEC local government office.\n\nClaims are marked as claims on screen. Who fired at Rotimi Amaechi's convoy, what happened between him and Charles Wobodo, and the Bende clash have not been independently confirmed.\n\nSources: Punch; Channels; Daily Post; Daily Trust. Footage: Abuja Drone Boys (Pexels).\n\nFull stories on Naija Decides: link in bio. #Nigeria2027 #NigeriaDecides2027 #NaijaNews #Nigeria #PVC",
+    scenes: [s[1], s[2],
+      { ...s[7], html: s[7].html.replace('<div class="gap"></div>', '<div class="gap-s"></div><div class="card gold a" data-a="up" data-t="1"><div class="small">Voter cards</div><div class="h3">No collection today or Monday</div><div class="small">Last day: Thu 31 Dec · INEC via Daily Trust</div></div><div class="gap-s"></div>') },
+      sources([
+        '<b>Punch</b>, 23 & 24 Dec 2026: Court of Appeal judgment; ADC trustees on Nafiu Bala Gombe; David Mark\'s Christmas message',
+        '<b>Channels</b>, 24 Dec 2026: three deaths in Kagara; Charles Wobodo\'s account · <b>Daily Post</b>, 24 Dec 2026: Rivers police investigation; Bende clash',
+        'Public holidays: Ministry of Interior via Punch and Premium Times, 21 Dec · PVC collection: INEC via Daily Trust, 14 Dec · Footage: Abuja Drone Boys (Pexels)',
+      ])] });
+  window.NARRATION['news-2026-12-25-short'] = [n[1], n[2], n[7], n[8]]; }
+
 /* ---------------- Did you know? Young voters (13 Dec, 19:00 WAT). No candidates: register facts only. ---------------- */
 window.VIDEOS.push({
   id: 'dyk-youth-register',
