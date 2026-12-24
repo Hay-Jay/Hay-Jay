@@ -253,7 +253,7 @@ const TIMELINE = [
   ['December 2026','Voter register on display','Check that your name and polling unit are correct.','register'],
   ['10 Dec 2026','Party agents named','Parties submit the agents who will watch every polling unit.','inecTime'],
   ['14 Jan 2027','Campaigns end','Campaigning stops 24 hours before polls open.','timetable'],
-  ['16 Jan 2027','Presidential & National Assembly elections','Polls open 8:00am. Bring your PVC.','inecTime'],
+  ['16 Jan 2027','Presidential & National Assembly elections','Voting is from 8:30am to 2:30pm. Bring your PVC.','inecRegs'],
   ['6 Feb 2027','Governorship & State Assembly elections','Your second trip to the polling unit.','inecTime']
 ];
 const GLOSSARY = [
@@ -303,7 +303,7 @@ const VIEWS = {
         <div class="trio">${['atiku','tinubu','obi'].map(id => { const c = cand(id); return `<a class="p" href="#candidates">${face(c)}<span class="party" style="--c:${c.c}">${c.party}</span><span class="n">${c.name}</span></a>`; }).join('')}</div>
         <div class="card" style="gap:10px"><div class="eyebrow">Countdown to polling day</div>
           <div class="clock" id="clock"><div><b>–</b><span>Days</span></div><div><b>–</b><span>Hours</span></div><div><b>–</b><span>Mins</span></div><div><b>–</b><span>Secs</span></div></div>
-          <div class="src">Polls open 8:00am WAT · ${src('inecTime')}</div></div>
+          <div class="src">Voting 8:30am–2:30pm WAT · ${src('inecRegs')}</div></div>
       </div>
     </div>
     ${(() => { const o = Object.keys(PTS).sort((a, b) => PTS[b].total - PTS[a].total).slice(0, 3); return `<a class="card lift" href="#candidates" style="text-decoration:none;color:inherit"><div class="sec-h"><div><div class="eyebrow">The Naija Decides Rank · updated ${when(RANK.updated)}</div><h3>Who is ahead right now?</h3></div><span class="btn">Full rank</span></div><div class="row" style="gap:18px">${o.map((id, i) => { const m = movement(id); return `<div class="row" style="gap:10px">${face(cand(id), 52)}<div><div class="muted small">#${i + 1} <span class="mv ${m.cls}">${m.txt}</span></div><b>${cand(id).name.split(' ')[1]}</b> <span style="font:400 22px var(--display);color:var(--accent)">${PTS[id].total.toFixed(1)}</span></div></div>`; }).join('')}</div></a>`; })()}
@@ -400,7 +400,7 @@ const VIEWS = {
     return `<div style="display:grid;gap:10px"><div class="eyebrow">Everything you need for 16 January</div><h2>The election guide</h2><p class="muted">Key dates, how voting works, and the words you will hear on election day.</p></div>
       <div class="card"><h3>Key dates</h3><ol class="timeline">${TIMELINE.map(([d, h, x, s]) => `<li class="${/2027/.test(d) ? 'up' : ''}"><div class="d">${esc(d)}</div><div><b>${esc(h)}</b><div class="muted small">${esc(x)} <span class="src">${src(s)}</span></div></div></li>`).join('')}</ol></div>
       <div class="grid g2">
-        <div class="card"><h3>How to vote, step by step</h3><ol class="steps">${['Collect your PVC from INEC before election day.','Check your name and polling unit when the register is displayed in December.','Go early on 16 January. Polls open at 8:00am.','Get accredited: BVAS checks your fingerprint or face.','Vote in secret, fold your ballot and drop it in the box.','Stay calm and watch the count at your polling unit.','Check that your unit\'s result on IReV matches the sheet posted at the unit.'].map(x => `<li>${x}</li>`).join('')}</ol><div class="src">${src('inecTime')}</div></div>
+        <div class="card"><h3>How to vote, step by step</h3><ol class="steps">${['Collect your PVC from INEC before election day.','Check your name and polling unit when the register is displayed in December.','Go early on 16 January. Voting is from 8:30am to 2:30pm, and anyone in the queue by 2:30pm can still vote.','Get accredited: BVAS checks your fingerprint or face.','Vote in secret, fold your ballot and drop it in the box.','Stay calm and watch the count at your polling unit.','Check that your unit\'s result on IReV matches the sheet posted at the unit.'].map(x => `<li>${x}</li>`).join('')}</ol><div class="src">${src('inecRegs')}</div></div>
         <div class="card"><h3>Where the votes are</h3><div class="bars">${[['Lagos',7.49],['Kano',6.57],['Kaduna',4.66]].map(([n, v]) => barRow({n:`${n} · ${v}M`, v: Math.round(v / 7.49 * 100), c:'var(--accent)'})).join('')}</div><p class="muted small">The three biggest of 100M+ registered voters (after INEC removed 1.6M invalid records). Young people are 29.8% of the register.</p><div class="src">${src('voters')} · ${src('n_youth')}</div></div>
       </div>
       <div class="card"><h3>Election words, explained</h3><dl class="gloss">${GLOSSARY.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div>`; }},

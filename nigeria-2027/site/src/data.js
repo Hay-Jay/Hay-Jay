@@ -1,5 +1,6 @@
 /* Core facts. Every entry carries a source key from S. */
 const S = { // sources
+  inecRegs:{t:'INEC Regulations and Guidelines 2026 (text via PLAC)',u:'https://placng.org/i/wp-content/uploads/2026/12/Electoral-Act-2026-Including-INEC-Regulations-and-Guidelines-for-the-Conduct-of-Elections-2026.pdf'},
   inecTime:{t:'INEC revised timetable (VON)',u:'https://von.gov.ng/inec-issues-revised-timetable-for-2027-general-election/'},
   voters:{t:'INEC voter register, 6 Oct 2026 (via TVC News)',u:'https://www.tvcnews.tv/2027-lagos-kano-kaduna-top-nigerias-voter-register/'},
   voters3:{t:'INEC final register, 15 Dec 2026 (via Daily Trust)',u:'https://dailytrust.com/2027-100-6m-voters-to-decide-polls-as-inec-signs-logistics-deal/'},
