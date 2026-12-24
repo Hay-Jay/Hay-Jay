@@ -2783,7 +2783,7 @@ xPush('fact-check', '4 viral claims. Only one is true',
     xV('1', '“Obi threatened <span class="y">non-Igbo voters</span>”', 'False', '', 'FactCheckHub: his Onitsha speech was twisted', 'site/news/n541.jpg', ['Photo: Punch', 'About Peter Obi'], 'False', 'FactCheckHub'),
     xV('2', '“Nobody will <span class="y">pay rent</span>” – Atiku', 'Fake page', '', 'FactCheck Africa: the front page was made up. His team denies the quote', 'site/news/n314.jpg', ['Photo: Daily Trust', 'About Atiku Abubakar'], 'Fake', 'Fact Check Africa', 'center 15%'),
     xV('3', '“Tinubu runs Nigeria <span class="y">from France</span>”', 'No evidence', '', 'FactCheckHub found nothing to support it', 'site/news/n43.jpg', ['Photo: Naija News', 'About Bola Tinubu'], 'no evidence', 'FactCheckHub', 'center 15%'),
-    xV('4', '“The economy grew by <span class="y">over 4%</span>”', 'True', 'green', '4.43%, but for one quarter, not the whole year · NBS', 'assets/presidents/tinubu.jpg', ['Photo: Nosa Asemota, CC BY-SA 4.0', 'Said by Bola Tinubu, 1 Oct 2026'], 'True', 'one quarter', 'center 12%'),
+    xV('4', '“The economy grew by <span class="y">over 4%</span>”', 'True', 'green', '4.43%, but for one quarter, not the whole year · NBS', 'assets/presidents/tinubu-wide.jpg', ['Photo: Nosa Asemota, CC BY-SA 4.0', 'Said by Bola Tinubu, 1 Oct 2026'], 'True', 'one quarter', 'center 12%'),
     xS(`${xBg('site/news/n414.jpg')}
       ${xH('Fakes hit <span class="mark">every side</span>', 104)}
       ${xStep('1', 'Who posted', 'Who posted it first?')}
@@ -2916,7 +2916,7 @@ xPush('ballot-paper', 'Don’t thumbprint the wrong logo',
 xPush('polling-unit-rules', 'What can you do at your polling unit?',
   "📱 You can take your phone to the polling unit. But there's one place it must never go.\n\n🚫 No phones or cameras in the voting cubicle, and no pictures of other people voting\n✅ You can stay nearby to watch the counting, if you're orderly\n🤝 Need help because of a disability? You choose who helps, but not an election official, a party agent or a security officer\n🪪 Never use someone else's card. You could be arrested\n\nWhich rule surprised you? 👇\n\nSource: INEC Regulations 2026 (via PLAC). Full voting guide on Naija Decides: link in bio. #HowToVote #Nigeria2027 #NigeriaDecides2027 #INEC #PollingUnit",
   [
-    xS(`<div class="xphone a" data-a="pop" data-t=".02">📱</div>
+    xS(`<div class="xphone a" data-a="pop" data-t=".02" style="margin-bottom:46px">📱</div>
       <div class="h1 a" data-a="up" data-t=".2" style="font-size:140px">Bring your phone</div>
       <div class="h2 a" data-a="up" data-say="one place" style="font-size:108px">But <span class="red">not</span> <span class="mark">in one place</span></div>`),
     xS(`${xBg('site/news/n195.jpg', 'right center')}
