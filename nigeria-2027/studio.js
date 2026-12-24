@@ -58,17 +58,46 @@
       if (s.cap) {
         const line = ((window.NARRATION || {})[video.id] || [])[si];
         const text = typeof s.cap === 'string' ? s.cap : (Array.isArray(line) ? line[1] : line) || '';
-        caps = makeCaps(text, dur, ((window.VO_WORDS || {})[video.id] || [])[si]);
+        caps = makeCaps(text, dur, ((window.VO_WORDS || {})[video.id] || [])[si], /\bd48\b/.test(s.cls || ''));
         const c = document.createElement('div'); c.className = 'cap'; el.appendChild(c); caps.el = c;
       }
       scenes.push({ el, start: total, dur, mood: s.mood || video.mood || '', anims, caps,
+        d48: el.classList.contains('d48') ? d48Parts(el, dur) : null,
         kb: [...el.querySelectorAll('.kb')], flips: [...el.querySelectorAll('.flip')] });
       total += dur;
       const b = document.createElement('div'); b.appendChild(document.createElement('i')); barsEl.appendChild(b);
     });
     window.__duration = total;
+    waits.push(...waits48); waits48 = [];
     window.__fitted = Promise.all(waits);
     seek(0);
+  }
+
+  // 48 Hours look: the yellow body slides (closed = covers the screen, open = photo showing) and the shots cut on the narration.
+  let waits48 = [];
+  function d48Parts(el, dur) {
+    const body = el.querySelector('.d-body'), at = n => (n && n.dataset.t !== undefined ? +n.dataset.t : null);
+    const shots = [...el.querySelectorAll('.shot')].map((n, i) => ({ n, t: i ? +(n.dataset.t || 0) : 0 }));
+    const close = el.querySelector('.d-close'), card = el.querySelector('.d-card:not(.fix)');
+    // The title fills the card: grow it until it would touch the captions or the right edge.
+    if (card) waits48.push(document.fonts.load('800 200px Bricolage').then(() => { for (let f = 340; f > 120; f -= 4) { card.style.fontSize = f + 'px'; if (card.scrollHeight <= 990 && card.scrollWidth <= 920) break; } }));
+    const openAt = el.querySelector('.d-open');
+    return { body, shots, card: [...el.querySelectorAll('.d-card,.d-src')], open: openAt ? at(openAt) : +(body.dataset.open ?? 1.7), close: close ? at(close) : body.dataset.close !== undefined ? +body.dataset.close : dur - .28 };
+  }
+  const SEAM = 1250;
+  function drawD48(d, lt) {
+    let p = d.open < 0 ? 1 : eInOut(clamp((lt - d.open) / .45));
+    if (lt > d.close) p = Math.min(p, 1 - eInOut(clamp((lt - d.close) / .26)));
+    d.body.style.transform = `translateY(${(p * SEAM).toFixed(1)}px)`;
+    d.card.forEach(n => { n.style.opacity = clamp(1 - p / .3); });
+    let i = 0; d.shots.forEach((o, j) => { if (lt >= o.t) i = j; });
+    d.shots.forEach((o, j) => {
+      o.n.style.visibility = j === i ? 'inherit' : 'hidden';
+      if (j !== i) return;
+      const end = d.shots[j + 1] ? d.shots[j + 1].t : d.close + .3, k = clamp((lt - o.t) / Math.max(.5, end - o.t)), punch = j ? .09 * (1 - eOut(clamp((lt - o.t) / .26))) : 0;
+      const m = o.n.firstElementChild, dx = (j % 2 ? 1 : -1) * +(o.n.dataset.kx || 1);
+      if (m) m.style.transform = `scale(${(1.03 + .07 * k + punch).toFixed(4)}) translateX(${(dx * 1.3 * k).toFixed(2)}%)`;
+    });
   }
 
   // Keep every scene inside the TikTok/Reels safe zone: wrap its content (not full-bleed
@@ -98,7 +127,7 @@
   }
 
   const sayKey = w => w.toLowerCase().replace(/[^\p{L}\p{N}₦%$]/gu, '');
-  function makeCaps(text, dur, times) {
+  function makeCaps(text, dur, times, wide) {
     const words = text.replace(/\.\.\./g, '…').split(/\s+/).filter(Boolean);
     // Exact word times from the voice engine when we have them (clip starts 0.25s into the scene).
     const exact = Array.isArray(times) && times.length === words.length + 1;
@@ -113,7 +142,7 @@
       cur.push(o);
       const len = cur.reduce((a, x) => a + x.w.length + 1, 0);
       const pause = exact && i + 1 < timed.length && timed[i + 1].at - o.at > .75;
-      const brk = /[.!?,;:…"”]$/.test(words[i]) || cur.length >= 3 || len >= 16 || pause;
+      const brk = /[.!?,;:…"”]$/.test(words[i]) || cur.length >= (wide ? 6 : 3) || len >= (wide ? 30 : 16) || pause;
       if (brk) { chunks.push(cur); cur = []; }
     });
     if (cur.length) chunks.push(cur);
@@ -131,6 +160,7 @@
     if (i < 0) return;
     const ch = c.chunks[i], k = clamp((lt - ch.at) / .14);
     c.el.style.transform = `scale(${(.86 + .14 * eBack(k)).toFixed(3)})`;
+    [...c.el.children].forEach((sp, j) => sp.classList.toggle('said', lt >= ch.ws[j].at - .04));
     [...c.el.children].forEach((sp, j) => sp.classList.toggle('on', lt >= ch.ws[j].at - .04 && (j === ch.ws.length - 1 || lt < ch.ws[j + 1].at - .04)));
   }
 
@@ -179,6 +209,7 @@
       s.el.style.opacity = clamp(lt / .12) * (1 - kout);
       s.el.style.transform = `scale(${((1 + .08 * (1 - kin)) * (1 + .02 * clamp(lt / s.dur)) * (1 - kout * .05)).toFixed(4)})`;
       flash.style.opacity = i ? (.3 * (1 - clamp(lt / .22))).toFixed(3) : 0;
+      if (s.d48) { s.el.style.opacity = 1; s.el.style.transform = 'none'; flash.style.opacity = 0; drawD48(s.d48, lt); }
       s.anims.forEach(o => applyAnim(o, lt - o.t));
       // Real footage as a JPEG sequence (assets/footage/<name>/0001.jpg…), stepped frame by frame so renders stay exact.
       s.el.querySelectorAll('.seq').forEach(q => {

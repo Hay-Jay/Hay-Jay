@@ -9,6 +9,9 @@
 @font-face{font-family:Inter;font-weight:800;src:url(assets/fonts/inter-latin-ext-800-normal.woff2) format("woff2");unicode-range:U+0100-02AF,U+20A0-20AB,U+20AD-20CF}
 @font-face{font-family:Inter;font-weight:900;src:url(assets/fonts/inter-latin-ext-900-normal.woff2) format("woff2");unicode-range:U+0100-02AF,U+20A0-20AB,U+20AD-20CF}
 
+@font-face{font-family:Bricolage;font-weight:200 800;font-stretch:75% 100%;src:url(assets/fonts/bricolage-grotesque-latin-standard-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:Bricolage;font-weight:200 800;font-stretch:75% 100%;src:url(assets/fonts/bricolage-grotesque-latin-ext-standard-normal.woff2) format("woff2");unicode-range:U+0100-02AF,U+20A0-20AB,U+20AD-20C0}
+
 :root{
   --bg:#03130b; --bg2:#062a18; --green:#00b35f; --green-hi:#3dff9a; --white:#f4fbf6;
   --muted:#9fc2ad; --line:rgba(244,251,246,.14); --card:rgba(255,255,255,.06);
@@ -436,3 +439,62 @@ body.render #stage{transform:none!important}
 .xphone{font-size:300px;line-height:1}
 .xppl{display:flex;gap:26px;margin:20px 0}.xppl i{width:130px;height:240px;border-radius:65px 65px 24px 24px;background:rgba(255,255,255,.2)}.xppl i.on{background:var(--gold)}
 .xmoon{width:190px;height:190px;border-radius:50%;box-shadow:inset -46px 18px 0 0 #ffe9a8;margin-bottom:40px}
+
+/* 48 HOURS: the news brief look. A danfo bus: the photo is the window (edge to edge, no boxes), the yellow body with its
+   black stripe carries the captions, and the body slides up to announce each story, then drops to show the pictures.
+   Seam at y=1250. Captions stay above y=1540, where TikTok and Instagram start drawing their own text. */
+.scene.d48{--keke:#ffc400;--ink:#0a0a0a;padding:0;background:var(--ink);font-family:Bricolage,Inter,sans-serif;font-stretch:75%}
+.d-shots{position:absolute;left:0;right:0;top:0;height:1270px;overflow:hidden;background:#000}
+.shot{position:absolute;inset:0;visibility:hidden}
+.shot>img,.shot>.seq{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
+.shot>.seq{inset:0}
+.shot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,0) 26%,rgba(0,0,0,0) 42%,rgba(0,0,0,.62) 74%,rgba(0,0,0,.9) 100%)}
+.d-credit{position:absolute;left:64px;top:190px;z-index:2;font:600 26px/1 Inter;color:#fff;opacity:.9;text-shadow:0 1px 10px rgba(0,0,0,.8)}
+.d-shots .shot .d-low,.d-shots .shot .d-credit{position:absolute!important}
+.d-low{position:absolute;left:64px;right:110px;bottom:62px;z-index:2;color:#fff;font-weight:800;text-shadow:0 4px 26px rgba(0,0,0,.6)}
+.d-name{font-size:62px;line-height:1.02;letter-spacing:-.005em}
+.d-name.solo{font-size:128px;line-height:.92;letter-spacing:-.015em}
+.d-role{font:600 36px/1.25 Inter;margin-top:10px}
+.d-head{font-size:128px;line-height:.9;letter-spacing:-.018em;margin-top:16px;text-wrap:balance}
+.d-head.xl{font-size:182px;line-height:.87;margin-right:-40px}
+.d-wide{position:absolute;inset:0;overflow:hidden;background:#000}
+.d-wide .bgi{position:absolute;inset:-60px;width:calc(100% + 120px);height:calc(100% + 120px);object-fit:cover;filter:blur(34px) brightness(.55)}
+.d-wide .fgi{position:absolute;left:0;top:150px;width:100%;height:770px;object-fit:cover}
+.d-body{position:absolute;left:0;right:0;top:0;height:1920px;background:var(--keke);z-index:3;will-change:transform}
+.d-strip{position:absolute;left:0;right:0;top:0;height:62px;background:var(--ink);color:#fff;font:700 31px/62px Inter;padding:0 64px;white-space:nowrap;overflow:hidden}
+.d-strip b{color:var(--keke);font-weight:900;margin-right:14px}
+.d-strip::after{content:"";position:absolute;left:0;right:0;top:0;height:0}
+.d-body::before{content:"";position:absolute;left:0;right:0;top:74px;height:10px;background:var(--ink)}
+.d-skirt{position:absolute;left:0;right:0;top:1584px;bottom:0;background:var(--ink);z-index:4}
+.d-skirt::before{content:"";position:absolute;left:0;right:0;top:14px;height:10px;background:var(--keke)}
+.d-card{position:absolute;left:64px;width:920px;top:230px;z-index:4;color:var(--ink);font-weight:800;font-size:206px;line-height:.86;letter-spacing:-.025em}
+.d-card .sm{font-size:92px;line-height:1.02;letter-spacing:-.01em;margin-bottom:22px}
+.d-card .num{font-size:760px;line-height:.78;letter-spacing:-.05em;margin-left:-18px}
+.scene.d48 .cap{left:64px;right:150px;top:1352px;bottom:auto;text-wrap:balance;text-align:left;font:800 92px/1.02 Bricolage;font-stretch:75%;letter-spacing:-.01em;text-transform:none;color:var(--ink);text-shadow:none;transform:none!important}
+.scene.d48 .cap span{margin:0;padding:0;opacity:.3}
+.scene.d48 .cap span.said{opacity:1}
+.scene.d48 .cap span.on{color:var(--ink);transform:none}
+.d-src{position:absolute;left:64px;right:110px;top:236px;z-index:4;color:var(--ink);font:500 34px/1.36 Inter}
+.d-src h3{font:800 120px/.9 Bricolage;font-stretch:75%;letter-spacing:-.02em;margin-bottom:44px}
+.d-src p{margin-bottom:24px}
+.d-src b{font-weight:800}
+.d-faces{position:absolute;inset:0 0 322px;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(3,1fr)}
+.d-faces img{width:100%;height:100%;object-fit:cover;display:block}
+.shot .flip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.d-line{position:absolute;left:64px;right:110px;top:108px;color:var(--ink);font-weight:800;font-size:112px;line-height:.95;letter-spacing:-.02em}
+.d-duo{position:absolute;inset:0;display:flex;gap:10px;background:var(--keke)}
+.d-duo img{width:50%;height:100%;object-fit:cover;flex:1 1 0;min-width:0}
+.d-wide .fgi.all{height:auto;top:250px}
+/* All 18 faces must be equally clear: no shading over the grid. */
+.shot:has(.d-faces)::after{display:none}
+/* Explainers: Abuja taxi green, white stripes and white words. */
+.scene.d48.g{--keke:#007a3e;--line:#fff;--txt:#fff}
+.scene.d48.g .d-body::before,.scene.d48.g .d-skirt::before{background:#fff}
+.scene.d48.g .d-strip b{color:#ffc400}
+.scene.d48.g .d-card,.scene.d48.g .d-src,.scene.d48.g .d-line,.scene.d48.g .cap,.scene.d48.g .cap span.on{color:#fff}
+.scene.d48.g .cap span{opacity:.42}.scene.d48.g .cap span.said{opacity:1}
+.d-card .sm.big{font-size:150px;line-height:.95;margin-bottom:44px}
+.d-bar{width:906px;margin-bottom:46px}
+.d-bar i{display:block;height:120px;background:#fff;margin:14px 0 6px;width:0}
+.d-bl{font:700 42px/1.1 Inter;letter-spacing:0}
+.d-bv{font-size:160px;line-height:.95}

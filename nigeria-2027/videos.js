@@ -96,7 +96,8 @@ const sources = (items) => ({
 const footage = (name, n, off = 0, rate = 1, credit = '') => `<div class="seq" data-src="assets/footage/${name}/" data-n="${n}" data-off="${off}" data-rate="${rate}"><img alt=""></div><div class="foot-shade"></div>${credit ? `<div class="credit">${credit}</div>` : ''}`;
 const ABJ = 'Abuja · Footage: Abuja Drone Boys / Pexels', LAG = 'Lagos · Footage: Aduragbemi Akinboye / Pexels';
 /* All 18 presidential candidates, alphabetical, for neutral group shots. */
-const FACES18 = ['abbas','adebayo','adebisi','adenuga','agada','atiku','duke','kyusuf','makinde','nkem','nwanyanwu','obi','okereke','okwori','omo-aje','onor','sowore','tinubu'].map(k => `<i style="background-image:url('site/photos/${k}.jpg')"></i>`).join('');
+const FACE_KEYS = ['abbas','adebayo','adebisi','adenuga','agada','atiku','duke','kyusuf','makinde','nkem','nwanyanwu','obi','okereke','okwori','omo-aje','onor','sowore','tinubu'];
+const FACES18 = FACE_KEYS.map(k => `<i style="background-image:url('site/photos/${k}.jpg')"></i>`).join('');
 /* Photo background for videos defined above photoBg. */
 const photoBgE = (img, pos = 'center') => `<div class="dyk-bg a" data-a="zoom" style="background-image:url('${img}');background-position:${pos}"></div>`;
 window.VIDEOS = [
@@ -1551,6 +1552,95 @@ window.NARRATION['news-2026-12-25'] = [
         'Public holidays: Ministry of Interior via Punch and Premium Times, 21 Dec · PVC collection: INEC via Daily Trust, 14 Dec · Footage: Abuja Drone Boys (Pexels)',
       ])] });
   window.NARRATION['news-2026-12-25-short'] = [n[1], n[2], n[7], n[8]]; }
+
+/* <b48> */
+/* ================= 48 HOURS: the news brief look (from Brief #6 on). See the d48 notes in studio.css. =================
+   shot(): one full-width photo with its caption. say = the narrator's words it appears on. */
+const D4 = 'assets/b48/';
+const shot = (img, o = {}) => `<div class="shot"${o.say ? ` data-say="${o.say}"` : ''}${o.t !== undefined ? ` data-t="${o.t}"` : ''}>${img.startsWith('<') ? img : `<img src="${img}" alt="" style="object-position:${o.pos || 'center'}">`}${o.credit ? `<div class="d-credit">${o.foot ? 'Footage' : 'Photo'}: ${o.credit}</div>` : ''}<div class="d-low">${o.name ? `<div class="d-name${o.head ? '' : ' solo'}">${o.name}</div>` : ''}${o.role ? `<div class="d-role">${o.role}</div>` : ''}${o.head ? `<div class="d-head${o.big ? ' xl' : ''}">${o.head}</div>` : ''}</div></div>`;
+/* wide(): a landscape picture whose sides matter (signs, two logos), full width over a blurred copy of itself. */
+const wide = (img, pos = 'center', all = '') => `<div class="d-wide"><img class="bgi" src="${img}" alt=""><img class="fgi ${all}" src="${img}" alt="" style="object-position:${pos}"></div>`;
+/* open: seconds the yellow card stays up (-1 = photo from the first frame, 99 = card for the whole scene); close: words on which it slides back up. */
+const d48 = ({ card = '', shots = [], strip = '', open = 1.7, openSay = '', close = '', src = '', cap = true, dur = 6 }) => ({ dur, cls: 'd48', cap, html: `
+  <div class="d-shots">${shots.join('')}</div>
+  <div class="d-body" data-open="${open}"><div class="d-strip">${strip}</div>${card ? `<div class="d-card${/\bnum\b|d-bar/.test(card) ? ' fix' : ''}">${card}</div>` : ''}${src ? `<div class="d-src">${src}</div>` : ''}</div>
+  <div class="d-skirt"></div>${openSay ? `<i class="d-open" data-say="${openSay}"></i>` : ''}${close ? `<i class="d-close" data-say="${close}"></i>` : ''}` });
+const duo = (a, b, pa = 'center', pb = 'center') => `<div class="d-duo"><img src="${a}" alt="" style="object-position:${pa}"><img src="${b}" alt="" style="object-position:${pb}"></div>`;
+const ADC2 = duo(D4 + 'gombe.jpg', D4 + 'mark.jpg', '66% center', '57% center');
+const CLAIM = t => `<b>Claim</b>${t}`;
+
+window.VIDEOS.push({
+  id: 'news-2026-12-25-48h',
+  voice: 'eleven', look: 'd48',
+  title: 'The last 48 hours · Brief #6',
+  get caption() { return window.VIDEOS.find(v => v.id === 'news-2026-12-25').caption; },
+  scenes: [
+    d48({ open: -1, close: "Here's what happened", strip: 'Naija Decides',
+      card: '<div class="num"><span data-a="count" data-say="Here&#39;s what happened" data-d="1.9" data-from="0" data-to="48">48</span></div><div style="font-size:250px">hours</div><div class="sm" style="margin-top:26px">Wed 23 to Thu 24 December</div>',
+      shots: [
+        shot(D4 + 'car.jpg', { head: 'What happened to this car?', big: 1, credit: 'The Sun', pos: '46% center' }),
+        shot(ADC2, { say: "Who's really leading", head: "Who's really leading the ADC?", big: 1, credit: 'Punch, Tribune' }),
+        shot(D4 + 'pump.jpg', { say: 'And could fuel', head: 'Could fuel subsidy come back?', big: 1, credit: 'Nairametrics', pos: '64% center' }),
+      ] }),
+    d48({ card: '<div class="sm">Top story</div>One party, two leaders', strip: 'Punch, 23 and 24 Dec', shots: [
+        shot(ADC2, { name: 'Nafiu Bala Gombe and David Mark', credit: 'Punch, Tribune', head: 'Each side says it leads the ADC' }),
+        shot(D4 + 'mark.jpg', { say: 'the Court of Appeal ruled', name: 'David Mark', credit: 'Tribune', head: 'The court ruled against his side', pos: '62% center' }),
+        shot(D4 + 'atiku.jpg', { say: 'which put Atiku', name: 'Atiku Abubakar', role: 'ADC candidate for president', credit: 'Punch', pos: '44% center' }),
+        shot(D4 + 'gombe.jpg', { say: 'A day later', name: 'Nafiu Bala Gombe', credit: 'Punch', head: 'His side gave him one more year', pos: '62% center' }),
+        shot(D4 + 'gombe2.jpg', { say: 'But the same court', name: 'Nafiu Bala Gombe', credit: 'Premium Times', head: 'Court: his term ended in October', pos: '54% center' }),
+        shot(wide(D4 + 'adc.jpg'), { say: 'Mark says', name: 'David Mark says', head: 'The ADC will be on the ballot' }),
+        shot(wide(D4 + 'supreme.jpg', '47% center'), { say: 'and the party is going', head: 'Next stop: the Supreme Court', credit: 'Punch' }),
+      ] }),
+    d48({ card: '<div class="sm">1. Security</div>Violence in three states', strip: CLAIM('Channels, Daily Post, 24 Dec'), shots: [
+        shot(D4 + 'police.jpg', { name: 'Kagara, Niger State', credit: 'Daily Post', head: 'Police now confirm 3 deaths' }),
+        shot(D4 + 'bago.jpg', { say: 'Governor', name: 'Governor Umaru Bago', role: 'The deaths were at his campaign rally', credit: 'Daily Post', pos: '52% center' }),
+        shot(D4 + 'car.jpg', { say: 'In Rivers', name: 'Rivers State', role: "A car in Amaechi's convoy", credit: 'The Sun', head: 'Police are investigating the shots', pos: '46% center' }),
+        shot(D4 + 'amaechi.jpg', { say: 'Rotimi', name: 'Rotimi Amaechi', role: "Atiku's running mate", credit: 'Daily Post', pos: '48% center' }),
+        shot('assets/brief6/wobodo-amaechi.jpg', { say: 'Charles Wobodo', name: 'Charles Wobodo', role: 'Council chairman, Ikwerre', credit: 'Channels', head: 'He says Amaechi assaulted him', pos: '0% center' }),
+        shot(wide(D4 + 'apclp.jpg', 'center', 'all'), { say: 'And in Bende', name: 'Bende, Abia State', credit: 'Daily Post', head: 'APC and LP supporters clashed' }),
+      ] }),
+    d48({ card: '<div class="sm">2. Fuel subsidy</div>Could it come back?', strip: CLAIM('BusinessDay, Tribune, The Sun'), shots: [
+        shot(D4 + 'tinubu.jpg', { name: 'Bola Tinubu', role: 'President, APC candidate', credit: 'Daily Trust', head: 'He ended it in 2023', pos: '52% center' }),
+        shot(D4 + 'atiku2.jpg', { say: 'Now the ADC', name: 'Atiku Abubakar', role: 'ADC', credit: 'Daily Trust', head: 'Subsidise making fuel', pos: '50% center' }),
+        shot(D4 + 'pump.jpg', { say: 'not the price', head: 'Not the price at the pump', credit: 'Nairametrics', pos: '64% center' }),
+        shot(D4 + 'obi.jpg', { say: "Obi's NDC", name: 'Peter Obi', role: 'NDC', credit: 'Daily Post', head: 'Bring it back, after a study', pos: '54% center' }),
+        shot('assets/fourp/market.jpg', { say: 'The reports give', head: 'Who pays? No plan in the reports', credit: 'Nairametrics', pos: '40% center' }),
+        shot(D4 + 'tinubu2.jpg', { say: 'Tinubu says his reforms', name: 'Bola Tinubu', role: 'APC', credit: 'The Sun', head: 'Says reforms are starting to pay off', pos: '46% center' }),
+      ] }),
+    d48({ card: '<div class="sm">3. Money</div>Show us what you own', strip: CLAIM('Punch, Premium Times, 23 and 24 Dec'), shots: [
+        shot(`<div class="d-faces">${FACE_KEYS.map(k => `<img src="site/photos/${k}.jpg" alt="">`).join('')}</div>`, { head: 'All 18 candidates' }),
+        shot(wide(D4 + 'serap.jpg', 'center', 'all'), { say: 'It says the Constitution', name: 'SERAP says', head: "The Constitution doesn't expressly require it" }),
+        shot(D4 + 'obi2.jpg', { say: 'Meanwhile', name: 'Peter Obi', role: 'Says his asset forms were checked and cleared', credit: 'Punch', pos: '58% center' }),
+      ] }),
+    d48({ card: 'On the trail<div class="sm" style="margin-top:22px">Four candidates, A to Z</div>', open: 1.0, strip: CLAIM('Tribune, Premium Times, Punch, The Sun'), shots: [
+        shot(D4 + 'atiku3.jpg', { name: 'Atiku Abubakar', role: 'ADC', credit: 'Punch', head: 'On a break until Sunday', pos: '56% center' }),
+        shot(D4 + 'jonathan.jpg', { say: 'Former president Jonathan', name: 'Goodluck Jonathan', role: 'Former president', credit: 'Punch', head: 'Take it back, or be sued', pos: '46% center' }),
+        shot(D4 + 'duke.jpg', { say: 'Duke to take', name: 'Donald Duke', role: 'PRP', credit: 'Punch', head: 'His claim is about the 2015 election', pos: '55% center' }),
+        shot(D4 + 'igboho.jpg', { say: 'Police questioned', name: 'Sunday Igboho', credit: 'Punch', head: 'Police questioned him, his lawyer says', pos: '45% center' }),
+        shot(D4 + 'makinde.jpg', { say: 'threaten Makinde', name: 'Seyi Makinde', role: 'APM', credit: 'Daily Post', pos: '54% center' }),
+        shot(D4 + 'tinubu3.jpg', { say: "And Tinubu's", name: 'Bola Tinubu', role: 'APC', credit: 'Daily Trust', head: '"The threshold of a golden era"', pos: '66% center' }),
+      ] }),
+    d48({ card: '<div class="sm">Your move</div>No voter cards today or Monday', strip: 'INEC via Daily Trust, 14 Dec', shots: [
+        shot(D4 + 'pvc.jpg', { head: 'Closed: 25 and 28 December', credit: 'Daily Trust' }),
+        shot(wide(D4 + 'inec.jpg'), { say: 'The last day', head: 'Last day: Thursday 31 December' }),
+        shot(D4 + 'pvc.jpg', { say: 'Go yourself', head: 'Nobody can collect it for you', credit: 'Daily Trust', pos: '70% center' }),
+      ] }),
+    d48({ card: 'Which story matters most to you?', open: 4.6, strip: 'Naija Decides', shots: [
+        shot(`<div class="seq" data-src="assets/footage/abuja/" data-n="438" data-off="4" data-rate=".7"><img alt=""></div>`, { head: 'Merry Christmas to everyone celebrating', foot: 1, credit: 'Abuja, Abuja Drone Boys (Pexels)' }),
+      ] }),
+    d48({ open: 99, cap: false, strip: 'Naija Decides', src: `<h3>Sources</h3>
+      <p><b>Punch</b>, 23 and 24 Dec 2026: Court of Appeal judgment; ADC trustees on Gombe; Mark's message; Igboho and the police; SERAP</p>
+      <p><b>Channels</b>, 24 Dec: deaths in Kagara; Wobodo's account. <b>Daily Post</b>, 24 Dec: Rivers police; Bende clash</p>
+      <p><b>BusinessDay</b>, 24 Dec, and <b>Tribune</b>, 23 Dec: ADC and NDC on fuel subsidy. <b>The Sun</b>, 24 Dec: Tinubu's Christmas message</p>
+      <p><b>Premium Times</b>, 23 and 24 Dec: Obi's asset forms; Jonathan's letter to Duke. <b>Tribune</b>, 24 Dec: ADC campaign break</p>
+      <p>Public holidays: Ministry of Interior via Punch, 21 Dec. Voter cards: INEC via Daily Trust, 14 Dec. Fuel photo: Nairametrics</p>` }),
+  ],
+});
+window.NARRATION['news-2026-12-25-48h'] = [
+  ['urgent', "What happened to this car? Who's really leading the ADC? And could fuel subsidy come back? Here's what happened in the last forty-eight hours."],
+  ...window.NARRATION['news-2026-12-25'].slice(1),
+];
+/* </b48> */
 
 /* ---------------- Did you know? Young voters (13 Dec, 19:00 WAT). No candidates: register facts only. ---------------- */
 window.VIDEOS.push({
@@ -3361,6 +3451,46 @@ xPush('results-night', 'Don’t share that result yet',
     ['fired',   "Publishing a result you know is false can mean four years in prison. So wait for INEC. Is your polling unit's result up yet? Tell us."],
   ]);
 /* </explainers> */
+/* <ex48> */
+/* Explainers in the same look, in Abuja taxi green with white stripes (news stays danfo yellow). Narration and voice are unchanged. */
+const g48 = o => { const s = d48({ strip: 'Naija Decides', ...o }); s.cls = 'd48 g'; return s; };
+/* Two bars on the card: [label, value, share of the full width, narrator's words]. */
+const bars48 = (title, rows) => `<div class="sm big">${title}</div>${rows.map(([l, v, w, say]) => `<div class="d-bar"><div class="d-bl a" data-a="fade" data-say="${say}">${l}</div><i class="a" data-a="bar" data-w="${w}" data-say="${say}"></i><div class="d-bv a" data-a="fade" data-say="${say}">${v}</div></div>`).join('')}`;
+const look48 = (id, scenes) => { const v = window.VIDEOS.find(x => x.id === id); v.scenes = scenes; v.look = 'd48'; };
+
+look48('promise-vs-reality', [
+  g48({ open: -1, close: 'what did we get', card: 'So what did we get?', shots: [
+    shot(D4 + 'tinubu3.jpg', { head: '12% growth', big: 1, credit: 'Daily Trust', pos: '66% center' }),
+    shot('assets/fourp/lagos.jpg', { say: 'Fifteen thousand', head: '15,000 mega&shy;watts', big: 1, credit: 'Nairametrics', pos: '70% center' }),
+    shot('assets/fourp/market.jpg', { say: 'An end', head: 'An end to extreme poverty', big: 1, credit: 'Nairametrics', pos: '40% center' }),
+  ] }),
+  g48({ open: -1, shots: [
+    shot(D4 + 'tinubu.jpg', { name: 'Bola Tinubu', head: 'What he promised in 2022', credit: 'Daily Trust', pos: '52% center' }),
+    shot(`<div class="d-faces">${FACE_KEYS.map(k => `<img src="site/photos/${k}.jpg" alt="">`).join('')}</div>`, { say: "he's the only", head: 'Only one has been president' }),
+  ] }),
+  g48({ openSay: 'that every bill', strip: 'Nairametrics, TCN, NERC', card: bars48('Power', [['Promised', '15,000 MW', 100, 'fifteen thousand megawatts'], ['The most the grid has carried', '5,802 MW', 39, 'The most the grid']]), shots: [
+    shot('<div class="seq" data-src="assets/footage/candle/" data-n="360" data-off="0" data-rate=".7"><img alt=""></div>', { name: 'Promised: a meter for every bill', head: '4.8 million customers have none', foot: 1, credit: 'Mixkit' }),
+  ] }),
+  g48({ openSay: "That's the fastest", strip: 'BusinessDay, NBS (Q3 2026)', card: bars48('Economic growth', [['Promised, every year', '12%', 100, 'twelve percent'], ['Best quarter so far', '4.99%', 42, 'The best quarter']]), shots: [
+    shot('assets/fourp/lagos.jpg', { head: 'The fastest growth in five years', credit: 'Nairametrics', pos: '60% center' }),
+    shot('assets/fourp/cbn.jpg', { say: "but it's far", head: 'But far behind the target', credit: 'Nairametrics' }),
+  ] }),
+  g48({ open: .9, close: 'But the World Bank', strip: 'World Bank via Nairametrics, Apr 2026', card: bars48('Nigerians in poverty', [['2023', '56%', 56, 'fifty-six'], ['2025', '63%', 63, 'sixty-three']]), shots: [
+    shot('assets/fourp/market.jpg', { name: 'Extreme poverty', head: 'The promise: end it', credit: 'Nairametrics', pos: '40% center' }),
+  ] }),
+  g48({ card: 'What was kept', strip: 'Nairametrics, NELFUND', shots: [
+    shot('site/news/n213.jpg', { name: 'Fuel subsidy', head: 'Ended on his first day', credit: 'Daily Post', pos: '44% center' }),
+    shot('site/news/n639.jpg', { say: 'He promised student', name: 'Student loans', head: '1.6 million paid out', credit: 'The Sun', pos: '48% center' }),
+  ] }),
+  g48({ open: -1, close: "what's your verdict", card: 'Kept, or broken?', shots: [
+    shot(D4 + 'tinubu2.jpg', { name: 'His government says', head: 'The reforms are starting to pay off', credit: 'The Sun', pos: '46% center' }),
+    shot('assets/fourp/market.jpg', { say: 'His critics', name: 'His critics say', head: 'Families paid too high a price', credit: 'Nairametrics', pos: '78% center' }),
+  ] }),
+  g48({ open: 99, cap: false, src: `<h3>Sources</h3>
+    <p>Promises: <b>BusinessDay</b> (12% growth, Jun 2022); <b>Nairametrics</b> (15,000 MW, Jun 2022); <b>ThisDay</b> and <b>TheCable</b> (Oct 2022 manifesto)</p>
+    <p>Record: <b>TCN</b> peak of 5,801.84 MW, Mar 2025; <b>NERC</b> meters, Q2 2026; <b>NBS</b> growth, Q3 2026; <b>World Bank</b> poverty, Apr 2026; <b>NELFUND</b>, Nov 2026. All via Nairametrics</p>` }),
+]);
+/* </ex48> */
 })();
 
 /* Closing promo for the Naija Decides website, added to every video. */
@@ -3373,6 +3503,10 @@ xPush('results-night', 'Don’t share that result yet',
       <div class="feat a" data-a="up" data-t=".9">${['Compare the candidates','Fact-checks with receipts','News brief every 2 days','The live Naija Decides Rank'].map(x => `<span>${x}</span>`).join('')}</div>
       <div class="a" data-a="stamp" data-t="1.6"><span class="linkbio">Link in bio</span></div>
     </div>` };
-  window.VIDEOS.forEach(v => v.scenes.push(PROMO));
+  const PROMO48 = { dur: 6, cls: 'd48', html: `
+    <div class="d-shots"><div class="shot"><div class="d-faces">${FACE_KEYS.map(k => `<img src="site/photos/${k}.jpg" alt="">`).join('')}</div><div class="d-low"><div class="d-head xl">Naija Decides</div></div></div></div>
+    <div class="d-body" data-open=".5" data-close="99"><div class="d-strip"></div><div class="d-line">Compare all 18.<br>Link in bio.</div></div>
+    <div class="d-skirt"></div>` };
+  window.VIDEOS.forEach(v => v.scenes.push(v.look === 'd48' ? PROMO48 : PROMO));
   Object.keys(window.NARRATION).forEach(id => window.NARRATION[id].push(['fired', 'Want the full facts? Compare the candidates, check the claims, and follow the live rank on Naija Decides. The link is in our bio!']));
 })();
