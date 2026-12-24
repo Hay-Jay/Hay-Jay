@@ -1,0 +1,70 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="fonts.css">
+<style>
+*{box-sizing:border-box;margin:0}body{background:#000;overflow:hidden}
+#s{position:relative;width:1080px;height:1920px;overflow:hidden;background:#050806;color:#fff;font-family:Inter}
+#s>div{position:absolute;inset:0;overflow:hidden}
+.an{font-family:Anton;text-transform:uppercase;line-height:1.08;font-weight:400;white-space:nowrap}
+.abs{position:absolute}.img{position:absolute;background-size:cover;background-position:center;inset:0}
+.g{color:#19e27f}.dot{position:absolute;inset:0;background-image:radial-gradient(#000 32%,transparent 36%);background-size:9px 9px;mix-blend-mode:soft-light;opacity:.8}
+.grain{position:absolute;inset:-100px;opacity:.16;mix-blend-mode:overlay;pointer-events:none}
+.lab{font:900 40px/1 Inter;letter-spacing:.14em;text-transform:uppercase}
+</style><div id="s"></div><script src="data.js"></script><script>
+const S=document.getElementById('s'),q=new URLSearchParams(location.search),id=q.get('id')||'election';
+const FPB=16,A='../',C=CANDS,G='#19e27f',INK='#07110b',PAPER='#f1f4ec';
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),eo=x=>1-Math.pow(1-cl(x),4),fmt=n=>Math.round(n).toLocaleString('en-US');
+const back=x=>{x=cl(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const mctx=document.createElement('canvas').getContext('2d');
+const fit=(t,w,max)=>{mctx.font='400 100px Anton';return Math.min(max,w/mctx.measureText(t.toUpperCase()).width*100)};
+// Portrait window: every face lands on the same eye line at (near) the same size.
+function face(c,{x=90,y=280,w=900,h=1010,k=1,gray=0,ex=.5,ey=.42,chin=310}={}){
+  let W=Math.max(chin/c.eye[2],w,h)*k,l=w*ex-c.eye[0]*W,t=h*ey-c.eye[1]*W;l=cl(l,w-W,0);t=cl(t,h-W,0);
+  return `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;overflow:hidden;background:#222"><img src="${A}site/photos/${c.ph}.jpg" style="position:absolute;left:${l}px;top:${t}px;width:${W}px;height:${W}px;filter:${gray?'grayscale(1) contrast(1.35)':'contrast(1.06) saturate(1.1)'}">${gray?'<div class="dot"></div>':''}</div>`}
+const txt=(t,{x=80,y,size,col='#fff',st='',cls='an'})=>`<div class="abs ${cls}" style="left:${x}px;top:${y}px;font-size:${size}px;color:${col};${st}">${t}</div>`;
+// word slam: scales down onto the beat with a colour-split ghost for 3 frames
+function slam(t,p,o){const f=p*FPB,sc=1+.55*(1-eo(f/5)),op=cl((f+1)/2),g=f<4?(4-f)*7:0;
+  const st=`transform:scale(${sc});transform-origin:${o.or||'0 50%'};opacity:${op};text-shadow:${g?`${g}px 0 ${G},${-g}px 0 #ff3b57`:'none'};${o.st||''}`;return txt(t,{...o,st})}
+const bgimg=(src,p,{z0=1.05,z1=1.2,pos='center',dim=.45,gray=1}={})=>`<div class="img" style="background-image:url('${A}${src}');background-position:${pos};transform:scale(${z0+(z1-z0)*p});filter:${gray?'grayscale(1) contrast(1.25) ':''}brightness(${dim})"></div>`;
+const LAG='kit/src/pvc-bg.jpg',ABJ='kit/src/brief2-bg.jpg',LAG2='kit/src/rewind-bg.jpg',ABJ2='kit/src/state-police-bg.jpg',PU='kit/src/hvc-bg.jpg';
+const sh=c=>c.short||c.last;const credit=(t,col='rgba(255,255,255,.8)')=>txt(t,{y:1440,size:27,col,cls:'',st:'font-weight:600'});
+const wall=(word,b,col,op)=>{let h='';for(let i=0;i<9;i++)h+=`<div class="an" style="font-size:250px;line-height:1;margin-left:${-600+(i%2?1:-1)*b*34}px;color:transparent;-webkit-text-stroke:3px ${col}">${(word+' ').repeat(9)}</div>`;return `<div class="abs" style="inset:-60px 0 0;opacity:${op}">${h}</div>`};
+const grid=(p,b)=>`<div class="abs" style="left:80px;top:270px;width:850px;display:grid;grid-template-columns:repeat(6,1fr);gap:10px">${C.map((c,i)=>{const w=133,W=w*Math.max(1,.29/c.eye[2]);return `<div style="position:relative;height:190px;overflow:hidden;opacity:${cl(p*FPB/2-i*.35)};background:#222"><div style="position:absolute;inset:0;background:url('${A}site/photos/${c.ph}.jpg') ${cl((c.eye[0]-.35)/.3)*100}% 20%/auto ${Math.max(190,W*1.42)}px"></div></div>`}).join('')}</div>`;
+
+/* ---------- edits: list of [startBeat, endBeat, draw(progress in beats, 0..1)] ---------- */
+function election(){const v=[
+ [0,2,(b,p)=>bgimg(LAG,p)+slam('18 names.',b,{y:760,size:235})+credit('Lagos · Aduragbemi Akinboye / Pexels')],
+ [2,4,(b,p)=>bgimg(PU,p,{pos:'28% 50%',dim:.5})+slam('One <span class="g">ballot.</span>',b,{y:760,size:205})],
+ [4,8,(b,p)=>bgimg(b<1?ABJ:b<2?LAG2:b<3?ABJ2:LAG,p,{z0:1.3,z1:1.05,dim:.4})+slam(fmt(100679324*eo(b/2.2)),b,{y:760,size:fit('100,679,324',850,300),st:'font-variant-numeric:tabular-nums'})+slam('registered voters',b-.5,{y:1010,size:100,col:G})+credit('INEC final register, 15 Dec 2026')]];
+ C.forEach((c,i)=>v.push([8+i/2,8.5+i/2,(b)=>{const inv=i%2,fg=inv?INK:PAPER;return `<div class="img" style="background:${inv?PAPER:INK}"></div>`+wall('18',b+i,fg,.13)+face(c,{k:1.12-.07*eo(b*2),gray:0})+`<div class="abs" style="left:90px;top:1290px;width:900px;height:150px;background:${G}"></div>`+txt(sh(c),{x:115,y:1290,size:fit(sh(c),600,118),col:INK,st:'height:150px;display:flex;align-items:center'})+txt(c.party,{x:800,y:1290,size:80,col:INK,st:'width:165px;height:150px;display:flex;align-items:center;justify-content:flex-end'})}]));
+ v.push([17,20,(b,p)=>`<div class="img" style="background:${INK}"></div>`+grid(b,p)+slam('You pick <span class="g">one.</span>',b-1,{y:910,size:fit('You pick one.',850,300)})+credit('All 18, A to Z. Photo credits: naijadecides.vercel.app')],
+ [20,24,(b,p)=>bgimg(LAG2,p,{dim:.35})+slam('In 2023, only',b,{y:560,size:110})+slam((26.7*eo(b/1.6)).toFixed(1)+'%',b-.5,{y:700,size:fit('26.7%',850,380),col:G,st:'font-variant-numeric:tabular-nums'})+slam('turned out.',b-1,{y:1130,size:150})+credit('INEC 2023: 24,965,218 of 93,469,008 registered')],
+ [24,28,(b,p)=>bgimg(PU,p,{pos:'28% 50%',z0:1.35,z1:1.1,dim:.4})+slam('68.5 million',b,{y:640,size:fit('68.5 million',850,300),col:G})+slam('stayed home.',b-1,{y:870,size:fit('stayed home.',850,300)})+credit('INEC 2023: registered voters who did not vote')],
+ [28,32,(b,p)=>`<div class="img" style="background:${b<1?G:b<2?PAPER:G}"></div>`+wall('2027',b,INK,.12)+slam('Sat 16 Jan',b,{y:640,size:fit('Sat 16 Jan',850,300),col:INK})+slam('2027',b-1,{y:860,size:430,col:INK})],
+ [32,36,(b,p)=>bgimg(LAG,p,{dim:.28})+slam('Your vote.',b,{y:620,size:215})+slam('Your call.',b-.75,{y:860,size:215,col:G})+slam('naijadecides.vercel.app',b-1.5,{y:1170,size:44,cls:'',st:'font-weight:900'})+credit('Sources: INEC. Independent, not affiliated with any party.')]);
+ return v}
+function cand(c){const n=C.indexOf(c)+1,nm=fit(c.last,850,250),fs=fit(c.first,850,120),foot=txt(`${sh(c)} · ${c.party}`,{y:270,size:50,col:G,st:`background:${INK};padding:4px 20px`});
+ const card=(lab,t,alt)=>(b,p)=>{const words=t.split(' '),lines=[];let l='';const size=words.join('').length>30?108:132;mctx.font=`400 ${size}px Anton`;
+   words.forEach(w=>{const tr=(l+' '+w).trim();if(mctx.measureText(tr.toUpperCase()).width>850&&l){lines.push(l);l=w}else l=tr});lines.push(l);
+   const lh=size*1.16,y0=1470-lines.length*lh;
+   return `<div class="img" style="background:${INK}"></div>`+face(c,{x:0,y:0,w:1080,h:1280,k:(alt?1.1:1)+.07*p*(alt?-1:1),gray:1,ex:alt?.44:.54,ey:.47,chin:360})+`<div class="img" style="background:linear-gradient(180deg,rgba(7,17,11,.35),rgba(7,17,11,0) 25%,rgba(7,17,11,0) 44%,rgba(7,17,11,.96) 63%)"></div>`
+    +foot+`<div class="abs lab" style="left:80px;top:${y0-86}px;background:${G};color:${INK};padding:14px 20px;transform:scaleX(${eo(b*3)});transform-origin:0 0">${lab}</div>`+lines.map((x,i)=>slam(x,b-.25-i*.25,{y:y0+i*lh,size})).join('')};
+ return [
+ [0,2,(b,p)=>`<div class="img" style="background:${INK}"></div>`+face(c,{x:0,y:0,w:1080,h:1920,k:1.45-.1*p,gray:1,ey:.33})+`<div class="img" style="background:rgba(7,17,11,.45)"></div>`+slam('18 want',b,{y:800,size:250})+slam('the job.',b-.5,{y:1070,size:250,col:G})],
+ [2,4,(b,p)=>`<div class="img" style="background:${b%1<.5?G:PAPER}"></div>`+wall('18',b,INK,.14)+slam('This is',b,{y:720,size:240,col:INK})+slam('one of them.',b-.5,{y:980,size:fit('one of them.',850,300),col:INK})],
+ [4,8,(b,p)=>`<div class="img" style="background:${b<2?PAPER:INK}"></div>`+wall(c.last,b,b<2?INK:PAPER,.13)+face(c,{y:270,h:830,k:1.14-.12*eo(b/3),ey:.44})+`<div class="abs" style="left:90px;top:270px;width:900px;height:830px;background:linear-gradient(transparent 65%,rgba(0,0,0,.35))"></div>`
+   +slam(c.first,b,{y:1100-fs*.62,size:fs,col:'#fff',st:`background:${INK};padding:0 20px;margin-left:-0px`})+slam(c.last,b-.25,{y:1100+fs*.66,size:nm,col:b<2?INK:PAPER})
+   +slam(`${c.party} &nbsp;·&nbsp; Age ${c.age}`,b-1,{y:1100+fs*.66+nm*1.16,size:62,col:b<2?'#07803f':G})],
+ [8,12,card('Background',c.bg,0)],[12,16,card('On record',c.rec,1)],[16,20,card(/^No detailed/.test(c.pro)?'Plan':'Promise',c.pro,0)],
+ [20,24,(b,p)=>`<div class="img" style="background:${INK}"></div>`+wall('18',b,PAPER,.07)+slam('Read the',b,{y:470,size:190})+slam('full record.',b-.5,{y:690,size:fit('full record.',850,300),col:G})+slam('All 18 candidates, same format.',b-1,{y:950,size:46,cls:'',st:'font-weight:900'})+slam('naijadecides.vercel.app',b-1.25,{y:1020,size:46,cls:'',col:G,st:'font-weight:900'})
+   +txt([c.note,'Facts: '+c.src+'.',c.cr?'Photo: '+c.cr+'.':'','Not affiliated with any party or candidate.'].filter(Boolean).join('<br>'),{y:1130,size:27,cls:'',col:'rgba(255,255,255,.8)',st:'width:830px;font-weight:600;line-height:1.4'})]]}
+let V;const mk=()=>{V=id==='election'?election():cand(C.find(c=>c.id===id));
+window.TOTAL=V[V.length-1][1]*FPB};const DROP=id==='election'?8:4;
+window.seek=async f=>{const b=f/FPB,s=V.find(v=>b>=v[0]&&b<v[1])||V[V.length-1],lb=b-s[0],on=(f%FPB)/FPB,big=[DROP,V[V.length-1][0]].includes(Math.floor(b));
+ const zoom=1+(b>=DROP&&b<V[V.length-1][0]+1?.022*Math.pow(1-on,3):0)+.0,amp=big?20*Math.pow(1-on,2):lb<.25?7*(1-lb*4):0;
+ const sx=Math.sin(f*2.7)*amp,sy=Math.cos(f*3.9)*amp,fl=big?.85*Math.pow(1-cl(on*3),2):lb<.13?.22:0;
+ S.innerHTML=`<div style="transform:translate(${sx}px,${sy}px) scale(${zoom+amp/500})">${s[2](lb,lb/(s[1]-s[0]))}</div><div class="grain" style="background:url(${GR});transform:translate(${(f*37)%90}px,${(f*53)%90}px)"></div><div style="background:#fff;opacity:${fl}"></div>`;
+ await Promise.all([...S.querySelectorAll('img')].map(i=>i.decode().catch(()=>{})))};
+const gc=document.createElement('canvas');gc.width=gc.height=220;const gx=gc.getContext('2d'),gd=gx.createImageData(220,220);let r=9;for(let i=0;i<gd.data.length;i+=4){r=(r*16807)%2147483647;gd.data[i]=gd.data[i+1]=gd.data[i+2]=r%256;gd.data[i+3]=255}gx.putImageData(gd,0,0);const GR=gc.toDataURL();
+window.ready=(async()=>{await Promise.all(['400 90px Anton','600 30px Inter','900 30px Inter'].map(f=>document.fonts.load(f,'A₦“–')));
+ window.keep=[...C.map(c=>`site/photos/${c.ph}.jpg`),LAG,ABJ,LAG2,ABJ2,PU].map(u=>{const i=new Image();i.src=A+u;return i});await Promise.all(keep.map(i=>i.decode()));mk()})();
+if(!q.has('render'))ready.then(()=>{const t0=performance.now();(function l(){seek(Math.floor((performance.now()-t0)/1000*30)%TOTAL);requestAnimationFrame(l)})()});
+</script>
