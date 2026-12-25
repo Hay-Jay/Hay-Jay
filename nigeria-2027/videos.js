@@ -2834,7 +2834,7 @@ xPush('solutions-food', 'Who would bring food prices down?',
     ]),
     sources([
       '<b>Premium Times</b>, Nov–Dec 2026 (Tinubu’s 2027–2031 plan; Atiku; Makinde) · <b>Punch</b>, 8 and 19 Dec 2026 (Obi, Sowore) · <b>Premium Times</b>, Oct 2026: profiles of all 18',
-      '<b>NBS</b> via <b>Daily Trust</b>, 15 Dec 2026: food inflation 19.13% in October, 17.94% in November',
+      '<b>NBS</b>: food inflation 19.13% in October 2026 · <b>Daily Trust</b>, 15 Dec 2026: 17.94% in November',
       'Candidates shown in alphabetical order by surname. Photos: credited on screen · Footage: Mixkit',
     ]),
   ], [
