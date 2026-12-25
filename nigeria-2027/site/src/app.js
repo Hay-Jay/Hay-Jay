@@ -29,7 +29,7 @@ const CREDITS = [
   'Photos via Wikimedia Commons, cropped (and for Makinde, upscaled) by Naija Decides; adaptations of CC BY-SA photos are shared under the same licence.',
   'Tinubu: Nosa Asemota, CC BY-SA 4.0.', 'Atiku: Morten Fauerby / Atiku Abubakar (Flickr), CC BY 2.0.', 'Obi: official portrait as published by Premium Times (4 Nov 2022); photographer not credited.',
   'Makinde: Oduola Matthew, CC BY-SA 4.0.', 'Sowore: Mohamed Nanabhay, CC BY 2.0.', 'Adebayo: Benbaahi, CC BY-SA 4.0.', 'Abbas-Bin: Ultimatemastery, CC BY-SA 4.0.',
-  'News-agency photos (used for identification, with credit, as published in Premium Times\' Oct 2026 candidate profiles): Adenuga (OurNigeria), Adebisi (Punch), Sunday Okereke (Facebook), Agada (Channels TV), Okwori (Women News), Esther Okereke (TheCable), Olawepo-Hashim (The Sun). Duke: Ripples Nigeria. Omo-Aje: The Sun (Nov 2026). Rights stay with those outlets; we will remove any photo on request.'
+  'News-agency photos (used for identification, with credit, as published in Premium Times\' Oct 2026 candidate profiles): Adenuga (OurNigeria), Adebisi (Punch), Sunday Okereke (Facebook), Agada (Channels TV), Okwori (Women News), Esther Okereke (TheCable), Olawepo-Hashim (The Sun). Duke: Ripples Nigeria. Omo-Aje: The Sun (Nov 2026). Yusuf: Nairametrics, as published by Zikoko (Oct 2026). Onor: portrait with the Nigerian Senate seal, and Nwanyanwu: photographers not recorded. Rights stay with those outlets; we will remove any photo on request.'
 ];
 C.forEach(c => c.photo = PHOTOS[c.id] || '');
 C.find(c => c.id === 'tinubu').img = 'img/s-tinubu.jpg';
