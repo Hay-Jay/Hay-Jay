@@ -87,7 +87,8 @@
       o.col = col; o.mk = mk; o.hl = Math.max(o.t + .15, +(col.dataset.t || o.t + 1.1)); o.hlD = Math.min(1.7, Math.max(.45, (o.end - o.hl) * .6));
       const y = mk.map(m => parseFloat(m.style.top) / 100 * par.offsetHeight), h = mk.length ? parseFloat(mk[0].style.height) / 100 * par.offsetHeight : 0;
       const mid = mk.length ? par.offsetTop + (y[0] + y[y.length - 1] + h) / 2 : 0, all = par ? par.offsetTop + par.offsetHeight : 0;
-      o.scroll = all < 760 ? 0 : Math.max(0, Math.min(mid - 330, all - 480));
+      const less = 944 - col.parentNode.clientHeight; // a shorter page (headline under it) scrolls sooner
+      o.scroll = all < 760 - less ? 0 : Math.max(0, Math.min(mid - 330 + less * .4, all - 480 + less));
     });
     return shots;
   }

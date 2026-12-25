@@ -780,5 +780,288 @@ window.ART = {
    984,
    599
   ]
+ },
+ "nbsfood": {
+  "url": "https://dailytrust.com/inflation-drops-to-13-92-nbs/",
+  "title": "Inflation Drops To 13.92% – NBS",
+  "q": [
+   {
+    "size": [
+     1068,
+     359
+    ],
+    "text": "17.94 per cent year-on-year in November 2026",
+    "lines": [
+     [
+      0.0908,
+      0.2805,
+      0.8811,
+      0.1837
+     ],
+     [
+      0.0281,
+      0.5359,
+      0.1064,
+      0.1837
+     ]
+    ]
+   }
+  ],
+  "h": [
+   1018,
+   231
+  ]
+ },
+ "ptfood": {
+  "url": "https://www.premiumtimesng.com/news/top-news/928312-2027-tinubu-retains-old-promises-sets-new-food-storage-targets-in-agricultural-plan.html",
+  "title": "2027: Tinubu retains old promises, sets new food-storage targets in agricultural plan",
+  "q": [
+   {
+    "size": [
+     1029,
+     225
+    ],
+    "text": "increase national storage capacity by 50 per cent by 2028",
+    "lines": [
+     [
+      0.8181,
+      0.3867,
+      0.1528,
+      0.2267
+     ],
+     [
+      0.0292,
+      0.7333,
+      0.9041,
+      0.2267
+     ]
+    ]
+   }
+  ],
+  "h": [
+   974,
+   500
+  ]
+ },
+ "ptpower": {
+  "url": "https://www.premiumtimesng.com/news/headlines/932456-2027-how-leading-presidential-candidates-plan-to-improve-nations-power-sector.html",
+  "title": "2027: How leading presidential candidates plan to improve nation’s power sector",
+  "q": [
+   {
+    "size": [
+     1045,
+     771
+    ],
+    "text": "an installed electricity generation capacity of about 13,625 megawatts",
+    "lines": [
+     [
+      0.9042,
+      0.3152,
+      0.0434,
+      0.0661
+     ],
+     [
+      0.0287,
+      0.4163,
+      0.8839,
+      0.0661
+     ],
+     [
+      0.0287,
+      0.5175,
+      0.3342,
+      0.0661
+     ]
+    ]
+   },
+   {
+    "size": [
+     1048,
+     693
+    ],
+    "text": "average available generation capacity of the 28 grid-connected power plants was 5,400.38MW",
+    "lines": [
+     [
+      0.3277,
+      0.1255,
+      0.5241,
+      0.0736
+     ],
+     [
+      0.0286,
+      0.2381,
+      0.9427,
+      0.0736
+     ],
+     [
+      0.0286,
+      0.3506,
+      0.2401,
+      0.0736
+     ]
+    ]
+   }
+  ],
+  "h": [
+   968,
+   500
+  ]
+ },
+ "ptsec": {
+  "url": "https://www.premiumtimesng.com/news/headlines/934330-2027-how-leading-presidential-candidates-plan-to-tackle-security-challenges-if-elected.html",
+  "title": "2027: How leading presidential candidates plan to tackle security challenges if elected",
+  "q": [
+   {
+    "size": [
+     1024,
+     537
+    ],
+    "text": "more than 15,400 people killed between December 2025 and November 2026",
+    "lines": [
+     [
+      0.7363,
+      0.5978,
+      0.1888,
+      0.095
+     ],
+     [
+      0.0293,
+      0.743,
+      0.9414,
+      0.095
+     ],
+     [
+      0.0293,
+      0.8883,
+      0.3034,
+      0.095
+     ]
+    ]
+   },
+   {
+    "size": [
+     1035,
+     459
+    ],
+    "text": "recruit, train and deploy 28,000 additional military personnel",
+    "lines": [
+     [
+      0.029,
+      0.6993,
+      0.9402,
+      0.1111
+     ],
+     [
+      0.029,
+      0.8693,
+      0.1803,
+      0.1111
+     ]
+    ]
+   }
+  ],
+  "h": [
+   917,
+   500
+  ]
+ },
+ "tdjobs": {
+  "url": "https://www.thisdaylive.com/2026/12/04/atiku-unveils-jobs-agenda-targets-5m-annual-employment-opportunities/",
+  "title": "Atiku Unveils Jobs Agenda, Targets 5m Annual Employment Opportunities",
+  "q": [
+   {
+    "size": [
+     1004,
+     740
+    ],
+    "text": "the creation of up to 5 million decent jobs annually",
+    "lines": [
+     [
+      0.4441,
+      0.4533,
+      0.526,
+      0.0933
+     ],
+     [
+      0.0299,
+      0.5636,
+      0.6612,
+      0.0933
+     ]
+    ]
+   }
+  ],
+  "h": [
+   930,
+   1164
+  ]
+ },
+ "sunjobs": {
+  "url": "https://thesun.ng/2027-sdp-candidate-unveils-massive-jobs-health-education-plans/",
+  "title": "2027: SDP candidate unveils massive jobs, health, education plans",
+  "q": [
+   {
+    "size": [
+     862,
+     373
+    ],
+    "text": "reduce unemployment to four percent within two years",
+    "lines": [
+     [
+      0.4823,
+      0.0241,
+      0.483,
+      0.1286
+     ],
+     [
+      0.0348,
+      0.2299,
+      0.6821,
+      0.1286
+     ]
+    ]
+   }
+  ],
+  "h": [
+   983,
+   273
+  ]
+ },
+ "gridbp": {
+  "url": "https://blueprint.ng/abuja-lagos-benin-others-nigeria-plunged-into-nationwide-blackout/",
+  "title": "Abuja, Lagos, Benin, others: Nigeria plunged into nationwide blackout",
+  "q": [
+   {
+    "size": [
+     1072,
+     468
+    ],
+    "text": "power generation plunging from 2,830.75 megawatts (MW) to just 0.50MW within one hour",
+    "lines": [
+     [
+      0.028,
+      0.5115,
+      0.8654,
+      0.1411
+     ],
+     [
+      0.028,
+      0.6756,
+      0.9031,
+      0.1411
+     ],
+     [
+      0.028,
+      0.8397,
+      0.1002,
+      0.1411
+     ]
+    ]
+   }
+  ],
+  "h": [
+   1053,
+   304
+  ]
  }
 };

@@ -1570,12 +1570,13 @@ const nxShot = (kind, body, o) => `<div class="shot ${kind}"${nxAt(o)}>${body}${
 const ph = (img, o0 = {}) => { const f = img.split('/').pop().slice(0, -4), st = STILL[f], d = st ? [st, 350] : PIC_H[f], o = d && (st || !o0.h) && d[1] ? { ...o0, h: d[0], y: d[1] } : o0; return nxShot('photo', `${nxBk(img)}<div class="pic${st ? ' still' : o.h ? ' mid' : ''}" style="${o.h ? `--h:${o.h}px;` : ''}${o.y !== undefined ? `--y:${o.y}px` : ''}"><img src="${img}" alt="" style="object-position:${o.pos || 'center'}"></div>`, o); };
 const duo2 = (a, b, o = {}) => nxShot('duo', `${nxBk(a)}<div class="half l"><img src="${a}" alt="" style="object-position:${o.pa || 'center'}"></div><div class="half r"><img src="${b}" alt="" style="object-position:${o.pb || 'center'}"></div><svg class="slash" viewBox="0 0 1080 1040"><path d="M626 0L452 1040" stroke="#3dff9a" stroke-width="12"/></svg>`, o);
 const bands = (list, o = {}) => { const h = Math.floor((o.h || 980) / list.length); return nxShot('bands', `${nxBk(list[0][0])}${list.map(([img, label, pos], i) => `<div class="band" data-in="${i % 2 ? 'right' : 'left'}" data-i="${i}"${o.says && o.says[i] ? ` data-say="${o.says[i].replace(/'/g, '&#39;')}"` : ''} style="top:${320 + i * h}px;height:${h}px"><img src="${img}" alt="" style="object-position:${pos || 'center'}">${label ? `<b>${label}</b>` : ''}</div>`).join('')}`, o); };
-const mast = (a, d) => { const k = OUTLET[new URL(a.url).host]; return `<div class="mast"><img src="assets/art/logo-${k}.png" alt=""><span>${d} December 2026</span></div>`; };
+const ONAME = { 'www.premiumtimesng.com': 'Premium Times', 'blueprint.ng': 'Blueprint', 'www.thisdaylive.com': 'ThisDay' };
+const mast = (a, d) => { const h = new URL(a.url).host, k = OUTLET[h]; return `<div class="mast">${k ? `<img src="assets/art/logo-${k}.png" alt="">` : `<b>${ONAME[h]}</b>`}<span>${/[a-z]/i.test(d) ? d : `${d} December 2026`}</span></div>`; };
 const hdImg = (k, a, w = 930, mh = 999) => { const z = Math.min(w / a.h[0], .9, mh / a.h[1]); return `<img class="hd" src="assets/art/${k}-h.jpg" alt="" style="width:${Math.round(a.h[0] * z)}px;height:${Math.round(a.h[1] * z)}px">`; };
 /* stack: [[key, day], ...] */
 const stack = (list, o = {}) => nxShot('stack', `${nxBk(o.bk)}${list.map(([k, d, say], i) => { const a = ART_()[k]; return a ? `<div class="clip" data-in="drop" data-i="${i}" data-r="${[-1.4, 1.1, -.8, 1.3][i % 4]}"${say ? ` data-say="${say.replace(/'/g, '&#39;')}"` : ''} style="top:${(o.top || 322) + i * (o.gap || 300)}px">${mast(a, d)}${hdImg(k, a, 900, 196)}</div>` : ''; }).join('')}`, o);
 /* art: key, day, quote number, hl = words on which the highlighter starts */
-const art = (k, d, q, o = {}) => { const a = ART_()[k]; if (!a) return ''; const p = a.q[q - 1]; return nxShot('art', `${nxBk(o.bk)}<div class="paper">${mast(a, d)}<div class="col"${o.hl ? ` data-say="${o.hl.replace(/'/g, '&#39;')}"` : ''}>${hdImg(k, a)}<div class="par" style="height:${Math.round(930 * p.size[1] / p.size[0])}px"><img src="assets/art/${k}-${q}.jpg" alt="">${p.lines.map(([x, y, w, h]) => `<i class="mk" style="left:${(x * 100 - .6).toFixed(2)}%;top:${(y * 100 - h * 8).toFixed(2)}%;width:${(w * 100 + 1.2).toFixed(2)}%;height:${(h * 116).toFixed(2)}%"></i>`).join('')}</div></div></div>`, o); };
+const art = (k, d, q, o = {}) => { const a = ART_()[k]; if (!a) return ''; const p = a.q[q - 1]; return nxShot('art', `${nxBk(o.bk)}<div class="paper${o.head ? ' hd2' : ''}${o.head && o.pill ? ' hd3' : ''}">${mast(a, d)}<div class="col"${o.hl ? ` data-say="${o.hl.replace(/'/g, '&#39;')}"` : ''}>${hdImg(k, a)}<div class="par" style="height:${Math.round(930 * p.size[1] / p.size[0])}px"><img src="assets/art/${k}-${q}.jpg" alt="">${p.lines.map(([x, y, w, h]) => `<i class="mk" style="left:${(x * 100 - .6).toFixed(2)}%;top:${(y * 100 - h * 8).toFixed(2)}%;width:${(w * 100 + 1.2).toFixed(2)}%;height:${(h * 116).toFixed(2)}%"></i>`).join('')}</div></div></div>`, o); };
 const nx = (num, tag, sub, cls, shots, x = {}) => ({ dur: 6, cls: 'nx', cap: true, html: `<div class="nx-shots${num ? '' : ' open'}">${shots.join('')}</div>${num ? `<div class="nx-top">${nbTop(num, tag, sub, cls)}</div>` : ''}${x.html || ''}`, ...x.scene });
 const F18K = ['abbas', 'adebayo', 'adebisi', 'adenuga', 'agada', 'atiku', 'duke', 'kyusuf', 'makinde', 'nkem', 'nwanyanwu', 'obi', 'okereke', 'okwori', 'omo-aje', 'onor', 'sowore', 'tinubu'];
 const f18 = (o = {}) => nxShot('faces', `<div class="f18">${F18K.map(k => `<img src="site/photos/${k}.jpg" alt="">`).join('')}</div>`, o);
@@ -2469,8 +2470,13 @@ const PGS = { // image size, then the highlighted lines as [x, y, w, h] in image
   'promise-growth': ['BusinessDay', '9 June 2022', [[178, 58, 492, 52]]] };
 const page = (key, o = {}) => { const [out, day, mk] = PGS[key], z = 1.5; return nxShot('art', `${nxBk(`site/img/${key}.jpg`)}<div class="paper page"><div class="mast"><b>${out}</b><span>${day}</span></div><div class="pg" ${o.hl ? `data-say="${o.hl.replace(/'/g, '&#39;')}"` : ''}><img src="site/img/${key}.jpg" alt="" style="margin-top:-${Math.round((o.cut || 46) * z)}px">${mk.map(([x, y, w, h]) => `<i class="mk" style="left:${x * z}px;top:${Math.round((y - (o.cut || 46)) * z)}px;width:${w * z}px;height:${h * z}px"></i>`).join('')}</div></div>`, o); };
 const bars = (img, a, b, o = {}) => nxShot('barsh', `${img === 'GRID' ? xGrid() : `${nxBk(img)}<div class="pic" style="--h:1130px"><img src="${img}" alt="" style="object-position:${o.pos || 'center'}"></div>`}<div class="bars"${o.y ? ` style="--y:${o.y}px"` : ''}>${[a, b].map(([say, l, v, pct, cls]) => `<div class="r ${cls || ''}" data-in="left" data-say="${say}"><i class="a" data-a="bar" data-w="${pct}" data-say="${say}"></i><small>${l}</small><b>${v}</b></div>`).join('')}</div>`, { say: a[0], ...o });
-const steps = (img, list, o = {}) => nxShot('stepsh', `${nxBk(img)}<div class="pic" style="--h:1500px;opacity:.55"><img src="${img}" alt="" style="object-position:${o.pos || 'center'}"></div><div class="steps">${list.map(([say, n, t, sub, y]) => `<div class="s${y ? ' y' : ''}" data-in="left" data-say="${say}">${n ? `<em>${n}</em>` : ''}<div>${t}${sub ? `<small>${sub}</small>` : ''}</div></div>`).join('')}</div>`, o);
+const steps = (img, list, o0 = {}, o = { head: 'Ask <span class="y">all of them</span>', ...o0 }) => nxShot('stepsh', `${nxBk(img)}<div class="pic" style="--h:1500px;opacity:.55"><img src="${img}" alt="" style="object-position:${o.pos || 'center'}"></div><div class="steps">${list.map(([say, n, t, sub, y]) => `<div class="s${y ? ' y' : ''}" data-in="left" data-say="${say}">${n ? `<em>${n}</em>` : ''}<div>${t}${sub ? `<small>${sub}</small>` : ''}</div></div>`).join('')}</div>`, o);
 const votes = (a, b, o = {}) => nxShot('votesh', `<div class="votes"><div data-in="left" data-say="${a[0]}">${a[1]}</div><div data-in="right" data-say="${b[0]}">${b[1]}</div></div>`, o);
+/* plan() one candidate, same size and style for everyone · rest() the others' faces · foot() full-screen footage */
+const plan = (img, name, party, say, credit, pts, pos) => nxShot('plan', `${nxBk(img)}<div class="pic mid" style="--h:860px;--y:286px"><img src="${img}" alt="" style="object-position:${pos || 'center'}"></div><div class="low"><div class="nm" data-in="up" data-i="0">${name}<small>${party}</small></div><div class="pts">${pts.map(([w, t]) => `<div data-in="left" data-say="${w}">${t}</div>`).join('')}</div></div>`, { say, credit: 'Photo: ' + credit });
+const rest = (keys, o = {}) => { const c = keys.length > 12 ? 5 : 4; return nxShot('faces', `<div class="rest" style="--w:${Math.floor((1080 - 4 * (c - 1)) / c)}px;--rh:227px">${keys.map(k => `<img src="site/photos/${k}.jpg" alt="">`).join('')}</div>`, o); };
+const foot = (name, n, off, rate, o = {}) => nxShot('foot', footage(name, n, off, rate), o);
+const sheet = (list, tot, o = {}) => nxShot('sheeth', `<div class="sheet">${list.map((q, i) => `<div data-in="left" data-i="${i}"><em>${i + 1}</em>${q}<b>/10</b></div>`).join('')}<div class="tot" data-in="left" data-i="${list.length}">Total<b>/${tot}</b></div></div>`, o);
 
 xPush('promise-vs-reality', 'Promised vs delivered',
   "12% growth. 15,000 megawatts. An end to extreme poverty. That's what Bola Tinubu promised in 2022. Here's the record so far. 🇳🇬\n\n⚡ Power: 15,000 MW promised. Record so far: 5,802 MW (Mar 2025)\n📈 Growth: 12% a year promised. Best quarter: 4.99% (Q3 2026), the fastest in five years\n🏠 Extreme poverty: World Bank says poverty rose from 56% to 63%\n✅ Fuel subsidy: ended, as promised\n✅ Student loans: over 1.6 million paid out\n\nWhy only him? He's the only one of the 18 candidates with a record as president. The others' plans are on Naija Decides too.\n\nKept or broken? 👇\n\nSources: Nairametrics (TCN, NERC, NBS, World Bank, NELFUND), BusinessDay, ThisDay, TheCable. Link in bio. #Nigeria2027 #NigeriaDecides2027 #Tinubu #NaijaPolitics #FactCheck",
@@ -2532,38 +2538,39 @@ xPush('promise-vs-reality', 'Promised vs delivered',
 xPush('solutions-power', 'Who would fix your light?',
   "Who would fix your light? 💡 18 candidates want to be president. Here's what we found in their plans on power, in alphabetical order.\n\n🔹 Atiku (ADC): prepaid meters, no more estimated bills, freeze tariff rises\n🔹 Makinde (APM): state electricity markets, cheaper first 50 units a month for vulnerable homes\n🔹 Obi (NDC): more than 10,000 MW, solar and mini-grids\n🔹 Sowore (AAC): 24-hour power as a national goal, renewables\n🔹 Tinubu (APC): dedicated power for industry, meters, reports every 3 months\n\nWe didn't find a detailed power plan from the other 13 in the reports we checked. Seen one? Drop it below 👇\n\nSources: Premium Times (14 Dec 2026), Punch, allAfrica, NERC. Full plans on Naija Decides: link in bio. #Nigeria2027 #NigeriaDecides2027 #NEPA #Electricity #NaijaPolitics",
   [
-    xS(`<div class="xlamp a" data-a="fade" data-t="0"></div>
-      <div class="h1 a" data-a="up" data-t=".02" style="font-size:190px">Who would <span class="mark">fix your light?</span></div>
-      <div class="gap"></div>
-      <div class="faces18 a" data-a="pop" data-say="Eighteen candidates">${FACES18}</div>`),
-    xS(`${xGrid()}
-      ${xH('The <span class="mark">problem</span>', 110)}
-      <div class="xb a" data-a="left" data-say="Our power plants"><div class="xb-l">What our plants could make</div><div class="xb-t"><i class="a" data-a="bar" data-w="100" data-say="Our power plants" style="background:rgba(255,255,255,.28)"></i><b>13,625 MW</b></div></div>
-      <div class="xb a" data-a="left" data-say="only about"><div class="xb-l">What’s usually available</div><div class="xb-t"><i class="a" data-a="bar" data-w="40" data-say="only about" style="background:var(--gold)"></i><b>5,400 MW</b></div></div>
-      <div class="gap-s"></div>
-      ${xC('And on December', '16 December', 'The grid <span class="red">collapsed</span>', '4.8 million customers have no meter')}`),
-    xS(`${xH('In their <span class="mark">plans</span>', 96)}
-      ${xR('atiku', 'Atiku Abubakar', 'ADC', 'Prepaid meters. No estimated bills. <span class="gold">Freeze tariff rises</span>', 'Atiku Abubakar')}
-      ${xR('makinde', 'Seyi Makinde', 'APM', 'States run power markets. <span class="gold">Cheaper first 50 units</span> for vulnerable homes', 'Seyi Makinde')}
-      ${xR('obi', 'Peter Obi', 'NDC', '<span class="gold">10,000+ MW</span>. Solar and mini-grids. An end to grid collapses', 'Peter Obi')}`),
-    xS(`${xH('In their <span class="mark">plans</span>', 96)}
-      ${xR('sowore', 'Omoyele Sowore', 'AAC', '<span class="gold">24-hour power</span> as a national goal, with renewables', 'Omoyele Sowore')}
-      ${xR('tinubu', 'Bola Tinubu', 'APC', '<span class="gold">Dedicated power for industry</span>. Meters. Public reports every 3 months', 'Bola Tinubu')}`),
-    xS(`${xH('And the other <span class="mark">13?</span>', 104)}
-      ${xFaces(XREST, 'other thirteen')}
-      <div class="gap-s"></div>
-      ${xC('find a detailed', '', 'No detailed power plan found', 'in the reports we checked, as of 24 December')}
-      <div class="h3 a" data-a="up" data-say="Seen one">Seen one? Tell us 👇</div>`),
-    xS(`${xGrid()}
-      ${xH('Ask them <span class="mark">all</span>', 120)}
-      ${xC('How many megawatts', '1', 'How many megawatts?')}
-      ${xC('By when', '2', 'By when?')}
-      ${xC('who pays', '3', 'And <span class="gold">who pays?</span>', '', 1)}`),
-    xAsk(footage('candle', 360, 0, 0.7, 'Footage: Mixkit'), 'Be honest', 'How many hours<br>of light <span class="mark">today?</span>', 'Tell us', 'Hours + your state 👇'),
+    nx('', '', '', '', [
+      ph('assets/gx/blackout.jpg', { xl: 1, head: 'Who would <span class="y">fix your light?</span>', credit: 'Photo: Blueprint' }),
+      f18({ say: 'Eighteen candidates', head: '18 people <span class="y">want the job</span>' }),
+      stack([['ptpower', '14'], ['gridbp', '16']], { say: "Here's what we found", gap: 330, bk: 'assets/gx/blackout.jpg', head: 'What their <span class="y">plans say</span>' }),
+    ]),
+    nx('1', 'The problem', 'Why your light goes off', '', [
+      art('ptpower', '14', 1, { hl: 'more than thirteen thousand', bk: 'assets/gx/blackout.jpg', head: 'Could make <span class="y">13,625 MW</span>' }),
+      bars('GRID', ['But only about', 'What our plants could make', '13,625 MW', 100], ['five thousand four', 'What’s usually available', '5,400 MW', 40, 'gold']),
+      art('gridbp', '16', 1, { say: 'And on December', hl: 'national grid collapsed', bk: 'assets/gx/blackout.jpg', head: 'Grid down. <span class="y">Again.</span>', pill: 'It fell again on 17 December' }),
+    ]),
+    nx('2', 'In their plans', 'In alphabetical order', '', [
+      plan('site/news/n618.jpg', 'Atiku Abubakar', 'ADC', 'Atiku Abubakar', 'Punch', [['prepaid meters', 'Prepaid meters'], ['no more estimated', 'No estimated bills'], ['freeze on', 'Freeze tariff rises']]),
+      plan('site/news/n490.jpg', 'Seyi Makinde', 'APM', 'Seyi Makinde', 'Daily Post', [['let states', 'States run power markets'], ['cheaper first units', 'Cheaper first units for vulnerable homes']]),
+      plan('site/news/n628.jpg', 'Peter Obi', 'NDC', 'Peter Obi', 'Premium Times', [['more than ten thousand', '10,000+ megawatts'], ['plus solar', 'Solar and mini-grids']]),
+    ]),
+    nx('2', 'In their plans', 'In alphabetical order', '', [
+      plan('site/news/n552.jpg', 'Omoyele Sowore', 'AAC', 'Omoyele Sowore', 'Punch', [['twenty-four-hour power', '24-hour power as a national goal'], ['using renewables', 'With renewables']]),
+      plan('site/news/n612.jpg', 'Bola Tinubu', 'APC', 'Bola Tinubu', 'Premium Times', [['dedicated power', 'Dedicated power for industry'], ['more meters', 'More meters'], ['public reports', 'Public reports every 3 months']]),
+    ]),
+    nx('3', 'The other 13', 'In the reports we checked', '', [
+      rest(XREST, { head: 'And the <span class="y">other 13?</span>', pill: 'No detailed power plan found, as of 24 December' }),
+      foot('phone', 360, 0, 1, { say: 'Seen one', head: 'Seen one? <span class="y">Tell us</span>', pill: 'We’ll add it', credit: 'Footage: Mixkit' }),
+    ]),
+    nx('?', 'Ask them all', 'Whoever you support', 'gold', [
+      steps('assets/gx/blackout.jpg', [['How many megawatts', '1', 'How many megawatts?'], ['By when', '2', 'By when?'], ['who pays', '3', 'And who pays?', '', 1]]),
+    ]),
+    nx('💡', 'Be honest', 'Tell us in the comments', 'gold', [
+      foot('candle', 360, 0, .7, { head: 'How many hours of <span class="y">light today?</span>', pill: 'Hours + your state 👇', credit: 'Footage: Mixkit' }),
+    ]),
     sources([
       '<b>Premium Times</b>, 14 Dec 2026: how Atiku, Makinde, Obi and Tinubu plan to improve power; NERC figures for Q4 2025',
-      '<b>Punch</b>, 8 and 19 Dec 2026 (Obi, Sowore) · <b>allAfrica</b>, 17 Nov 2026 (Makinde) · <b>The Guardian</b>, 22 Dec 2026 (grid) · <b>Nairametrics</b>, 2 Oct 2026 (meters)',
-      'Candidates shown in alphabetical order by surname. Footage: Mixkit',
+      '<b>Punch</b>, 8 and 19 Dec 2026 (Obi, Sowore) · <b>allAfrica</b>, 17 Nov 2026 (Makinde) · <b>Blueprint</b>, 16 Dec 2026 (grid) · <b>Nairametrics</b>, 2 Oct 2026 (meters)',
+      'Candidates shown in alphabetical order by surname. Photos: credited on screen · Footage: Mixkit',
     ]),
   ], [
     ['urgent',  "Who would actually fix your light? Eighteen candidates want to be president. Here's what we found in their plans."],
@@ -2578,38 +2585,38 @@ xPush('solutions-power', 'Who would fix your light?',
 xPush('solutions-security', 'Who has a plan to keep you safe?',
   "More than 15,400 people killed in 12 months, according to the conflict tracker ACLED. So what would each candidate do? In alphabetical order 👇\n\n🔹 Atiku (ADC): special courts for kidnapping, track ransom money, body cameras\n🔹 Makinde (APM): state police with conditions, recovery plans for the hardest-hit areas\n🔹 Obi (NDC): cut abductions by two-thirds, no blanket amnesty, fewer police on VIP duty\n🔹 Sowore (AAC): accountable policing, faster emergency response\n🔹 Tinubu (APC): 50,000 more police, 28,000 more military personnel, 4 new army divisions\n\nSeveral of the other 13 name security as a priority. We didn't find a detailed plan from them in the reports we checked.\n\nWhat would make your area safer?\n\nSources: Premium Times (Dec 2026), ACLED via BBC, Punch. Full plans on Naija Decides: link in bio. #Nigeria2027 #NigeriaDecides2027 #Security #NaijaPolitics #StatePolice",
   [
-    xS(`${xBg('site/news/n6.jpg')}
-      <div class="h1 a" data-a="up" data-t=".02" style="font-size:210px"><span class="red">15,400+</span></div>
-      <div class="h2 a" data-a="up" data-t=".5" style="font-size:96px">people killed in one year</div>
-      <div class="gap"></div>
-      <div class="h3 a" data-a="up" data-say="So what">What would <span class="mark">they</span> do about it?</div>`),
-    xS(`${xBg('site/news/n400.jpg', 'left center')}
-      ${xC('ACLED', 'Dec 2025 – Nov 2026', 'Counted by <span class="gold">ACLED</span>', 'It tracks conflict around the world')}
-      <div class="gap-s"></div>
-      <div class="h2 a" data-a="up" data-say="Almost every candidate" style="font-size:88px">They all say <span class="mark">“security first”</span></div>
-      <div class="gap-s"></div>
-      <div class="h3 a" data-a="up" data-say="how would they">But how?</div>`),
-    xS(`${xH('In their <span class="mark">plans</span>', 96)}
-      ${xR('atiku', 'Atiku Abubakar', 'ADC', '<span class="gold">Special courts</span> for kidnapping. Track ransom money. Body cameras', 'Atiku Abubakar')}
-      ${xR('makinde', 'Seyi Makinde', 'APM', '<span class="gold">State police</span>, with conditions. Recovery plans for the worst-hit areas', 'Seyi Makinde')}
-      ${xR('obi', 'Peter Obi', 'NDC', 'Cut abductions by <span class="gold">two-thirds</span>. No blanket amnesty. No police for VIPs', 'Peter Obi')}`),
-    xS(`${xH('In their <span class="mark">plans</span>', 96)}
-      ${xR('sowore', 'Omoyele Sowore', 'AAC', 'Police that <span class="gold">answer to the public</span>. Faster emergency response', 'Omoyele Sowore')}
-      ${xR('tinubu', 'Bola Tinubu', 'APC', '<span class="gold">50,000 more police</span>. 28,000 more military. 4 new army divisions', 'Bola Tinubu')}`),
-    xS(`${xH('And the other <span class="mark">13?</span>', 104)}
-      ${xFaces(XREST, 'other thirteen')}
-      <div class="gap-s"></div>
-      ${xC('Several', '', 'Several list security as a <span class="gold">priority</span>', 'No detailed plan found in the reports we checked, as of 24 December')}`),
-    xS(`${xBg('site/news/n412.jpg', '10% center')}
-      ${xH('Ask them <span class="mark">all</span>', 120)}
-      ${xC('How many officers', '1', 'How many officers?')}
-      ${xC('By when', '2', 'By when?')}
-      ${xC('who watches', '3', 'And <span class="gold">who watches them?</span>', '', 1)}`),
-    xAsk(footage('abuja', 438, 7, .7, ABJ), 'Your turn', 'What would make<br>your area <span class="mark">safer?</span>', 'Tell us', 'Tell us below 👇'),
+    nx('', '', '', '', [
+      ph('site/news/n6.jpg', { xl: 1, head: '<span class="y">15,400+</span> killed in one year', credit: 'Photo: The Sun' }),
+      f18({ say: 'So what would', head: 'What would <span class="y">they do?</span>' }),
+    ]),
+    nx('1', 'The problem', 'December 2025 to November 2026', '', [
+      art('ptsec', '23', 1, { hl: 'tracks conflict', bk: 'site/news/n400.jpg', head: 'Counted by <span class="y">ACLED</span>' }),
+      ph('site/news/n400.jpg', { say: 'Almost every candidate', head: 'Almost all say <span class="y">“security first”</span>', credit: 'Photo: Punch', pos: '30% center' }),
+      ph('site/news/n412.jpg', { say: 'But how', xl: 1, head: 'But <span class="y">how?</span>', credit: 'Photo: Arise', pos: '6% center' }),
+    ]),
+    nx('2', 'In their plans', 'In alphabetical order', '', [
+      plan('site/news/n607.jpg', 'Atiku Abubakar', 'ADC', 'Atiku Abubakar', 'Daily Trust', [['special courts', 'Special courts for kidnapping'], ['tracking ransom', 'Track ransom money'], ['body cameras', 'Body cameras']]),
+      plan('site/news/n434.jpg', 'Seyi Makinde', 'APM', 'Seyi Makinde', 'Premium Times', [['state police with', 'State police, with conditions'], ['recovery plans', 'Recovery plans for the worst-hit areas']], '60% center'),
+      plan('site/news/n432.jpg', 'Peter Obi', 'NDC', 'Peter Obi', 'Daily Post', [['cut abductions', 'Cut abductions by two-thirds'], ['no blanket', 'No blanket amnesty'], ['no police escorts', 'No police escorts for VIPs']]),
+    ]),
+    nx('2', 'In their plans', 'In alphabetical order', '', [
+      plan('site/news/n485.jpg', 'Omoyele Sowore', 'AAC', 'Omoyele Sowore', 'Daily Post', [['police that answer', 'Police that answer to the public'], ['faster emergency', 'Faster emergency response']]),
+      plan('site/news/n379.jpg', 'Bola Tinubu', 'APC', 'Bola Tinubu', 'Punch', [['fifty thousand', '50,000 more police'], ['twenty-eight thousand', '28,000 more military'], ['four new army', '4 new army divisions']]),
+    ]),
+    nx('3', 'The other 13', 'In the reports we checked', '', [
+      rest(XREST, { head: 'And the <span class="y">other 13?</span>', pill: 'Several list security as a priority' }),
+      rest(XREST, { say: "But we didn't", head: 'No detailed <span class="y">plan found</span>', pill: 'As of 24 December' }),
+    ]),
+    nx('?', 'Ask them all', 'Whoever you support', 'gold', [
+      steps('site/news/n400.jpg', [['How many officers', '1', 'How many officers?'], ['By when', '2', 'By when?'], ['who watches', '3', 'And who watches them?', '', 1]]),
+    ]),
+    nx('💬', 'Your area', 'Tell us in the comments', 'gold', [
+      foot('abuja', 438, 0, 1, { head: 'What would make you <span class="y">safer?</span>', pill: 'Police, roads, or something else? 👇', credit: 'Footage: Abuja Drone Boys (Pexels)' }),
+    ]),
     sources([
       '<b>Premium Times</b>, Dec 2026: how the leading candidates plan to tackle insecurity, with ACLED’s count (Dec 2025 – Nov 2026) as reported by the BBC',
       '<b>Punch</b>, 8 Dec 2026 (Obi’s 80-page plan) · <b>Premium Times</b>, Oct 2026: profiles of all 18 candidates',
-      'Candidates shown in alphabetical order by surname. Photos: The Sun, Punch, Arise · Footage: Abuja Drone Boys (Pexels)',
+      'Candidates shown in alphabetical order by surname. Photos: credited on screen · Footage: Abuja Drone Boys (Pexels)',
     ]),
   ], [
     ['urgent',  "More than fifteen thousand four hundred people killed in one year. So what would each candidate do about it?"],
@@ -2624,38 +2631,40 @@ xPush('solutions-security', 'Who has a plan to keep you safe?',
 xPush('candidate-scorecard', 'Score them yourself',
   "Would you hire someone without an interview? 📝 18 people want the biggest job in Nigeria. Score them yourself: 5 questions, 10 marks each.\n\n1️⃣ Experience: what have they run, and how did it go?\n2️⃣ The plan: is it written down, with numbers and dates?\n3️⃣ The money: do they say where it comes from?\n4️⃣ The record: what did they promise before, and deliver?\n5️⃣ Hard questions: do they answer, or dodge?\n\nScreenshot the score sheet and use it on every candidate. Yes, even your favourite.\n\nWhich question matters most to you? Drop the number 👇\n\nFact files on all 18 on Naija Decides: link in bio. Source: Premium Times candidate profiles (Oct 2026). #Nigeria2027 #NigeriaDecides2027 #FirstTimeVoter #NaijaPolitics #Vote",
   [
-    xS(`<div class="kicker a" data-a="up">Now hiring</div>
-      <div class="h1 a" data-a="up" data-t=".02" style="font-size:158px">Would you hire <span class="mark">without an interview?</span></div>
-      <div class="gap"></div>
-      <div class="faces18 a" data-a="pop" data-say="Eighteen people">${FACES18}</div>`),
-    xS(`${xH('<span class="mark">1</span> Experience', 124)}
-      ${xC('One is president', 'President now', 'Tinubu')}
-      ${xC('One was vice president', 'Vice President, 1999–2007', 'Atiku')}
-      ${xC('Three more', 'Governors, past or present', 'Duke · Makinde · Obi')}
-      <div class="sub a" data-a="up" data-say="The rest">The rest: law, business, media, teaching, activism, the Senate…</div>`),
-    xS(`${xBg('site/news/n21.jpg')}
-      ${xH('<span class="mark">2</span> The plan', 124)}
-      ${xC('Is it written', '', 'Is it written down?')}
-      ${xC('numbers and dates', '', 'Numbers and dates?')}
-      ${xC('just big words', '', 'Or just <span class="red">big words?</span>')}`),
-    xS(`${xBg('assets/fourp/naira-dollars.jpg')}
-      ${xH('<span class="mark">3</span> The money', 124)}
-      ${xC('Every promise', '', 'Every promise costs something')}
-      ${xC("where it'll", '', 'Do they say <span class="gold">where it’ll come from?</span>', '', 1)}`),
-    xS(`${footage('abuja', 438, 1, .7, ABJ)}
-      ${xH('<span class="mark">4</span> The record', 116)}
-      ${xC('What did they promise', '', 'What did they promise before, and deliver?')}
-      ${xH('<span class="mark">5</span> Hard questions', 116, 'Question five')}
-      ${xC('Do they answer', '', 'Do they answer, or <span class="red">dodge?</span>')}`),
-    xS(`${xH('Your <span class="mark">score sheet</span>', 100, 'ten marks')}
-      <div class="xsheet a" data-a="pop" data-t=".2">${['Experience','The plan','The money','The record','Hard questions'].map((q, i) => `<div><span>${i + 1}</span>${q}<b>/10</b></div>`).join('')}<div class="tot">Total<b>/50</b></div></div>
-      <div class="gap-s"></div>
-      <div class="h3 a" data-a="up" data-say="even your favourite">Yes, <span class="gold">even your favourite</span></div>`),
-    xAsk(footage('phone2', 294, 0, 0.7, 'Footage: Mixkit'), 'Which matters most?', '1, 2, 3, 4<br><span class="mark">or 5?</span>', 'Drop the number', 'Drop the number 👇'),
+    nx('', '', '', '', [
+      ph('site/news/n21.jpg', { xl: 1, head: 'Would you hire <span class="y">without an interview?</span>', credit: 'Photo: Naija News' }),
+      f18({ say: 'Eighteen people', head: '18 people want <span class="y">the biggest job</span>' }),
+      foot('phone2', 294, 0, .7, { say: 'So score them', head: 'So <span class="y">score them</span>', pill: '5 questions · 10 marks each', credit: 'Footage: Mixkit' }),
+    ]),
+    nx('1', 'Experience', '10 marks', '', [
+      f18({ head: 'What have they <span class="y">run before?</span>', pill: 'And how did it go?' }),
+      ph('assets/b48/tinubu2.jpg', { say: 'One is president', name: 'Bola Tinubu', role: 'APC', head: 'President <span class="y">now</span>', credit: 'Photo: Punch' }),
+      ph('site/news/n515.jpg', { say: 'One was vice president', name: 'Atiku Abubakar', role: 'ADC', head: 'Vice president, <span class="y">1999–2007</span>', credit: 'Photo: Daily Post' }),
+      bands([['assets/b48/duke.jpg', 'Donald Duke', 'center 38%'], ['assets/b48/makinde.jpg', 'Seyi Makinde', 'center 30%'], ['assets/b48/obi.jpg', 'Peter Obi', 'center 22%']], { say: 'Three more', h: 756, head: 'Governors, <span class="y">past or present</span>' }),
+      rest(XREST.filter(k => k !== 'duke').concat('sowore').sort(), { say: 'The rest', head: 'Law, business, media, <span class="y">teaching, activism</span>' }),
+    ]),
+    nx('2', 'The plan', '10 marks', '', [
+      steps('site/news/n21.jpg', [['Is it written', '', 'Is it written down?'], ['numbers and dates', '', 'Numbers and dates?'], ['just big words', '', 'Or just big words?', '', 1]], { head: 'The <span class="y">plan</span>' }),
+    ]),
+    nx('3', 'The money', '10 marks', '', [
+      ph('assets/fourp/naira-dollars.jpg', { head: 'Every promise <span class="y">costs something</span>', credit: 'Photo: Nairametrics' }),
+      ph('assets/fourp/cbn.jpg', { say: 'Do they say', head: 'Where will it <span class="y">come from?</span>', credit: 'Photo: Nairametrics' }),
+    ]),
+    nx('4', 'The record', '10 marks', '', [
+      foot('abuja', 438, 1, .7, { head: 'Promised before. <span class="y">Delivered?</span>', credit: 'Footage: Abuja Drone Boys (Pexels)' }),
+      votes(['Do they answer', 'Answer?'], ['or dodge', 'Or dodge?'], { say: 'Question five', head: '5. Hard <span class="y">questions</span>' }),
+    ]),
+    nx('✓', 'Your score sheet', 'Screenshot this', 'gold', [
+      sheet(['Experience', 'The plan', 'The money', 'The record', 'Hard questions'], 50, {}),
+    ]),
+    nx('💬', 'Which matters most?', 'Tell us in the comments', 'gold', [
+      foot('phone2', 294, 0, .7, { head: '1, 2, 3, 4 <span class="y">or 5?</span>', pill: 'Drop the number 👇', credit: 'Footage: Mixkit' }),
+      f18({ say: 'The fact files', head: 'All 18, <span class="y">checked</span>', pill: 'naijadecides.vercel.app' }),
+    ]),
     sources([
       '<b>Premium Times</b>, Oct 2026: “The men, women seeking to be Nigeria’s president in 2027” (experience of all 18 candidates)',
       'The five questions and the score sheet are ours. We don’t score candidates or tell you who to vote for.',
-      'Photos: Naija News, Wikimedia Commons · Footage: Abuja Drone Boys (Pexels) · Mixkit',
+      'Photos: credited on screen; portraits from campaigns and news outlets · Footage: Abuja Drone Boys (Pexels) · Mixkit',
     ]),
   ], [
     ['urgent',  "Would you hire someone without an interview? Eighteen people want the biggest job in Nigeria. So score them. Five questions, ten marks each."],
@@ -2670,29 +2679,30 @@ xPush('candidate-scorecard', 'Score them yourself',
 xPush('pvc-last-call', 'Two days left to get your voter card',
   "⏰ Two days left to collect your PVC.\n\n📍 Where: your INEC local government office (Area Council office in the FCT)\n📅 When: Wed 30 and Thu 31 December. INEC says collection ends on Thursday\n🙋🏾 Who: you, in person. Nobody can collect it for you\n📲 Applied for a transfer, an update or a replacement? Check INEC's website: you may be able to download your card\n\nTag the friend who keeps saying \"I'll go tomorrow\" 👇\n\nSources: INEC via Daily Trust (14 Dec 2026), Nairametrics (7 Dec 2026) and Punch. Full guide on Naija Decides: link in bio. #PVC #Nigeria2027 #NigeriaDecides2027 #INEC #GetYourPVC",
   [
-    xS(`${xBg('site/news/n472.jpg')}
-      <div class="h1 a" data-a="pop" data-t=".02" style="font-size:420px;line-height:.9"><span class="mark">2</span></div>
-      <div class="h1 a" data-a="up" data-t=".25" style="font-size:150px">days left</div>
-      <div class="gap-s"></div>
-      <div class="h3 a" data-a="up" data-say="collect your voter card">to collect your voter card</div>`),
-    xS(`${xBg('site/news/n161.jpg')}
-      ${xH('Where and <span class="mark">when</span>', 108)}
-      ${xC('Your INEC local', '📍 Where', 'Your INEC local government office', 'In the FCT: your Area Council office')}
-      ${xC('Wednesday and', '📅 When', '<span class="gold">Wed 30</span> and <span class="gold">Thu 31 Dec</span>', 'INEC says collection ends on Thursday', 1)}`),
-    xS(`${footage('hourglass', 300, 0, 0.8, 'Footage: Mixkit')}
-      ${xH('Go <span class="mark">yourself</span>', 120)}
-      ${xC('nobody can', '', 'Nobody can collect it <span class="red">for you</span>')}
-      ${xC('transfer', 'Asked for a transfer, update or replacement?', 'You may be able to <span class="gold">download it</span>', 'Check INEC’s website', 1)}`),
-    xS(`${xH('In <span class="mark">2023</span>', 130)}
-      <div class="xb a" data-a="left" data-say="ninety-three million"><div class="xb-l">Registered</div><div class="xb-t"><i class="a" data-a="bar" data-w="100" data-say="ninety-three million" style="background:rgba(255,255,255,.28)"></i><b>93 million</b></div></div>
-      <div class="xb a" data-a="left" data-say="Only about"><div class="xb-l">Voted</div><div class="xb-t"><i class="a" data-a="bar" data-w="27" data-say="Only about" style="background:var(--gold)"></i><b>25 million</b></div></div>
-      <div class="gap-s"></div>
-      <div class="h2 a" data-a="up" data-say="sixty-eight million" style="font-size:100px">68 million <span class="mark">didn’t</span></div>`),
-    xAsk(xBg('site/news/n81.jpg'), 'Tag that friend', '“I’ll go<br><span class="mark">tomorrow”</span>', 'After Thursday', 'After Thursday, there’s no tomorrow'),
+    nx('', '', '', '', [
+      ph('assets/b48/pvc.jpg', { xl: 1, h: 1200, y: 0, head: '<span class="y">2 days</span> left', credit: 'Photo: Punch' }),
+      ph('site/news/n195.jpg', { say: "That's all you have", xl: 1, head: 'Get your <span class="y">voter card</span>', credit: 'Photo: Punch', pos: '40% center' }),
+    ]),
+    nx('1', 'Where and when', 'Collect your PVC', '', [
+      ph('site/news/n161.jpg', { head: 'Your INEC <span class="y">local government office</span>', pill: 'In the FCT: your Area Council office', credit: 'Photo: Premium Times' }),
+      steps('site/news/n161.jpg', [['Wednesday and', '30', 'Wednesday'], ['Thursday December', '31', 'Thursday', 'The last day, INEC says', 1]], { say: 'When', head: 'Only <span class="y">two days</span>' }),
+    ]),
+    nx('2', 'Go yourself', 'What to know', '', [
+      foot('hourglass', 300, 0, .8, { head: 'Nobody can collect it <span class="y">for you</span>', credit: 'Footage: Mixkit' }),
+      foot('phone', 360, 0, 1, { say: 'And if you applied', head: 'Transfer or update? <span class="y">You may download it</span>', pill: 'Check INEC’s website', credit: 'Footage: Mixkit' }),
+    ]),
+    nx('3', 'Why bother?', '2023, by the numbers', '', [
+      bars('site/news/n81.jpg', ['ninety-three million', 'Registered', '93 million', 100], ['Only about', 'Voted', '25 million', 27, 'gold'], { say: 'Why bother' }),
+      ph('site/news/n81.jpg', { say: 'The other', xl: 1, head: '68 million <span class="y">didn’t</span>', credit: 'Photo: Vanguard' }),
+    ]),
+    nx('⏰', 'Tag that friend', 'Before Thursday', 'gold', [
+      foot('clock', 270, 0, 1, { head: '“I’ll go <span class="y">tomorrow</span>”', credit: 'Footage: Mixkit' }),
+      foot('hourglass', 300, 120, 1, { say: 'After Thursday', head: 'After Thursday, <span class="y">no tomorrow</span>', credit: 'Footage: Mixkit' }),
+    ]),
     sources([
       '<b>Daily Trust</b>, 14 Dec 2026: how to collect your PVC as INEC returns to local government offices (14–31 December, except public holidays; in person only; downloadable cards)',
       '<b>Nairametrics</b>, 7 Dec 2026: INEC sets 31 December deadline · 2023 figures: <b>INEC</b>',
-      'Photos: Punch, Premium Times, Vanguard · Footage: Mixkit',
+      'Photos: credited on screen · Footage: Mixkit',
     ]),
   ], [
     ['urgent',  "Two days. That's all you have left to collect your voter card."],
@@ -2705,33 +2715,37 @@ xPush('pvc-last-call', 'Two days left to get your voter card',
 xPush('where-the-money-went', 'Where did the money go?',
   "₦1.34 trillion. That's about ₦13,000 for every registered voter. 💸 It's the size of the problems the Auditor-General flagged across government in the 2024 audit.\n\nImportant: flagged doesn't mean stolen. It means rules weren't followed or records were missing.\n\n🧾 ₦33.75bn in cash transfers: auditors couldn't confirm the right people were paid. The office disputes part of this\n⚖️ Godwin Emefiele and Yahaya Bello are both on trial. Both deny the charges. A charge is not a conviction\n🚙 ₦70bn for lawmakers' SUVs: rated true by Dubawa\n\nWhat would you have spent it on? 👇\n\nSources: Daily Trust, StatePress, allAfrica, Legit, Dubawa. More on Naija Decides: link in bio. #Nigeria2027 #NigeriaDecides2027 #FollowTheMoney #NaijaPolitics #Accountability",
   [
-    xS(`${xBg('assets/fourp/cbn.jpg')}
-      <div class="h1 a" data-a="up" data-t=".02" style="font-size:176px"><span class="gold">₦1.34</span> trillion</div>
-      <div class="gap-s"></div>
-      ${xC('about thirteen thousand', 'That’s about', '₦13,000 for <span class="gold">every registered voter</span>', '', 1)}
-      <div class="h2 a" data-a="up" data-say="where did" style="font-size:110px">So where <span class="mark">did it go?</span></div>`),
-    xS(`${xBg('site/news/n21.jpg')}
-      ${xH('The government’s <span class="mark">own auditor</span>', 92)}
-      ${xC('payments without', '', 'Payments without papers')}
-      ${xC('money not handed', '', 'Money not handed over')}
-      ${xC('contracts', '', 'Irregular contracts')}
-      <div class="nb-pill a claim" data-a="up" data-say="mean it was stolen" style="font-size:32px">Flagged doesn’t mean stolen</div>`),
-    xS(`${xBg('assets/fourp/market.jpg')}
-      ${xH('Cash for <span class="mark">poor families</span>', 96)}
-      ${xC('Thirty-three', '2023 · 3.29 million households', '₦33.75 billion')}
-      ${xC('confirm', 'Auditors', 'Couldn’t confirm the <span class="red">right people got it</span>')}
-      ${xC('The office', 'The cash transfer office', 'Disputes part of that')}`),
-    xN('site/news/n586.jpg', 'Photo: Daily Trust', '⚖️', 'On trial', 'Both deny the charges', [['Godwin Emefiele', 'Emefiele <span class="y">ex-CBN governor</span>'], ['Yahaya Bello', 'Bello <span class="y">ex-Kogi governor</span>']], ['A charge', 'A charge is <span>not a conviction</span>', 1], 'center', 520),
-    xS(`${xH('And this one’s <span class="mark">confirmed</span>', 100)}
-      <div class="big a" data-a="pop" data-say="Seventy billion" style="font-size:230px"><span class="gold">₦70bn</span></div>
-      <div class="h3 a" data-a="up" data-say="for cars">for SUVs for 469 lawmakers</div>
-      <div class="gap-s"></div>
-      <div class="nb-pill a" data-a="up" data-say="Fact-checkers" style="font-size:32px">Rated TRUE <span>by Dubawa</span></div>`),
-    xAsk(footage('lagos', 624, 14, .8, LAG), 'Your ₦1 trillion', 'What would you<br><span class="mark">spend it on?</span>', 'Schools', 'Schools? Light? Roads? 👇'),
+    nx('', '', '', '', [
+      ph('assets/fourp/cbn.jpg', { xl: 1, head: '₦1.34 <span class="y">trillion</span>', credit: 'Photo: Nairametrics' }),
+      ph('assets/fourp/naira-dollars.jpg', { say: "That's about", xl: 1, head: '₦13,000 for <span class="y">every voter</span>', pill: 'Every registered voter in Nigeria', credit: 'Photo: Nairametrics' }),
+      foot('lagos', 624, 14, .8, { say: 'So where did', xl: 1, head: 'Where did <span class="y">it go?</span>', credit: 'Footage: Aduragbemi Akinboye (Pexels)' }),
+    ]),
+    nx('1', 'The government’s own auditor', 'The 2024 audit', '', [
+      steps('site/news/n21.jpg', [['payments without', '1', 'Payments without papers'], ['money not handed', '2', 'Money not handed over'], ['irregular contracts', '3', 'Irregular contracts']], { head: 'Problems <span class="y">flagged</span>' }),
+      ph('site/news/n21.jpg', { say: "It doesn't mean", head: 'Flagged doesn’t mean <span class="y">stolen</span>', pill: 'But somebody has to explain it', credit: 'Photo: Naija News' }),
+    ]),
+    nx('2', 'Cash for poor families', '2023 · 3.29 million households', '', [
+      ph('assets/fourp/market.jpg', { head: '₦33.75 <span class="y">billion</span>', credit: 'Photo: Nairametrics' }),
+      ph('assets/fourp/naira-dollars.jpg', { say: "The auditors couldn't", head: 'Did the right people <span class="y">get it?</span>', pill: 'Auditors couldn’t confirm', credit: 'Photo: Nairametrics' }),
+      ph('assets/fourp/market.jpg', { say: 'The office in charge', head: 'The office <span class="y">disputes part</span> of that', credit: 'Photo: Nairametrics', pos: '80% center' }),
+    ]),
+    nx('3', 'On trial', 'Both deny the charges', '', [
+      ph('site/news/n586.jpg', { head: 'Then there are <span class="y">the courts</span>', credit: 'Photo: Daily Trust' }),
+      ph('assets/fourp/cbn.jpg', { say: 'Former Central Bank', name: 'Godwin Emefiele', role: 'Former Central Bank governor', head: 'On trial. <span class="y">Denies it</span>', credit: 'Photo: Nairametrics' }),
+      ph('site/news/n586.jpg', { say: 'So is former', name: 'Yahaya Bello', role: 'Former Kogi governor', head: 'On trial. <span class="y">Denies it</span>', credit: 'Photo: Daily Trust', pos: '80% center' }),
+      ph('site/news/n586.jpg', { say: 'a charge', head: 'A charge is not <span class="y">a conviction</span>', credit: 'Photo: Daily Trust' }),
+    ]),
+    nx('✓', 'Confirmed', 'Rated true by Dubawa', '', [
+      ph('site/news/n21.jpg', { xl: 1, head: '₦70 <span class="y">billion</span>', name: 'For lawmakers’ cars', role: '469 lawmakers', credit: 'Photo: Naija News' }),
+      ph('site/news/n21.jpg', { say: 'Fact-checkers rated', xl: 1, head: 'Rated <span class="y">true</span>', pill: 'By the fact-checker Dubawa', credit: 'Photo: Naija News', pos: '20% center' }),
+    ]),
+    nx('₦', 'Your ₦1 trillion', 'Tell us in the comments', 'gold', [
+      foot('lagos', 624, 200, .8, { head: 'What would <span class="y">you spend it on?</span>', pill: 'Schools? Light? Roads? 👇', credit: 'Footage: Aduragbemi Akinboye (Pexels)' }),
+    ]),
     sources([
       '<b>Daily Trust</b>, 2026: Auditor-General’s 2024 report, ₦1.34trn in lapses · <b>StatePress</b>, Sep 2026: ₦33.75bn cash transfers',
       '<b>allAfrica</b> and <b>Naija News</b>, Oct–Dec 2026: Emefiele trial, back in court 11 Jan · <b>Legit</b>, Dec 2026: Bello trial, back 26 Jan · <b>Dubawa</b>, Aug 2024: SUVs',
-      '₦1.34trn ÷ 100,679,324 registered voters = about ₦13,300. Photos: Naija News, Daily Trust, Wikimedia Commons · Footage: Aduragbemi Akinboye (Pexels)',
+      '₦1.34trn ÷ 100,679,324 registered voters = about ₦13,300. Photos: credited on screen · Footage: Aduragbemi Akinboye (Pexels)',
     ]),
   ], [
     ['urgent',  "One point three four trillion naira. That's about thirteen thousand naira for every registered voter in Nigeria. So where did it go?"],
@@ -2745,32 +2759,33 @@ xPush('where-the-money-went', 'Where did the money go?',
 xPush('dyk-polling-units', 'Did you know? One minute at every polling unit',
   "Spend one minute at every polling unit in Nigeria and it would take you 4 months. 🤯\n\n🗳️ 177,299 polling units by INEC's count. Its results website has shown 453 fewer, and Yiaga Africa flagged the gap\n👥 About 570 registered voters each, on average\n📟 More than 1,250 voters? Your unit may get an extra BVAS\n🧑🏾‍💼 707,384 temporary staff planned for 16 January\n\nBut you can only vote at ONE of them. Find yours: cvr.inecnigeria.org/pu\n\nIs yours a school, a street corner or someone's compound? 👇\n\nSources: Yiaga Africa via Premium Times (29 Nov 2026), VON, INEC Regulations 2026. More on Naija Decides: link in bio. #DidYouKnow #Nigeria2027 #NigeriaDecides2027 #INEC #PollingUnit",
   [
-    xS(`${xBg('site/news/n195.jpg', '40% center')}
-      <div class="h1 a" data-a="up" data-t=".02" style="font-size:150px">1 minute at every <span class="mark">polling unit</span></div>
-      <div class="gap"></div>
-      <div class="h2 a" data-a="up" data-say="take you" style="font-size:80px">would take you</div>
-      <div class="big a" data-a="pop" data-say="four months" style="font-size:200px;white-space:nowrap"><span class="gold">4 months</span></div>`),
-    xS(`${xBg('site/news/n161.jpg')}
-      ${xC('INEC counts', 'INEC’s count', '<span style="font-size:120px" class="gold">177,299</span>', 'polling units', 1)}
-      ${xC('Its results website', 'Its results website', '453 <span class="red">fewer</span>', 'as of November')}
-      ${xC('Yiaga Africa', 'Observers', 'Yiaga Africa flagged the gap')}`),
-    xS(`${xBg('site/news/n81.jpg')}
-      ${xH('How <span class="mark">big</span> is yours?', 104)}
-      <div class="big a" data-a="pop" data-say="five hundred" style="font-size:250px">570</div>
-      <div class="h3 a" data-a="up" data-say="On average">voters each, on average</div>
-      <div class="gap-s"></div>
-      ${xC('More than', 'More than 1,250 voters?', 'It may get an <span class="gold">extra BVAS</span>', '', 1)}`),
-    xN('site/news/n171.jpg', 'Photo: Vanguard', '!', 'It takes an army', 'Temporary staff', [['seven hundred thousand', '700,000 staff <span class="y">for one day</span>']], ['January sixteenth', 'For 16 January <span>alone</span>'], 'center', 680),
-    xS(`${footage('abuja', 438, 5, .7, ABJ)}
-      <div class="h1 a" data-a="up" data-t=".05" style="font-size:150px">Only one is <span class="mark">yours</span></div>
-      <div class="gap"></div>
-      ${xC('Find it', '1', 'Find it: <span class="gold" style="text-transform:none">cvr.inecnigeria.org/pu</span>', '', 1)}
-      ${xC('visit it', '2', 'Visit it before the day')}`),
-    xAsk(footage('steps', 300, 0, 0.7, 'Footage: Mixkit'), 'What’s yours?', 'School? Street?<br><span class="mark">Compound?</span>', 'Tell us', 'Tell us 👇'),
+    nx('', '', '', '', [
+      ph('site/news/n195.jpg', { xl: 1, head: '1 minute at every <span class="y">polling unit</span>', credit: 'Photo: Punch', pos: '40% center' }),
+      foot('clock', 270, 0, 1, { say: 'it would take', xl: 1, head: '= 4 <span class="y">months</span>', credit: 'Footage: Mixkit' }),
+    ]),
+    nx('1', 'How many are there?', 'It depends who you ask', '', [
+      ph('site/news/n161.jpg', { xl: 1, head: '<span class="y">177,299</span>', name: 'INEC’s count', credit: 'Photo: Premium Times' }),
+      ph('site/news/n171.jpg', { say: 'Its results website', xl: 1, head: '453 <span class="y">fewer</span>', name: 'Its results website', role: 'As of November', credit: 'Photo: Vanguard' }),
+      ph('site/news/n278.jpg', { say: 'The observer group', head: 'Yiaga Africa <span class="y">flagged the gap</span>', credit: 'Photo: The Sun' }),
+    ]),
+    nx('2', 'How big is yours?', 'Voters per polling unit', '', [
+      ph('site/news/n81.jpg', { xl: 1, head: 'About <span class="y">570</span>', name: 'Voters each, on average', credit: 'Photo: Vanguard' }),
+      ph('site/news/n171.jpg', { say: 'More than twelve', head: 'Over 1,250? You may get <span class="y">an extra BVAS</span>', pill: 'The machine that checks your card', credit: 'Photo: Vanguard' }),
+    ]),
+    nx('3', 'It takes an army', 'Temporary staff', '', [
+      ph('site/news/n196.jpg', { xl: 1, head: '700,000 <span class="y">staff</span>', pill: 'For 16 January alone', credit: 'Photo: Vanguard' }),
+    ]),
+    nx('4', 'Only one is yours', 'You can’t vote anywhere else', '', [
+      foot('abuja', 438, 5, .7, { head: 'Only one is <span class="y">yours</span>', credit: 'Footage: Abuja Drone Boys (Pexels)' }),
+      steps('site/news/n195.jpg', [['Find it', '1', 'Find it', 'cvr.inecnigeria.org/pu'], ['visit it', '2', 'Visit it before the day', '', 1]], { say: 'Find it', head: 'Do this <span class="y">now</span>' }),
+    ]),
+    nx('💬', 'What’s yours?', 'Tell us in the comments', 'gold', [
+      foot('steps', 300, 0, .7, { head: 'School? Street? <span class="y">Compound?</span>', pill: 'Tell us 👇', credit: 'Footage: Mixkit' }),
+    ]),
     sources([
       '<b>Premium Times</b>, 29 Nov 2026: Yiaga Africa on polling units, 177,299 (INEC) and 176,846 (IReV)',
       '<b>Voice of Nigeria</b>, 2026: ad hoc staff, 707,384 for the presidential and National Assembly polls · <b>INEC Regulations 2026</b>, reg. 23 (more than one BVAS)',
-      '177,299 minutes = 123 days. 100,679,324 voters ÷ 177,299 = 568. Photos: Punch, Premium Times, Vanguard · Footage: Abuja Drone Boys (Pexels) · Mixkit',
+      '177,299 minutes = 123 days. 100,679,324 voters ÷ 177,299 = 568. Photos: credited on screen · Footage: Abuja Drone Boys (Pexels) · Mixkit',
     ]),
   ], [
     ['urgent',  "If you spent just one minute at every polling unit in Nigeria, it would take you four months."],
@@ -2784,37 +2799,39 @@ xPush('dyk-polling-units', 'Did you know? One minute at every polling unit',
 xPush('solutions-food', 'Who would bring food prices down?',
   "What did your Christmas rice cost this year? 🍚 Here's what we found on food in the candidates' plans, in alphabetical order.\n\n🔹 Atiku (ADC): storage, rural roads, protected farm zones\n🔹 Makinde (APM): link farms, security, storage and markets, starting with key foods\n🔹 Obi (NDC): single-digit food inflation, storage in every local government\n🔹 Sowore (AAC): direct support for farmers, irrigation, storage\n🔹 Tinubu (APC): a minimum price for farmers, 50% more storage by 2028, a monthly price tracker\n\nAbbas-Bin (ADP) and Adebayo (SDP) list food security as a priority. We didn't find a detailed food plan from the other 13 in the reports we checked.\n\nWhich food costs the most where you live? 👇\n\nSources: Premium Times, Punch, NBS. Full plans on Naija Decides: link in bio. #Nigeria2027 #NigeriaDecides2027 #FoodPrices #NaijaPolitics #CostOfLiving",
   [
-    xS(`${xBg('assets/fourp/market.jpg')}
-      <div class="h1 a" data-a="up" data-t=".02" style="font-size:160px">What did your <span class="mark">Christmas rice</span> cost?</div>
-      <div class="gap"></div>
-      <div class="h3 a" data-a="up" data-say="who says">Who says they’d fix it, and how?</div>`),
-    xS(`${xH('Food prices, <span class="mark">one year</span>', 100)}
-      <div class="big a" data-a="pop" data-say="eighteen percent" style="font-size:300px"><span class="red">+18%</span></div>
-      <div class="sub a" data-a="up" data-say="November">Almost 18% in the year to November 2026 · NBS</div>
-      <div class="gap-s"></div>
-      ${xC('still going up', '', 'Slower than October.<br>Still <span class="red">going up</span>')}`),
-    xS(`${xH('In their <span class="mark">plans</span>', 96)}
-      ${xR('atiku', 'Atiku Abubakar', 'ADC', 'Storage. Rural roads. <span class="gold">Protected farm zones</span>', 'Atiku Abubakar')}
-      ${xR('makinde', 'Seyi Makinde', 'APM', '<span class="gold">Link farms, security, storage and markets</span>, starting with key foods', 'Seyi Makinde')}
-      ${xR('obi', 'Peter Obi', 'NDC', '<span class="gold">Single-digit</span> food inflation. Storage in every local government', 'Peter Obi')}`),
-    xS(`${xH('In their <span class="mark">plans</span>', 96)}
-      ${xR('sowore', 'Omoyele Sowore', 'AAC', '<span class="gold">Direct support</span> for farmers. Irrigation. Storage', 'Omoyele Sowore')}
-      ${xR('tinubu', 'Bola Tinubu', 'APC', '<span class="gold">Minimum price</span> for farmers. 50% more storage by 2028. Monthly price tracker', 'Bola Tinubu')}`),
-    xS(`${xH('And the other <span class="mark">13?</span>', 104)}
-      ${xFaces(XREST, 'other thirteen')}
-      <div class="gap-s"></div>
-      ${xC('list food security', 'Abbas-Bin · Adebayo', 'List food security as a <span class="gold">priority</span>', '', 1)}
-      ${xC('find a detailed', '', 'No detailed plan found', 'in the reports we checked, as of 24 December')}`),
-    xS(`${xBg('assets/fourp/tanker.jpg')}
-      ${xH('Ask them <span class="mark">all</span>', 120)}
-      ${xC('reach their farms', '1', 'Can farmers reach their farms <span class="gold">safely?</span>')}
-      ${xC('get to market', '2', 'Can food get to market <span class="gold">cheaply?</span>')}
-      ${xC('who pays', '3', 'And who pays?')}`),
-    xAsk(footage('veg', 360, 0, 0.8, 'Footage: Mixkit'), 'Your market', 'What costs<br><span class="mark">too much?</span>', 'Tell us', 'Food + price + city 👇'),
+    nx('', '', '', '', [
+      ph('assets/fourp/market.jpg', { xl: 1, head: 'What did <span class="y">Christmas rice</span> cost?', credit: 'Photo: Nairametrics' }),
+      f18({ say: "Here's who says", head: 'Who says they’d <span class="y">fix food prices?</span>' }),
+    ]),
+    nx('1', 'The problem', 'Food prices in one year', '', [
+      art('nbsfood', '15', 1, { hl: 'eighteen percent', bk: 'assets/fourp/market.jpg', head: 'Food: <span class="y">+17.94%</span>', pill: 'Year to November 2026 · NBS' }),
+      bars('assets/fourp/naira-dollars.jpg', ["That's a bit", 'Year to October', '19.13%', 100], ['slower than', 'Year to November', '17.94%', 93.8, 'gold']),
+      ph('assets/fourp/market.jpg', { say: 'But prices', head: 'Slower. But still <span class="y">going up</span>', credit: 'Photo: Nairametrics', pos: '80% center' }),
+    ]),
+    nx('2', 'In their plans', 'In alphabetical order', '', [
+      plan('site/news/n449.jpg', 'Atiku Abubakar', 'ADC', 'Atiku Abubakar', 'Tribune', [['storage', 'Storage'], ['rural roads', 'Rural roads'], ['protected farm', 'Protected farm zones']]),
+      plan('site/news/n582.jpg', 'Seyi Makinde', 'APM', 'Seyi Makinde', 'Daily Post', [['link farms', 'Link farms, security, storage and markets'], ['starting with key', 'Key foods first']]),
+      plan('site/news/n464.jpg', 'Peter Obi', 'NDC', 'Peter Obi', 'Daily Post', [['single-digit', 'Single-digit food inflation'], ['storage in every', 'Storage in every local government']]),
+    ]),
+    nx('2', 'In their plans', 'In alphabetical order', '', [
+      plan('site/news/n581.jpg', 'Omoyele Sowore', 'AAC', 'Omoyele Sowore', 'Premium Times', [['direct support', 'Direct support for farmers'], ['irrigation', 'Irrigation and storage']]),
+      plan('site/news/n54.jpg', 'Bola Tinubu', 'APC', 'Bola Tinubu', 'Punch', [['minimum price', 'Minimum price for farmers'], ['fifty percent more', '50% more storage by 2028'], ['monthly price', 'Monthly price tracker']]),
+    ]),
+    nx('3', 'The other 13', 'In the reports we checked', '', [
+      rest(XREST, { head: 'And the <span class="y">other 13?</span>' }),
+      duo2('site/photos/abbas.jpg', 'site/photos/adebayo.jpg', { say: 'Aliyu Abbas-Bin', head: 'Food security: <span class="y">a priority</span>', name: 'Abbas-Bin and Adebayo', role: 'ADP and SDP' }),
+      rest(XREST, { say: "But we didn't", head: 'No detailed <span class="y">plan found</span>', pill: 'As of 24 December' }),
+    ]),
+    nx('?', 'Ask them all', 'Whoever you support', 'gold', [
+      steps('assets/fourp/market.jpg', [['reach their farms', '1', 'Can farmers reach their farms safely?'], ['get to market', '2', 'Can food get to market cheaply?'], ['who pays', '3', 'And who pays?', '', 1]]),
+    ]),
+    nx('💬', 'Your market', 'Tell us in the comments', 'gold', [
+      foot('veg', 360, 0, .8, { head: 'What costs <span class="y">too much?</span>', pill: 'Food + price + city 👇', credit: 'Footage: Mixkit' }),
+    ]),
     sources([
       '<b>Premium Times</b>, Nov–Dec 2026 (Tinubu’s 2027–2031 plan; Atiku; Makinde) · <b>Punch</b>, 8 and 19 Dec 2026 (Obi, Sowore) · <b>Premium Times</b>, Oct 2026: profiles of all 18',
-      '<b>NBS</b>: food inflation 19.13% in October 2026, almost 18% in November',
-      'Candidates shown in alphabetical order by surname. Photos: Wikimedia Commons · Footage: Mixkit',
+      '<b>NBS</b> via <b>Daily Trust</b>, 15 Dec 2026: food inflation 19.13% in October, 17.94% in November',
+      'Candidates shown in alphabetical order by surname. Photos: credited on screen · Footage: Mixkit',
     ]),
   ], [
     ['urgent',  "What did your Christmas rice cost this year? Here's who says they'd bring food prices down, and how."],
@@ -3193,34 +3210,36 @@ xPush('first-time-voter', '5 things nobody tells first-time voters',
 xPush('solutions-jobs', 'Who has a plan for jobs?',
   "One million jobs. Five million jobs a year. Unemployment down to 4%. 💼 Who's promising what? In alphabetical order 👇\n\n🔹 Adebayo (SDP): unemployment down to 4% in two years, with public works\n🔹 Atiku (ADC): up to 5 million jobs a year, a $10bn fund\n🔹 Makinde (APM): business support tied to jobs you can count, skills\n🔹 Obi (NDC): an industrial park in every state, manufacturing at 15% of the economy\n🔹 Sowore (AAC): ₦500,000 minimum wage, a national jobs programme\n🔹 Tinubu (APC): 1 million export-linked jobs for young people by 2030, a Youth Bank\n\nSome of the other 12 list jobs or production as a priority. We didn't find a detailed plan from them in the reports we checked.\n\nWhat job should the next president create first? 👇\n\nSources: Premium Times, Punch, ThisDay, The Sun. Full plans on Naija Decides: link in bio. #Nigeria2027 #NigeriaDecides2027 #Jobs #GenZ #NaijaPolitics",
   [
-    xS(`<div class="kicker a" data-a="up">The jobs promises</div>
-      <div class="h1 a" data-a="left" data-t=".02" style="font-size:170px">1 million</div>
-      <div class="h1 a" data-a="left" data-say="Five million" style="font-size:170px"><span class="gold">5 million</span></div>
-      <div class="h1 a" data-a="left" data-say="Unemployment" style="font-size:120px">Unemployment: 4%</div>
-      <div class="gap-s"></div>
-      <div class="a" data-a="stamp" data-say="is there a plan" style="width:fit-content"><span class="stamp amber" style="white-space:nowrap;font-size:86px">But is there a plan?</span></div>`),
-    xS(`${xH('In their <span class="mark">plans</span>', 96)}
-      ${xR('adebayo', 'Adewole Adebayo', 'SDP', 'Unemployment down to <span class="gold">4% in two years</span>. Public works', 'Adewole Adebayo')}
-      ${xR('atiku', 'Atiku Abubakar', 'ADC', 'Up to <span class="gold">5 million jobs a year</span>. A $10 billion fund', 'Atiku Abubakar')}
-      ${xR('makinde', 'Seyi Makinde', 'APM', 'Business support tied to <span class="gold">jobs you can count</span>. Skills training', 'Seyi Makinde')}`),
-    xS(`${xH('In their <span class="mark">plans</span>', 96)}
-      ${xR('obi', 'Peter Obi', 'NDC', '<span class="gold">An industrial park in every state</span>. Manufacturing at 15% of the economy', 'Peter Obi')}
-      ${xR('sowore', 'Omoyele Sowore', 'AAC', '<span class="gold">₦500,000</span> minimum wage. A national jobs programme', 'Omoyele Sowore')}
-      ${xR('tinubu', 'Bola Tinubu', 'APC', '<span class="gold">1 million</span> export-linked jobs for young people by 2030. A Youth Bank', 'Bola Tinubu')}`),
-    xS(`${xH('And the other <span class="mark">12?</span>', 104)}
-      ${xFaces(XREST.filter(k => k !== 'adebayo'), 'other twelve')}
-      <div class="gap-s"></div>
-      ${xC('Some list', '', 'Some list jobs as a <span class="gold">priority</span>', 'No detailed plan found in the reports we checked, as of 24 December')}`),
-    xS(`${xBg('assets/fourp/market.jpg')}
-      ${xH('Ask them <span class="mark">all</span>', 120)}
-      ${xC('Which jobs', '1', 'Which jobs?')}
-      ${xC('In which states', '2', 'In which states?')}
-      ${xC('who pays', '3', 'And <span class="gold">who pays?</span>', '', 1)}`),
-    xAsk(footage('lagos', 624, 10, .8, LAG), 'Your turn', 'What do<br><span class="mark">you do?</span>', 'Tell us', 'Job + state 👇'),
+    nx('', '', '', '', [
+      ph('assets/fourp/lagos.jpg', { xl: 1, head: '1 million <span class="y">jobs</span>', credit: 'Photo: Nairametrics' }),
+      art('tdjobs', '4', 1, { say: 'Five million', hl: 'million jobs a', bk: 'assets/fourp/lagos.jpg', xl: 1, head: '5 million <span class="y">a year</span>' }),
+      art('sunjobs', '12 May 2026', 1, { say: 'Unemployment', hl: 'four percent', bk: 'assets/fourp/market.jpg', xl: 1, head: '4% <span class="y">unemployment</span>' }),
+      f18({ say: "Who's promising", head: 'But is there <span class="y">a plan?</span>' }),
+    ]),
+    nx('1', 'In their plans', 'In alphabetical order', '', [
+      plan('site/news/n338.jpg', 'Adewole Adebayo', 'SDP', 'Adewole Adebayo', 'Daily Post', [['unemployment down', 'Unemployment: 4% in two years'], ['using public works', 'Public works']]),
+      plan('site/news/n515.jpg', 'Atiku Abubakar', 'ADC', 'Atiku Abubakar', 'Daily Post', [['up to five', 'Up to 5 million jobs a year'], ['ten billion', 'A $10 billion fund']]),
+      plan('site/news/n573.jpg', 'Seyi Makinde', 'APM', 'Seyi Makinde', 'Tribune', [['business support', 'Support tied to jobs you can count'], ['skills training', 'Skills training']]),
+    ]),
+    nx('1', 'In their plans', 'In alphabetical order', '', [
+      plan('site/news/n443.jpg', 'Peter Obi', 'NDC', 'Peter Obi', 'Daily Post', [['an industrial park', 'An industrial park in every state'], ['manufacturing at', 'Manufacturing: 15% of the economy']]),
+      plan('site/news/n387.jpg', 'Omoyele Sowore', 'AAC', 'Omoyele Sowore', 'Daily Post', [['five hundred thousand', '₦500,000 minimum wage'], ['national jobs', 'A national jobs programme']]),
+      plan('site/news/n659.jpg', 'Bola Tinubu', 'APC', 'Bola Tinubu', 'The Sun', [['one million export', '1 million export-linked jobs for youth by 2030'], ['Youth Bank', 'A Youth Bank']]),
+    ]),
+    nx('2', 'The other 12', 'In the reports we checked', '', [
+      rest(XREST.filter(k => k !== 'adebayo'), { head: 'And the <span class="y">other 12?</span>', pill: 'Some list jobs as a priority' }),
+      rest(XREST.filter(k => k !== 'adebayo'), { say: "But we didn't", head: 'No detailed <span class="y">plan found</span>', pill: 'As of 24 December' }),
+    ]),
+    nx('?', 'Ask them all', 'Whoever you support', 'gold', [
+      steps('assets/fourp/market.jpg', [['Which jobs', '1', 'Which jobs?'], ['In which states', '2', 'In which states?'], ['who pays', '3', 'And who pays?', '', 1]]),
+    ]),
+    nx('💬', 'Your turn', 'Tell us in the comments', 'gold', [
+      foot('lagos', 624, 10, .8, { head: 'What do <span class="y">you do?</span>', pill: 'Job + state 👇', credit: 'Footage: Aduragbemi Akinboye (Pexels)' }),
+    ]),
     sources([
       '<b>Premium Times</b>, Oct–Dec 2026 (Tinubu, Makinde; profiles of all 18) · <b>ThisDay</b>, 4 Dec 2026 (Atiku) · <b>Punch</b>, 8 and 19 Dec 2026 (Obi, Sowore) · <b>The Sun</b>, 2026 (Adebayo)',
       'Candidates shown in alphabetical order by surname. These are their promises, not results.',
-      'Photos: Wikimedia Commons · Footage: Aduragbemi Akinboye (Pexels)',
+      'Photos: credited on screen · Footage: Aduragbemi Akinboye (Pexels)',
     ]),
   ], [
     ['urgent',  "One million jobs. Five million jobs a year. Unemployment down to four percent. Who's promising what, and is there a plan?"],
