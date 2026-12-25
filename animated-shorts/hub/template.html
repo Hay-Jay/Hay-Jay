@@ -1,4 +1,5 @@
 <title>Hay-Jay Studio</title>
+<meta name="claude:search" content="A dark broadcast control-room dashboard for planning, posting and tracking short animated videos across several channels. It shows today's posting rundown, a video library with captions, account setup checklists, and YouTube analytics with growth forecasts. Its retention check plots where viewers stop watching and ties each drop to the script line and word being said, like a creator studio or content calendar.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -214,6 +215,29 @@ details.manual summary { cursor: pointer; font-weight: 600; color: var(--muted);
 #toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(18px + env(safe-area-inset-bottom, 0px)); background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 999px; font-weight: 700; font-size: 14px; max-width: calc(100% - 32px); z-index: 20; }
 #sync { font-size: 13px; color: var(--muted); }
 #sync.warn { color: var(--amber); }
+
+/* retention checker: where viewers leave, matched to the line being said and the picture on screen */
+.ret-top { display: flex; gap: 10px; align-items: end; flex-wrap: wrap; }
+.ret-top .field { flex: 1 1 260px; }
+.ret-top .sel { width: 100%; min-height: 42px; }
+.ret-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+.ret-tiles > div { background: var(--panel-2); border-radius: 12px; padding: 10px 12px; display: grid; gap: 2px; }
+.ret-tiles b { font-size: 20px; }
+.ret-chart { touch-action: pan-y; max-width: 720px; }
+.drops { display: grid; gap: 10px; }
+.drop { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 12px; align-items: start; background: var(--panel-2); border: 1px solid var(--line); border-left: 3px solid #f18a59; border-radius: 14px; padding: 10px; }
+.drop.good { border-left-color: var(--clear); }
+.drop .frame { position: relative; width: 76px; aspect-ratio: 9 / 16; border-radius: 10px; overflow: hidden; background: #000; }
+.drop .frame video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.drop .fplay { position: absolute; inset: 0; border: 0; background: linear-gradient(180deg, transparent 45%, rgba(0,0,0,.65)); color: #fff; font-size: 13px; font-weight: 700; cursor: pointer; display: grid; place-items: end center; padding-bottom: 8px; }
+.drop-body { display: grid; gap: 6px; min-width: 0; font-size: 14px; }
+.drop-body b { font-family: var(--display); font-size: 16px; line-height: 1.25; display: flex; gap: 8px; align-items: center; }
+.drop .num { flex: none; display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #f18a59; color: #0d0c10; font: 700 13px var(--mono); }
+.drop.good .num { background: var(--clear); }
+.drop mark { background: rgba(241,138,89,.28); color: var(--ink); border-radius: 4px; padding: 0 3px; }
+.drop.good mark { background: rgba(52,210,123,.22); }
+textarea.pts { width: 100%; min-height: 130px; margin-top: 8px; padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--bg); color: var(--ink); font: 500 15px/1.5 var(--mono); resize: vertical; }
+textarea.pts:focus { border-color: var(--acc); outline: none; }
 </style>
 
 <div class="wrap">
@@ -604,10 +628,11 @@ function viewAnalytics(a) {
       <p class="muted" style="font-size:12.5px">The forecast extends your last 14 days. Low is half that pace, high is 1.6×. Posting on schedule keeps you near the high end.</p>
     </div></section>
   </div>
+  ${viewRetention(a)}
   <section class="panel"><div class="panel-head"><h3 style="font-size:20px">What's working, what isn't</h3><span class="label">${m.ex ? 'From the example numbers' : 'From your numbers'}</span></div>
     <div class="panel-body">${ins.length ? `<div class="ins-grid">${ins.map(x => `<div class="ins ${x.kind}"><b>${x.kind === 'good' ? '▲ ' : '▼ '}${esc(x.title)}</b><span>${esc(x.body)}</span></div>`).join('')}</div>` : '<p class="muted">Insights appear once two videos have numbers.</p>'}
-      <div class="ask"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><span class="label">A written review from Claude</span><button class="btn solid" type="button" data-ask="${a.id}" ${m.ex || claudeRead.busy ? 'disabled' : ''}>${claudeRead.busy ? 'Reading your numbers…' : 'Ask Claude for a review'}</button></div>
-        <p class="claude-read" id="claude-read">${claudeRead.err ? esc(claudeRead.err) : claudeRead.text ? esc(claudeRead.text) : m.ex ? 'Available once your real numbers are in.' : 'Claude reads your latest numbers and writes what worked, what didn\'t, and what to make next.'}</p></div>
+      <div class="ask"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><span class="label">A written review from Claude</span><button class="btn solid" type="button" data-ask="${a.id}" ${(m.ex && !anyRet(a)) || claudeRead.busy ? 'disabled' : ''}>${claudeRead.busy ? 'Reading your numbers…' : 'Ask Claude for a review'}</button></div>
+        <p class="claude-read" id="claude-read">${claudeRead.err ? esc(claudeRead.err) : claudeRead.text ? esc(claudeRead.text) : m.ex && !anyRet(a) ? 'Available once your real numbers are in.' : 'Claude reads your latest numbers and writes what worked, what didn\'t, and what to make next.'}</p></div>
     </div></section>
   <section class="panel"><div class="panel-head"><h3 style="font-size:20px">Make next</h3><span class="label">Ideas</span></div><div class="panel-body"><div class="ins-grid">${ideas.map(x => `<div class="ins idea"><b>${esc(x.idea)}</b><span>${esc(x.why)} · ${esc(x.topic)}</span></div>`).join('')}</div></div></section>
   <section class="panel"><div class="panel-head"><h3 style="font-size:20px">Every video</h3><span class="label">Table view</span></div>
@@ -679,12 +704,12 @@ async function askClaude(a) {
   const sample = await claude.use('sample');
   if (!sample) { claudeRead = { text: '', busy: false, err: 'Asking Claude isn\'t available in this view.' }; render(); return; }
   claudeRead = { text: '', busy: true, err: '' }; render();
-  const data = m.rows.map(r => ({ title: r.e.title, topic: (r.e.tags || {}).topic, hook: (r.e.tags || {}).hook, endsWithQuestion: !!(r.e.tags || {}).ask, seconds: r.e.seconds, published: r.info.when || null, status: r.info.status || 'uploaded', latest: r.l || null }));
+  const data = m.rows.map(r => ({ title: r.e.title, topic: (r.e.tags || {}).topic, hook: (r.e.tags || {}).hook, endsWithQuestion: !!(r.e.tags || {}).ask, seconds: r.e.seconds, published: m.ex ? null : r.info.when || null, status: m.ex ? 'uploaded' : r.info.status || 'uploaded', latest: m.ex ? null : r.l || null, retention: retSummary(a, r.e) }));
   const prompt = `You are a YouTube Shorts coach. The channel "${a.brand_name || a.label}" posts 30-40 second animated Nigerian history Shorts in an Ankara pop-art style, hosted by Ijapa the tortoise, on ${a.days.join(', ')}.
-Here is each video with its latest YouTube numbers (views; stayed = % who stayed to watch instead of swiping away; avgpct = average % of the video viewed; subs = subscribers gained):
+Here is each video with its latest YouTube numbers (views; stayed = % who stayed to watch instead of swiping away; avgpct = average % of the video viewed; subs = subscribers gained; retention = where viewers left: the time, the % of viewers lost, the line being said and the word, and any moment people re-watched):
 ${JSON.stringify(data)}
 Subscribers now: ${m.subsNow ?? 'unknown'}.
-Write a short, plain-English review for the creator, under 220 words, with these four headings on their own lines: What worked, What didn't, Make next (3 specific Nigerian history video ideas that fit what worked), This week (2 concrete actions). Only use the numbers given; if there is too little data, say so. No markdown symbols other than "- " for list items.`;
+Write a short, plain-English review for the creator, under 220 words, with these four headings on their own lines: What worked, What didn't (name the lines where viewers left, if retention is given), Make next (3 specific Nigerian history video ideas that fit what worked), This week (2 concrete actions). Only use the numbers given; if there is too little data, say so. No markdown symbols other than "- " for list items.`;
   try {
     const res = await sample(prompt, { onText: ({ text }) => { claudeRead.text = text; const el = document.getElementById('claude-read'); if (el) el.textContent = text; }, cache: false });
     claudeRead = { text: res.text, busy: false, err: '' };
@@ -701,6 +726,20 @@ function wireCharts() {
     g.addEventListener('focus', () => { const r = g.getBoundingClientRect(); show(g.dataset.tip, r.left, r.top); });
     g.addEventListener('blur', () => tip.hidden = true);
   });
+  document.querySelectorAll('svg.ret-chart').forEach(svg => {
+    const c = retCache[svg.dataset.ret]; if (!c) return;
+    const { an, e } = c, D = svg.dataset, W = +D.w, pl = +D.pl, pr = +D.pr, top = +D.pt, bot = +D.pb, ymax = +D.ymax;
+    const hair = svg.querySelector('.xhair'), dot = svg.querySelector('.xdot'), hit = svg.querySelector('.xhair-hit');
+    hit.addEventListener('pointermove', ev => {
+      const r = svg.getBoundingClientRect(), vx = (ev.clientX - r.left) / r.width * W;
+      const t = Math.max(an.t0, Math.min(an.t1, (vx - pl) / (W - pl - pr) * an.dur)), v = an.at(t), px = pl + t / an.dur * (W - pl - pr), py = bot - Math.max(0, v) / ymax * (bot - top);
+      hair.setAttribute('x1', px); hair.setAttribute('x2', px); hair.setAttribute('opacity', '1');
+      dot.setAttribute('cx', px); dot.setAttribute('cy', py); dot.setAttribute('opacity', '1');
+      const k = an.lineAt(t), w = wordAt(e, k, t);
+      show(`${mmss(t)} · ${k < 0 ? 'before the first line' : w ? `line ${k + 1}, saying "${w}"` : `after line ${k + 1}`}|${Math.round(v)}% still watching`, ev.clientX, ev.clientY);
+    });
+    hit.addEventListener('pointerleave', () => { hair.setAttribute('opacity', '0'); dot.setAttribute('opacity', '0'); tip.hidden = true; });
+  });
   document.querySelectorAll('svg.line-chart').forEach(svg => {
     const pts = svg.dataset.pts.split(';').map(p => { const [x, d, v] = p.split(','); return { x: +x, d, v: +v }; });
     const hair = svg.querySelector('.xhair'), hit = svg.querySelector('.xhair-hit');
@@ -712,6 +751,254 @@ function wireCharts() {
     });
     hit.addEventListener('pointerleave', () => { hair.setAttribute('opacity', '0'); tip.hidden = true; });
   });
+}
+
+// ---------- retention checker ----------
+// A retention file (or a few points typed off the graph) says what share of viewers is still watching at each second.
+// Each episode carries its script timings (line start/end and every word's start), so a drop maps to the exact line and word.
+let retention = {}, retSel = {}, retEx = {}, retCache = {};
+const SERIOUS = '#f18a59';   // status colour for drops; always paired with a number and a written label
+const mmss = t => `${Math.floor(Math.max(0, t) / 60)}:${String(Math.floor(Math.max(0, t) % 60)).padStart(2, '0')}`;
+const scripted = a => orderOf(a).filter(e => e.script && e.script.lines && e.script.lines.length);
+const durOf = e => e.seconds || (e.script && e.script.dur) || 30;
+const anyRet = a => a.episodes.some(e => retention[vkey(a, e)]);
+const hostOf = a => a.id === 'naija' ? 'Ìjàpá' : 'the narrator';
+
+function retPts(a, e) {
+  const k = vkey(a, e), doc = retention[k];
+  if (doc && Array.isArray(doc.t) && Array.isArray(doc.r) && doc.t.length >= 2) return { pts: doc.t.map((t, i) => [t, doc.r[i]]), ex: false, doc };
+  if (retEx[k]) return { pts: exampleRetention(e), ex: true };
+  return null;
+}
+// Made-up curve for the example view: an opening swipe, a steady slide, one mid-video drop, one re-watch and the usual exit at the ending.
+function exampleRetention(e) {
+  const L = e.script.lines, dur = durOf(e), mid = L[Math.min(2, L.length - 1)], cta = L[L.length - 1], bump = L[Math.min(1, L.length - 1)];
+  const step = (t, at, w) => 1 / (1 + Math.exp(-(t - at) / w));
+  const out = [];
+  for (let i = 0; i <= 100; i++) {
+    const t = i / 100 * dur;
+    const r = 100 - 27 * (1 - Math.exp(-t / 1.1)) - 0.75 * t - 8 * step(t, mid.s + 0.9, 0.25) - 12 * step(t, cta.s + 0.6, 0.35)
+      + 4 * Math.exp(-((t - (bump.s + 1.2)) ** 2) / 0.5) + 0.6 * Math.sin(i * 1.7);
+    out.push([+t.toFixed(2), +Math.max(0, r).toFixed(1)]);
+  }
+  return out;
+}
+
+function analyzeRetention(e, pts) {
+  const L = e.script.lines, dur = durOf(e), dt = 0.1;
+  const P = pts.filter(p => isFinite(p[0]) && isFinite(p[1])).map(p => [Math.max(0, Math.min(dur, p[0])), p[1]]).sort((x, y) => x[0] - y[0]);
+  const t0 = P[0][0], t1 = P[P.length - 1][0];
+  const raw = t => { if (t <= P[0][0]) return P[0][1]; for (let i = 1; i < P.length; i++) if (t <= P[i][0]) { const [xa, ya] = P[i - 1], [xb, yb] = P[i]; return xb === xa ? yb : ya + (yb - ya) * (t - xa) / (xb - xa); } return P[P.length - 1][1]; };
+  const n = Math.max(2, Math.round((t1 - t0) / dt) + 1);
+  let g = Array.from({ length: n }, (_, i) => raw(t0 + i * dt));
+  if (P.length > 30) { const src = g; g = src.map((_, i) => { let s = 0, c = 0; for (let j = Math.max(0, i - 2); j <= Math.min(n - 1, i + 2); j++) { s += src[j]; c++; } return s / c; }); }   // a file's 1% steps are noisy
+  const at = t => g[Math.max(0, Math.min(n - 1, Math.round((t - t0) / dt)))];
+  const tAt = i => t0 + i * dt;
+  const lineAt = t => { let k = -1; L.forEach((ln, i) => { if (ln.s <= t + 0.05) k = i; }); return k; };   // the line being said, or the one just said
+  const segEnd = i => i + 1 < L.length ? L[i + 1].s : dur;
+  const lines = L.map((ln, i) => { const a0 = i === 0 ? t0 : Math.max(t0, ln.s), b0 = Math.min(t1, segEnd(i)); if (b0 - a0 < 0.3) return null; const from = at(a0), to = at(b0); return { i, from, to, loss: from - to, rate: (from - to) / (b0 - a0), secs: ln.e - ln.s }; });
+  // drops: the steepest 1.5-second stretches after the opening, well above this video's usual slide
+  const W = Math.round(1.5 / dt), d = g.map((v, i) => i + W < n ? v - g[i + W] : -Infinity);
+  const usual = Math.max(0, median(d.filter((v, i) => isFinite(v) && tAt(i) >= 3)));
+  const order = d.map((_, i) => i).filter(i => isFinite(d[i]) && tAt(i) >= 3).sort((x, y) => d[y] - d[x]);   // the first 3 seconds have their own card
+  // a re-watch: the curve rising because people went back to see a moment again
+  let up = null;
+  for (let i = 0; i + W < n; i++) { const r = g[i + W] - g[i]; if (tAt(i) >= 3 && r >= 1.5 && (!up || r > up.gain)) up = { t: tAt(i), tm: tAt(i + W), gain: r }; }
+  if (up) up.k = lineAt(up.tm);
+  const drops = [];
+  for (const i of order) {
+    if (drops.length >= 3 || d[i] < Math.max(2.5, usual * 2.2)) break;
+    if (up && tAt(i) >= up.t && tAt(i) <= up.tm + 2) continue;   // the curve settling back after a re-watch is not a real loss
+    if (drops.some(x => Math.abs(x.i - i) < Math.round(2.5 / dt))) continue;
+    let j = i, best = -Infinity; for (let q = i; q < Math.min(n - 3, i + W); q++) { const s = g[q] - g[q + 3]; if (s > best) { best = s; j = q; } }
+    const tm = tAt(j) + 0.15, k = lineAt(tm), ln = L[k] || null;
+    const kind = !ln ? 'open' : (ln.sc === 'cta' || k === L.length - 1) ? 'end' : tm > ln.e + 0.05 ? 'pause' : (ln.e - ln.s) > 5.5 ? 'long' : 'slow';
+    drops.push({ i, t: tAt(i), tm, loss: d[i], k, kind });
+  }
+  drops.sort((x, y) => x.t - y.t);
+  return { g, t0, t1, dt, n, at, lineAt, lines, drops, up, start: g[0], three: t0 <= 0.5 && t1 >= 3 ? at(3) : null, end: g[n - 1], dur, covers: t1 >= dur * 0.8 };
+}
+
+const RET_ADVICE = {
+  open: () => 'People swipe in the first seconds. Show the surprise on screen in the first second and say it in the first line.',
+  end: () => 'Viewers leave once the story is over and the follow ask starts. That is normal. To keep more, ask the question before the last fact, or make the ending shorter.',
+  pause: () => 'People leave in the pause between lines. Cut the gap and go straight into the next line.',
+  long: ln => `This line runs ${(ln.e - ln.s).toFixed(1)} seconds. Split it in two or cut words, and change the picture halfway so the screen keeps moving.`,
+  slow: () => 'The story slows down here. Make this line punchier, or show something new on screen at this moment.',
+};
+// the line being said at t, with the word being said highlighted
+function saidAt(e, k, t) {
+  const ln = e.script.lines[k];
+  if (!ln) return '<span class="muted">Before the first line starts.</span>';
+  if (t > ln.e + 0.05) return `<span class="muted">Just after line ${k + 1}:</span> “${esc(ln.tx)}”`;
+  const ws = ln.w || [], tx = ln.tx, low = tx.toLowerCase();
+  let wi = -1; ws.forEach((w, i) => { if (w[1] <= t + 0.05) wi = i; });
+  let pos = 0, span = null;
+  for (let i = 0; i <= wi; i++) { const w = String(ws[i][0]), j = low.indexOf(w.toLowerCase(), pos); if (j < 0) { span = null; break; } if (i === wi) span = [j, j + w.length]; pos = j + w.length; }
+  const body = span ? `${esc(tx.slice(0, span[0]))}<mark>${esc(tx.slice(span[0], span[1]))}</mark>${esc(tx.slice(span[1]))}` : esc(tx);
+  return `<span class="muted">Line ${k + 1}:</span> “${body}”`;
+}
+const wordAt = (e, k, t) => { const ln = e.script.lines[k]; if (!ln || t > ln.e + 0.05) return null; let w = null; (ln.w || []).forEach(x => { if (x[1] <= t + 0.05) w = x[0]; }); return w; };
+
+function frameBox(e, tm) {
+  return `<div class="frame"><video muted playsinline preload="metadata" src="${esc(e.video)}#t=${tm.toFixed(1)}" aria-label="The picture on screen at ${mmss(tm)}"></video><button type="button" class="fplay" data-retplay="${tm.toFixed(1)}" aria-label="Watch from ${mmss(tm - 2)}">▶ ${mmss(tm - 2)}</button></div>`;
+}
+function dropCard(e, dp, i) {
+  return `<div class="drop">${frameBox(e, dp.tm)}<div class="drop-body"><b><span class="num">${i + 1}</span>${Math.round(dp.loss)}% of viewers left between ${mmss(dp.t)} and ${mmss(dp.t + 1.5)}</b>
+    <p>${saidAt(e, dp.k, dp.tm)}</p><span class="muted">${esc(RET_ADVICE[dp.kind](e.script.lines[dp.k] || {}))}</span></div></div>`;
+}
+function openCard(a, e, an) {
+  const lost = an.start - an.three, ok = an.three >= 70, k = an.lineAt(3);
+  return `<div class="drop${ok ? ' good' : ''}">${frameBox(e, 1.5)}<div class="drop-body"><b><span class="num" aria-hidden="true">${ok ? '▲' : '▼'}</span>${Math.round(lost)}% swiped away in the first 3 seconds</b>
+    <p>${saidAt(e, k, 3)}</p><span class="muted">${ok ? 'That is a strong opening for a Short. Keep leading with the surprise.' : esc(RET_ADVICE.open())}</span></div></div>`;
+}
+function upCard(e, up) {
+  return `<div class="drop good">${frameBox(e, up.tm)}<div class="drop-body"><b><span class="num" aria-hidden="true">▲</span>People re-watched around ${mmss(up.tm)}</b>
+    <p>${saidAt(e, up.k, up.tm)}</p><span class="muted">They went back to see this again. Make more moments like this one.</span></div></div>`;
+}
+
+function retSvg(a, e, an, ex) {
+  const L = e.script.lines, dur = an.dur, W = window.innerWidth < 640 ? 420 : 640, H = 306, pl = 48, pr = 12, pt = 14, pb = 236, sy = 250, sh = 28;
+  const ymax = Math.max(100, Math.ceil(Math.max(...an.g) / 10) * 10);
+  const x = t => pl + t / dur * (W - pl - pr), y = r => pb - Math.max(0, r) / ymax * (pb - pt);
+  const mono = 'font-family="JetBrains Mono, monospace" font-size="15" fill="#a29eac"';
+  const grid = [...new Set([0, 50, 100, ymax])].map(v => `<line x1="${pl}" x2="${W - pr}" y1="${y(v)}" y2="${y(v)}" stroke="#2c2a35"/><text x="${pl - 6}" y="${y(v) + 5}" text-anchor="end" ${mono}>${v}%</text>`).join('');
+  const bands = an.drops.map(dp => `<rect x="${x(dp.t).toFixed(1)}" y="${pt}" width="${(x(Math.min(dur, dp.t + 1.5)) - x(dp.t)).toFixed(1)}" height="${pb - pt}" fill="${SERIOUS}" opacity=".12"/>`).join('');
+  const path = an.g.map((v, i) => (i ? 'L' : 'M') + x(an.t0 + i * an.dt).toFixed(1) + ' ' + y(v).toFixed(1)).join(' ');
+  const marks = an.drops.map((dp, i) => { const cx = x(dp.tm).toFixed(1), cy = y(an.at(dp.tm)).toFixed(1); return `<circle cx="${cx}" cy="${cy}" r="11" fill="${SERIOUS}" stroke="${SURFACE}" stroke-width="2"/><text x="${cx}" y="${+cy + 5}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="#0d0c10">${i + 1}</text>`; }).join('');
+  const hot = new Set(an.drops.map(dp => dp.k));
+  const strip = L.map((ln, i) => {
+    const a0 = x(i ? ln.s : 0), w = Math.max(2, x(i + 1 < L.length ? L[i + 1].s : dur) - 2 - a0);
+    return `<g class="hit" tabindex="0" data-tip="${esc(ln.tx)}|Line ${i + 1} · ${mmss(ln.s)} to ${mmss(ln.e)}"><rect x="${a0.toFixed(1)}" y="${sy}" width="${w.toFixed(1)}" height="${sh}" rx="4" fill="${hot.has(i) ? 'rgba(241,138,89,.28)' : i % 2 ? '#2a2833' : '#1e1d25'}"${hot.has(i) ? ` stroke="${SERIOUS}" stroke-width="1.5"` : ''}/>${w > 22 ? `<text x="${(a0 + w / 2).toFixed(1)}" y="${sy + 19}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" fill="#f3efe6">${i + 1}</text>` : ''}</g>`;
+  }).join('');
+  const ticks = [0, dur / 2, dur].map((t, i) => `<text x="${x(t).toFixed(1)}" y="${H - 4}" text-anchor="${['start', 'middle', 'end'][i]}" ${mono}>${mmss(t)}</text>`).join('');
+  return `<svg class="ret-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Share of viewers still watching, second by second${ex ? ' (example, made up)' : ''}" data-ret="${vkey(a, e)}" data-w="${W}" data-pl="${pl}" data-pr="${pr}" data-pt="${pt}" data-pb="${pb}" data-ymax="${ymax}">
+    ${grid}${bands}
+    <path d="${path} L${x(an.t1).toFixed(1)} ${pb} L${x(an.t0).toFixed(1)} ${pb} Z" fill="${CHART_GREEN}" opacity=".10"/>
+    <path d="${path}" fill="none" stroke="${CHART_GREEN}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <line class="xhair" x1="0" x2="0" y1="${pt}" y2="${pb}" stroke="#a29eac" stroke-width="1" opacity="0"/>
+    <circle class="xdot" cx="0" cy="0" r="5" fill="${CHART_GREEN}" stroke="${SURFACE}" stroke-width="2" opacity="0"/>
+    <rect class="xhair-hit" x="${pl}" y="0" width="${W - pl - pr}" height="${pb}" fill="transparent"/>
+    <g pointer-events="none">${marks}</g>
+    <text x="${pl - 6}" y="${sy + 19}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="13" fill="#a29eac">Line</text>
+    ${strip}${ticks}</svg>`;
+}
+
+// what all the checked videos have in common
+function retAcross(a) {
+  const got = scripted(a).map(e => { const r = retPts(a, e); return r && !r.ex ? { e, an: analyzeRetention(e, r.pts) } : null; }).filter(Boolean);
+  const cards = [];
+  if (got.length < 2) return { n: got.length, cards };
+  const th = got.filter(x => x.an.three != null);
+  if (th.length >= 2) { const v = avg(th.map(x => x.an.three)); cards.push({ kind: v >= 70 ? 'good' : 'weak', title: `${pct(v)} still watching at 0:03`, body: v >= 70 ? 'Your openings hold people. Keep leading with the surprise.' : 'Too many swipe early. Put the surprise in the first line and on screen in the first second.' }); }
+  const kinds = {}; got.forEach(x => x.an.drops.forEach(dp => { if (dp.kind !== 'end') kinds[dp.kind] = (kinds[dp.kind] || 0) + 1; }));
+  const top = Object.entries(kinds).sort((p, q) => q[1] - p[1])[0];
+  const NAMES = { long: ['Long lines lose people', 'Most drops happen during lines over 5 seconds. Keep each line short and change the picture often.'], pause: ['Pauses between lines lose people', 'Most drops happen in the gap after a line. Tighten the gaps.'], slow: ['People leave in the middle', 'Most drops happen mid-story. Cut the line that adds the least, so the payoff comes sooner.'], open: ['People leave before the story starts', 'Start talking in the very first second.'] };
+  const total = got.reduce((n, x) => n + x.an.drops.filter(d => d.kind !== 'end').length, 0);
+  if (top && NAMES[top[0]] && top[1] >= 2 && top[1] / total > 0.5) cards.push({ kind: 'weak', title: `${NAMES[top[0]][0]} (${top[1]} of ${total} drops)`, body: NAMES[top[0]][1] });
+  const rows = got.flatMap(x => x.an.lines.filter(l => l && l.i > 0 && x.e.script.lines[l.i].sc !== 'cta'));
+  const long = rows.filter(l => l.secs > 5), short = rows.filter(l => l.secs <= 5);
+  if (long.length >= 2 && short.length >= 2) { const lr = avg(long.map(l => l.rate)), sr = avg(short.map(l => l.rate)); cards.push({ kind: lr > sr * 1.2 ? 'weak' : 'good', title: `Long lines lose ${lr.toFixed(1)}% a second, short lines ${sr.toFixed(1)}%`, body: lr > sr * 1.2 ? 'Lines over 5 seconds lose viewers faster. Keep every line under 5 seconds.' : 'Line length isn\'t what loses viewers. Look at the numbered drops instead.' }); }
+  const ends = got.filter(x => x.an.covers);
+  if (ends.length >= 2) { const v = avg(ends.map(x => x.an.end)); cards.push({ kind: v >= 50 ? 'good' : 'weak', title: `${pct(v)} watch to the end`, body: v >= 50 ? 'Half or more stay to the end, so the follow ask is being heard.' : 'Fewer than half reach the end. Shorter videos and an earlier payoff help.' }); }
+  return { n: got.length, cards };
+}
+function retSummary(a, e) {
+  const r = retPts(a, e); if (!r || r.ex || !e.script) return null;
+  const an = analyzeRetention(e, r.pts);
+  return { stillWatchingAt3s: an.three == null ? null : Math.round(an.three), watchedToEnd: an.covers ? Math.round(an.end) : null,
+    drops: an.drops.map(dp => ({ at: mmss(dp.tm), lostPct: Math.round(dp.loss), line: (e.script.lines[dp.k] || {}).tx || null, word: wordAt(e, dp.k, dp.tm), kind: dp.kind })),
+    rewatched: an.up ? { at: mmss(an.up.tm), line: (e.script.lines[an.up.k] || {}).tx || null } : null };
+}
+
+function viewRetention(a) {
+  const eps = scripted(a); if (!eps.length) return '';
+  const sel = eps.find(e => e.id === retSel[a.id]) || eps.find(e => retention[vkey(a, e)]) || eps[0];
+  const k = vkey(a, sel), got = retPts(a, sel), an = got ? analyzeRetention(sel, got.pts) : null;
+  if (an) retCache[k] = { an, e: sel };
+  const across = retAcross(a), host = hostOf(a);
+  const big = an && an.drops.length ? an.drops.reduce((p, q) => q.loss > p.loss ? q : p) : null;
+  const opts = eps.map(e => `<option value="${esc(e.id)}" ${e === sel ? 'selected' : ''}>${retention[vkey(a, e)] ? '✓ ' : ''}${esc(e.title)}</option>`).join('');
+  const action = got ? (got.ex ? `<button class="btn" type="button" data-retex="${k}">Hide example</button>` : `<button class="btn ghost" type="button" data-retdel="${k}">Remove these numbers</button>`) : `<button class="btn" type="button" data-retex="${k}">See an example</button>`;
+  const result = !an ? `<p class="muted">No retention for this video yet. Add it below to see the exact second people leave, the line ${host} is saying, and the picture on screen.</p>` : `
+    ${got.ex ? `<p class="note"><b>Example curve, made up.</b>&nbsp;It runs the check on this video's real script so you can see how it works. Your own numbers replace it.</p>` : ''}
+    <div class="chart">${retSvg(a, sel, an, got.ex)}</div>
+    <p class="muted" style="font-size:12.5px">The line shows the share of viewers still watching. The numbered bars below it are ${host}'s lines; tap one to read it. ${an.covers ? '' : `Your numbers stop at ${mmss(an.t1)}, so the rest isn't checked.`}</p>
+    <div class="ret-tiles">
+      <div><span class="label">Still watching at 0:03</span><b class="mono">${an.three == null ? '—' : pct(an.three)}</b><span class="muted" style="font-size:12px">${an.three == null ? 'needs a point near 0:00 and 0:03' : an.three >= 70 ? 'a strong opening' : 'many swipe away early'}</span></div>
+      <div><span class="label">Watched to the end</span><b class="mono">${an.covers ? pct(an.end) : '—'}</b><span class="muted" style="font-size:12px">over 100% means re-watches</span></div>
+      <div><span class="label">Biggest drop</span><b class="mono">${big ? `${Math.round(big.loss)}% at ${mmss(big.tm)}` : 'None'}</b><span class="muted" style="font-size:12px">${big ? (an.drops.length > 1 ? 'drops are numbered 1–' + an.drops.length + ' on the chart' : 'marked 1 on the chart') : 'no sharp drop after the opening'}</span></div>
+    </div>
+    <div class="drops">${an.three != null ? openCard(a, sel, an) : ''}${an.drops.map((dp, i) => dropCard(sel, dp, i)).join('')}${an.up ? upCard(sel, an.up) : ''}</div>`;
+  return `
+  <section class="panel"><div class="panel-head"><h3 style="font-size:20px">Where viewers leave</h3><span class="label">${got && got.ex ? 'Example' : 'Retention check'}</span></div>
+    <div class="panel-body">
+      <div class="ret-top"><label class="field"><span class="label">Video</span><select class="sel" data-retsel="${a.id}" aria-label="Video to check">${opts}</select></label>${action}</div>
+      ${result}
+      ${across.cards.length ? `<div class="ask"><span class="label">Across your ${across.n} checked videos</span><div class="ins-grid">${across.cards.map(c => `<div class="ins ${c.kind}"><b>${c.kind === 'good' ? '▲ ' : '▼ '}${esc(c.title)}</b><span>${esc(c.body)}</span></div>`).join('')}</div></div>` : across.n === 1 ? '<p class="muted" style="font-size:13.5px">Check a second video to see what your videos have in common.</p>' : ''}
+      <div class="ask"><span class="label">Add this video's retention</span>
+        <ol class="mini-steps"><li>On a computer, open YouTube Studio, open this video, then <b>Analytics → Engagement</b>.</li><li>Under <b>Audience retention</b> click <b>See more</b>, then the download button at the top right, and pick <b>Comma-separated values (.csv)</b>.</li><li>Upload the ZIP it downloads (or the CSV inside it) here.</li></ol>
+        <label class="btn solid" style="width:max-content"><input type="file" data-retimport="${a.id}|${esc(sel.id)}" accept=".csv,.zip,text/csv,application/zip" hidden>Import retention file</label>
+        <details class="manual"><summary>Or type points from the graph (phone, or TikTok)</summary>
+          <p class="muted" style="font-size:13.5px;margin-top:8px">In the YouTube Studio or TikTok Studio app, open this video's retention graph and drag along it. Type the time and the % still watching, one per line. Five or more points work best.</p>
+          <form data-retpts="${a.id}|${esc(sel.id)}"><textarea class="pts" id="ret-pts-${a.id}" name="pts" rows="6" aria-label="Time and percent still watching, one per line" placeholder="0:00 100&#10;0:03 72&#10;0:08 61&#10;0:15 50&#10;0:22 38"></textarea>
+            <button class="btn solid" type="submit" style="margin-top:8px">Check these points</button></form></details>
+      </div>
+    </div></section>`;
+}
+
+// ---- reading a YouTube Studio retention export, or typed points
+function parseRetentionTable(rows, dur) {
+  const hi = rows.findIndex(r => r.some(c => /position|retention|elapsed|watching/i.test(c)));
+  if (hi < 0) throw new Error('No retention columns in that file. Export the Audience retention chart, or type the points instead.');
+  const head = rows[hi].map(h => h.trim().toLowerCase());
+  const pi = head.findIndex(h => /video position|position|elapsed|moment|second|^time/.test(h));
+  const cands = head.map((h, i) => [h, i]).filter(([h, i]) => i !== pi && /retention|watching|watch ratio|audience|viewers/.test(h));
+  const ri = (cands.find(([h]) => /absolute/.test(h)) || cands.find(([h]) => !/relative/.test(h)) || [])[1];
+  if (pi < 0 || ri == null) throw new Error(cands.length ? 'That file only has relative retention (compared with other videos). Export "Audience retention" instead.' : 'Couldn\'t find the video position and retention columns. Type the points instead.');
+  const toNum = v => { v = String(v ?? '').trim(); const c = v.match(/^(\d+):(\d{1,2}(?:\.\d+)?)(?::(\d{1,2}(?:\.\d+)?))?$/); if (c) return c[3] != null ? +c[1] * 3600 + +c[2] * 60 + +c[3] : +c[1] * 60 + +c[2]; const n = parseFloat(v.replace(/[,%\s]/g, '')); return isNaN(n) ? null : n; };
+  const body = rows.slice(hi + 1), clock = body.some(r => /^\d+:\d/.test(String(r[pi] ?? '').trim()));
+  let P = body.map(r => [toNum(r[pi]), toNum(r[ri])]).filter(p => p[0] != null && p[1] != null);
+  if (P.length < 5) throw new Error('Too few rows in that file. Type the points instead.');
+  const ph = head[pi], maxP = Math.max(...P.map(p => p[0]));
+  let unit = clock || /second|\(s\)/.test(ph) ? 's' : /%|percent/.test(ph) ? '%' : /ratio/.test(ph) ? 'ratio' : /position/.test(ph) ? '%' : maxP <= dur * 1.05 ? 's' : '%';
+  if (unit !== 's' && maxP <= 1.001) unit = 'ratio';
+  P = P.map(([p, r]) => [unit === 's' ? p : unit === '%' ? p / 100 * dur : p * dur, r]);
+  if (/ratio/.test(head[ri]) || Math.max(...P.map(p => p[1])) <= 3) P = P.map(([t, r]) => [t, r * 100]);
+  return P.map(([t, r]) => [+t.toFixed(2), +r.toFixed(1)]);
+}
+async function readRetentionFile(file, dur) {
+  const texts = [];
+  if (/\.zip$/i.test(file.name) || file.type.includes('zip')) {
+    if (!window.JSZip) throw new Error('The ZIP reader didn\'t load. Upload the CSV inside the ZIP instead.');
+    const zip = await JSZip.loadAsync(file);
+    const csvs = Object.values(zip.files).filter(z => /\.csv$/i.test(z.name)).sort((p, q) => /chart/i.test(q.name) - /chart/i.test(p.name));
+    for (const f of csvs) texts.push(await f.async('string'));
+    if (!texts.length) throw new Error('No CSV inside that ZIP. Export again as "Comma-separated values".');
+  } else texts.push(await file.text());
+  let err = null;
+  for (const t of texts) { try { return parseRetentionTable(parseCSV(t.replace(/^\uFEFF/, '')), dur); } catch (e) { err = e; } }
+  throw err;
+}
+function parseTypedPoints(text, dur) {
+  const P = [];
+  for (const raw of String(text).split(/[\n;]+/)) {
+    const s = raw.trim(); if (!s) continue;
+    const m = s.match(/^(\d+:\d{1,2}(?:\.\d+)?|\d+(?:\.\d+)?)\s*(?:s|secs?|seconds)?\s*[,=:\-–—>→\s]*\s*(\d+(?:\.\d+)?)\s*%?$/i);
+    if (!m) throw new Error(`Couldn't read "${s.slice(0, 24)}". Write each point like 0:07 64`);
+    const t = m[1].includes(':') ? +m[1].split(':')[0] * 60 + parseFloat(m[1].split(':')[1]) : parseFloat(m[1]), r = parseFloat(m[2]);
+    if (t > dur + 1) throw new Error(`${m[1]} is past the end of this ${Math.round(dur)}-second video.`);
+    if (r > 400) throw new Error(`${r}% looks too high. Type the % still watching.`);
+    P.push([t, r]);
+  }
+  if (P.length < 2) throw new Error('Type at least two points, one per line, like 0:03 72');
+  return P.sort((p, q) => p[0] - q[0]);
+}
+async function saveRetention(a, e, pts, src) {
+  const k = vkey(a, e), doc = { t: pts.map(p => p[0]), r: pts.map(p => p[1]), src, d: isoDate(today()) };
+  retention = { ...retention, [k]: doc }; retEx[k] = false; retSel[a.id] = e.id; render();
+  if (!db || !canWrite) { toast('Checked, but not saved. Open the Studio on claude.ai to keep it.'); return; }
+  try { await db.collection('retention').doc(k).set(doc); toast('Retention checked and saved'); } catch { toast("Checked, but couldn't save. Check your connection."); }
 }
 
 // ---------- routing + paint ----------
@@ -755,6 +1042,17 @@ document.addEventListener('click', async ev => {
   if (pl) { const box = pl.closest('.thumb'); box.innerHTML = `<video controls playsinline autoplay src="${pl.dataset.play}"></video>`; return; }
   const exb = ev.target.closest('[data-examples]');
   if (exb) { examplesOff = exb.dataset.examples === 'off'; render(); return; }
+  const rx = ev.target.closest('[data-retex]');
+  if (rx) { retEx[rx.dataset.retex] = !retEx[rx.dataset.retex]; render(); return; }
+  const rp = ev.target.closest('[data-retplay]');
+  if (rp) { const v = rp.closest('.frame').querySelector('video'), t = +rp.dataset.retplay; rp.remove(); v.controls = true; v.muted = false; v.currentTime = Math.max(0, t - 2); v.play().catch(() => {}); return; }
+  const rd = ev.target.closest('[data-retdel]');
+  if (rd) {
+    if (!db || !canWrite) { toast('Sign in to claude.ai to change saved numbers.'); return; }
+    const k = rd.dataset.retdel, before = retention[k]; const next = { ...retention }; delete next[k]; retention = next; render();
+    try { await db.collection('retention').doc(k).delete(); toast('Removed'); } catch { retention = { ...retention, [k]: before }; render(); toast("Couldn't remove. Check your connection."); }
+    return;
+  }
   const askb = ev.target.closest('[data-ask]');
   if (askb) { askClaude(acc(askb.dataset.ask)); return; }
   const step = ev.target.closest('[data-step]');
@@ -787,6 +1085,12 @@ document.addEventListener('click', async ev => {
 });
 document.addEventListener('change', async ev => {
   const el = ev.target;
+  if (el.dataset.retsel) { retSel[el.dataset.retsel] = el.value; render(); return; }
+  if (el.dataset.retimport) {
+    const [aid, eid] = el.dataset.retimport.split('|'), a = acc(aid), e = a.episodes.find(x => x.id === eid), file = el.files && el.files[0]; if (!file) return;
+    try { await saveRetention(a, e, await readRetentionFile(file, durOf(e)), 'file'); } catch (err) { toast(err.message || "Couldn't read that file."); }
+    el.value = ''; return;
+  }
   if (!el.dataset.vstatus && !el.dataset.vwhen && !el.dataset.import) return;
   if (!db || !canWrite) { toast('Sign in to claude.ai to save progress.'); return; }
   if (el.dataset.import) {
@@ -805,6 +1109,11 @@ document.addEventListener('change', async ev => {
 });
 document.addEventListener('submit', async ev => {
   const f = ev.target; ev.preventDefault();
+  if (f.dataset.retpts) {
+    const [aid, eid] = f.dataset.retpts.split('|'), a = acc(aid), e = a.episodes.find(x => x.id === eid);
+    try { await saveRetention(a, e, parseTypedPoints(f.elements.pts.value, durOf(e)), 'typed'); } catch (err) { toast(err.message); f.elements.pts.focus(); }
+    return;
+  }
   if (!db || !canWrite) { toast('Sign in to claude.ai to save progress.'); return; }
   if (f.dataset.vmanual) {
     const a = acc(f.dataset.vmanual), e = a.episodes.find(x => x.id === f.elements.ep.value), k = vkey(a, e), cur = vstats[k] || {}, d = isoDate(today());
@@ -831,6 +1140,8 @@ document.addEventListener('submit', async ev => {
   }
 });
 window.addEventListener('hashchange', render);
+let narrow = window.innerWidth < 640;
+window.addEventListener('resize', () => { if ((window.innerWidth < 640) !== narrow) { narrow = !narrow; render(); } });   // the retention chart is drawn for the screen width
 
 let downloadsOn = false;
 render();
@@ -842,10 +1153,11 @@ render();
   if (!db) { sync.textContent = 'Sign in to claude.ai to track posts and growth.'; sync.classList.add('warn'); paint(); return; }
   const user = await claude.use('user');
   if (user) { const w = await user.can('data.write'); if (w === false) canWrite = false; }
-  let first = 5;
+  let first = 6;
   const timer = setTimeout(() => { sync.textContent = "Can't reach your progress yet. Changes may not save until it loads."; sync.classList.add('warn'); }, 10000);
   const settle = snap => { if (!snap.metadata.fromCache && --first <= 0) { clearTimeout(timer); sync.classList.remove('warn'); sync.textContent = canWrite ? 'Progress syncs across your devices.' : 'View only: you can see progress but not change it.'; } };
   const sub = (name, apply) => db.collection(name).onSnapshot(snap => { const m = {}; snap.docs.forEach(d => { if (d.exists) m[d.id] = d.data(); }); apply(m); render(); settle(snap); }, () => { clearTimeout(timer); sync.textContent = 'Sync stopped. Reload the page to try again.'; sync.classList.add('warn'); });
-  sub('posted', m => posted = m); sub('links', m => links = m); sub('stats', m => stats = m); sub('setup', m => setup = m); sub('vstats', m => vstats = m);
+  sub('posted', m => posted = m); sub('links', m => links = m); sub('stats', m => stats = m); sub('setup', m => setup = m); sub('vstats', m => vstats = m); sub('retention', m => retention = m);
 })();
 </script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>

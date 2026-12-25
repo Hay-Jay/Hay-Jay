@@ -23,6 +23,16 @@ def duration(path):
     return f"{int(s // 60)}:{int(round(s % 60)):02d}"
 
 
+def script_of(timeline_path):
+    """What is said when, for the retention checker: each line's start/end, scene and its words' start times."""
+    if not os.path.exists(timeline_path):
+        return None
+    tl = json.load(open(timeline_path))
+    return {"dur": tl["duration"], "lines": [{"s": ln["start"], "e": ln["end"], "sc": ln["scene"], "tx": ln["text"],
+                                              "w": [[w["w"], round(w["s"], 2)] for w in ln.get("words", [])]}
+                                             for ln in tl["lines"]]}
+
+
 def main():
     shutil.rmtree(OUT, ignore_errors=True)
     accounts, files = [], {}
@@ -64,7 +74,8 @@ def main():
             eps.append(dict(id=name, title=ep.get("title", name), video=video_rel, poster=poster_rel,
                             file=(name if name.startswith(acc["id"]) else f"{acc['id']}-{name}") + ".mp4", duration=duration(mp4), seconds=round(seconds(mp4), 1),
                             tiktok=post.get("caption", ""), yt_title=post.get("youtube_title", ""),
-                            yt_desc=post.get("youtube_description", ""), tags=ep.get("tags", {}), webcopy=webcopy))
+                            yt_desc=post.get("youtube_description", ""), tags=ep.get("tags", {}), webcopy=webcopy,
+                            script=script_of(os.path.join(src_dir, "timeline.json"))))
         acc["episodes"] = eps
         # brand kit (from make_brand.py): web-friendly JPEGs the page can show and save
         bdir = os.path.join(HERE, "build", "brand", acc["id"])
