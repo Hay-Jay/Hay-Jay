@@ -1,0 +1,1197 @@
+window.ART = {
+ "kagara": {
+  "url": "https://dailypost.ng/2026/12/22/four-feared-dead-as-political-thugs-vigilantes-clash-during-bagos-campaign-tour-in-niger/",
+  "title": "Four feared dead as political thugs, vigilantes clash during Bago's campaign tour in Niger",
+  "q": [
+   {
+    "size": [
+     1018,
+     675
+    ],
+    "text": "the Niger State Police Command confirmed that two people died from gunshot injuries",
+    "lines": [
+     [
+      0.701,
+      0.1556,
+      0.2447,
+      0.12
+     ],
+     [
+      0.0295,
+      0.2978,
+      0.8691,
+      0.12
+     ],
+     [
+      0.0295,
+      0.44,
+      0.9058,
+      0.12
+     ],
+     [
+      0.0295,
+      0.5822,
+      0.1992,
+      0.12
+     ]
+    ]
+   }
+  ],
+  "h": [
+   1036,
+   428
+  ]
+ },
+ "bot": {
+  "url": "https://punchng.com/acourt-judgment-adc-bot-faction-extends-nafiu-balas-tenure-by-one-year/",
+  "title": "A’Court judgment: ADC BoT faction extends Nafiu Bala’s tenure by one year",
+  "q": [
+   {
+    "size": [
+     1051,
+     470
+    ],
+    "text": "extended the tenure of Nafiu Bala Gombe as Acting National Chairman of the party by 12 months",
+    "lines": [
+     [
+      0.5363,
+      0.1872,
+      0.4323,
+      0.1212
+     ],
+     [
+      0.0285,
+      0.3553,
+      0.9429,
+      0.1212
+     ],
+     [
+      0.0285,
+      0.5234,
+      0.4998,
+      0.1212
+     ]
+    ]
+   }
+  ],
+  "h": [
+   1061,
+   297
+  ]
+ },
+ "appeal": {
+  "url": "https://punchng.com/appeal-court-upholds-judgment-voiding-atikus-adc-ticket/",
+  "title": "Appeal court upholds judgment voiding Atiku’s ADC ticket",
+  "q": [
+   {
+    "size": [
+     1053,
+     391
+    ],
+    "text": "upheld a judgment nullifying the emergence of former Vice-President Atiku Abubakar as the presidential candidate",
+    "lines": [
+     [
+      0.6945,
+      0.023,
+      0.1655,
+      0.1457
+     ],
+     [
+      0.0285,
+      0.2251,
+      0.875,
+      0.1457
+     ],
+     [
+      0.0285,
+      0.4271,
+      0.729,
+      0.1457
+     ],
+     [
+      0.0285,
+      0.6292,
+      0.4237,
+      0.1457
+     ]
+    ]
+   },
+   {
+    "size": [
+     1020,
+     312
+    ],
+    "text": "his four-year tenure had expired on October 11, 2026",
+    "lines": [
+     [
+      0.5757,
+      0.5353,
+      0.3932,
+      0.1826
+     ],
+     [
+      0.0294,
+      0.7885,
+      0.6562,
+      0.1826
+     ]
+    ]
+   }
+  ],
+  "h": [
+   1037,
+   297
+  ]
+ },
+ "adcsc": {
+  "url": "https://tribuneonlineng.com/adc-rejects-appeal-court-judgment-heads-to-supreme-court/",
+  "title": "ADC rejects Appeal Court judgment, heads to Supreme Court",
+  "q": [
+   {
+    "size": [
+     1015,
+     452
+    ],
+    "text": "have instructed their lawyers to appeal to the Supreme Court",
+    "lines": [
+     [
+      0.8721,
+      0.5282,
+      0.0962,
+      0.113
+     ],
+     [
+      0.0295,
+      0.6977,
+      0.7711,
+      0.113
+     ],
+     [
+      0.0295,
+      0.8671,
+      0.3005,
+      0.113
+     ]
+    ]
+   },
+   {
+    "size": [
+     987,
+     452
+    ],
+    "text": "Atiku Abubakar remains our presidential candidate",
+    "lines": [
+     [
+      0.7449,
+      0.0199,
+      0.1014,
+      0.113
+     ],
+     [
+      0.0304,
+      0.1894,
+      0.9047,
+      0.113
+     ]
+    ]
+   }
+  ],
+  "h": [
+   1015,
+   360
+  ]
+ },
+ "probe": {
+  "url": "https://dailypost.ng/2026/12/24/police-probe-alleged-attack-on-amaechi-in-rivers/",
+  "title": "Police probe alleged attack on Amaechi in Rivers",
+  "q": [
+   {
+    "size": [
+     1042,
+     675
+    ],
+    "text": "the Command is investigating the circumstances surrounding the incident",
+    "lines": [
+     [
+      0.0288,
+      0.44,
+      0.8633,
+      0.12
+     ],
+     [
+      0.0288,
+      0.5822,
+      0.7921,
+      0.12
+     ],
+     [
+      0.0288,
+      0.7244,
+      0.2121,
+      0.12
+     ]
+    ]
+   },
+   {
+    "size": [
+     1042,
+     867
+    ],
+    "text": "had alleged that police officers and members of the Onelga Security Planning and Advisory Committee, OSPAC, attacked Amaechi's convoy",
+    "lines": [
+     [
+      0.7839,
+      0.1211,
+      0.0949,
+      0.0934
+     ],
+     [
+      0.0288,
+      0.2318,
+      0.7828,
+      0.0934
+     ],
+     [
+      0.0288,
+      0.3426,
+      0.8197,
+      0.0934
+     ],
+     [
+      0.0288,
+      0.4533,
+      0.893,
+      0.0934
+     ],
+     [
+      0.0288,
+      0.564,
+      0.8924,
+      0.0934
+     ]
+    ]
+   }
+  ],
+  "h": [
+   999,
+   237
+  ]
+ },
+ "convoy": {
+  "url": "https://thesun.ng/rivers-amaechi-escapes-death-as-gunmen-open-fire-on-convoy/",
+  "title": "Rivers: Amaechi escapes death as gunmen open fire on convoy",
+  "q": [
+   {
+    "size": [
+     847,
+     220
+    ],
+    "text": "the rear windscreen of the SUV he was driving was damaged by bullets",
+    "lines": [
+     [
+      0.7711,
+      0.041,
+      0.1687,
+      0.2186
+     ],
+     [
+      0.0354,
+      0.3907,
+      0.9291,
+      0.2186
+     ],
+     [
+      0.0354,
+      0.7404,
+      0.4308,
+      0.2186
+     ]
+    ]
+   }
+  ],
+  "h": [
+   988,
+   177
+  ]
+ },
+ "wob": {
+  "url": "https://www.channelstv.com/2026/12/24/ikwerre-chairman-accuses-amaechi-of-assault-threatens-lawsuit/",
+  "title": "Ikwerre Chairman Accuses Amaechi Of Assault, Threatens Lawsuit",
+  "q": [
+   {
+    "size": [
+     1046,
+     683
+    ],
+    "text": "physically assaulting him",
+    "lines": [
+     [
+      0.3054,
+      0.5668,
+      0.5538,
+      0.0879
+     ]
+    ]
+   }
+  ],
+  "h": [
+   1017,
+   298
+  ]
+ },
+ "bende": {
+  "url": "https://dailypost.ng/2026/12/24/council-headquarters-destroyed-in-abia-as-apc-lp-members-clash",
+  "title": "Council headquarters destroyed in Abia as APC, LP members clash",
+  "q": [
+   {
+    "size": [
+     1028,
+     1251
+    ],
+    "text": "allegedly damaged windows of the local government secretariat",
+    "lines": [
+     [
+      0.7117,
+      0.6978,
+      0.2335,
+      0.0647
+     ],
+     [
+      0.0292,
+      0.7746,
+      0.779,
+      0.0647
+     ],
+     [
+      0.0292,
+      0.8513,
+      0.603,
+      0.0647
+     ]
+    ]
+   }
+  ],
+  "h": [
+   1041,
+   332
+  ]
+ },
+ "atsub": {
+  "url": "https://businessday.ng/news-2/article/atiku-will-restore-subsidy-to-ease-cost-of-living-adc/",
+  "title": "Atiku will restore subsidy to ease cost of living – ADC",
+  "q": [
+   {
+    "size": [
+     1004,
+     342
+    ],
+    "text": "will not subsidise the consumption of fuel but the cost of production",
+    "lines": [
+     [
+      0.7617,
+      0.0263,
+      0.2085,
+      0.2105
+     ],
+     [
+      0.0299,
+      0.2719,
+      0.917,
+      0.2105
+     ],
+     [
+      0.0299,
+      0.5175,
+      0.7021,
+      0.2105
+     ]
+    ]
+   }
+  ],
+  "h": [
+   928,
+   484
+  ]
+ },
+ "ndcsub": {
+  "url": "https://tribuneonlineng.com/2027-peter-obi-wont-repeat-tinubus-mistakes-on-fuel-subsidy-ndc/",
+  "title": "2027: Peter Obi won’t repeat Tinubu’s mistakes on fuel subsidy – NDC",
+  "q": [
+   {
+    "size": [
+     975,
+     456
+    ],
+    "text": "The best way to go about it is to first study the effect of the removal.",
+    "lines": [
+     [
+      0.0585,
+      0.0197,
+      0.843,
+      0.1316
+     ],
+     [
+      0.0308,
+      0.1855,
+      0.9385,
+      0.1316
+     ]
+    ]
+   }
+  ],
+  "h": [
+   955,
+   477
+  ]
+ },
+ "serap": {
+  "url": "https://punchng.com/2027-declare-your-assets-serap-tells-tinubu-atiku-obi-others/",
+  "title": "2027: Declare your assets, SERAP tells Tinubu, Atiku, Obi, others",
+  "q": [
+   {
+    "size": [
+     1065,
+     470
+    ],
+    "text": "to publicly declare their assets and liabilities ahead of the 2027 general elections",
+    "lines": [
+     [
+      0.5881,
+      0.5234,
+      0.3565,
+      0.1212
+     ],
+     [
+      0.0282,
+      0.6915,
+      0.8367,
+      0.1212
+     ],
+     [
+      0.0282,
+      0.8596,
+      0.3232,
+      0.1212
+     ]
+    ]
+   },
+   {
+    "size": [
+     1053,
+     391
+    ],
+    "text": "did not expressly require presidential candidates to publish their asset declarations before an election",
+    "lines": [
+     [
+      0.9096,
+      0.2251,
+      0.0619,
+      0.1457
+     ],
+     [
+      0.0285,
+      0.4271,
+      0.9106,
+      0.1457
+     ],
+     [
+      0.0285,
+      0.6292,
+      0.7896,
+      0.1457
+     ],
+     [
+      0.0285,
+      0.8313,
+      0.1533,
+      0.1457
+     ]
+    ]
+   }
+  ],
+  "h": [
+   1052,
+   297
+  ]
+ },
+ "xmas": {
+  "url": "https://thesun.ng/christmas-tinubu-admits-reforms-yet-to-benefit-all-nigerians-promises-better-days-ahead/",
+  "title": "Christmas: Tinubu admits reforms yet to benefit all Nigerians, promises better days ahead",
+  "q": [
+   {
+    "size": [
+     850,
+     527
+    ],
+    "text": "the benefits of the reforms had yet to reach all Nigerians as expected",
+    "lines": [
+     [
+      0.8411,
+      0.0171,
+      0.0696,
+      0.0911
+     ],
+     [
+      0.0353,
+      0.1629,
+      0.9271,
+      0.0911
+     ],
+     [
+      0.0353,
+      0.3087,
+      0.4871,
+      0.0911
+     ]
+    ]
+   },
+   {
+    "size": [
+     838,
+     373
+    ],
+    "text": "We stand at the threshold of a golden era",
+    "lines": [
+     [
+      0.5076,
+      0.6415,
+      0.3472,
+      0.1286
+     ],
+     [
+      0.0358,
+      0.8472,
+      0.5536,
+      0.1286
+     ]
+    ]
+   }
+  ],
+  "h": [
+   992,
+   369
+  ]
+ },
+ "obi": {
+  "url": "https://punchng.com/just-in-obi-breaks-silence-on-alleged-fake-bank-account-defends-offshore-dealings/",
+  "title": "Obi breaks silence on alleged fake bank account, defends offshore dealings",
+  "q": [
+   {
+    "size": [
+     1037,
+     391
+    ],
+    "text": "the Code of Conduct Bureau physically verified his declarations before clearing him",
+    "lines": [
+     [
+      0.0289,
+      0.6292,
+      0.9422,
+      0.1457
+     ],
+     [
+      0.0289,
+      0.8313,
+      0.7045,
+      0.1457
+     ]
+    ]
+   }
+  ],
+  "h": [
+   1038,
+   318
+  ]
+ },
+ "jona": {
+  "url": "https://dailypost.ng/2026/12/23/withdraw-it-or-i-sue-you-jonathan-gives-donald-duke-7-days-over-2015-election-claim/",
+  "title": "'Withdraw your claims or face legal action'- Jonathan to Donald Duke over 2015 election claim",
+  "q": [
+   {
+    "size": [
+     945,
+     675
+    ],
+    "text": "seven days to take back his claims about the 2015 presidential election or face legal action",
+    "lines": [
+     [
+      0.4275,
+      0.44,
+      0.5104,
+      0.12
+     ],
+     [
+      0.0317,
+      0.5822,
+      0.862,
+      0.12
+     ],
+     [
+      0.0317,
+      0.7244,
+      0.9365,
+      0.12
+     ],
+     [
+      0.0317,
+      0.8667,
+      0.1771,
+      0.12
+     ]
+    ]
+   }
+  ],
+  "h": [
+   988,
+   428
+  ]
+ },
+ "igboho": {
+  "url": "https://punchng.com/police-quiz-sunday-igboho-over-viral-video-threatening-makinde/",
+  "title": "Police quiz Sunday Igboho over viral video threatening Makinde",
+  "q": [
+   {
+    "size": [
+     1060,
+     470
+    ],
+    "text": "his client honoured the invitation",
+    "lines": [
+     [
+      0.3687,
+      0.3553,
+      0.4397,
+      0.1212
+     ],
+     [
+      0.0283,
+      0.5234,
+      0.1845,
+      0.1212
+     ]
+    ]
+   }
+  ],
+  "h": [
+   951,
+   297
+  ]
+ },
+ "pvc": {
+  "url": "https://dailytrust.com/explainer-how-to-collect-your-pvc-as-inec-returns-to-lgas/",
+  "title": "EXPLAINER: How To Collect Your PVC As INEC Returns To LGAs",
+  "q": [
+   {
+    "size": [
+     1068,
+     635
+    ],
+    "text": "will run until Thursday, December 31, 2026, excluding public holidays",
+    "lines": [
+     [
+      0.6264,
+      0.1588,
+      0.3455,
+      0.104
+     ],
+     [
+      0.0281,
+      0.3034,
+      0.9438,
+      0.104
+     ],
+     [
+      0.0281,
+      0.448,
+      0.3104,
+      0.104
+     ]
+    ]
+   }
+  ],
+  "h": [
+   978,
+   339
+  ]
+ },
+ "hol": {
+  "url": "https://punchng.com/breaking-fg-declares-december-25-28-january-1-public-holidays/",
+  "title": "FG declares December 25, 28, January 1 public holidays",
+  "q": [
+   {
+    "size": [
+     1051,
+     391
+    ],
+    "text": "has declared Friday, December 25, and Monday, December 28, 2026",
+    "lines": [
+     [
+      0.5285,
+      0.023,
+      0.389,
+      0.1457
+     ],
+     [
+      0.0285,
+      0.2251,
+      0.9308,
+      0.1457
+     ]
+    ]
+   }
+  ],
+  "h": [
+   1066,
+   297
+  ]
+ },
+ "sunapp": {
+  "url": "https://thesun.ng/appeal-court-affirms-nullification-of-mark-led-adc-leadership-atikus-candidacy/",
+  "title": "Appeal Court affirms nullification of Mark-led ADC leadership, Atiku’s candidacy",
+  "q": [],
+  "h": [
+   967,
+   273
+  ]
+ },
+ "chok": {
+  "url": "https://www.channelstv.com/2026/12/23/adc-leadership-crisis-atikus-candidacy-not-affected-by-appeal-court-ruling-kenneth-okonkwo/",
+  "title": "ADC Leadership Crisis: Atiku’s Candidacy Not Affected By Appeal Court Ruling – Kenneth Okonkwo",
+  "q": [],
+  "h": [
+   1044,
+   398
+  ]
+ },
+ "blow": {
+  "url": "https://dailypost.ng/2026/12/23/tension-in-rivers-as-amaechi-ikwerre-lga-chairman-exchange-blow-video/",
+  "title": "Tension in Rivers as Amaechi, Ikwerre LGA Chairman exchange blows [VIDEO]",
+  "q": [],
+  "h": [
+   942,
+   428
+  ]
+ },
+ "bdndc": {
+  "url": "https://businessday.ng/news/article/obis-ndc-plans-costly-fuel-subsidy-return-despite-target-to-cut-budget-deficit/",
+  "title": "Obi’s NDC plans costly fuel subsidy return despite target to cut budget deficit",
+  "q": [],
+  "h": [
+   984,
+   599
+  ]
+ },
+ "nbsfood": {
+  "url": "https://dailytrust.com/inflation-drops-to-13-92-nbs/",
+  "title": "Inflation Drops To 13.92% – NBS",
+  "q": [
+   {
+    "size": [
+     1068,
+     359
+    ],
+    "text": "17.94 per cent year-on-year in November 2026",
+    "lines": [
+     [
+      0.0908,
+      0.2805,
+      0.8811,
+      0.1837
+     ],
+     [
+      0.0281,
+      0.5359,
+      0.1064,
+      0.1837
+     ]
+    ]
+   }
+  ],
+  "h": [
+   1018,
+   231
+  ]
+ },
+ "ptfood": {
+  "url": "https://www.premiumtimesng.com/news/top-news/928312-2027-tinubu-retains-old-promises-sets-new-food-storage-targets-in-agricultural-plan.html",
+  "title": "2027: Tinubu retains old promises, sets new food-storage targets in agricultural plan",
+  "q": [
+   {
+    "size": [
+     1029,
+     225
+    ],
+    "text": "increase national storage capacity by 50 per cent by 2028",
+    "lines": [
+     [
+      0.8181,
+      0.3867,
+      0.1528,
+      0.2267
+     ],
+     [
+      0.0292,
+      0.7333,
+      0.9041,
+      0.2267
+     ]
+    ]
+   }
+  ],
+  "h": [
+   974,
+   500
+  ]
+ },
+ "ptpower": {
+  "url": "https://www.premiumtimesng.com/news/headlines/932456-2027-how-leading-presidential-candidates-plan-to-improve-nations-power-sector.html",
+  "title": "2027: How leading presidential candidates plan to improve nation’s power sector",
+  "q": [
+   {
+    "size": [
+     1045,
+     771
+    ],
+    "text": "an installed electricity generation capacity of about 13,625 megawatts",
+    "lines": [
+     [
+      0.9042,
+      0.3152,
+      0.0434,
+      0.0661
+     ],
+     [
+      0.0287,
+      0.4163,
+      0.8839,
+      0.0661
+     ],
+     [
+      0.0287,
+      0.5175,
+      0.3342,
+      0.0661
+     ]
+    ]
+   },
+   {
+    "size": [
+     1048,
+     693
+    ],
+    "text": "average available generation capacity of the 28 grid-connected power plants was 5,400.38MW",
+    "lines": [
+     [
+      0.3277,
+      0.1255,
+      0.5241,
+      0.0736
+     ],
+     [
+      0.0286,
+      0.2381,
+      0.9427,
+      0.0736
+     ],
+     [
+      0.0286,
+      0.3506,
+      0.2401,
+      0.0736
+     ]
+    ]
+   }
+  ],
+  "h": [
+   968,
+   500
+  ]
+ },
+ "ptsec": {
+  "url": "https://www.premiumtimesng.com/news/headlines/934330-2027-how-leading-presidential-candidates-plan-to-tackle-security-challenges-if-elected.html",
+  "title": "2027: How leading presidential candidates plan to tackle security challenges if elected",
+  "q": [
+   {
+    "size": [
+     1024,
+     537
+    ],
+    "text": "more than 15,400 people killed between December 2025 and November 2026",
+    "lines": [
+     [
+      0.7363,
+      0.5978,
+      0.1888,
+      0.095
+     ],
+     [
+      0.0293,
+      0.743,
+      0.9414,
+      0.095
+     ],
+     [
+      0.0293,
+      0.8883,
+      0.3034,
+      0.095
+     ]
+    ]
+   },
+   {
+    "size": [
+     1035,
+     459
+    ],
+    "text": "recruit, train and deploy 28,000 additional military personnel",
+    "lines": [
+     [
+      0.029,
+      0.6993,
+      0.9402,
+      0.1111
+     ],
+     [
+      0.029,
+      0.8693,
+      0.1803,
+      0.1111
+     ]
+    ]
+   }
+  ],
+  "h": [
+   917,
+   500
+  ]
+ },
+ "tdjobs": {
+  "url": "https://www.thisdaylive.com/2026/12/04/atiku-unveils-jobs-agenda-targets-5m-annual-employment-opportunities/",
+  "title": "Atiku Unveils Jobs Agenda, Targets 5m Annual Employment Opportunities",
+  "q": [
+   {
+    "size": [
+     1004,
+     740
+    ],
+    "text": "the creation of up to 5 million decent jobs annually",
+    "lines": [
+     [
+      0.4441,
+      0.4533,
+      0.526,
+      0.0933
+     ],
+     [
+      0.0299,
+      0.5636,
+      0.6612,
+      0.0933
+     ]
+    ]
+   }
+  ],
+  "h": [
+   930,
+   1164
+  ]
+ },
+ "sunjobs": {
+  "url": "https://thesun.ng/2027-sdp-candidate-unveils-massive-jobs-health-education-plans/",
+  "title": "2027: SDP candidate unveils massive jobs, health, education plans",
+  "q": [
+   {
+    "size": [
+     862,
+     373
+    ],
+    "text": "reduce unemployment to four percent within two years",
+    "lines": [
+     [
+      0.4823,
+      0.0241,
+      0.483,
+      0.1286
+     ],
+     [
+      0.0348,
+      0.2299,
+      0.6821,
+      0.1286
+     ]
+    ]
+   }
+  ],
+  "h": [
+   983,
+   273
+  ]
+ },
+ "gridbp": {
+  "url": "https://blueprint.ng/abuja-lagos-benin-others-nigeria-plunged-into-nationwide-blackout/",
+  "title": "Abuja, Lagos, Benin, others: Nigeria plunged into nationwide blackout",
+  "q": [
+   {
+    "size": [
+     1072,
+     468
+    ],
+    "text": "power generation plunging from 2,830.75 megawatts (MW) to just 0.50MW within one hour",
+    "lines": [
+     [
+      0.028,
+      0.5115,
+      0.8654,
+      0.1411
+     ],
+     [
+      0.028,
+      0.6756,
+      0.9031,
+      0.1411
+     ],
+     [
+      0.028,
+      0.8397,
+      0.1002,
+      0.1411
+     ]
+    ]
+   }
+  ],
+  "h": [
+   1053,
+   304
+  ]
+ },
+ "fchobi": {
+  "url": "https://factcheckhub.com/no-peter-obi-did-not-threaten-non-igbo-voters-in-anambra-state/",
+  "title": "Fact-check: Peter Obi’s Onitsha remarks twisted into ethnic threat",
+  "q": [
+   {
+    "size": [
+     966,
+     686
+    ],
+    "text": "Obi made no mention of ethnic groups, non-Igbo voters, or anyone becoming \"visitors.\"",
+    "lines": [
+     [
+      0.7471,
+      0.2651,
+      0.2192,
+      0.0919
+     ],
+     [
+      0.031,
+      0.3911,
+      0.8952,
+      0.0919
+     ],
+     [
+      0.031,
+      0.5171,
+      0.875,
+      0.0919
+     ]
+    ]
+   }
+  ],
+  "h": [
+   941,
+   263
+  ]
+ },
+ "fchfr": {
+  "url": "https://factcheckhub.com/no-evidence-tinubu-lives-in-france-governs-nigeria-remotely/",
+  "title": "No evidence Tinubu lives in France, governs Nigeria remotely",
+  "q": [
+   {
+    "size": [
+     1014,
+     772
+    ],
+    "text": "There is no evidence to support the narrative.",
+    "lines": [
+     [
+      0.5731,
+      0.2354,
+      0.2496,
+      0.0816
+     ],
+     [
+      0.0296,
+      0.3473,
+      0.7504,
+      0.0816
+     ]
+    ]
+   }
+  ],
+  "h": [
+   1001,
+   263
+  ]
+ },
+ "fchgdp": {
+  "url": "https://factcheckhub.com/nigeria-at-66-fact-checking-tinubus-independence-day-economics/",
+  "title": "Nigeria at 66: Fact-checking Tinubu’s Independence Day economics",
+  "q": [
+   {
+    "size": [
+     1009,
+     772
+    ],
+    "text": "grew by 4.43 per cent year-on-year in the second quarter of 2026",
+    "lines": [
+     [
+      0.352,
+      0.2354,
+      0.6053,
+      0.0816
+     ],
+     [
+      0.0297,
+      0.3473,
+      0.8351,
+      0.0816
+     ]
+    ]
+   }
+  ],
+  "h": [
+   731,
+   343
+  ]
+ },
+ "fcarent": {
+  "url": "https://factcheckafrica.net/fact-check-did-atiku-say-no-nigerian-will-pay-house-rent-when-he-becomes-president/",
+  "title": "FACT-CHECK: Did Atiku Say No Nigerian Will Pay House Rent When he Becomes President?",
+  "q": [
+   {
+    "size": [
+     934,
+     231
+    ],
+    "text": "FactCheckAfrica can conclude that the claim is fabricated.",
+    "lines": [
+     [
+      0.4905,
+      0.3766,
+      0.4774,
+      0.2468
+     ],
+     [
+      0.0321,
+      0.7143,
+      0.8408,
+      0.2468
+     ]
+    ]
+   }
+  ],
+  "h": [
+   952,
+   590
+  ]
+ }
+};

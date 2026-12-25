@@ -1,0 +1,401 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Naija Decides brand kit</title>
+<style>
+@font-face{font-family:Anton;src:url(../../assets/fonts/anton-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Anton;src:url(../../assets/fonts/anton-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02AF,U+20A0-20CF}
+@font-face{font-family:Inter;font-weight:400;src:url(../../assets/fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:800;src:url(../../assets/fonts/inter-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:900;src:url(../../assets/fonts/inter-latin-900-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:800;src:url(../../assets/fonts/inter-latin-ext-800-normal.woff2) format("woff2");unicode-range:U+0100-02AF,U+20A0-20CF}
+:root{--bg:#020f08;--g:#008751;--a:#3dff9a;--fg:#f1faf4;--mut:#a3c4b0;--red:#ff5a4e;--amb:#ffc83d}
+*{box-sizing:border-box}
+body{margin:0;background:#111;display:grid;gap:40px;padding:40px;justify-items:start;font-family:Inter,sans-serif;color:var(--fg)}
+.board{position:relative;overflow:hidden;background:radial-gradient(120% 70% at 50% 110%,#0b6b3c 0%,#04301b 38%,var(--bg) 70%);flex:none}
+.board::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 2px,transparent 2px 64px);pointer-events:none}
+.anton{font-family:Anton,Impact,sans-serif;text-transform:uppercase;line-height:.88;letter-spacing:.005em}
+.flag{display:flex;border-radius:8px;overflow:hidden}.flag i{flex:1;background:var(--g)}.flag i:nth-child(2){background:#fff}
+.pill{display:inline-flex;align-items:center;gap:14px;font:900 30px/1 Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--a)}
+.face{border-radius:50%;background:#0c3022 center 22%/cover no-repeat;box-shadow:0 0 0 8px var(--c),0 0 0 16px rgba(2,15,8,.9),0 30px 60px rgba(0,0,0,.5)}
+.tick{color:var(--a)}
+/* profile picture */
+#pfp{width:1080px;height:1080px;display:grid;place-items:center;background:radial-gradient(70% 70% at 50% 40%,#0c5a33,#020f08 75%)}
+#pfp .ring{position:absolute;inset:60px;border-radius:50%;border:14px solid transparent;background:linear-gradient(90deg,var(--g) 0 33.3%,#fff 0 66.6%,var(--g) 0) border-box;-webkit-mask:linear-gradient(#000 0 0) padding-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) padding-box exclude,linear-gradient(#000 0 0)}
+#pfp .m{position:relative;display:grid;justify-items:center;gap:34px}
+#pfp .nd{font-size:430px;line-height:.8;display:flex;align-items:flex-end}
+#pfp .nd .box{width:150px;height:150px;border:22px solid var(--a);border-radius:22px;margin-left:18px;margin-bottom:22px;display:grid;place-items:center;font:900 120px/1 Inter;color:var(--a)}
+#pfp .w{font:900 54px/1 Inter;letter-spacing:.32em;margin-right:-.32em;color:var(--fg)}
+/* profile picture B: wordmark */
+#pfp2{width:1080px;height:1080px;display:grid;place-items:center;background:radial-gradient(70% 70% at 50% 40%,#0c5a33,#020f08 75%)}
+#pfp2 .t{font-size:250px;text-align:center}
+#pfp2 .t b{display:block;color:var(--a);font-weight:400}
+#pfp2 .flag{position:absolute;left:50%;top:150px;transform:translateX(-50%);width:150px;height:72px}
+/* banner */
+#banner{width:1500px;height:500px;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:56px;padding:0 120px}
+#banner .faces{display:flex}
+#banner .faces .face{width:190px;height:190px;margin-left:-34px}
+#banner .faces .face:first-child{margin-left:0}
+#banner h1{margin:0;font-size:120px}
+#banner h1 b{color:var(--a);font-weight:400}
+#banner p{margin:14px 0 0;font:800 27px/1.35 Inter;color:var(--mut)}
+#banner .flag{position:absolute;top:0;left:0;right:0;height:14px;border-radius:0}
+/* covers */
+.cover{width:1080px;height:1920px;display:grid;align-content:center;justify-items:center;text-align:center;gap:40px;padding:0 70px}
+.cover .top{position:absolute;top:150px;left:0;right:0;display:flex;justify-content:center}
+.cover .ep{position:absolute;bottom:170px;left:0;right:0;font:900 30px/1 Inter;letter-spacing:.2em;color:var(--mut);text-transform:uppercase}
+.cover .ttl{font-size:140px}
+.cover .ttl b{color:var(--a);font-weight:400}
+.cover .sub{font:800 44px/1.25 Inter;color:var(--mut);max-width:880px}
+.big{font-size:330px;line-height:.85}
+.row{display:flex;gap:30px;justify-content:center;align-items:flex-end}
+.stamp{display:inline-block;font:400 120px/1 Anton;text-transform:uppercase;padding:18px 34px;border:12px solid var(--amb);color:var(--amb);border-radius:18px;transform:rotate(-7deg)}
+.card{max-height:620px;border-radius:26px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 0 6px rgba(255,255,255,.12);background:#fff}
+.card img{display:block;width:100%;max-height:620px;object-fit:cover;object-position:top}
+.tri{display:flex;gap:26px}
+.tri .face{width:270px;height:270px}
+.tri.sm .face{width:220px;height:220px}
+.cap{font:900 30px/1 Inter;letter-spacing:.12em;text-transform:uppercase;margin-top:28px}
+.steps{display:grid;gap:22px;text-align:left}
+.steps div{display:flex;gap:26px;align-items:center;font:800 54px/1 Inter}
+.steps i{font-style:normal;width:84px;height:84px;border-radius:18px;background:var(--a);color:#022313;display:grid;place-items:center;font:400 58px Anton}
+/* highlight covers */
+.hl{width:1080px;height:1920px;display:grid;place-items:center}
+.hl .disc{width:760px;height:760px;border-radius:50%;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 50% 30%,#0e6a3c,#03200f);box-shadow:inset 0 0 0 14px var(--a)}
+.hl .ic{font-size:300px;line-height:1}
+.hl .lb{font:900 64px/1 Inter;letter-spacing:.14em;text-transform:uppercase;margin-top:10px}
+</style></head><body>
+
+<div class="board" id="pfp"><div class="ring"></div><div class="m"><div class="nd anton">ND<span class="box">✓</span></div><div class="w">NAIJA DECIDES</div></div></div>
+
+<div class="board" id="pfp2"><div class="flag"><i></i><i></i><i></i></div><div class="t anton">Naija<b>Decides</b></div></div>
+
+<div class="board" id="banner"><div class="flag"><i></i><i></i><i></i></div>
+  <div class="faces"><div class="face" style="--c:#4aa3ff;background-image:url(../../site/photos/tinubu.jpg)"></div><div class="face" style="--c:#ff9d3a;background-image:url(../../site/photos/atiku.jpg)"></div><div class="face" style="--c:#3dff9a;background-image:url(../../site/photos/obi.jpg)"></div></div>
+  <div><h1 class="anton">Naija <b>Decides</b> 2027</h1><p>Facts, fact-checks &amp; the live rank on all 18 candidates.<br>Nigeria votes 16 Jan 2027 · link in bio</p></div></div>
+
+<!-- COVERS -->
+
+<div class="board cover" id="c-your-money"><div class="top"><span class="pill">Naija Decides · Your money</span></div>
+  <div class="cap" style="color:var(--mut);font-size:40px">Petrol, per litre</div>
+  <div class="row anton"><span style="font-size:150px;color:var(--mut)">₦184</span><span style="font-size:110px;color:var(--mut)">→</span><span style="font-size:160px;color:var(--red)">~₦1,100</span></div>
+  <div class="anton ttl">Your money:<br><b>2023 vs now</b></div>
+  <div class="sub">Petrol, the dollar, prices and poverty: December 2026 numbers, with sources.</div>
+  <div class="ep">Episode 2 · #Nigeria2027</div></div>
+
+
+
+<div class="board cover" id="c-know-the-candidates"><div class="top"><span class="pill">Naija Decides · 2027</span></div>
+  <div class="anton ttl">Know the<br><b>candidates</b></div>
+  <div class="tri"><div><div class="face" style="--c:#4aa3ff;background-image:url(../../site/photos/tinubu.jpg)"></div><div class="cap">Tinubu</div></div><div><div class="face" style="--c:#ff9d3a;background-image:url(../../site/photos/atiku.jpg)"></div><div class="cap">Atiku</div></div><div><div class="face" style="--c:#3dff9a;background-image:url(../../site/photos/obi.jpg)"></div><div class="cap">Obi</div></div></div>
+  <div class="sub">Who they are, what they did, what they promise.</div>
+  <div class="ep">Episode 5 · #Nigeria2027</div></div>
+
+
+
+<!-- 2023 rewind (background: Lagos aerial, Aduragbemi Akinboye / Pexels) -->
+<div class="board cover" id="c-rewind-2023" style="background:linear-gradient(180deg,rgba(3,19,11,.55),rgba(3,19,11,.72) 45%,rgba(3,19,11,.95)),url(rewind-bg.jpg) center/cover"><div class="top"><span class="pill" style="background:#ff5a4e;color:#fff;padding:16px 24px;border-radius:12px">2023 rewind</span></div>
+  <div class="anton ttl" style="font-size:200px;line-height:1.02">68.5M<br><b>didn't vote</b></div>
+  <div class="sub" style="color:#e6f4ea">The winning margin was just 1.8M votes.</div>
+  <div class="ep">Naija Decides · Vote 16 Jan 2027</div></div>
+
+<div class="board cover" id="c-atiku-ballot" style="background:linear-gradient(180deg,rgba(3,19,11,.2),rgba(3,19,11,.3) 34%,rgba(3,19,11,.95) 60%),url(../../site/news/n645.jpg) 52% top/auto 58% no-repeat,#03130b"><div class="top"><span class="pill" style="background:#ff4d4d;color:#fff;padding:16px 24px;border-radius:12px">Court ruling · Wed 23 Dec</span></div>
+  <div class="anton ttl" style="font-size:190px;line-height:1.02;margin-top:420px">Is Atiku<br><b>off the ballot?</b></div>
+  <div class="sub" style="color:#e6f4ea">What the court said, what the ADC says, and what you’ll see on 16 January.</div>
+  <div class="ep">Naija Decides · Vote 16 Jan 2027</div></div>
+
+<div class="board cover" id="c-school-break" style="background:linear-gradient(180deg,rgba(3,19,11,.2),rgba(3,19,11,.3) 34%,rgba(3,19,11,.95) 60%),url(../../site/news/n639.jpg) 50% top/auto 56% no-repeat,#03130b"><div class="top"><span class="pill" style="background:#3dff9a;color:#021;padding:16px 24px;border-radius:12px">Students, read this</span></div>
+  <div class="anton ttl" style="font-size:190px;line-height:1.02;margin-top:420px">7 weeks off<br><b>for the election?</b></div>
+  <div class="sub" style="color:#e6f4ea">What the universities regulator really said, and why it matters for your vote.</div>
+  <div class="ep">Naija Decides · Vote 16 Jan 2027</div></div>
+
+<!-- <xcovers> -->
+<div class="board cover" id="c-promise-vs-reality" style="background:linear-gradient(180deg,rgba(3,19,11,.15),rgba(3,19,11,.25) 32%,rgba(3,19,11,.96) 58%),url(../../site/news/n166.jpg) 50% top/1180px auto no-repeat,#03130b"><div class="top"><span class="pill" style="background:#ffc83d;color:#021;padding:16px 24px;border-radius:12px">2022 promises, checked</span></div>
+  <div class="anton ttl" style="font-size:165px;line-height:1.04;margin-top:430px">12% growth.<br><b>What did we get?</b></div>
+  <div class="sub" style="color:#e6f4ea">His promises, next to the numbers.</div>
+  <div class="ep">Naija Decides · Vote 16 Jan 2027</div></div>
+
+<div class="board cover" id="c-solutions-power" style="background:linear-gradient(180deg,rgba(3,19,11,.15),rgba(3,19,11,.25) 32%,rgba(3,19,11,.96) 58%),url(kitgrid.svg) 50% top/auto 60% no-repeat,#03130b"><div class="top"><span class="pill" style="background:#ffc83d;color:#021;padding:16px 24px;border-radius:12px">All 18, checked</span></div>
+  <div class="anton ttl" style="font-size:185px;line-height:1.04;margin-top:430px">Who would<br><b>fix your light?</b></div>
+  <div class="sub" style="color:#e6f4ea">What’s in their plans, from A to Z.</div>
+  <div class="ep">Naija Decides · Vote 16 Jan 2027</div></div>
+
+<div class="board cover" id="c-solutions-security" style="background:linear-gradient(180deg,rgba(3,19,11,.15),rgba(3,19,11,.25) 32%,rgba(3,19,11,.96) 58%),url(../../site/news/n400.jpg) 40% top/auto 60% no-repeat,#03130b"><div class="top"><span class="pill" style="background:#7ad7ff;color:#021;padding:16px 24px;border-radius:12px">All 18, checked</span></div>
+  <div class="anton ttl" style="font-size:160px;line-height:1.04;margin-top:430px">Who has a plan<br><b>to keep you safe?</b></div>
+  <div class="sub" style="color:#e6f4ea">What’s in their plans, from A to Z.</div>
+  <div class="ep">Naija Decides · Vote 16 Jan 2027</div></div>
+
+<div class="board cover" id="c-candidate-scorecard"><div class="top"><span class="pill" style="background:#3dff9a;color:#021;padding:16px 24px;border-radius:12px">Save this sheet</span></div>
+  <div style="display:grid;grid-template-columns:repeat(6,136px);gap:16px;justify-content:center"><div style="width:136px;height:136px;border-radius:50%;background:url(../../site/photos/abbas.jpg) center top/cover"></div><div style="width:136px;height:136px;border-radius:50%;background:url(../../site/photos/adebayo.jpg) center top/cover"></div><div style="width:136px;height:136px;border-radius:50%;background:url(../../site/photos/adebisi.jpg) center top/cover"></div><div style="width:136px;height:136px;border-radius:50%;background:url(../../site/photos/adenuga.jpg) center top/cover"></div><div style="width:136px;height:136px;border-radius:50%;background:url(../../site/photos/agada.jpg) center top/cover"></div><div style="width:136px;height:136px;border-radius:50%;background:url(../../site/photos/atiku.jpg) center top/cover"></div><div style="width:136px;height:136px;border-radius:50%;background:url(../../site/photos/duke.jpg) center top/cover"></div><div style="width:136px;height:136px;border-radius:50%;background:url(../../site/photos/makinde.jpg) center top/cover"></div><div style="width:136px;height:136px;border-radius:50%;background:url(../../site/photos/nwanyanwu.jpg) center top/cover"></div><div style="width:136px;height:136px;border-radius:50%;background:url(../../site/photos/obi.jpg) center top/cover"></div><div style="width:136px;height:136px;border-radius:50%;background:url(../../site/photos/nkem.jpg) center top/cover"></div><div style="width:136px;height:136px;border-radius:50%;background:url(../../site/photos/okereke.jpg) center top/cover"></div><div style="width:136px;height:136px;border-radius:50%;background:url(../../site/photos/okwori.jpg) center top/cover"></div><div style="width:136px;height:136px;border-radius:50%;background:url(../../site/photos/omo-aje.jpg) center top/cover"></div><div style="width:136px;height:136px;border-radius:50%;background:url(../../site/photos/onor.jpg) center top/cover"></div><div style="width:136px;height:136px;border-radius:50%;background:url(../../site/photos/sowore.jpg) center top/cover"></div><div style="width:136px;height:136px;border-radius:50%;background:url(../../site/photos/tinubu.jpg) center top/cover"></div><div style="width:136px;height:136px;border-radius:50%;background:url(../../site/photos/kyusuf.jpg) center top/cover"></div></div><div class="anton ttl" style="font-size:190px;line-height:1.04;">Would you<br><b>hire them?</b></div>
+  <div class="sub" style="color:#e6f4ea">5 questions. 10 marks each. You’re the boss.</div>
+  <div class="ep">Naija Decides · Vote 16 Jan 2027</div></div>
+
+<div class="board cover" id="c-pvc-last-call" style="background:linear-gradient(180deg,rgba(3,19,11,.15),rgba(3,19,11,.25) 32%,rgba(3,19,11,.96) 58%),url(../../assets/b48/pvc.jpg) 50% top/auto 60% no-repeat,#03130b"><div class="top"><span class="pill" style="background:#ff4d4d;color:#fff;padding:16px 24px;border-radius:12px">Last call</span></div>
+  <div class="anton ttl" style="font-size:185px;line-height:1.04;margin-top:430px">2 days left<br><b>to get your PVC</b></div>
+  <div class="sub" style="color:#e6f4ea">Wednesday 30 and Thursday 31 December.</div>
+  <div class="ep">Naija Decides · Vote 16 Jan 2027</div></div>
+
+<div class="board cover" id="c-where-the-money-went" style="background:linear-gradient(180deg,rgba(3,19,11,.15),rgba(3,19,11,.25) 32%,rgba(3,19,11,.96) 58%),url(../../assets/fourp/naira-dollars.jpg) 50% top/auto 60% no-repeat,#03130b"><div class="top"><span class="pill" style="background:#ffc83d;color:#021;padding:16px 24px;border-radius:12px">Follow the money</span></div>
+  <div class="anton ttl" style="font-size:170px;line-height:1.04;margin-top:430px">₦1.34 trillion.<br><b>Where did it go?</b></div>
+  <div class="sub" style="color:#e6f4ea">What the government’s own auditor flagged.</div>
+  <div class="ep">Naija Decides · Vote 16 Jan 2027</div></div>
+
+<div class="board cover" id="c-dyk-polling-units" style="background:linear-gradient(180deg,rgba(3,19,11,.15),rgba(3,19,11,.25) 32%,rgba(3,19,11,.96) 58%),url(../../site/news/n175.jpg) 50% top/auto 60% no-repeat,#03130b"><div class="top"><span class="pill" style="background:#3dff9a;color:#021;padding:16px 24px;border-radius:12px">Did you know?</span></div>
+  <div class="anton ttl" style="font-size:200px;line-height:1.04;margin-top:430px">1 minute each.<br><b>4 months.</b></div>
+  <div class="sub" style="color:#e6f4ea">How many polling units does Nigeria have?</div>
+  <div class="ep">Naija Decides · Vote 16 Jan 2027</div></div>
+
+<div class="board cover" id="c-solutions-food" style="background:linear-gradient(180deg,rgba(3,19,11,.15),rgba(3,19,11,.25) 32%,rgba(3,19,11,.96) 58%),url(../../assets/fourp/market.jpg) 50% top/auto 60% no-repeat,#03130b"><div class="top"><span class="pill" style="background:#ffc83d;color:#021;padding:16px 24px;border-radius:12px">All 18, checked</span></div>
+  <div class="anton ttl" style="font-size:165px;line-height:1.04;margin-top:430px">Who would bring<br><b>food prices down?</b></div>
+  <div class="sub" style="color:#e6f4ea">What’s in their plans, from A to Z.</div>
+  <div class="ep">Naija Decides · Vote 16 Jan 2027</div></div>
+
+<div class="board cover" id="c-pvc-missed" style="background:linear-gradient(180deg,rgba(3,19,11,.15),rgba(3,19,11,.25) 32%,rgba(3,19,11,.96) 58%),url(../../assets/b48/pvc.jpg) 50% top/auto 60% no-repeat,#03130b"><div class="top"><span class="pill" style="background:#ffc83d;color:#021;padding:16px 24px;border-radius:12px">Happy New Year</span></div>
+  <div class="anton ttl" style="font-size:185px;line-height:1.04;margin-top:430px">No voter card?<br><b>Don’t do this</b></div>
+  <div class="sub" style="color:#e6f4ea">What you can still do, and what could land you in prison.</div>
+  <div class="ep">Naija Decides · Vote 16 Jan 2027</div></div>
+
+<div class="board cover" id="c-vote-buying" style="background:linear-gradient(180deg,rgba(3,19,11,.15),rgba(3,19,11,.25) 32%,rgba(3,19,11,.96) 58%),url(../../assets/fourp/cbn.jpg) 50% top/auto 60% no-repeat,#03130b"><div class="top"><span class="pill" style="background:#ff4d4d;color:#fff;padding:16px 24px;border-radius:12px">Know the law</span></div>
+  <div class="anton ttl" style="font-size:200px;line-height:1.04;margin-top:430px">₦5,000 for<br><b>your vote?</b></div>
+  <div class="sub" style="color:#e6f4ea">That’s ₦3.42 a day, for four years.</div>
+  <div class="ep">Naija Decides · Vote 16 Jan 2027</div></div>
+
+<div class="board cover" id="c-fact-check"><div class="top"><span class="pill" style="background:#3dff9a;color:#021;padding:16px 24px;border-radius:12px">Real or fake?</span></div>
+  <div class="anton" style="font-size:560px;line-height:.9;color:#fff">4</div><div class="anton ttl" style="font-size:175px;line-height:1.04;">viral claims.<br><b>Only 1 is true</b></div>
+  <div class="sub" style="color:#e6f4ea">Can you spot it?</div>
+  <div class="ep">Naija Decides · Vote 16 Jan 2027</div></div>
+
+<div class="board cover" id="c-running-mates"><div class="top"><span class="pill" style="background:#7ad7ff;color:#021;padding:16px 24px;border-radius:12px">All 18, A to Z</span></div>
+  <div style="display:flex;gap:36px;justify-content:center"><div style="width:390px;height:460px;border-radius:36px;background:url(../../site/photos/atiku.jpg) center top/cover"></div><div style="width:390px;height:460px;border-radius:36px;background:url(../../site/photos/obi.jpg) center top/cover"></div></div><div class="anton ttl" style="font-size:150px;line-height:1.04;">Who are they<br><b>running with?</b></div>
+  <div class="sub" style="color:#e6f4ea">2019: same ticket. 2027: rivals.</div>
+  <div class="ep">Naija Decides · Vote 16 Jan 2027</div></div>
+
+<div class="board cover" id="c-dyk-big-three" style="background:linear-gradient(180deg,rgba(3,19,11,.15),rgba(3,19,11,.25) 32%,rgba(3,19,11,.96) 58%),url(../../assets/fourp/lagos.jpg) 50% top/auto 60% no-repeat,#03130b"><div class="top"><span class="pill" style="background:#3dff9a;color:#021;padding:16px 24px;border-radius:12px">Did you know?</span></div>
+  <div class="anton ttl" style="font-size:200px;line-height:1.04;margin-top:430px">3 states.<br><b>1 in 5 voters</b></div>
+  <div class="sub" style="color:#e6f4ea">Can you name them?</div>
+  <div class="ep">Naija Decides · Vote 16 Jan 2027</div></div>
+
+<div class="board cover" id="c-ballot-paper" style="background:linear-gradient(180deg,rgba(3,19,11,.15),rgba(3,19,11,.25) 32%,rgba(3,19,11,.96) 58%),url(../../site/news/n414.jpg) 50% top/auto 60% no-repeat,#03130b"><div class="top"><span class="pill" style="background:#ff4d4d;color:#fff;padding:16px 24px;border-radius:12px">Careful!</span></div>
+  <div class="anton ttl" style="font-size:180px;line-height:1.04;margin-top:430px">Don’t vote for<br><b>the wrong logo</b></div>
+  <div class="sub" style="color:#e6f4ea">Some candidates have changed party since 2023.</div>
+  <div class="ep">Naija Decides · Vote 16 Jan 2027</div></div>
+
+<div class="board cover" id="c-polling-unit-rules" style="background:linear-gradient(180deg,rgba(3,19,11,.15),rgba(3,19,11,.25) 32%,rgba(3,19,11,.96) 58%),url(../../site/news/n195.jpg) 88% top/auto 60% no-repeat,#03130b"><div class="top"><span class="pill" style="background:#3dff9a;color:#021;padding:16px 24px;border-radius:12px">Know the rules</span></div>
+  <div class="anton ttl" style="font-size:165px;line-height:1.04;margin-top:430px">Bring your phone.<br><b>But not in here</b></div>
+  <div class="sub" style="color:#e6f4ea">What you can and can’t do at your polling unit.</div>
+  <div class="ep">Naija Decides · Vote 16 Jan 2027</div></div>
+
+<div class="board cover" id="c-priority-voting" style="background:linear-gradient(180deg,rgba(3,19,11,.15),rgba(3,19,11,.25) 32%,rgba(3,19,11,.96) 58%),url(../../site/news/n278.jpg) 88% top/auto 60% no-repeat,#03130b"><div class="top"><span class="pill" style="background:#3dff9a;color:#021;padding:16px 24px;border-radius:12px">INEC’s own rules</span></div>
+  <div class="anton ttl" style="font-size:185px;line-height:1.04;margin-top:430px">Who can<br><b>skip the queue?</b></div>
+  <div class="sub" style="color:#e6f4ea">Send this to someone who needs it.</div>
+  <div class="ep">Naija Decides · Vote 16 Jan 2027</div></div>
+
+<div class="board cover" id="c-how-to-vote" style="background:linear-gradient(180deg,rgba(3,19,11,.15),rgba(3,19,11,.25) 32%,rgba(3,19,11,.96) 58%),url(../../site/news/n195.jpg) 38% top/auto 60% no-repeat,#03130b"><div class="top"><span class="pill" style="background:#ffc83d;color:#021;padding:16px 24px;border-radius:12px">Save this</span></div>
+  <div class="anton ttl" style="font-size:200px;line-height:1.04;margin-top:430px">How to vote<br><b>in 6 steps</b></div>
+  <div class="sub" style="color:#e6f4ea">Saturday 16 January, 8:30am to 2:30pm.</div>
+  <div class="ep">Naija Decides · Vote 16 Jan 2027</div></div>
+
+<div class="board cover" id="c-first-time-voter" style="background:linear-gradient(180deg,rgba(3,19,11,.15),rgba(3,19,11,.25) 32%,rgba(3,19,11,.96) 58%),url(../../site/news/n171.jpg) 50% top/auto 60% no-repeat,#03130b"><div class="top"><span class="pill" style="background:#3dff9a;color:#021;padding:16px 24px;border-radius:12px">First-time voter?</span></div>
+  <div class="anton ttl" style="font-size:180px;line-height:1.04;margin-top:430px">5 things nobody<br><b>tells you</b></div>
+  <div class="sub" style="color:#e6f4ea">Number 3 catches people out.</div>
+  <div class="ep">Naija Decides · Vote 16 Jan 2027</div></div>
+
+<div class="board cover" id="c-solutions-jobs"><div class="top"><span class="pill" style="background:#7ad7ff;color:#021;padding:16px 24px;border-radius:12px">All 18, checked</span></div>
+  <div style="display:grid;grid-template-columns:repeat(6,136px);gap:16px;justify-content:center"><div style="width:136px;height:136px;border-radius:50%;background:url(../../site/photos/abbas.jpg) center top/cover"></div><div style="width:136px;height:136px;border-radius:50%;background:url(../../site/photos/adebayo.jpg) center top/cover"></div><div style="width:136px;height:136px;border-radius:50%;background:url(../../site/photos/adebisi.jpg) center top/cover"></div><div style="width:136px;height:136px;border-radius:50%;background:url(../../site/photos/adenuga.jpg) center top/cover"></div><div style="width:136px;height:136px;border-radius:50%;background:url(../../site/photos/agada.jpg) center top/cover"></div><div style="width:136px;height:136px;border-radius:50%;background:url(../../site/photos/atiku.jpg) center top/cover"></div><div style="width:136px;height:136px;border-radius:50%;background:url(../../site/photos/duke.jpg) center top/cover"></div><div style="width:136px;height:136px;border-radius:50%;background:url(../../site/photos/makinde.jpg) center top/cover"></div><div style="width:136px;height:136px;border-radius:50%;background:url(../../site/photos/nwanyanwu.jpg) center top/cover"></div><div style="width:136px;height:136px;border-radius:50%;background:url(../../site/photos/obi.jpg) center top/cover"></div><div style="width:136px;height:136px;border-radius:50%;background:url(../../site/photos/nkem.jpg) center top/cover"></div><div style="width:136px;height:136px;border-radius:50%;background:url(../../site/photos/okereke.jpg) center top/cover"></div><div style="width:136px;height:136px;border-radius:50%;background:url(../../site/photos/okwori.jpg) center top/cover"></div><div style="width:136px;height:136px;border-radius:50%;background:url(../../site/photos/omo-aje.jpg) center top/cover"></div><div style="width:136px;height:136px;border-radius:50%;background:url(../../site/photos/onor.jpg) center top/cover"></div><div style="width:136px;height:136px;border-radius:50%;background:url(../../site/photos/sowore.jpg) center top/cover"></div><div style="width:136px;height:136px;border-radius:50%;background:url(../../site/photos/tinubu.jpg) center top/cover"></div><div style="width:136px;height:136px;border-radius:50%;background:url(../../site/photos/kyusuf.jpg) center top/cover"></div></div><div class="anton ttl" style="font-size:185px;line-height:1.04;">Who has a<br><b>plan for jobs?</b></div>
+  <div class="sub" style="color:#e6f4ea">What’s in their plans, from A to Z.</div>
+  <div class="ep">Naija Decides · Vote 16 Jan 2027</div></div>
+
+<div class="board cover" id="c-election-day-rules" style="background:linear-gradient(180deg,rgba(3,19,11,.15),rgba(3,19,11,.25) 32%,rgba(3,19,11,.96) 58%),url(../../site/news/n89.jpg) 50% top/auto 60% no-repeat,#03130b"><div class="top"><span class="pill" style="background:#ff4d4d;color:#fff;padding:16px 24px;border-radius:12px">Know the law</span></div>
+  <div class="anton ttl" style="font-size:150px;line-height:1.04;margin-top:430px">What you wear<br><b>could cost ₦500,000</b></div>
+  <div class="sub" style="color:#e6f4ea">What not to do near a polling unit.</div>
+  <div class="ep">Naija Decides · Vote 16 Jan 2027</div></div>
+
+<div class="board cover" id="c-countdown"><div class="top"><span class="pill" style="background:#3dff9a;color:#021;padding:16px 24px;border-radius:12px">Saturday 16 January</span></div>
+  <div class="anton" style="font-size:760px;line-height:.9;color:#ffc83d">2</div><div class="anton ttl" style="font-size:200px;line-height:1.04;">days<br><b>to go</b></div>
+  <div class="sub" style="color:#e6f4ea">Check these three things tonight.</div>
+  <div class="ep">Naija Decides · Vote 16 Jan 2027</div></div>
+
+<div class="board cover" id="c-report-it" style="background:linear-gradient(180deg,rgba(3,19,11,.15),rgba(3,19,11,.25) 32%,rgba(3,19,11,.96) 58%),url(../../site/news/n196.jpg) 50% top/auto 60% no-repeat,#03130b"><div class="top"><span class="pill" style="background:#ff4d4d;color:#fff;padding:16px 24px;border-radius:12px">Save this</span></div>
+  <div class="anton ttl" style="font-size:200px;line-height:1.04;margin-top:430px">See something<br><b>wrong?</b></div>
+  <div class="sub" style="color:#e6f4ea">Who to tell on election day, and how.</div>
+  <div class="ep">Naija Decides · Vote 16 Jan 2027</div></div>
+
+<div class="board cover" id="c-election-eve"><div class="top"><span class="pill" style="background:#ffc83d;color:#021;padding:16px 24px;border-radius:12px">Tonight</span></div>
+  <div style="width:300px;height:300px;border-radius:50%;box-shadow:inset -72px 28px 0 0 #ffe9a8"></div><div class="anton ttl" style="font-size:230px;line-height:1.04;">It’s<br><b>tomorrow</b></div>
+  <div class="sub" style="color:#e6f4ea">5 things to do before you sleep.</div>
+  <div class="ep">Naija Decides · Vote 16 Jan 2027</div></div>
+
+<div class="board cover" id="c-election-day" style="background:linear-gradient(180deg,rgba(3,19,11,.15),rgba(3,19,11,.25) 32%,rgba(3,19,11,.96) 58%),url(../../site/news/n375.jpg) 50% top/auto 60% no-repeat,#03130b"><div class="top"><span class="pill" style="background:#3dff9a;color:#021;padding:16px 24px;border-radius:12px">Saturday 16 January 2027</span></div>
+  <div class="anton ttl" style="font-size:230px;line-height:1.04;margin-top:430px">Today,<br><b>you choose</b></div>
+  <div class="sub" style="color:#e6f4ea">Voting: 8:30am to 2:30pm.</div>
+  <div class="ep">Naija Decides · Vote 16 Jan 2027</div></div>
+
+<div class="board cover" id="c-still-in-queue" style="background:linear-gradient(180deg,rgba(3,19,11,.15),rgba(3,19,11,.25) 32%,rgba(3,19,11,.96) 58%),url(../../site/news/n81.jpg) 50% top/auto 60% no-repeat,#03130b"><div class="top"><span class="pill" style="background:#ffc83d;color:#021;padding:16px 24px;border-radius:12px">Election day</span></div>
+  <div class="anton ttl" style="font-size:165px;line-height:1.04;margin-top:430px">Still in the queue?<br><b>Don’t go home</b></div>
+  <div class="sub" style="color:#e6f4ea">In line by 2:30pm? You must be allowed to vote.</div>
+  <div class="ep">Naija Decides · Vote 16 Jan 2027</div></div>
+
+<div class="board cover" id="c-results-night" style="background:linear-gradient(180deg,rgba(3,19,11,.15),rgba(3,19,11,.25) 32%,rgba(3,19,11,.96) 58%),url(../../site/news/n161.jpg) 50% top/auto 60% no-repeat,#03130b"><div class="top"><span class="pill" style="background:#ff4d4d;color:#fff;padding:16px 24px;border-radius:12px">Results night</span></div>
+  <div class="anton ttl" style="font-size:165px;line-height:1.04;margin-top:430px">“The result”?<br><b>Don’t share it yet</b></div>
+  <div class="sub" style="color:#e6f4ea">Who can declare a winner, and how to check.</div>
+  <div class="ep">Naija Decides · Vote 16 Jan 2027</div></div>
+<!-- </xcovers> -->
+<div class="board cover" id="c-protect-your-vote" style="background:linear-gradient(180deg,rgba(3,19,11,.25),rgba(3,19,11,.35) 30%,rgba(3,19,11,.93) 62%),url(../../site/news/n577.jpg) 30% top/auto 62% no-repeat,#03130b"><div class="top"><span class="pill" style="background:#3dff9a;color:#021;padding:16px 24px;border-radius:12px">Save this</span></div>
+  <div class="anton ttl" style="font-size:180px;line-height:1.02;margin-top:260px">Queue for hours...<br><b>and not vote?</b></div>
+  <div class="sub" style="color:#e6f4ea">5 things to do before 16 January.</div>
+  <div class="ep">Naija Decides · Vote 16 Jan 2027</div></div>
+
+
+<div class="board cover" id="c-spotlight-seyi-makinde"><div class="top"><span class="pill">Naija Decides · Meet the 18</span></div>
+  <div class="face" style="--c:#9fd3ff;width:560px;height:560px;background-image:url(../../site/photos/makinde.jpg)"></div>
+  <div class="anton ttl" style="margin-top:30px">Seyi<br><b>Makinde</b></div>
+  <div class="sub">APM · Oyo governor · record, questions, pitch</div>
+  <div class="ep">Meet the 18 · Part 1</div></div>
+<div class="board cover" id="c-spotlight-donald-duke"><div class="top"><span class="pill">Naija Decides · Meet the 18</span></div>
+  <div class="face" style="--c:#ff5050;width:560px;height:560px;background-image:url(../../site/photos/duke.jpg)"></div>
+  <div class="anton ttl" style="margin-top:30px">Donald<br><b>Duke</b></div>
+  <div class="sub">PRP · ex-Cross River governor · petrol at ₦300?</div>
+  <div class="ep">Meet the 18 · Part 2</div></div>
+
+<div class="board" id="og" style="width:1200px;height:630px;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:50px;padding:0 80px"><div class="flag" style="position:absolute;top:0;left:0;right:0;height:14px;border-radius:0"><i></i><i></i><i></i></div>
+  <div style="display:grid;gap:0"><div style="display:flex"><div class="face" style="--c:#4aa3ff;width:170px;height:170px;background-image:url(../../site/photos/tinubu.jpg)"></div><div class="face" style="--c:#ff9d3a;width:170px;height:170px;margin-left:-30px;background-image:url(../../site/photos/atiku.jpg)"></div></div><div style="display:flex;margin-top:-10px;margin-left:70px"><div class="face" style="--c:#3dff9a;width:170px;height:170px;background-image:url(../../site/photos/obi.jpg)"></div></div></div>
+  <div><div class="pill" style="font-size:24px">Nigeria votes · 16 Jan 2027</div><h1 class="anton" style="margin:14px 0 0;font-size:118px">Naija <b style="color:var(--a);font-weight:400">Decides</b></h1><p style="margin:16px 0 0;font:800 30px/1.35 Inter;color:var(--mut)">Compare all 18 candidates, check the claims, follow the live rank and the latest news.</p></div></div>
+<!-- Did you know: turnout -->
+<div class="board cover" id="c-dyk-turnout"><div class="top"><span class="pill">Naija Decides · Did you know?</span></div>
+  <div class="anton big" style="color:var(--a)">68M</div>
+  <div class="anton ttl">Did not<br><b>vote</b></div>
+  <div class="sub">registered Nigerians in 2023. The winner got 8.8 million votes.</div>
+  <div class="ep">Did you know · Vote 16 Jan 2027</div></div>
+
+<!-- Trending explainer: state police (background: Abuja aerial, Abuja Drone Boys / Pexels) -->
+<div class="board cover" id="c-trend-state-police" style="background:linear-gradient(180deg,rgba(3,19,11,.55),rgba(3,19,11,.72) 45%,rgba(3,19,11,.95)),url(state-police-bg.jpg) center/cover"><div class="top"><span class="pill" style="background:#ff5a4e;color:#fff;padding:16px 24px;border-radius:12px">Breaking · 8 Dec 2026</span></div>
+  <div class="anton ttl" style="font-size:170px">State police<br><b>is now law</b></div>
+  <div class="sub" style="color:#e6f4ea">What changes, what doesn't yet, and where the candidates stand</div>
+  <div class="ep">Naija Decides · Explainer</div></div>
+
+<!-- Voter card explainer (background: Lagos aerial, Aduragbemi Akinboye / Pexels) -->
+<div class="board cover" id="c-pvc-deadline" style="background:linear-gradient(180deg,rgba(3,19,11,.55),rgba(3,19,11,.72) 45%,rgba(3,19,11,.95)),url(pvc-bg.jpg) center/cover"><div class="top"><span class="pill" style="background:#ffd27a;color:#021;padding:16px 24px;border-radius:12px">Deadline · 31 Dec 2026</span></div>
+  <div class="anton ttl" style="font-size:176px;line-height:1.02">No PVC,<br><b>no vote</b></div>
+  <div class="sub" style="color:#e6f4ea">Where and when to collect your voter card, and how to download it</div>
+  <div class="ep">Naija Decides · Vote 16 Jan 2027</div></div>
+
+<!-- News brief #1 (background: Abuja aerial, Abuja Drone Boys / Pexels) -->
+<div class="board cover" id="c-news-2026-12-13" style="background:linear-gradient(180deg,rgba(3,19,11,.55),rgba(3,19,11,.72) 45%,rgba(3,19,11,.95)),url(state-police-bg.jpg) center/cover"><div class="top"><span class="pill" style="background:#ffd27a;color:#021;padding:16px 24px;border-radius:12px">News brief #1 · Sun 13 Dec</span></div>
+  <div class="anton ttl" style="font-size:168px;line-height:1.02">This week in<br><b>Naija 2027</b></div>
+  <div class="sub" style="color:#e6f4ea">Rallies stoned · Trucks in Miami · A party split · Your last day at the ward</div>
+  <div class="ep">Naija Decides · News every 2 days</div></div>
+
+<!-- News brief #2 (background: Abuja aerial, Abuja Drone Boys / Pexels) -->
+<div class="board cover" id="c-news-2026-12-15" style="background:linear-gradient(180deg,rgba(3,19,11,.55),rgba(3,19,11,.72) 45%,rgba(3,19,11,.95)),url(brief2-bg.jpg) center/cover"><div class="top"><span class="pill" style="background:#ffd27a;color:#021;padding:16px 24px;border-radius:12px">News brief #2 · Thu 17 Dec</span></div>
+  <div class="anton ttl" style="font-size:168px;line-height:1.02">This week in<br><b>Naija 2027</b></div>
+  <div class="sub" style="color:#e6f4ea">A gunfire claim in Rivers · Soldiers told: stay out of politics · Miami trucks, round two · The final register</div>
+  <div class="ep">Naija Decides · News every 2 days</div></div>
+
+<div class="board cover" id="c-news-2026-12-19" style="background:linear-gradient(180deg,rgba(3,19,11,.55),rgba(3,19,11,.72) 45%,rgba(3,19,11,.95)),url(brief3-bg.jpg) center/cover"><div class="top"><span class="pill" style="background:#ffd27a;color:#021;padding:16px 24px;border-radius:12px">News brief #3 · Sat 19 Dec</span></div>
+  <div class="anton ttl" style="font-size:168px;line-height:1.02">This week in<br><b>Naija 2027</b></div>
+  <div class="sub" style="color:#e6f4ea">23 killed in 241 incidents · A new survey shakes up the race · Supreme Court: NDC stays · A disputed bank account</div>
+  <div class="ep">Naija Decides · News every 2 days</div></div>
+
+<!-- News brief #4 (background: Nigeria Police badge, Punch, via site/news/n603.jpg) -->
+<div class="board cover" id="c-news-2026-12-21" style="background:linear-gradient(180deg,rgba(3,19,11,.55),rgba(3,19,11,.72) 45%,rgba(3,19,11,.95)),url(brief4-bg.jpg) center/cover"><div class="top"><span class="pill" style="background:#7ad7ff;color:#021;padding:16px 24px;border-radius:12px">News brief #4 · Mon 21 Dec</span></div>
+  <div class="anton ttl" style="font-size:168px;line-height:1.02">This week in<br><b>Naija 2027</b></div>
+  <div class="sub" style="color:#e6f4ea">A shooting claim at a Lagos rally · A trip called off by haze · A deleted post · INEC on your result sheet</div>
+  <div class="ep">Naija Decides · News every 2 days</div></div>
+
+<!-- News brief #5 (background: Yiaga Africa briefing, Channels, via site/news/n627.jpg) -->
+<div class="board cover" id="c-news-2026-12-23" style="background:linear-gradient(180deg,rgba(3,19,11,.55),rgba(3,19,11,.72) 45%,rgba(3,19,11,.95)),url(brief5-bg.jpg) center/cover"><div class="top"><span class="pill" style="background:#7ad7ff;color:#021;padding:16px 24px;border-radius:12px">News brief #5 · Thu 24 Dec</span></div>
+  <div class="anton ttl" style="font-size:168px;line-height:1.02">This week in<br><b>Naija 2027</b></div>
+  <div class="sub" style="color:#e6f4ea">Court rules against Atiku’s ticket · 8.1M fewer young voters · Deaths at a campaign stop</div>
+  <div class="ep">Naija Decides · News every 2 days</div></div>
+
+<div class="board cover" id="c-news-2026-12-25" style="background:linear-gradient(180deg,rgba(3,19,11,.55),rgba(3,19,11,.72) 45%,rgba(3,19,11,.95)),url(brief6-bg.jpg) center/cover"><div class="top"><span class="pill" style="background:#7ad7ff;color:#021;padding:16px 24px;border-radius:12px">News brief #6 · Fri 25 Dec</span></div>
+  <div class="anton ttl" style="font-size:168px;line-height:1.02">This week in<br><b>Naija 2027</b></div>
+  <div class="sub" style="color:#e6f4ea">One party, two leaderships · Kagara deaths now 3 · Would fuel subsidy come back?</div>
+  <div class="ep">Naija Decides · News every 2 days</div></div>
+<div class="board cover" id="c-news-2026-12-25-short" style="background:linear-gradient(180deg,rgba(3,19,11,.1),rgba(3,19,11,.2) 34%,rgba(3,19,11,.96) 58%),url(../../site/news/n586.jpg) 50% top/auto 60% no-repeat,#03130b"><div class="top"><span class="pill" style="background:#7ad7ff;color:#021;padding:16px 24px;border-radius:12px">News brief #6 · Fri 25 Dec</span></div>
+  <div class="anton ttl" style="font-size:168px;line-height:1.02;margin-top:430px">This week in<br><b>Naija 2027</b></div>
+  <div class="sub" style="color:#e6f4ea">One party, two leaderships · Kagara deaths now 3 · PVC holiday dates</div>
+  <div class="ep">Naija Decides · News every 2 days</div></div>
+
+<!-- Did you know? Young voters (background: Lagos aerial, Aduragbemi Akinboye / Pexels) -->
+<div class="board cover" id="c-dyk-youth-register" style="background:linear-gradient(180deg,rgba(3,19,11,.55),rgba(3,19,11,.72) 45%,rgba(3,19,11,.95)),url(pvc-bg.jpg) center/cover"><div class="top"><span class="pill" style="background:#3dff9a;color:#021;padding:16px 24px;border-radius:12px">Did you know?</span></div>
+  <div class="anton ttl" style="font-size:190px;line-height:1.02">29.8M<br><b>young voters</b></div>
+  <div class="sub" style="color:#e6f4ea">More than 3× the votes that won in 2023. So why is our share shrinking?</div>
+  <div class="ep">Naija Decides · Vote 16 Jan 2027</div></div>
+
+<div class="board cover" id="c-how-to-win" style="background:linear-gradient(180deg,rgba(3,19,11,.55),rgba(3,19,11,.72) 45%,rgba(3,19,11,.95)),url(htw-bg.jpg) center/cover"><div class="top"><span class="pill" style="background:#3dff9a;color:#021;padding:16px 24px;border-radius:12px">Did you know?</span></div>
+  <div class="anton ttl" style="font-size:190px;line-height:1.02">Most votes<br><b>isn’t enough</b></div>
+  <div class="sub" style="color:#e6f4ea">The 25% rule, the “12⅔ states” case of 1979, and how a runoff works</div>
+  <div class="ep">Naija Decides · Vote 16 Jan 2027</div></div>
+
+<div class="board cover" id="c-how-votes-counted" style="background:linear-gradient(180deg,rgba(3,19,11,.55),rgba(3,19,11,.72) 45%,rgba(3,19,11,.95)),url(hvc-bg.jpg) center/cover"><div class="top"><span class="pill" style="background:#3dff9a;color:#021;padding:16px 24px;border-radius:12px">How it works</span></div>
+  <div class="anton ttl" style="font-size:190px;line-height:1.02">How your vote<br><b>is counted</b></div>
+  <div class="sub" style="color:#e6f4ea">BVAS, the EC8A result sheet and IReV, step by step. And what the mock test showed.</div>
+  <div class="ep">Naija Decides · Vote 16 Jan 2027</div></div>
+
+<div class="board cover" id="c-four-presidents"><div class="top"><span class="pill" style="background:#ffc83d;color:#021;padding:16px 24px;border-radius:12px">By the numbers</span></div>
+  <div class="fpfaces"><i style="background-image:url(../../assets/presidents/yaradua.jpg);background-position:center 30%"></i><i style="background-image:url(../../assets/presidents/jonathan.jpg);background-position:center 30%"></i><i style="background-image:url(../../assets/presidents/buhari.jpg);background-position:center 22%"></i><i style="background-image:url(../../assets/presidents/tinubu.jpg);background-position:center 18%"></i></div>
+  <div class="anton ttl" style="font-size:150px;line-height:1.04;margin-top:34px">$1 = ₦126<br><b style="color:#ff5a4e">$1 = ₦1,400</b></div>
+  <div class="sub" style="color:#e6f4ea">4 presidents, the same 5 numbers: naira, petrol, prices, growth, debt.</div>
+  <div class="ep">Naija Decides · Vote 16 Jan 2027</div></div>
+<style>.fpfaces{display:flex;gap:22px;justify-content:center;margin-top:10px}.fpfaces i{width:190px;height:190px;border-radius:50%;background:#0c3022 center/cover no-repeat;box-shadow:0 0 0 6px rgba(255,255,255,.88),0 12px 30px rgba(0,0,0,.5)}</style>
+
+<div class="board cover" id="c-spot-the-fake"><div class="top"><span class="pill" style="background:#ffc83d;color:#021;padding:16px 24px;border-radius:12px">Spot the fake</span></div>
+  <div style="position:relative;width:760px;background:#202c33;border-radius:0 30px 30px 30px;padding:24px 28px 18px;text-align:left;box-shadow:0 30px 80px rgba(0,0,0,.55)">
+    <div style="font:italic 600 32px/1.2 Inter;color:#8696a0;margin-bottom:14px">↪ Forwarded many times</div>
+    <div style="height:250px;border-radius:18px;background:radial-gradient(circle at 30% 30%,#5a2323,#120d0d 70%);display:flex;align-items:center;justify-content:center"><b style="width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;font:400 56px/1 Inter;color:#111;padding-left:10px;box-sizing:border-box">▶</b></div>
+    <div style="font:700 42px/1.2 Inter;color:#e9edef;margin-top:16px">🚨 SHOCKING!! Watch before they delete it</div>
+    <div style="position:absolute;right:20px;bottom:-56px;border:9px solid #ff4d4d;color:#ff4d4d;font:400 110px/1 Anton;padding:14px 34px;border-radius:24px;transform:rotate(-8deg);background:rgba(4,20,12,.85)">FAKE?</div>
+  </div>
+  <div class="anton ttl" style="font-size:180px;line-height:1.02;margin-top:40px">Before you<br><b>forward it</b></div>
+  <div class="sub" style="color:#e6f4ea">4 fakes already shared this election, and 4 questions to ask first.</div>
+  <div class="ep">Naija Decides · Vote 16 Jan 2027</div></div>
+
+<div class="board cover" id="c-rank-2026-12-26"><div class="top"><span class="pill" style="background:#ffc83d;color:#021;padding:16px 24px;border-radius:12px">The Naija Decides Rank</span></div>
+  <div class="anton ttl" style="font-size:190px;line-height:1.02">8 sources.<br><b>Who’s leading?</b></div>
+  <div class="rkgw"><div class="rkgrid"><i style="background-image:url(../../site/photos/abbas.jpg)"></i><i style="background-image:url(../../site/photos/adebayo.jpg)"></i><i style="background-image:url(../../site/photos/adebisi.jpg)"></i><i style="background-image:url(../../site/photos/adenuga.jpg)"></i><i style="background-image:url(../../site/photos/agada.jpg)"></i><i style="background-image:url(../../site/photos/atiku.jpg)"></i><i style="background-image:url(../../site/photos/duke.jpg)"></i><i style="background-image:url(../../site/photos/makinde.jpg)"></i><i style="background-image:url(../../site/photos/nwanyanwu.jpg)"></i><i style="background-image:url(../../site/photos/obi.jpg)"></i><i style="background-image:url(../../site/photos/nkem.jpg)"></i><i style="background-image:url(../../site/photos/okereke.jpg)"></i><i style="background-image:url(../../site/photos/okwori.jpg)"></i><i style="background-image:url(../../site/photos/omo-aje.jpg)"></i><i style="background-image:url(../../site/photos/onor.jpg)"></i><i style="background-image:url(../../site/photos/sowore.jpg)"></i><i style="background-image:url(../../site/photos/tinubu.jpg)"></i><i style="background-image:url(../../site/photos/kyusuf.jpg)"></i></div></div>
+  <div class="sub" style="color:#e6f4ea">All 18 candidates, in order.</div>
+  <div class="ep">Not a poll · Not a forecast · 25 Dec 2026</div></div>
+<style>.rkgw{position:relative;height:590px;align-self:stretch;margin-top:10px}.rkgrid{position:absolute;top:0;left:50%;margin-left:-540px;width:1080px;display:grid;grid-template-columns:repeat(6,1fr);gap:5px}.rkgrid i{display:block;height:190px;background:#0c3022 center 18%/cover no-repeat}</style>
+
+<div class="board cover" id="c-rank-2026-12-18"><div class="top"><span class="pill" style="background:#ffc83d;color:#021;padding:16px 24px;border-radius:12px">The Naija Decides Rank</span></div>
+  <div class="anton ttl" style="font-size:200px;line-height:1.02">Who’s<br><b>leading?</b></div>
+  <div class="rkfaces"><i style="background-image:url(../../site/photos/abbas.jpg)"></i><i style="background-image:url(../../site/photos/adebayo.jpg)"></i><i style="background-image:url(../../site/photos/adebisi.jpg)"></i><i style="background-image:url(../../site/photos/adenuga.jpg)"></i><i style="background-image:url(../../site/photos/agada.jpg)"></i><i style="background-image:url(../../site/photos/atiku.jpg)"></i><i style="background-image:url(../../site/photos/duke.jpg)"></i><i style="background-image:url(../../site/photos/kyusuf.jpg)"></i><i style="background-image:url(../../site/photos/makinde.jpg)"></i><i style="background-image:url(../../site/photos/nkem.jpg)"></i><i style="background-image:url(../../site/photos/nwanyanwu.jpg)"></i><i style="background-image:url(../../site/photos/obi.jpg)"></i><i style="background-image:url(../../site/photos/okereke.jpg)"></i><i style="background-image:url(../../site/photos/okwori.jpg)"></i><i style="background-image:url(../../site/photos/omo-aje.jpg)"></i><i style="background-image:url(../../site/photos/onor.jpg)"></i><i style="background-image:url(../../site/photos/sowore.jpg)"></i><i style="background-image:url(../../site/photos/tinubu.jpg)"></i></div>
+  <div class="sub" style="color:#e6f4ea">All 18 presidential candidates, in order. Who moved since last week.</div>
+  <div class="ep">Not a poll · Not a forecast · 18 Dec 2026</div></div>
+<style>.rkfaces{display:grid;grid-template-columns:repeat(6,130px);gap:18px}.rkfaces i{width:130px;height:130px;border-radius:50%;background:#0c3022 center 22%/cover no-repeat;box-shadow:0 0 0 5px rgba(255,255,255,.85),0 10px 26px rgba(0,0,0,.45)}</style>
+
+<!-- The dossier covers: one template for all 18, same layout, size and wording for every candidate.
+     Order = A to Z by surname (the TikTok series, one a day from 23 Dec 2026). -->
+<div id="dz"></div>
+<script>
+(function () {
+  const PC = {APC:'#4aa3ff',ADC:'#ff9d3a',NDC:'#3dff9a',PDP:'#e8443a',LP:'#d9e021',SDP:'#ff7ac8',APM:'#9fd3ff',PRP:'#ff5050',AAC:'#ff3b3b',AA:'#c6a7ff',ADP:'#ffd27a',APP:'#7affd7',BP:'#d4b483',DLA:'#a0ffa0',NDP:'#ffa4a4',NRM:'#7ab6ff',YPP:'#ffcf3d',ZLP:'#b0b0ff'};
+  const L = [
+    ['obi','Peter Obi','NDC','obi'], ['atiku','Atiku Abubakar','ADC','atiku'], ['tinubu','Bola Tinubu','APC','tinubu'],
+    ['seyi-makinde','Seyi Makinde','APM','makinde'], ['omoyele-sowore','Omoyele Sowore','AAC','sowore'], ['adewole-adebayo','Adewole Adebayo','SDP','adebayo'],
+    ['donald-duke','Donald Duke','PRP','duke'], ['sandy-ojang-onor','Sandy Ojang Onor','PDP','onor'], ['rufai-adekunle-omo-aje','Rufai Adekunle Omo-Aje','AA','omo-aje','center 25%'],
+    ['peter-ada-agada','Peter Ada Agada','YPP','agada'], ['sunday-chibuzo-okereke','Sunday Chibuzo Okereke','LP','okereke'], ['sunday-adenuga','Sunday Adenuga','BP','adenuga'],
+    ['moses-olusoji-adebisi','Moses Olusoji Adebisi','DLA','adebisi'], ['nkem-esther-okereke','Nkem Esther Okereke','NRM','nkem'], ['aliyu-abbas-bin','Aliyu Abbas-Bin','ADP','abbas'],
+    ['ada-elizabeth-fredrick-okwori','Ada Elizabeth Fredrick Okwori','NDP','okwori'], ['daniel-nwanyanwu','Daniel Nwanyanwu','ZLP','nwanyanwu'], ['kabiru-yusuf','Kabiru Yusuf','APP','kyusuf']];
+  // TikTok series: A to Z by surname, so the number on the cover is never read as a ranking.
+  const AZ = 'aliyu-abbas-bin,adewole-adebayo,moses-olusoji-adebisi,sunday-adenuga,peter-ada-agada,atiku,donald-duke,seyi-makinde,daniel-nwanyanwu,obi,nkem-esther-okereke,sunday-chibuzo-okereke,ada-elizabeth-fredrick-okwori,rufai-adekunle-omo-aje,sandy-ojang-onor,omoyele-sowore,tinubu,kabiru-yusuf'.split(',');
+  L.sort((a, b) => AZ.indexOf(a[0]) - AZ.indexOf(b[0]));
+  document.getElementById('dz').outerHTML = L.map(([id, name, party, photo, pos], i) => {
+    const w = name.split(' '), last = w.pop();
+    return `<div class="board cover" id="c-dossier-${id}"><div class="top"><span class="pill">Naija Decides · Meet the 18</span></div>
+  <div class="face" style="--c:${PC[party]};width:560px;height:560px;background-image:url(../../site/photos/${photo}.jpg)${pos ? ';background-position:' + pos : ''}"></div>
+  <div class="anton ttl" style="margin-top:30px"><span class="fit">${w.join(' ')}</span><br><b class="fit">${last}</b></div>
+  <div class="sub"><b style="color:${PC[party]}">${party}</b> · What they've done, what they promise, the questions</div>
+  <div class="ep">A to Z · ${i + 1} of 18</div></div>`; }).join('\n');
+  // Shrink a name line only when it is wider than the cover allows (long three- and four-part names).
+  document.fonts.ready.then(() => document.querySelectorAll('.fit').forEach(el => {
+    el.style.display = 'inline-block'; el.style.whiteSpace = 'nowrap'; let s = 140; while (el.scrollWidth > 930 && s > 70) { s -= 4; el.style.fontSize = s + 'px'; } }));
+})();
+</script>
+
+<!-- IG highlight covers -->
+<div class="board hl" id="h-news"><div class="disc"><div><div class="ic">📰</div><div class="lb">News</div></div></div></div>
+<div class="board hl" id="h-facts"><div class="disc"><div><div class="ic">✅</div><div class="lb">Facts</div></div></div></div>
+<div class="board hl" id="h-rank"><div class="disc"><div><div class="ic">📊</div><div class="lb">Rank</div></div></div></div>
+<div class="board hl" id="h-candidates"><div class="disc"><div><div class="ic">👥</div><div class="lb">Candidates</div></div></div></div>
+<div class="board hl" id="h-vote"><div class="disc"><div><div class="ic">🗳️</div><div class="lb">Vote</div></div></div></div>
+</body></html>
