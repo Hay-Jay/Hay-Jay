@@ -3552,6 +3552,72 @@ xPush('results-night', 'Don’t share that result yet',
     ['serious', "And remember the two rules. The winner needs the most votes. And at least a quarter of the votes in two-thirds of the states and Abuja. If nobody does both, there's a second round."],
     ['fired',   "Publishing a result you know is false can mean four years in prison. So wait for INEC. Is your polling unit's result up yet? Tell us."],
   ]);
+/* ---------------- Naija Decides Rank, all 18 (26 Dec, 19:00 WAT), full-screen green look. Data: rank snapshot of 25 Dec 00:18 UTC vs 18 Dec 01:00 UTC (last rank video). Not a poll, not a forecast. ---------------- */
+const RK26 = { // photo: [place, name, party, points, places moved since 18 Dec]
+  obi: [1, 'Peter Obi', 'NDC', 460.2, 0], tinubu: [2, 'Bola Tinubu', 'APC', 402.8, 0], atiku: [3, 'Atiku Abubakar', 'ADC', 378.4, 0],
+  makinde: [4, 'Seyi Makinde', 'APM', 36.7, 0], onor: [5, 'Sandy Onor', 'PDP', 9.0, 0], duke: [6, 'Donald Duke', 'PRP', 6.4, 2],
+  sowore: [7, 'Omoyele Sowore', 'AAC', 5.8, 0], adebayo: [8, 'Adewole Adebayo', 'SDP', 3.4, -2], abbas: [9, 'Aliyu Abbas-Bin', 'ADP', 0.9, 1],
+  'omo-aje': [10, 'Rufai Omo-Aje', 'AA', 0.7, -1], agada: [11, 'Peter Agada', 'YPP', 0.6, 0], nwanyanwu: [12, 'Daniel Nwanyanwu', 'ZLP', 0.6, 0],
+  okwori: [13, 'Ada Okwori', 'NDP', 0.3, 1], okereke: [14, 'Sunday Okereke', 'LP', 0.1, -1], kyusuf: [15, 'Kabiru Yusuf', 'APP', 0.1, 1],
+  adenuga: [16, 'Sunday Adenuga', 'BP', 0.1, 1], nkem: [17, 'Nkem Okereke', 'NRM', 0.1, -2], adebisi: [18, 'Moses Adebisi', 'DLA', 0.0, 0] };
+const rkMv = m => m > 0 ? `<i class="up">▲${m}</i>` : m < 0 ? `<i class="dn">▼${-m}</i>` : '<i class="eq">–</i>';
+// rkRows() five full-width rows, one per name spoken · rkTop() one of the top three, full screen · rkSrc() who each source puts first
+const rkRows = (list, o = {}) => nxShot('rkh', `<div class="rkl">${list.map(([k, say]) => { const r = RK26[k]; return `<div data-in="left" data-say="${say}"><b class="n">${r[0]}</b><img src="site/photos/${k}.jpg" alt=""><span><b>${r[1]}</b><em>${r[2]}</em></span><u>${r[3].toFixed(1)}<small>points</small></u>${rkMv(r[4])}</div>`; }).join('')}</div>`, o);
+const rkTop = (k, img, say, pts, credit, pos) => { const r = RK26[k]; return nxShot('rkt', `${nxBk(img)}<div class="pic mid" style="--h:900px;--y:286px"><img src="${img}" alt="" style="object-position:${pos || 'center'}"></div><div class="rkn" data-in="left" data-i="0">${r[0]}</div><div class="low"><div class="nm" data-in="up" data-i="0">${r[1]}<small>${r[2]}</small></div><div class="rkp" data-in="up" data-say="${pts}"><span data-a="count" data-say="${pts}" data-d="1" data-from="0" data-to="${r[3]}" data-dec="1">${r[3]}</span><small>of 550 points</small></div><div class="rkb"><i class="a" data-a="bar" data-w="${(r[3] / 5.5).toFixed(1)}" data-say="${pts}"></i></div></div>`, { say, credit: 'Photo: ' + credit }); };
+const rkSrc = (list, o = {}) => nxShot('rkh', `<div class="rks">${list.map(([say, t, sub, ks]) => `<div data-in="left" data-say="${say}"><span><b>${t}</b><em>${sub}</em></span>${ks.map(k => `<img src="site/photos/${k}.jpg" alt="">`).join('')}<u>${ks.length > 1 ? '12 each' : { obi: 'Obi', tinubu: 'Tinubu', atiku: 'Atiku' }[ks[0]]}</u></div>`).join('')}</div>`, o);
+const rkFaces = (keys, per, o = {}) => nxShot('faces', `<div class="rest" style="--w:${Math.floor((1080 - 4 * (per - 1)) / per)}px;--rh:330px">${keys.map(k => `<img src="site/photos/${k}.jpg" alt="">`).join('')}</div>`, o);
+
+xPush('rank-2026-12-26', 'The Naija Decides Rank: all 18, in order (26 Dec)',
+  "Ask 8 sources who's leading and you get 3 different names. 🇳🇬 So we added them all up. The Naija Decides Rank, all 18 candidates, as of 25 Dec:\n\n1️⃣ Peter Obi (NDC) 460.2 of 550\n2️⃣ Bola Tinubu (APC) 402.8\n3️⃣ Atiku Abubakar (ADC) 378.4\n4. Makinde (APM)\n5. Onor (PDP)\n6. Duke (PRP) ⬆️2\n7. Sowore (AAC)\n8. Adebayo (SDP) ⬇️2\n9. Abbas-Bin (ADP)\n10. Omo-Aje (AA)\n11. Agada (YPP)\n12. Nwanyanwu (ZLP)\n13. Okwori (NDP)\n14. Sunday Okereke (LP)\n15. Yusuf (APP)\n16. Adenuga (BP)\n17. Nkem Okereke (NRM)\n18. Adebisi (DLA)\n\n⚠️ Not a poll. Not a forecast. 3 voter surveys count in full; 2 online polls, 2 projections and news coverage count half.\n\nThe only count that matters is on 16 January. Collect your PVC by Thursday 31 Dec.\n\nWho moves next? 👇 Live rank: link in bio.\n\nSources: SBM Intelligence, Harmattan Intelligence, 774 Elections, Oxford-Metro, \"Tinubu Must Go\" online poll (partisan), Politico.ng, Strata-AF, Google News. #Nigeria2027 #NigeriaDecides2027 #Election #PVC #INEC",
+  [
+    nx('', '', '', '', [
+      bands([['site/news/n607.jpg', 'Atiku?', 'center 44%'], ['site/news/n432.jpg', 'Obi?', '60% 18%'], ['site/news/n659.jpg', 'Tinubu?', 'center 46%']], { h: 960, credit: 'Photos: Daily Trust, Daily Post, The Sun' }),
+      f18({ say: 'So we added', head: 'So we added <span class="y">them all up</span>', pill: 'All 18 · as of 25 Dec' }),
+    ], { html: '<div class="rk-hook" data-in="up">8 sources. <span class="y">Who’s leading?</span></div>' }),
+    nx('?', 'How the rank works', 'Eight sources, added up', '', [
+      foot('abuja', 438, 1, .7, { xl: 1, head: 'Not a poll. <span class="y">Not a forecast.</span>', credit: 'Footage: Abuja Drone Boys (Pexels)' }),
+      steps('assets/footage/abuja/0200.jpg', [['Voter surveys', '×1', '3 voter surveys', 'SBM Intelligence · Harmattan · 774 Elections'], ['Online polls', '×½', '2 online polls', 'Oxford-Metro · “Tinubu Must Go” (partisan)', 1], ['projections', '×½', '2 projections', 'Politico.ng map · Strata-AF model', 1], ['news coverage', '×½', 'News coverage', 'Attention, not support', 1]], { say: 'Voter surveys', head: '', pill: 'Most possible: 550 points' }),
+    ]),
+    nx('1–3', 'The top three', 'Points out of 550 · as of 25 Dec', '', [
+      rkTop('obi', 'site/news/n443.jpg', 'In first', 'four hundred and sixty', 'Daily Post', '62% center'),
+      rkTop('tinubu', 'site/news/n612.jpg', 'Second', 'four hundred and three', 'Premium Times', '48% center'),
+      rkTop('atiku', 'site/news/n449.jpg', 'Third', 'three hundred and seventy-eight', 'Tribune', '50% center'),
+    ]),
+    nx('!', 'Who’s first?', 'It depends who you ask', 'gold', [
+      foot('lagos', 624, 320, .8, { xl: 1, head: 'But the sources <span class="y">disagree</span>', credit: 'Footage: Aduragbemi Akinboye (Pexels)' }),
+      rkSrc([['Two voter surveys', '2 voter surveys', 'SBM · Harmattan', ['obi']], ['The largest survey', '774 Elections survey', '12,799 people', ['tinubu']], ['a projection', 'Strata-AF model', 'Projection', ['tinubu']], ['the news count', 'News coverage', 'Attention, not support', ['tinubu']], ['one online poll', 'Oxford-Metro poll', 'Online, open to all', ['tinubu']], ['Another online poll', '“Tinubu Must Go” poll', 'Online, partisan', ['atiku']], ['one map', 'Politico.ng map', 'States projected', ['obi', 'atiku', 'tinubu']]], { say: 'Two voter surveys' }),
+    ]),
+    nx('4+', '4th to 8th', '▲▼ places since 18 December', '', [
+      rkFaces(['obi', 'tinubu', 'atiku', 'makinde', 'onor'], 3, { head: 'The top five <span class="y">haven’t moved</span>', pill: 'Since 18 December' }),
+      rkRows([['makinde', 'Seyi Makinde'], ['onor', 'Sandy Onor'], ['duke', 'Donald Duke'], ['sowore', 'Omoyele Sowore'], ['adebayo', 'Adewole Adebayo']], { say: 'Seyi Makinde' }),
+    ]),
+    nx('9+', '9th to 18th: all under one point', '▲▼ places since 18 December', '', [
+      rkFaces(['abbas', 'omo-aje', 'agada', 'nwanyanwu', 'okwori', 'okereke', 'kyusuf', 'adenuga', 'nkem', 'adebisi'], 5, { head: '10 candidates, <span class="y">under one point</span>' }),
+      rkRows([['abbas', 'Abbas-Bin'], ['omo-aje', 'Omo-Aje'], ['agada', 'Agada'], ['nwanyanwu', 'Nwanyanwu'], ['okwori', 'Okwori']], { say: 'Abbas-Bin' }),
+      rkRows([['okereke', 'Sunday Okereke'], ['kyusuf', 'Yusuf'], ['adenuga', 'Adenuga'], ['nkem', 'Nkem Okereke'], ['adebisi', 'Adebisi']], { say: 'Sunday Okereke' }),
+    ]),
+    nx('✓', 'You decide', 'Not a poll, a projection or a rank', 'gold', [
+      foot('lagos', 624, 14, .8, { xl: 1, head: '16 January: <span class="y">you decide</span>', credit: 'Footage: Aduragbemi Akinboye (Pexels)' }),
+      ph('assets/b48/pvc.jpg', { say: 'Collect your', head: 'Get your PVC by <span class="y">Thursday 31 Dec</span>', pill: 'At your INEC local government office' }),
+      f18({ say: 'So who', head: 'Who <span class="y">moves next?</span>', pill: 'Tell us 👇 · Live rank: link in bio' }),
+    ]),
+    sources([
+      '<b>Naija Decides Rank</b> snapshots of 25 Dec and 18 Dec 2026: total of weighted points, most possible 550',
+      '<b>Surveys (×1):</b> SBM Intelligence, Wave 3 (Dec 2026; 1,135 voters, 14 states); Harmattan Intelligence, Wave 2 (30 Nov 2026; 1,000 voters, 12 states); 774 Elections (Nov 2026 fieldwork; 12,799 adults, all states + FCT)',
+      '<b>Online polls (×½):</b> Oxford-Metro National Trust Poll (closed 7 Sep 2026); “Tinubu Must Go” online poll (24–25 Sep 2026, run by an anti-Tinubu group)',
+      '<b>Projections (×½):</b> Politico.ng December map (15 Dec 2026); Strata-AF model (run of 25 Dec 2026)',
+      '<b>News coverage (×½):</b> stories per candidate on Google News Nigeria, 18–24 Dec 2026. Attention, not support',
+      'Photos: credited on screen; portraits from campaigns and news outlets · Footage: Abuja Drone Boys; Aduragbemi Akinboye (Pexels)',
+    ]),
+  ], [
+    ['urgent',  "Ask eight sources who's leading this race, and you get three different names. So we added them all up."],
+    ['serious', "First, the small print. It's not a poll, and it's not a forecast. Voter surveys count in full. Online polls, projections and news coverage count half."],
+    ['serious', "In first: Peter Obi of the NDC, on four hundred and sixty points out of five hundred and fifty. Second: President Bola Tinubu of the APC, on four hundred and three. Third: Atiku Abubakar of the ADC, on three hundred and seventy-eight."],
+    ['serious', "But the sources disagree. Two voter surveys put Obi first. The largest survey puts Tinubu first. So do a projection, the news count, and one online poll. Another online poll, by a group that opposes Tinubu, puts Atiku first. And one map gives all three twelve states each."],
+    ['serious', "Since last week, the top five haven't moved. Seyi Makinde is fourth, and Sandy Onor is fifth. The climber is Donald Duke, up two places to sixth. Omoyele Sowore stays seventh, and Adewole Adebayo drops two, to eighth."],
+    ['serious', "Then it's really tight. Ninth to eighteenth are all under one point: Abbas-Bin, Omo-Aje, Agada, Nwanyanwu, Okwori, Sunday Okereke, Yusuf, Adenuga, Nkem Okereke, and Adebisi."],
+    ['fired',   "None of this decides the winner. You do, on January sixteenth. Collect your voter card by Thursday, December thirty-first. So who moves next? Tell us in the comments."],
+  ]);
 /* </explainers> */
 })();
 
