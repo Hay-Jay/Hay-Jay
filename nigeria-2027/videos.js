@@ -2892,7 +2892,7 @@ xPush('vote-buying', 'How much is your vote worth?',
     ]),
     nx('1', 'Buyer and seller', 'Electoral Act 2026, section 22', '', [
       ph('site/news/n149.jpg', { head: 'It could cost <span class="y">both of you</span>', credit: 'Photo: Daily Post' }),
-      steps('site/news/n149.jpg', [['five million', '₦', 'At least ₦5 million'], ['two years', '⛓', 'Or 2 years in prison', 'At least. Or both'], ["can't run", '10', 'Years: no running for office', 'At least', 1]], { say: 'Under the new', head: 'The <span class="y">penalty</span>' }),
+      steps('site/news/n149.jpg', [['five million', '₦', 'At least ₦5 million'], ['two years', 'or', '2 years in prison', 'At least. Or both'], ["can't run", '10', 'Years: no running for office', 'At least', 1]], { say: 'Under the new', head: 'The <span class="y">penalty</span>' }),
     ]),
     nx('2', 'How common is it?', 'CAPPA survey', '', [
       ph('site/news/n195.jpg', { xl: 1, head: 'Almost <span class="y">8 in 10</span>', pill: 'say it’s common where they live', credit: 'Photo: Punch', pos: '40% center' }),
