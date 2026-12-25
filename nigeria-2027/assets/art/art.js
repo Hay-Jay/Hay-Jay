@@ -1063,5 +1063,135 @@ window.ART = {
    1053,
    304
   ]
+ },
+ "fchobi": {
+  "url": "https://factcheckhub.com/no-peter-obi-did-not-threaten-non-igbo-voters-in-anambra-state/",
+  "title": "Fact-check: Peter Obi’s Onitsha remarks twisted into ethnic threat",
+  "q": [
+   {
+    "size": [
+     966,
+     686
+    ],
+    "text": "Obi made no mention of ethnic groups, non-Igbo voters, or anyone becoming \"visitors.\"",
+    "lines": [
+     [
+      0.7471,
+      0.2651,
+      0.2192,
+      0.0919
+     ],
+     [
+      0.031,
+      0.3911,
+      0.8952,
+      0.0919
+     ],
+     [
+      0.031,
+      0.5171,
+      0.875,
+      0.0919
+     ]
+    ]
+   }
+  ],
+  "h": [
+   941,
+   263
+  ]
+ },
+ "fchfr": {
+  "url": "https://factcheckhub.com/no-evidence-tinubu-lives-in-france-governs-nigeria-remotely/",
+  "title": "No evidence Tinubu lives in France, governs Nigeria remotely",
+  "q": [
+   {
+    "size": [
+     1014,
+     772
+    ],
+    "text": "There is no evidence to support the narrative.",
+    "lines": [
+     [
+      0.5731,
+      0.2354,
+      0.2496,
+      0.0816
+     ],
+     [
+      0.0296,
+      0.3473,
+      0.7504,
+      0.0816
+     ]
+    ]
+   }
+  ],
+  "h": [
+   1001,
+   263
+  ]
+ },
+ "fchgdp": {
+  "url": "https://factcheckhub.com/nigeria-at-66-fact-checking-tinubus-independence-day-economics/",
+  "title": "Nigeria at 66: Fact-checking Tinubu’s Independence Day economics",
+  "q": [
+   {
+    "size": [
+     1009,
+     772
+    ],
+    "text": "grew by 4.43 per cent year-on-year in the second quarter of 2026",
+    "lines": [
+     [
+      0.352,
+      0.2354,
+      0.6053,
+      0.0816
+     ],
+     [
+      0.0297,
+      0.3473,
+      0.8351,
+      0.0816
+     ]
+    ]
+   }
+  ],
+  "h": [
+   731,
+   343
+  ]
+ },
+ "fcarent": {
+  "url": "https://factcheckafrica.net/fact-check-did-atiku-say-no-nigerian-will-pay-house-rent-when-he-becomes-president/",
+  "title": "FACT-CHECK: Did Atiku Say No Nigerian Will Pay House Rent When he Becomes President?",
+  "q": [
+   {
+    "size": [
+     934,
+     231
+    ],
+    "text": "FactCheckAfrica can conclude that the claim is fabricated.",
+    "lines": [
+     [
+      0.4905,
+      0.3766,
+      0.4774,
+      0.2468
+     ],
+     [
+      0.0321,
+      0.7143,
+      0.8408,
+      0.2468
+     ]
+    ]
+   }
+  ],
+  "h": [
+   952,
+   590
+  ]
  }
 };

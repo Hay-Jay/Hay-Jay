@@ -2,13 +2,14 @@
 //   node tools/clip-articles.cjs spec.json    spec = { key: { url, q: ["exact words from one paragraph", ...] } }
 // Writes assets/art/<key>-h.jpg (headline), <key>-1.jpg ... (the paragraph holding each quote) and adds to assets/art/art.js the
 // size of every picture and, line by line, where the quoted words sit in it. The words must match the article exactly, or it fails.
+// VH=9000 makes the page tall, for sites whose layout moves with the window height (FactCheckHub).
 // Scripts are off, so pages load without ads or pop-ups. A site that refuses the visit is reported, not worked around.
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path');
 const dir = path.resolve(__dirname, '../assets/art'), spec = JSON.parse(fs.readFileSync(process.argv[2])), js = path.join(dir, 'art.js');
 const load = () => { const w = {}; if (fs.existsSync(js)) new Function('window', fs.readFileSync(js, 'utf8'))(w); return w.ART || {}; };
 (async () => {
   const b = await chromium.launch(), ART = load(), todo = Object.entries(spec); let bad = 0;
-  const c = await b.newContext({ javaScriptEnabled: false, viewport: { width: 360, height: 1400 }, deviceScaleFactor: 3, userAgent: 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Mobile Safari/537.36' });
+  const c = await b.newContext({ javaScriptEnabled: false, viewport: { width: 360, height: +process.env.VH || 1400 }, deviceScaleFactor: 3, userAgent: 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Mobile Safari/537.36' });
   await Promise.all([...Array(4)].map(async () => { while (todo.length) {
     const [k, { url, q = [] }] = todo.shift(), p = await c.newPage();
     try {
