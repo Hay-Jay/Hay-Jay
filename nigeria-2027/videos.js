@@ -2590,7 +2590,7 @@ xPush('solutions-security', 'Who has a plan to keep you safe?',
   "More than 15,400 people killed in 12 months, according to the conflict tracker ACLED. So what would each candidate do? In alphabetical order 👇\n\n🔹 Atiku (ADC): special courts for kidnapping, track ransom money, body cameras\n🔹 Makinde (APM): state police with conditions, recovery plans for the hardest-hit areas\n🔹 Obi (NDC): cut abductions by two-thirds, no blanket amnesty, fewer police on VIP duty\n🔹 Sowore (AAC): accountable policing, faster emergency response\n🔹 Tinubu (APC): 50,000 more police, 28,000 more military personnel, 4 new army divisions\n\nSeveral of the other 13 name security as a priority. We didn't find a detailed plan from them in the reports we checked.\n\nWhat would make your area safer?\n\nSources: Premium Times (Dec 2026), ACLED via BBC, Punch. Full plans on Naija Decides: link in bio. #Nigeria2027 #NigeriaDecides2027 #Security #NaijaPolitics #StatePolice",
   [
     nx('', '', '', '', [
-      ph('site/news/n6.jpg', { xl: 1, head: '<span class="y">15,400+</span> killed in one year', credit: 'Photo: The Sun' }),
+      foot('candle', 360, 0, .8, { xl: 1, head: '<span class="y">15,400+</span> killed in one year', credit: 'Footage: Mixkit' }),
       f18({ say: 'So what would', head: 'What would <span class="y">they do?</span>' }),
     ]),
     nx('1', 'The problem', 'December 2025 to November 2026', '', [
@@ -2620,7 +2620,7 @@ xPush('solutions-security', 'Who has a plan to keep you safe?',
     sources([
       '<b>Premium Times</b>, Dec 2026: how the leading candidates plan to tackle insecurity, with ACLED’s count (Dec 2025 – Nov 2026) as reported by the BBC',
       '<b>Punch</b>, 8 Dec 2026 (Obi’s 80-page plan) · <b>Premium Times</b>, Oct 2026: profiles of all 18 candidates',
-      'Candidates shown in alphabetical order by surname. Photos: credited on screen · Footage: Abuja Drone Boys (Pexels)',
+      'Candidates shown in alphabetical order by surname. Photos: credited on screen · Footage: Abuja Drone Boys (Pexels) · Mixkit',
     ]),
   ], [
     ['urgent',  "More than fifteen thousand four hundred people killed in one year. So what would each candidate do about it?"],
@@ -2656,7 +2656,7 @@ xPush('candidate-scorecard', 'Score them yourself',
     ]),
     nx('4', 'The record', '10 marks', '', [
       foot('abuja', 438, 1, .7, { head: 'Promised before. <span class="y">Delivered?</span>', credit: 'Footage: Abuja Drone Boys (Pexels)' }),
-      votes(['Do they answer', 'Answer?'], ['or dodge', 'Or dodge?'], { say: 'Question five', head: '5. Hard <span class="y">questions</span>' }),
+      steps('site/news/n21.jpg', [['Do they answer', '✓', 'Do they answer?'], ['or dodge', '✕', 'Or dodge?']], { say: 'Question five', head: '5. Hard <span class="y">questions</span>' }),
     ]),
     nx('✓', 'Your score sheet', 'Screenshot this', 'gold', [
       sheet(['Experience', 'The plan', 'The money', 'The record', 'Hard questions'], 50, {}),
