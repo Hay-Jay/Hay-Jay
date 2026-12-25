@@ -2460,46 +2460,64 @@ const xAsk = (bg, kicker, big, say2, small) => xS(`${bg}
       <div class="h3 a" data-a="up" data-say="${say2}">${small}</div>`);
 const XREST = ['abbas','adebayo','adebisi','adenuga','agada','duke','nkem','nwanyanwu','okereke','okwori','omo-aje','onor','kyusuf'];
 const xPush = (id, title, caption, scenes, nar) => { const old = window.VIDEOS.findIndex(v => v.id === id); if (old >= 0) window.VIDEOS.splice(old, 1); window.VIDEOS.push({ id, voice: 'eleven', title, caption, scenes }); window.NARRATION[id] = [...nar, ['calm', 'The sources are on screen.']]; };
+/* gx */
+/* Explainers in the full-screen green look (same shots as the news brief: ph, duo2, bands, stack, art, f18).
+   page() a captured article, key line highlighted · bars() two full-width bars · steps() full-width lines, one per phrase */
+const PGS = { // image size, then the highlighted lines as [x, y, w, h] in image pixels
+  'promise-power': ['Nairametrics', '10 June 2022', [[10, 147, 560, 40]]], 'reality-power': ['Nairametrics', '6 March 2025', [[10, 109, 568, 38], [10, 147, 290, 34]]],
+  'reality-meters': ['Nairametrics', '2 October 2026', [[486, 109, 172, 34], [10, 147, 596, 34]]], 'reality-poverty': ['Nairametrics', '10 April 2026', [[10, 109, 500, 38]]],
+  'promise-growth': ['BusinessDay', '9 June 2022', [[178, 58, 492, 52]]] };
+const page = (key, o = {}) => { const [out, day, mk] = PGS[key], z = 1.5; return nxShot('art', `${nxBk(`site/img/${key}.jpg`)}<div class="paper page"><div class="mast"><b>${out}</b><span>${day}</span></div><div class="pg" ${o.hl ? `data-say="${o.hl.replace(/'/g, '&#39;')}"` : ''}><img src="site/img/${key}.jpg" alt="" style="margin-top:-${Math.round((o.cut || 46) * z)}px">${mk.map(([x, y, w, h]) => `<i class="mk" style="left:${x * z}px;top:${Math.round((y - (o.cut || 46)) * z)}px;width:${w * z}px;height:${h * z}px"></i>`).join('')}</div></div>`, o); };
+const bars = (img, a, b, o = {}) => nxShot('barsh', `${img === 'GRID' ? xGrid() : `${nxBk(img)}<div class="pic" style="--h:1130px"><img src="${img}" alt="" style="object-position:${o.pos || 'center'}"></div>`}<div class="bars"${o.y ? ` style="--y:${o.y}px"` : ''}>${[a, b].map(([say, l, v, pct, cls]) => `<div class="r ${cls || ''}" data-in="left" data-say="${say}"><i class="a" data-a="bar" data-w="${pct}" data-say="${say}"></i><small>${l}</small><b>${v}</b></div>`).join('')}</div>`, { say: a[0], ...o });
+const steps = (img, list, o = {}) => nxShot('stepsh', `${nxBk(img)}<div class="pic" style="--h:1500px;opacity:.55"><img src="${img}" alt="" style="object-position:${o.pos || 'center'}"></div><div class="steps">${list.map(([say, n, t, sub, y]) => `<div class="s${y ? ' y' : ''}" data-in="left" data-say="${say}">${n ? `<em>${n}</em>` : ''}<div>${t}${sub ? `<small>${sub}</small>` : ''}</div></div>`).join('')}</div>`, o);
+const votes = (a, b, o = {}) => nxShot('votesh', `<div class="votes"><div data-in="left" data-say="${a[0]}">${a[1]}</div><div data-in="right" data-say="${b[0]}">${b[1]}</div></div>`, o);
 
 xPush('promise-vs-reality', 'Promised vs delivered',
   "12% growth. 15,000 megawatts. An end to extreme poverty. That's what Bola Tinubu promised in 2022. Here's the record so far. 🇳🇬\n\n⚡ Power: 15,000 MW promised. Record so far: 5,802 MW (Mar 2025)\n📈 Growth: 12% a year promised. Best quarter: 4.99% (Q3 2026), the fastest in five years\n🏠 Extreme poverty: World Bank says poverty rose from 56% to 63%\n✅ Fuel subsidy: ended, as promised\n✅ Student loans: over 1.6 million paid out\n\nWhy only him? He's the only one of the 18 candidates with a record as president. The others' plans are on Naija Decides too.\n\nKept or broken? 👇\n\nSources: Nairametrics (TCN, NERC, NBS, World Bank, NELFUND), BusinessDay, ThisDay, TheCable. Link in bio. #Nigeria2027 #NigeriaDecides2027 #Tinubu #NaijaPolitics #FactCheck",
   [
-    xS(`${xBg('site/news/n166.jpg', 'center 20%')}
-      <div class="h1 a" data-a="left" data-t=".02" style="font-size:150px">12% <span class="gold">growth</span></div>
-      <div class="h1 a" data-a="left" data-say="Fifteen thousand" style="font-size:150px">15,000 <span class="gold">MW</span></div>
-      <div class="h1 a" data-a="left" data-say="An end" style="font-size:112px">End extreme <span class="gold">poverty</span></div>
-      <div class="gap"></div>
-      <div class="a" data-a="stamp" data-say="what did we get" style="width:fit-content"><span class="stamp amber" style="white-space:nowrap;font-size:84px">What did we get?</span></div>`),
-    xN('site/news/n54.jpg', 'Photo: Punch', '1', 'The only presidential record', 'of the 18 candidates', [['last campaign', 'Bola Tinubu’s <span class="y">2022 promises</span>']], ['only one', 'The other 17 <span>haven’t been president</span>'], 'center 18%'),
-    xS(`${xGrid()}
-      ${xH('Power <span class="mark">⚡</span>', 120)}
-      ${xBar('fifteen thousand megawatts', '15,000 MW', 'five thousand', '5,802 MW', 39)}
-      <div class="gap-s"></div>
-      ${xC('Four point eight', 'He also promised a meter for every bill', '4.8 million customers<br><span class="red">still have none</span>', 'NERC, end of June 2026')}`),
-    xS(`${xBg('assets/fourp/lagos.jpg')}
-      ${xH('The <span class="mark">economy</span>', 120)}
-      ${xBar('twelve percent', '12% a year', 'four point nine nine', '4.99% (best quarter)', 42)}
-      <div class="gap-s"></div>
-      ${xC('fastest', 'Q3 2026 · NBS', 'Fastest in <span class="gold">five years</span>', 'But far behind the target', 1)}`),
-    xS(`${xBg('assets/fourp/market.jpg')}
-      ${xH('Extreme <span class="mark">poverty</span>', 112)}
-      ${xC('The promise', 'Promised', 'End it')}
-      <div class="row"><div class="card a" data-a="pop" data-say="fifty-six" style="flex:1;text-align:center;padding:30px 10px"><div class="big" style="font-size:170px">56%</div><div class="sub">2023</div></div>
-      <div class="card a" data-a="pop" data-say="sixty-three" style="flex:1;text-align:center;padding:30px 10px;border-color:var(--red)"><div class="big red" style="font-size:170px">63%</div><div class="sub">2025</div></div></div>
-      <div class="gap-s"></div><div class="sub a" data-a="up" data-say="World Bank">Poverty rate · World Bank</div>`),
-    xS(`${xBg('site/news/n213.jpg')}
-      ${xH('Now, what was <span class="mark">kept</span>', 100)}
-      ${xC('He promised to end', '✅ Fuel subsidy', 'Ended on <span class="gold">day one</span>', '29 May 2023', 1)}
-      ${xC('He promised student', '✅ Student loans', '1.6 million+ <span class="gold">paid out</span>', '₦375 billion by November · NELFUND', 1)}`),
-    xS(`${footage('abuja', 438, 3, .7, ABJ)}
-      ${xC('His government', 'His government says', 'The reforms are <span class="gold">starting to pay off</span>')}
-      ${xC('His critics', 'His critics say', 'Families paid <span class="red">too high a price</span>')}
-      <div class="gap-s"></div>
-      <div class="h1 a" data-a="up" data-say="kept" style="font-size:130px">Kept <span class="mark">or broken?</span></div>`),
+    nx('', '', '', '', [
+      ph('assets/fourp/lagos.jpg', { xl: 1, name: 'The promise', head: '12% <span class="y">growth</span>', credit: 'Photo: Nairametrics' }),
+      page('promise-power', { say: 'Fifteen thousand', hl: 'thousand megawatts', xl: 1, head: '15,000 <span class="y">MW</span>' }),
+      ph('assets/fourp/market.jpg', { say: 'An end', xl: 1, head: 'End extreme <span class="y">poverty</span>', credit: 'Photo: Nairametrics' }),
+      ph('site/news/n621.jpg', { say: "That's what was promised", h: 1120, y: 90, pos: 'center 20%', name: 'Bola Tinubu’s promises', role: 'From his 2022 campaign', credit: 'Photo: Punch' }),
+      bands([['assets/fourp/lagos.jpg', 'Growth'], ['assets/gx/power-yard.jpg', 'Power'], ['assets/fourp/market.jpg', 'Poverty', 'center 70%']], { say: 'So what', h: 620, head: 'What did <span class="y">we get?</span>' }),
+    ]),
+    nx('1', 'The only presidential record', 'of the 18 candidates', '', [
+      ph(B4 + 'tinubu2.jpg', { name: 'Bola Tinubu', role: 'APC candidate, president since May 2023', credit: 'Photo: Punch' }),
+      page('promise-growth', { say: 'in his last campaign', hl: 'last campaign', head: 'His <span class="y">2022 promises</span>' }),
+      f18({ say: "We're checking him", head: '1 of 18 has <span class="y">been president</span>', pill: 'The other 17 have not held the job' }),
+    ]),
+    nx('2', 'Power', 'Promised vs delivered', '', [
+      page('promise-power', { hl: 'fifteen thousand megawatts', head: 'Promised: <span class="y">15,000 MW</span>' }),
+      page('reality-power', { say: 'The most the grid', hl: 'ever carried', head: 'Record so far: <span class="y">5,802 MW</span>' }),
+      bars('GRID', ['is about five', 'Promised in 2022', '15,000 MW', 100], ['five thousand eight', 'Best so far · March 2025', '5,802 MW', 38.7, 'gold']),
+      page('reality-meters', { say: 'every bill would come', hl: 'Four point eight', head: '4.8 million <span class="y">have no meter</span>' }),
+    ]),
+    nx('3', 'The economy', 'Promised vs delivered', '', [
+      ph('assets/fourp/naira-dollars.jpg', { head: 'How fast is it <span class="y">growing?</span>' }),
+      page('promise-growth', { say: 'The promise', hl: 'twelve percent', head: 'Promised: <span class="y">12% a year</span>' }),
+      bars('assets/fourp/lagos.jpg', ['The best quarter', 'Promised, every year', '12%', 100], ['four point nine nine', 'Best quarter · Q3 2026 · NBS', '4.99%', 41.6, 'now']),
+      ph('assets/fourp/cbn.jpg', { say: "That's the fastest", head: 'Fastest in <span class="y">five years</span>', pill: 'But far behind the target', credit: 'Photo: Nairametrics' }),
+    ]),
+    nx('4', 'Extreme poverty', 'Promised vs delivered', '', [
+      ph('assets/fourp/market.jpg', { head: 'The promise: <span class="y">end it</span>', credit: 'Photo: Nairametrics' }),
+      page('reality-poverty', { say: 'But the World Bank', hl: 'poverty went', head: 'World Bank: <span class="y">it rose</span>' }),
+      bars('assets/fourp/market.jpg', ['fifty-six percent', 'Below the poverty line · 2023', '56%', 56], ['sixty-three percent', 'Below the poverty line · 2025', '63%', 63, 'gold'], { pos: 'center 80%' }),
+    ]),
+    nx('✓', 'What was kept', 'Promised vs delivered', '', [
+      ph(B4 + 'pump.jpg', { head: 'Promise: end <span class="y">fuel subsidy</span>', credit: 'Photo: Nairametrics', pos: '64% center' }),
+      ph(B4 + 'tinubu3.jpg', { say: 'and he did it', name: '29 May 2023', head: 'Kept, <span class="y">on day one</span>', credit: 'Photo: Punch' }),
+      ph('site/news/n639.jpg', { say: 'He promised student loans', name: 'Student loans', head: 'Kept: 1.6 million+ <span class="y">paid out</span>', pill: '₦375 billion by November · NELFUND', credit: 'Photo: The Sun' }),
+    ]),
+    nx('?', 'Your verdict', 'Comment one word', 'gold', [
+      ph('site/news/n330.jpg', { h: 1120, y: 90, name: 'His government says', head: 'Reforms are <span class="y">starting to pay off</span>', credit: 'Photo: Punch', pos: '70% center' }),
+      ph('assets/fourp/nozzle.jpg', { say: 'His critics', name: 'His critics say', head: 'Families paid <span class="y">too high a price</span>', credit: 'Photo: Nairametrics' }),
+      votes(['kept', 'Kept?'], ['or broken', 'Broken?'], { say: "what's your verdict" }),
+    ]),
     sources([
       'Promises: <b>BusinessDay</b> (12% growth, Jun 2022), <b>Nairametrics</b> (15,000 MW, Jun 2022), <b>ThisDay</b> and <b>TheCable</b> (Oct 2022 manifesto)',
       'Record: <b>TCN</b> peak of 5,801.84 MW, Mar 2025; <b>NERC</b> meters, Q2 2026; <b>NBS</b> GDP, Q3 2026; <b>World Bank</b> poverty, Apr 2026; <b>NELFUND</b>, Nov 2026 (all via Nairametrics)',
-      'Photos: Punch, Vanguard, Daily Post, Wikimedia Commons · Footage: Abuja Drone Boys (Pexels)',
+      'On-screen articles: <b>Nairametrics</b> and <b>BusinessDay</b>, as published · Photos: Punch, The Sun, Nairametrics',
     ]),
   ], [
     ['urgent',  "Twelve percent growth. Fifteen thousand megawatts. An end to extreme poverty. That's what was promised in twenty twenty-two. So, what did we get?"],

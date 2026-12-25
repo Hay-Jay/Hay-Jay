@@ -509,3 +509,28 @@ body.render #stage{transform:none!important}
 /* The opening has no story header, so its pictures keep their full brightness at the top. */
 .nx .nx-shots.open .shot::after{background:linear-gradient(180deg,rgba(3,19,11,.45),rgba(3,19,11,0));height:260px}
 .nx .open .half,.nx .open .slash{top:60px;height:900px}
+
+/* ---- Explainers at full screen (gx helpers in videos.js): captured article pages, full-width bars, steps and verdicts in the same green look. ---- */
+.nx .paper.page{height:706px}
+.nx .paper.page ~ .low{bottom:652px!important}
+.nx .paper.page .mast{height:96px;padding:20px 94px 6px;display:flex;align-items:center;justify-content:space-between}
+.nx .paper.page .mast b{font:900 38px/1 Inter;color:#0b2417;letter-spacing:-.01em}
+.nx .paper.page .mast span{font:700 28px/1 Inter;color:#5c6b62}
+.nx .pg{position:absolute;left:32px;top:96px;transform-origin:0 0;will-change:transform}
+.nx .pg img{display:block;width:1080px;filter:brightness(1.02)}
+.nx .bars{position:absolute;left:0;right:0;top:var(--y,770px);z-index:2}
+.nx .bars .r{position:relative;height:210px;margin-bottom:20px;background:rgba(3,19,11,.72)}
+.nx .bars .r i{position:absolute;left:0;top:0;bottom:0;transform-origin:0 50%;background:rgba(255,255,255,.3)}
+.nx .bars .r.now i{background:linear-gradient(90deg,#00b35f,#3dff9a)}
+.nx .bars .r.gold i{background:linear-gradient(90deg,#8a5a00,#d99a14)}
+.nx .bars .r small{position:absolute;left:64px;top:24px;font:900 32px/1 Inter;text-transform:uppercase;letter-spacing:.04em;text-shadow:0 2px 10px rgba(0,0,0,.75)}
+.nx .bars .r b{position:absolute;left:64px;bottom:20px;font:400 116px/1 Anton;text-transform:uppercase;white-space:nowrap;text-shadow:0 4px 18px rgba(0,0,0,.7)}
+.nx .low .stamp{font-size:44px}
+.nx .steps{position:absolute;left:0;right:0;top:330px;z-index:2}
+.nx .steps .s{display:flex;align-items:center;gap:32px;min-height:190px;padding:18px 120px 18px 64px;margin-bottom:12px;background:linear-gradient(90deg,rgba(0,120,64,.92),rgba(3,40,22,.72));border-left:14px solid var(--green-hi);font:400 78px/1.04 Anton;text-transform:uppercase}
+.nx .steps .s.y{border-color:var(--gold)}
+.nx .steps .s em{font:400 104px/1 Anton;color:var(--green-hi);min-width:70px;font-style:normal}
+.nx .steps .s small{display:block;font:700 32px/1.25 Inter;text-transform:none;color:#d5eadd;margin-top:8px}
+.nx .votes{position:absolute;left:0;right:0;top:330px;z-index:2}
+.nx .votes div{height:440px;display:flex;flex-direction:column;justify-content:center;padding-left:64px;margin-bottom:14px;background:linear-gradient(100deg,#00b35f,#04341d);font:400 250px/.95 Anton;text-transform:uppercase}
+.nx .votes div+div{background:linear-gradient(100deg,#ffc83d,#7a4e05);color:#1c1303}

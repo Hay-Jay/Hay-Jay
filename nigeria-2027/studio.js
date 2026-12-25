@@ -80,6 +80,8 @@
       o.end = shots[i + 1] ? shots[i + 1].t : dur;
       o.push = [...o.n.querySelectorAll('.pic:not(.still) img,.half img')];
       o.ins = [...o.n.querySelectorAll('[data-in]')].map(n => ({ n, kind: n.dataset.in, t: n.dataset.t !== undefined ? +n.dataset.t : o.t + .05 + (+n.dataset.i || 0) * .17 }));
+      const pg = o.n.querySelector('.pg'); // a captured page: slides up, then the key line is highlighted
+      if (pg) { o.pg = pg; o.mk = [...pg.querySelectorAll('.mk')]; o.hl = Math.max(o.t + .15, +(pg.dataset.t || o.t + .9)); o.hlD = Math.min(1.3, Math.max(.45, (o.end - o.hl) * .6)); return; }
       const col = o.n.querySelector('.col'); if (!col) return;
       const mk = [...col.querySelectorAll('.mk')], par = col.querySelector('.par');
       o.col = col; o.mk = mk; o.hl = Math.max(o.t + .15, +(col.dataset.t || o.t + 1.1)); o.hlD = Math.min(1.7, Math.max(.45, (o.end - o.hl) * .6));
@@ -100,9 +102,12 @@
         q.n.style.opacity = q.kind === 'up' ? e * v : v;
         q.n.style.transform = (q.kind === 'left' ? `translateX(${(e - 1) * 1100}px)` : q.kind === 'right' ? `translateX(${(1 - e) * 1100}px)` : q.kind === 'drop' ? `translateY(${(1 - e) * 900}px)` : `translateY(${(1 - e) * 60}px)`) + r;
       });
+      if (o.pg) o.pg.style.transform = `translateY(${((1 - eOut(clamp(x / .35))) * 420).toFixed(1)}px) scale(${(1 + .035 * k).toFixed(4)})`;
       if (o.col) {
         const g = eInOut(clamp((lt - (o.hl - .55)) / .5)), z = 1 + .05 * g + .02 * k;
         o.col.style.transform = `translateY(${(-o.scroll * g + (1 - eOut(clamp(x / .35))) * 420).toFixed(1)}px) scale(${z.toFixed(4)})`;
+      }
+      if (o.mk) {
         const W = o.mk.map(m => parseFloat(m.style.width)), tot = W.reduce((a, b) => a + b, 0) || 1; let done = eInOut(clamp((lt - o.hl) / o.hlD)) * tot;
         o.mk.forEach((m, q) => { m.style.transform = `scaleX(${clamp(done / W[q]).toFixed(4)})`; done -= W[q]; });
       }
