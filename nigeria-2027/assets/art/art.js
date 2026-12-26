@@ -1669,5 +1669,36 @@ window.ART = {
    939,
    231
   ]
+ },
+ "laglag": {
+  "url": "https://dailytrust.com/christmas-22-die-in-calabar-lagos-rice-stampedes/",
+  "title": "Christmas: 22 Die In Calabar, Lagos Rice Stampedes",
+  "q": [
+   {
+    "size": [
+     1068,
+     268
+    ],
+    "text": "no fewer than three people died in Lagos",
+    "lines": [
+     [
+      0.5356,
+      0.3767,
+      0.4363,
+      0.2467
+     ],
+     [
+      0.0281,
+      0.7197,
+      0.4176,
+      0.2467
+     ]
+    ]
+   }
+  ],
+  "h": [
+   771,
+   339
+  ]
  }
 };
