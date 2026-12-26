@@ -2540,7 +2540,7 @@ xPush('promise-vs-reality', 'Promised vs delivered',
   ]);
 
 xPush('solutions-power', 'Who would fix your light?',
-  "Who would fix your light? 💡 18 candidates want to be president. Here's what we found in their plans on power, in alphabetical order.\n\n🔹 Atiku (ADC): prepaid meters, no more estimated bills, freeze tariff rises\n🔹 Makinde (APM): state electricity markets, cheaper first 50 units a month for vulnerable homes\n🔹 Obi (NDC): more than 10,000 MW, solar and mini-grids\n🔹 Sowore (AAC): 24-hour power as a national goal, renewables\n🔹 Tinubu (APC): dedicated power for industry, meters, reports every 3 months\n\nWe didn't find a detailed power plan from the other 13 in the reports we checked. Seen one? Drop it below 👇\n\nSources: Premium Times (14 Dec 2026), Punch, allAfrica, NERC. Full plans on Naija Decides: link in bio. #Nigeria2027 #NigeriaDecides2027 #NEPA #Electricity #NaijaPolitics",
+  "Who would fix your light? 💡 18 candidates want to be president. Here's what we found in their plans on power, in alphabetical order.\n\n🔹 Adebayo (SDP): 75,000 MW from gas, solar and hydro, plus mini-grids\n🔹 Atiku (ADC): prepaid meters, no more estimated bills, freeze tariff rises\n🔹 Makinde (APM): state electricity markets, cheaper first 50 units a month for vulnerable homes\n🔹 Obi (NDC): more than 10,000 MW, solar and mini-grids\n🔹 Sowore (AAC): 24-hour power as a national goal, renewables\n🔹 Tinubu (APC): 10,000 MW at peak by 2031, 7 million more meters, dedicated power for industry\n\nWe didn't find a detailed power plan from the other 12 in the reports we checked. Seen one? Drop it below 👇\n\nSources: Premium Times (14 Dec 2026), Punch, Vanguard, NAN, allAfrica, NERC. Full plans on Naija Decides: link in bio. #Nigeria2027 #NigeriaDecides2027 #NEPA #Electricity #NaijaPolitics",
   [
     nx('', '', '', '', [
       ph('assets/gx/blackout.jpg', { xl: 1, head: 'Who would <span class="y">fix your light?</span>', credit: 'Photo: Blueprint' }),
@@ -2553,16 +2553,17 @@ xPush('solutions-power', 'Who would fix your light?',
       art('gridbp', '16', 1, { say: 'And on December', hl: 'national grid collapsed', bk: 'assets/gx/blackout.jpg', head: 'Grid down. <span class="y">Again.</span>', pill: 'It fell again on 17 December' }),
     ]),
     nx('2', 'In their plans', 'In alphabetical order', '', [
+      plan('site/news/n553.jpg', 'Adewole Adebayo', 'SDP', 'Adewole Adebayo', 'Punch', [['seventy-five thousand', '75,000 megawatts'], ['using gas', 'Gas, solar and hydro'], ['plus mini-grids', 'Mini-grids']], '66% center'),
       plan('site/news/n618.jpg', 'Atiku Abubakar', 'ADC', 'Atiku Abubakar', 'Punch', [['prepaid meters', 'Prepaid meters'], ['no more estimated', 'No estimated bills'], ['freeze on', 'Freeze tariff rises']]),
       plan('site/news/n490.jpg', 'Seyi Makinde', 'APM', 'Seyi Makinde', 'Daily Post', [['let states', 'States run power markets'], ['cheaper first units', 'Cheaper first units for vulnerable homes']]),
-      plan('site/news/n628.jpg', 'Peter Obi', 'NDC', 'Peter Obi', 'Premium Times', [['more than ten thousand', '10,000+ megawatts'], ['plus solar', 'Solar and mini-grids']]),
     ]),
     nx('2', 'In their plans', 'In alphabetical order', '', [
+      plan('site/news/n628.jpg', 'Peter Obi', 'NDC', 'Peter Obi', 'Premium Times', [['more than ten thousand', '10,000+ megawatts'], ['plus solar', 'Solar and mini-grids']]),
       plan('site/news/n552.jpg', 'Omoyele Sowore', 'AAC', 'Omoyele Sowore', 'Punch', [['twenty-four-hour power', '24-hour power as a national goal'], ['using renewables', 'With renewables']]),
-      plan('site/news/n612.jpg', 'Bola Tinubu', 'APC', 'Bola Tinubu', 'Premium Times', [['dedicated power', 'Dedicated power for industry'], ['more meters', 'More meters'], ['public reports', 'Public reports every 3 months']]),
+      plan('site/news/n612.jpg', 'Bola Tinubu', 'APC', 'Bola Tinubu', 'Premium Times', [['ten thousand megawatts at', '10,000 MW at peak by 2031'], ['seven million', '7 million more meters'], ['dedicated power', 'Dedicated power for industry']]),
     ]),
-    nx('3', 'The other 13', 'In the reports we checked', '', [
-      rest(XREST, { head: 'And the <span class="y">other 13?</span>', pill: 'No detailed power plan found, as of 24 December' }),
+    nx('3', 'The other 12', 'In the reports we checked', '', [
+      rest(XREST.filter(k => k !== 'adebayo'), { head: 'And the <span class="y">other 12?</span>', pill: 'No detailed power plan found, as of 26 December' }),
       foot('phone', 360, 0, 1, { say: 'Seen one', head: 'Seen one? <span class="y">Tell us</span>', pill: 'We’ll add it', credit: 'Footage: Mixkit' }),
     ]),
     nx('?', 'Ask them all', 'Whoever you support', 'gold', [
@@ -2573,21 +2574,21 @@ xPush('solutions-power', 'Who would fix your light?',
     ]),
     sources([
       '<b>Premium Times</b>, 14 Dec 2026: how Atiku, Makinde, Obi and Tinubu plan to improve power; NERC figures for Q4 2025',
-      '<b>Punch</b>, 8 and 19 Dec 2026 (Obi, Sowore) · <b>allAfrica</b>, 17 Nov 2026 (Makinde) · <b>Blueprint</b>, 16 Dec 2026 (grid) · <b>Nairametrics</b>, 2 Oct 2026 (meters)',
+      '<b>NAN</b>, 8 Sept 2026 (Adebayo) · <b>Vanguard</b>, Dec 2026 (Tinubu’s targets) · <b>Punch</b>, 8 and 19 Dec 2026 (Obi, Sowore) · <b>allAfrica</b>, 17 Nov 2026 (Makinde) · <b>Blueprint</b>, 16 Dec 2026 (grid) · <b>Nairametrics</b>, 2 Oct 2026 (meters)',
       'Candidates shown in alphabetical order by surname. Photos: credited on screen · Footage: Mixkit',
     ]),
   ], [
     ['urgent',  "Who would actually fix your light? Eighteen candidates want to be president. Here's what we found in their plans."],
     ['serious', "First, the problem. Our power plants could make more than thirteen thousand megawatts. But only about five thousand four hundred is usually available. And on December sixteenth, the national grid collapsed again."],
-    ['calm',    "In alphabetical order. Atiku Abubakar: prepaid meters, no more estimated bills, and a freeze on tariff rises. Seyi Makinde: let states run power markets, with cheaper first units for vulnerable homes. Peter Obi: more than ten thousand megawatts, plus solar and mini-grids."],
-    ['calm',    "Omoyele Sowore: twenty-four-hour power as a national goal, using renewables. Bola Tinubu: dedicated power for industry, more meters, and public reports every three months."],
-    ['calm',    "And the other thirteen? We didn't find a detailed power plan from them in the reports we checked. Seen one? Tell us, and we'll add it."],
+    ['calm',    "In alphabetical order. Adewole Adebayo: seventy-five thousand megawatts, using gas, solar and hydro, plus mini-grids. Atiku Abubakar: prepaid meters, no more estimated bills, and a freeze on tariff rises. Seyi Makinde: let states run power markets, with cheaper first units for vulnerable homes."],
+    ['calm',    "Peter Obi: more than ten thousand megawatts, plus solar and mini-grids. Omoyele Sowore: twenty-four-hour power as a national goal, using renewables. Bola Tinubu: ten thousand megawatts at peak by twenty thirty-one, seven million more meters, and dedicated power for industry."],
+    ['calm',    "And the other twelve? We didn't find a detailed power plan from them in the reports we checked. Seen one? Tell us, and we'll add it."],
     ['serious', "Whoever you support, ask three questions. How many megawatts? By when? And who pays?"],
     ['fired',   "Now be honest. How many hours of light did you get today? Tell us in the comments, with your state."],
   ]);
 
 xPush('solutions-security', 'Who has a plan to keep you safe?',
-  "More than 15,400 people killed in 12 months, according to the conflict tracker ACLED. So what would each candidate do? In alphabetical order 👇\n\n🔹 Atiku (ADC): special courts for kidnapping, track ransom money, body cameras\n🔹 Makinde (APM): state police with conditions, recovery plans for the hardest-hit areas\n🔹 Obi (NDC): cut abductions by two-thirds, no blanket amnesty, fewer police on VIP duty\n🔹 Sowore (AAC): accountable policing, faster emergency response\n🔹 Tinubu (APC): 50,000 more police, 28,000 more military personnel, 4 new army divisions\n\nSeveral of the other 13 name security as a priority. We didn't find a detailed plan from them in the reports we checked.\n\nWhat would make your area safer?\n\nSources: Premium Times (Dec 2026), ACLED via BBC, Punch. Full plans on Naija Decides: link in bio. #Nigeria2027 #NigeriaDecides2027 #Security #NaijaPolitics #StatePolice",
+  "More than 15,400 people killed in 12 months, according to the conflict tracker ACLED. So what would each candidate do? In alphabetical order 👇\n\n🔹 Adebayo (SDP): a national command against kidnapping and banditry, state police with national standards\n🔹 Atiku (ADC): special courts for kidnapping, track ransom money, body cameras\n🔹 Makinde (APM): state police with conditions, recovery plans for the hardest-hit areas\n🔹 Obi (NDC): cut abductions by two-thirds, no blanket amnesty, no police escorts for VIPs\n🔹 Sowore (AAC): accountable policing, faster emergency response\n🔹 Tinubu (APC): 50,000 more police, 28,000 more military personnel, 4 new army divisions\n\nSeveral of the other 12 name security as a priority. We didn't find a detailed plan from them in the reports we checked.\n\nWhat would make your area safer?\n\nSources: Premium Times (Dec 2026), ACLED via BBC, Punch. Full plans on Naija Decides: link in bio. #Nigeria2027 #NigeriaDecides2027 #Security #NaijaPolitics #StatePolice",
   [
     nx('', '', '', '', [
       foot('candle', 360, 0, .8, { xl: 1, head: '<span class="y">15,400+</span> killed in one year', credit: 'Footage: Mixkit' }),
@@ -2599,17 +2600,18 @@ xPush('solutions-security', 'Who has a plan to keep you safe?',
       ph('site/news/n412.jpg', { say: 'But how', xl: 1, head: 'But <span class="y">how?</span>', credit: 'Photo: Arise', pos: '6% center' }),
     ]),
     nx('2', 'In their plans', 'In alphabetical order', '', [
+      plan('site/news/n467.jpg', 'Adewole Adebayo', 'SDP', 'Adewole Adebayo', 'The Sun', [['national command', 'Anti-kidnapping command'], ['state police with national', 'State police, national standards']]),
       plan('site/news/n607.jpg', 'Atiku Abubakar', 'ADC', 'Atiku Abubakar', 'Daily Trust', [['special courts', 'Special courts for kidnapping'], ['tracking ransom', 'Track ransom money'], ['body cameras', 'Body cameras']]),
-      plan('site/news/n434.jpg', 'Seyi Makinde', 'APM', 'Seyi Makinde', 'Premium Times', [['state police with', 'State police, with conditions'], ['recovery plans', 'Recovery plans for the worst-hit areas']], '60% center'),
-      plan('site/news/n432.jpg', 'Peter Obi', 'NDC', 'Peter Obi', 'Daily Post', [['cut abductions', 'Cut abductions by two-thirds'], ['no blanket', 'No blanket amnesty'], ['no police escorts', 'No police escorts for VIPs']]),
+      plan('site/news/n434.jpg', 'Seyi Makinde', 'APM', 'Seyi Makinde', 'Premium Times', [['state police with conditions', 'State police, with conditions'], ['recovery plans', 'Recovery plans for the worst-hit areas']], '60% center'),
     ]),
     nx('2', 'In their plans', 'In alphabetical order', '', [
+      plan('site/news/n432.jpg', 'Peter Obi', 'NDC', 'Peter Obi', 'Daily Post', [['cut abductions', 'Cut abductions by two-thirds'], ['no blanket', 'No blanket amnesty'], ['no police escorts', 'No police escorts for VIPs']]),
       plan('site/news/n485.jpg', 'Omoyele Sowore', 'AAC', 'Omoyele Sowore', 'Daily Post', [['police that answer', 'Police that answer to the public'], ['faster emergency', 'Faster emergency response']]),
       plan('site/news/n379.jpg', 'Bola Tinubu', 'APC', 'Bola Tinubu', 'Punch', [['fifty thousand', '50,000 more police'], ['twenty-eight thousand', '28,000 more military'], ['four new army', '4 new army divisions']]),
     ]),
-    nx('3', 'The other 13', 'In the reports we checked', '', [
-      rest(XREST, { head: 'And the <span class="y">other 13?</span>', pill: 'Several list security as a priority' }),
-      rest(XREST, { say: "But we didn't", head: 'No detailed <span class="y">plan found</span>', pill: 'As of 24 December' }),
+    nx('3', 'The other 12', 'In the reports we checked', '', [
+      rest(XREST.filter(k => k !== 'adebayo'), { head: 'And the <span class="y">other 12?</span>', pill: 'Several list security as a priority' }),
+      rest(XREST.filter(k => k !== 'adebayo'), { say: "But we didn't", head: 'No detailed <span class="y">plan found</span>', pill: 'As of 26 December' }),
     ]),
     nx('?', 'Ask them all', 'Whoever you support', 'gold', [
       steps('site/news/n400.jpg', [['How many officers', '1', 'How many officers?'], ['By when', '2', 'By when?'], ['who watches', '3', 'And who watches them?', '', 1]]),
@@ -2619,15 +2621,15 @@ xPush('solutions-security', 'Who has a plan to keep you safe?',
     ]),
     sources([
       '<b>Premium Times</b>, Dec 2026: how the leading candidates plan to tackle insecurity, with ACLED’s count (Dec 2025 – Nov 2026) as reported by the BBC',
-      '<b>Punch</b>, 8 Dec 2026 (Obi’s 80-page plan) · <b>Premium Times</b>, Oct 2026: profiles of all 18 candidates',
+      '<b>Adebayo’s 2027–2031 manifesto</b> (New Post Africa) · <b>Punch</b>, 8 Dec 2026 (Obi’s 80-page plan) · <b>Premium Times</b>, Oct 2026: profiles of all 18 candidates',
       'Candidates shown in alphabetical order by surname. Photos: credited on screen · Footage: Abuja Drone Boys (Pexels) · Mixkit',
     ]),
   ], [
     ['urgent',  "More than fifteen thousand four hundred people killed in one year. So what would each candidate do about it?"],
     ['serious', "That count is from ACLED, a group that tracks conflict around the world. Almost every candidate says security comes first. But how would they do it?"],
-    ['calm',    "In alphabetical order. Atiku Abubakar: special courts for kidnapping, tracking ransom money, and body cameras. Seyi Makinde: state police with conditions, and recovery plans for the worst-hit areas. Peter Obi: cut abductions by two-thirds, no blanket amnesty, and no police escorts for VIPs."],
-    ['calm',    "Omoyele Sowore: police that answer to the public, and faster emergency response. Bola Tinubu: fifty thousand more police, twenty-eight thousand more military personnel, and four new army divisions."],
-    ['calm',    "And the other thirteen? Several list security as a priority. But we didn't find a detailed plan from them in the reports we checked."],
+    ['calm',    "In alphabetical order. Adewole Adebayo: a national command against kidnapping and banditry, and state police with national standards. Atiku Abubakar: special courts for kidnapping, tracking ransom money, and body cameras. Seyi Makinde: state police with conditions, and recovery plans for the worst-hit areas."],
+    ['calm',    "Peter Obi: cut abductions by two-thirds, no blanket amnesty, and no police escorts for VIPs. Omoyele Sowore: police that answer to the public, and faster emergency response. Bola Tinubu: fifty thousand more police, twenty-eight thousand more military personnel, and four new army divisions."],
+    ['calm',    "And the other twelve? Several list security as a priority. But we didn't find a detailed plan from them in the reports we checked."],
     ['serious', "Whoever you support, ask three questions. How many officers? By when? And who watches them?"],
     ['fired',   "What would make your area safer? More police, state police, better roads, or something else? Tell us in the comments."],
   ]);
@@ -2801,7 +2803,7 @@ xPush('dyk-polling-units', 'Did you know? One minute at every polling unit',
   ]);
 
 xPush('solutions-food', 'Who would bring food prices down?',
-  "What did your Christmas rice cost this year? 🍚 Here's what we found on food in the candidates' plans, in alphabetical order.\n\n🔹 Atiku (ADC): storage, rural roads, protected farm zones\n🔹 Makinde (APM): link farms, security, storage and markets, starting with key foods\n🔹 Obi (NDC): single-digit food inflation, storage in every local government\n🔹 Sowore (AAC): direct support for farmers, irrigation, storage\n🔹 Tinubu (APC): a minimum price for farmers, 50% more storage by 2028, a monthly price tracker\n\nAbbas-Bin (ADP) and Adebayo (SDP) list food security as a priority. We didn't find a detailed food plan from the other 13 in the reports we checked.\n\nWhich food costs the most where you live? 👇\n\nSources: Premium Times, Punch, NBS. Full plans on Naija Decides: link in bio. #Nigeria2027 #NigeriaDecides2027 #FoodPrices #NaijaPolitics #CostOfLiving",
+  "What did your Christmas rice cost this year? 🍚 Here's what we found on food in the candidates' plans, in alphabetical order.\n\n🔹 Adebayo (SDP): more irrigation and farm machines, less food lost after harvest\n🔹 Atiku (ADC): storage, rural roads, protected farm zones\n🔹 Makinde (APM): link farms, security, storage and markets, starting with key foods\n🔹 Obi (NDC): single-digit food inflation, storage in every local government\n🔹 Sowore (AAC): direct support for farmers, irrigation, storage\n🔹 Tinubu (APC): a minimum price for farmers, 50% more storage by 2028, a monthly price tracker\n\nAbbas-Bin (ADP) lists food security as a priority. We didn't find a detailed food plan from the other 12 in the reports we checked.\n\nWhich food costs the most where you live? 👇\n\nSources: Premium Times, Punch, NBS. Full plans on Naija Decides: link in bio. #Nigeria2027 #NigeriaDecides2027 #FoodPrices #NaijaPolitics #CostOfLiving",
   [
     nx('', '', '', '', [
       ph('assets/fourp/market.jpg', { xl: 1, head: 'What did <span class="y">Christmas rice</span> cost?', credit: 'Photo: Nairametrics' }),
@@ -2813,18 +2815,19 @@ xPush('solutions-food', 'Who would bring food prices down?',
       ph('assets/fourp/market.jpg', { say: 'But prices', head: 'Slower. But still <span class="y">going up</span>', credit: 'Photo: Nairametrics', pos: '80% center' }),
     ]),
     nx('2', 'In their plans', 'In alphabetical order', '', [
+      plan('site/news/n193.jpg', 'Adewole Adebayo', 'SDP', 'Adewole Adebayo', 'Vanguard', [['more irrigation', 'More irrigation'], ['farm machines', 'More farm machines'], ['less food lost', 'Less food lost after harvest']]),
       plan('site/news/n449.jpg', 'Atiku Abubakar', 'ADC', 'Atiku Abubakar', 'Tribune', [['storage', 'Storage'], ['rural roads', 'Rural roads'], ['protected farm', 'Protected farm zones']]),
       plan('site/news/n582.jpg', 'Seyi Makinde', 'APM', 'Seyi Makinde', 'Daily Post', [['link farms', 'Link farms, security, storage and markets'], ['starting with key', 'Key foods first']]),
-      plan('site/news/n464.jpg', 'Peter Obi', 'NDC', 'Peter Obi', 'Daily Post', [['single-digit', 'Single-digit food inflation'], ['storage in every', 'Storage in every local government']]),
     ]),
     nx('2', 'In their plans', 'In alphabetical order', '', [
+      plan('site/news/n464.jpg', 'Peter Obi', 'NDC', 'Peter Obi', 'Daily Post', [['single-digit', 'Single-digit food inflation'], ['storage in every', 'Storage in every local government']]),
       plan('site/news/n581.jpg', 'Omoyele Sowore', 'AAC', 'Omoyele Sowore', 'Premium Times', [['direct support', 'Direct support for farmers'], ['irrigation', 'Irrigation and storage']]),
       plan('site/news/n54.jpg', 'Bola Tinubu', 'APC', 'Bola Tinubu', 'Punch', [['minimum price', 'Minimum price for farmers'], ['fifty percent more', '50% more storage by 2028'], ['monthly price', 'Monthly price tracker']]),
     ]),
-    nx('3', 'The other 13', 'In the reports we checked', '', [
-      rest(XREST, { head: 'And the <span class="y">other 13?</span>' }),
-      duo2('site/photos/abbas.jpg', 'site/photos/adebayo.jpg', { say: 'Aliyu Abbas-Bin', head: 'Food security: <span class="y">a priority</span>', name: 'Abbas-Bin and Adebayo', role: 'ADP and SDP' }),
-      rest(XREST, { say: "But we didn't", head: 'No detailed <span class="y">plan found</span>', pill: 'As of 24 December' }),
+    nx('3', 'The other 12', 'In the reports we checked', '', [
+      rest(XREST.filter(k => k !== 'adebayo'), { head: 'And the <span class="y">other 12?</span>' }),
+      ph('assets/b27/abbas-wide.jpg', { say: 'Aliyu Abbas-Bin', head: 'Food security: <span class="y">a priority</span>', name: 'Aliyu Abbas-Bin', role: 'ADP', h: 860, y: 286, pos: '50% 20%' }),
+      rest(XREST.filter(k => k !== 'adebayo'), { say: "But we didn't", head: 'No detailed <span class="y">plan found</span>', pill: 'As of 26 December' }),
     ]),
     nx('?', 'Ask them all', 'Whoever you support', 'gold', [
       steps('assets/fourp/market.jpg', [['reach their farms', '1', 'Can farmers reach their farms safely?'], ['get to market', '2', 'Can food get to market cheaply?'], ['who pays', '3', 'And who pays?', '', 1]]),
@@ -2833,16 +2836,16 @@ xPush('solutions-food', 'Who would bring food prices down?',
       foot('veg', 360, 0, .8, { head: 'What costs <span class="y">too much?</span>', pill: 'Food + price + city 👇', credit: 'Footage: Mixkit' }),
     ]),
     sources([
-      '<b>Premium Times</b>, Nov–Dec 2026 (Tinubu’s 2027–2031 plan; Atiku; Makinde) · <b>Punch</b>, 8 and 19 Dec 2026 (Obi, Sowore) · <b>Premium Times</b>, Oct 2026: profiles of all 18',
+      '<b>Premium Times</b>, Nov–Dec 2026 (Tinubu’s 2027–2031 plan; Atiku; Makinde) · <b>Punch</b>, 8 and 19 Dec 2026 (Obi, Sowore) · <b>Premium Times</b>, Oct 2026: profiles of all 18 · <b>Adebayo’s 2027–2031 manifesto</b> (New Post Africa)',
       '<b>NBS</b>: food inflation 19.13% in October 2026 · <b>Daily Trust</b>, 15 Dec 2026: 17.94% in November',
       'Candidates shown in alphabetical order by surname. Photos: credited on screen · Footage: Mixkit',
     ]),
   ], [
     ['urgent',  "What did your Christmas rice cost this year? Here's who says they'd bring food prices down, and how."],
     ['serious', "Food prices rose almost eighteen percent in the year to November. That's a bit slower than in October. But prices are still going up."],
-    ['calm',    "In alphabetical order. Atiku Abubakar: storage, rural roads, and protected farm zones. Seyi Makinde: link farms, security, storage and markets, starting with key foods. Peter Obi: single-digit food inflation, and storage in every local government."],
-    ['calm',    "Omoyele Sowore: direct support for farmers, irrigation and storage. Bola Tinubu: a minimum price for farmers, fifty percent more storage by twenty twenty-eight, and a monthly price tracker."],
-    ['calm',    "And the other thirteen? Aliyu Abbas-Bin and Adewole Adebayo list food security as a priority. But we didn't find a detailed food plan from any of them in the reports we checked."],
+    ['calm',    "In alphabetical order. Adewole Adebayo: more irrigation and farm machines, and less food lost after harvest. Atiku Abubakar: storage, rural roads, and protected farm zones. Seyi Makinde: link farms, security, storage and markets, starting with key foods."],
+    ['calm',    "Peter Obi: single-digit food inflation, and storage in every local government. Omoyele Sowore: direct support for farmers, irrigation and storage. Bola Tinubu: a minimum price for farmers, fifty percent more storage by twenty twenty-eight, and a monthly price tracker."],
+    ['calm',    "And the other twelve? Aliyu Abbas-Bin lists food security as a priority. But we didn't find a detailed food plan from any of them in the reports we checked."],
     ['serious', "Whoever you support, ask this. Can farmers reach their farms safely? Can food get to market cheaply? And who pays?"],
     ['fired',   "What food costs too much where you live? Tell us the food, the price, and your city."],
   ]);
@@ -3619,6 +3622,92 @@ xPush('rank-2026-12-26', 'The Naija Decides Rank: all 18, in order (26 Dec)',
     ['fired',   "None of this decides the winner. You do, on January sixteenth. Collect your voter card by Thursday, December thirty-first. So who moves next? Tell us in the comments."],
   ]);
 /* </explainers> */
+/* <b27> */
+/* ---------------- Brief #7: the last 48 hours, 25 to 26 December (Sun 27 Dec, 00:00 WAT) ---------------- */
+{
+  const B7 = 'assets/b27/';
+  const ST37 = 'Abia Adamawa Akwa_Ibom Anambra Bauchi Bayelsa Benue Borno Cross_River Delta Ebonyi Edo Ekiti Enugu Gombe Imo Jigawa Kaduna Kano Katsina Kebbi Kogi Kwara Lagos Nasarawa Niger Ogun Ondo Osun Oyo Plateau Rivers Sokoto Taraba Yobe Zamfara Abuja_(FCT)'.split(' ').map(s => s.replace('_', ' '));
+  window.VIDEOS.push({
+    id: 'news-2026-12-27',
+    voice: 'eleven',
+    title: 'The last 48 hours · Brief #7',
+    caption: "About 39 people died at two Christmas events in two days. Here's what happened in the last 48 hours. 🇳🇬\n\n⭐ Calabar and Bauchi: 19 people died in a crush for free rice on Friday. On Saturday, a gate collapsed at Bauchi Government House, and the governor says about 20 women died. Police are investigating both.\n1️⃣ Kebbi: police arrest an ADC Senate candidate over a killing at an APC office. Atiku wants him released. Nothing has been proven in court.\n2️⃣ Obi's land: Premium Times says records show three Abuja plots in his name. His spokesman has replied.\n3️⃣ The 25% rule: why Wike wants Obi and Atiku below it in Rivers.\n❗ Voter cards: collection ends Thursday 31 Dec. Monday is a public holiday. Never sell your card.\n\nWhich one matters most to you? Comment the number 👇\n\nSources: Punch, The Sun, Tribune, Premium Times, Vanguard, Daily Trust (25 and 26 Dec 2026). Full stories on Naija Decides: link in bio. #Nigeria2027 #NigeriaDecides2027 #NaijaNews #PVC #INEC",
+    scenes: [
+      nx('', '', '', '', [
+        ph(B7 + 'crowd.jpg', { xl: 1, head: 'Calabar. <span class="y">Bauchi.</span>', credit: 'Photo: The Sun', pos: '58% center' }),
+        ph(B7 + 'bauchi.jpg', { say: 'Two days', xl: 1, head: '25 & 26 <span class="y">December</span>', credit: 'Photo: Tribune', pos: '70% center' }),
+        foot('candle', 360, 0, 1, { say: 'About thirty-nine', xl: 1, head: 'About 39 <span class="y">people dead</span>', credit: 'Footage: Pexels' }),
+        ph(B7 + 'crowd.jpg', { say: 'What went wrong', xl: 1, head: 'What went <span class="y">wrong?</span>', credit: 'Photo: The Sun', pos: '16% center' }),
+        t48("Here's what happened", 'Fri 25 to Sat 26 December', ['crowd', 'mera', 'obiA', 'bauchi', 'wike', 'atikuP', 'igp', 'tinubuP', 'seyi', 'boxes'].map(k => B7 + k + '.jpg')),
+      ]),
+      nx('★', 'Top story', 'Calabar · Bauchi', 'red', [
+        bands([[B7 + 'crowd.jpg', 'Calabar', '50% 40%'], [B7 + 'bauchi.jpg', 'Bauchi', '70% 50%']], { credit: 'Photos: The Sun, Tribune' }),
+        ph(B7 + 'crowd.jpg', { say: 'On Friday in', name: 'Calabar, Cross River', role: 'Christmas Day', head: '19 people <span class="y">died</span>', credit: 'Photo: The Sun', pos: '40% center' }),
+        art('calsun', 25, 1, { say: 'in a crush', hl: 'crush for free', bk: B7 + 'crowd.jpg' }),
+        ph(B7 + 'seyi.jpg', { say: 'at the office', name: 'Seyi Tinubu, on Saturday', role: 'Patron of the City Boy Movement, visiting victims', credit: 'Photo: Punch', h: 660, y: 330, pos: '30% center' }),
+        art('calsun', 25, 2, { say: 'Reports say a', hl: 'a senator', bk: B7 + 'crowd.jpg' }),
+        ph(B7 + 'igp.jpg', { say: 'Police questioned him', name: 'Inspector-General of Police', role: 'Has ordered an investigation', head: 'Senator questioned, <span class="y">then released</span>', pill: 'Vanguard <span>25 Dec</span>', credit: 'Photo: Vanguard', pos: '46% center' }),
+        ph(B7 + 'crowd.jpg', { say: 'They say he', head: 'Crowd came <span class="y">uninvited</span>', claim: 1, pill: 'by the senator, via police', credit: 'Photo: The Sun', pos: '80% center' }),
+        art('calcity', 26, 1, { say: 'The movement says', hl: 'it didn\'t organise', bk: B7 + 'seyi.jpg', claim: 1, pill: 'by the City Boy Movement' }),
+        ph(B7 + 'bauchi.jpg', { say: 'Then on Saturday', name: 'Bauchi', role: 'The hospital trauma centre', head: 'A gate <span class="y">collapsed</span>', credit: 'Photo: Tribune', pos: '66% center' }),
+        art('bautrib', 26, 1, { say: 'at Bauchi Government', hl: 'as crowds came', bk: B7 + 'bauchi.jpg' }),
+        art('bautrib', 26, 2, { say: 'He says about', hl: 'about twenty women', bk: B7 + 'bauchi.jpg' }),
+        ph(B7 + 'tinubuP.jpg', { say: 'Tinubu says we', name: 'Bola Tinubu', role: 'President, APC candidate', head: '“Improve <span class="y">how we give</span>”', credit: 'Photo: Punch', h: 860, y: 290, pos: '52% center' }),
+        ph(B7 + 'obiB.jpg', { say: 'Obi says hunger', name: 'Peter Obi', role: 'NDC candidate', head: '“Hunger drove <span class="y">them there</span>”', credit: 'Photo: The Sun', h: 860, y: 290, pos: '46% center' }),
+      ]),
+      nx('1', 'The Kebbi arrest', 'ADC · APC · Police', 'red', [
+        ph(B7 + 'mera.jpg', { name: 'Ibrahim Mera', role: 'ADC Senate candidate, Kebbi North', head: 'Arrested <span class="y">with three others</span>', credit: 'Photo: Punch', h: 860, y: 290, pos: '48% top' }),
+        art('kebpun', 26, 1, { say: 'after a man', hl: 'gave the attackers', bk: B7 + 'mera.jpg', claim: 1, pill: 'by Kebbi police' }),
+        ph(B7 + 'atikuP.jpg', { say: 'Atiku wants him', name: 'Atiku Abubakar', role: 'ADC candidate for president', head: 'Wants him <span class="y">released</span>', credit: 'Photo: Punch', h: 960, y: 230, pos: '52% center' }),
+        art('kebpt', 26, 1, { say: 'and accuses the', hl: 'APC governor of', bk: B7 + 'atikuP.jpg', claim: 1, pill: 'by Atiku' }),
+        art('kebpt', 26, 2, { say: 'But his statement', hl: "doesn't answer", bk: B7 + 'atikuP.jpg' }),
+        ph(B7 + 'mera.jpg', { say: 'And nothing has', name: 'Ibrahim Mera', head: 'Nothing proven <span class="y">in court</span>', credit: 'Photo: Punch', h: 860, y: 290, pos: '48% top' }),
+      ]),
+      nx('2', 'Obi’s land', 'Peter Obi · Abuja', 'gold', [
+        ph(B7 + 'obiA.jpg', { name: 'Peter Obi', role: 'NDC candidate', head: 'Does he own <span class="y">land in Abuja?</span>', credit: 'Photo: Premium Times', h: 920, y: 260, pos: '54% center' }),
+        art('obiland', 26, 1, { say: 'In January', hl: "doesn't have a", bk: B7 + 'obiA.jpg' }),
+        art('obiland', 26, 2, { say: 'Premium Times says', hl: 'three plots in', bk: B7 + 'obiA.jpg', claim: 1, pill: 'by Premium Times' }),
+        ph(B7 + 'obiC.jpg', { say: 'His spokesman says', name: 'His spokesman', role: 'Valentine Obienyem', head: '“If <span class="y">this is true…</span>”', credit: 'Photo: Premium Times', h: 860, y: 290, pos: '60% center' }),
+        art('obirep', 26, 1, { say: 'three plots is', hl: 'plots is still', bk: B7 + 'obiC.jpg', claim: 1, pill: 'by Obi’s spokesman' }),
+        art('obirep', 26, 2, { say: 'The paper says', hl: 'leaves its main', bk: B7 + 'obiC.jpg' }),
+      ]),
+      nx('3', 'The 25% rule', 'Wike · Rivers', '', [
+        ph(B7 + 'wike.jpg', { name: 'Nyesom Wike', role: 'Abuja minister, backing Tinubu', credit: 'Photo: Punch', h: 1040, y: 220, pos: '44% center' }),
+        art('wike25', 26, 1, { say: 'to stop Obi', hl: 'stop Obi and', bk: B7 + 'wike.jpg' }),
+        ph(B7 + 'boxes.jpg', { say: 'Why that number', xl: 1, head: 'Why <span class="y">25%?</span>', credit: 'Photo: The Sun', pos: '40% center' }),
+        steps(B7 + 'boxes.jpg', [['To win in', '1', 'Get the most votes'], ['at least a quarter', '2', 'Get at least ¼ of the votes', 'in two-thirds of the states and Abuja', 1]], { say: 'To win in', head: 'Two rules <span class="y">to win</span>' }),
+        nxShot('g37h', `${nxBk(B7 + 'boxes.jpg')}<div class="g37">${ST37.map((s, i) => `<b data-in="up" data-i="${(i * .16).toFixed(2)}">${s}</b>`).join('')}</div>`, { say: 'So every state', head: 'Every state <span class="y">counts</span>' }),
+      ]),
+      nx('!', 'Your move', 'INEC voter cards', 'gold', [
+        ph(B4 + 'pvc.jpg', { head: 'Collection ends <span class="y">Thursday 31 Dec</span>', credit: 'Photo: Daily Trust' }),
+        art('hol', 21, 1, { say: 'and Monday is', hl: 'Monday is a', bk: B4 + 'pvc.jpg' }),
+        art('pvccash', 26, 1, { say: 'Daily Trust says', hl: 'being offered cash', bk: B4 + 'pvc.jpg', claim: 1, pill: 'by Daily Trust' }),
+        art('pvccash', 26, 2, { say: "Don't sell", hl: 'A fine of', bk: B4 + 'pvc.jpg' }),
+        ph(B4 + 'inec.jpg', { say: 'Go yourself', name: 'Go yourself', head: 'Your INEC <span class="y">local govt office</span>', h: 640, y: 320 }),
+      ]),
+      nx('?', 'Your turn', 'Comment the number', '', [
+        `<div class="shot">${nxBk(B7 + 'crowd.jpg')}${[['★', 'red', 'Christmas tragedies', B7 + 'bauchi.jpg', '70% 50%'], ['1', 'red', 'The Kebbi arrest', B7 + 'mera.jpg', '50% 12%'], ['2', 'gold', 'Obi’s land', B7 + 'obiA.jpg', '56% 30%'], ['3', '', 'The 25% rule', B7 + 'wike.jpg', '46% 30%']].map(([n, c, t, i, pos], j) => `<div class="pick" data-in="${j % 2 ? 'right' : 'left'}" data-i="${j}" style="top:${326 + j * 236}px;height:236px"><img src="${i}" alt="" style="position:absolute;top:0;right:0;width:660px;object-position:${pos};-webkit-mask-image:linear-gradient(90deg,transparent,#000 38%);mask-image:linear-gradient(90deg,transparent,#000 38%)"><div><span class="nb-num ${c}">${n}</span>${t}</div></div>`).join('')}</div>`,
+      ]),
+      sources([
+        '<b>The Sun</b>, 25 & 26 Dec 2026: Calabar deaths; Obi’s statement · <b>Punch</b>, 25 & 26 Dec: Tinubu’s statement; City Boy Movement; Kebbi police; Wike in Port Harcourt',
+        '<b>Tribune</b>, 26 Dec: Bauchi Government House · <b>Vanguard</b>, 25 & 26 Dec: police question and release the senator; Bauchi police investigation; 39 deaths in two days',
+        '<b>Premium Times</b>, 26 Dec: Atiku on the Kebbi arrest; Obi’s Abuja land records; his spokesman’s reply',
+        'Voter cards: <b>Daily Trust</b>, 18 & 26 Dec; <b>Punch</b>, 21 Dec (public holidays) · The 25% rule: 1999 Constitution, section 134 · Articles are shown as published, highlights are ours',
+      ]),
+    ],
+  });
+  window.NARRATION['news-2026-12-27'] = [
+    ['serious', "Two Christmas events. Two days. About thirty-nine people dead. What went wrong? Here's what happened in the last forty-eight hours."],
+    ['serious', "First, the Christmas tragedies. On Friday in Calabar, nineteen people died in a crush for free rice, at the office of the City Boy Movement, a group that supports President Tinubu. Reports say a senator, Asuquo Ekpenyong, was providing the food. Police questioned him and let him go. They say he told them the crowd came uninvited. The movement says it didn't organise anything. Then on Saturday, a gate collapsed at Bauchi Government House, as crowds came for a Christmas event with the governor. He says about twenty women died. Tinubu says we must improve how we give. Obi says hunger drove them there."],
+    ['serious', "Number one. Kebbi. Police arrested the ADC's Senate candidate, Ibrahim Mera, and three others, after a man was killed at an APC office. Police allege he gave the attackers a vehicle. Atiku wants him released, and accuses the APC governor of ordering the arrest. But his statement doesn't answer the police claims. And nothing has been proven in court."],
+    ['serious', "Number two. Obi's land. In January, Peter Obi said he doesn't have a house or land in Abuja. Premium Times says land records show three plots in his name. His spokesman says that if it's true, three plots is still modest for a former governor. The paper says that leaves its main findings unanswered."],
+    ['serious', "Number three. The twenty-five percent rule. Nyesom Wike, Tinubu's minister, told young people in Rivers to stop Obi and Atiku getting twenty-five percent there. Why that number? To win in the first round, the top candidate also needs at least a quarter of the votes in two-thirds of the states, and Abuja. So every state counts, even the ones a candidate loses."],
+    ['serious', "Your move. Your voter card. Collection ends on Thursday, and Monday is a public holiday. Daily Trust says some people are being offered cash for their cards. Don't sell. It's a crime. A fine of at least five million naira, at least two years in prison, or both. Go yourself, to your INEC local government office."],
+    ['fired', "Your turn. The Christmas tragedies, the Kebbi arrest, Obi's land, or the twenty-five percent rule? Which one matters most to you? Comment the number."],
+    ['calm', 'The sources are on screen.'],
+  ];
+}
+/* </b27> */
 })();
 
 /* Closing promo for the Naija Decides website, added to every video. */

@@ -594,3 +594,7 @@ body.render #stage{transform:none!important}
 .nx .rkt .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 46%,rgba(3,19,11,.78) 82%,rgba(3,19,11,.92))}
 .nx .rkl{height:932px;background:repeating-linear-gradient(rgba(0,120,64,.24) 0 180px,transparent 180px 188px)}
 .nx .rks{height:916px;background:repeating-linear-gradient(rgba(0,120,64,.24) 0 124px,transparent 124px 132px)}
+/* All 36 states and Abuja, for the 25% rule */
+.nx .g37{position:absolute;left:44px;right:150px;top:334px;z-index:2;display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.nx .g37 b{height:82px;display:grid;place-items:center;text-align:center;font:400 30px/1 Anton;text-transform:uppercase;letter-spacing:.01em;background:rgba(0,140,74,.88);border-bottom:5px solid var(--green-hi);color:#fff}
+.nx .g37 b:last-child{grid-column:span 4;background:rgba(150,112,0,.9);border-color:var(--gold)}

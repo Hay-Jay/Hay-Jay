@@ -1193,5 +1193,481 @@ window.ART = {
    952,
    590
   ]
+ },
+ "calobi": {
+  "url": "https://thesun.ng/calabar-stampede-obi-condemns-christmas-rice-tragedy/",
+  "title": "Calabar stampede: Obi condemns Christmas rice tragedy",
+  "q": [
+   {
+    "size": [
+     893,
+     603
+    ],
+    "text": "Hunger drove them there",
+    "lines": [
+     [
+      0.567,
+      0.1421,
+      0.3994,
+      0.0795
+     ],
+     [
+      0.0336,
+      0.2694,
+      0.1067,
+      0.0795
+     ]
+    ]
+   }
+  ],
+  "h": [
+   824,
+   273
+  ]
+ },
+ "calcity": {
+  "url": "https://punchng.com/photos-seyi-tinubu-visits-calabar-stampede-victims-families/",
+  "title": "PHOTOS: Seyi Tinubu visits Calabar stampede victims, families",
+  "q": [
+   {
+    "size": [
+     1011,
+     470
+    ],
+    "text": "neither called for nor held any programme",
+    "lines": [
+     [
+      0.0297,
+      0.1872,
+      0.8542,
+      0.1212
+     ]
+    ]
+   }
+  ],
+  "h": [
+   978,
+   297
+  ]
+ },
+ "caltin": {
+  "url": "https://punchng.com/calabar-stampede-tinubu-mourns-19-victims-urges-safer-palliative-distribution/",
+  "title": "Calabar stampede: Tinubu mourns 19 victims, urges safer palliative distribution",
+  "q": [
+   {
+    "size": [
+     1050,
+     312
+    ],
+    "text": "but to improve how we give",
+    "lines": [
+     [
+      0.5897,
+      0.2821,
+      0.3818,
+      0.1826
+     ],
+     [
+      0.0286,
+      0.5353,
+      0.1524,
+      0.1826
+     ]
+    ]
+   }
+  ],
+  "h": [
+   893,
+   387
+  ]
+ },
+ "calsun": {
+  "url": "https://thesun.ng/christmas-tragedy-19-killed-12-injured-in-rice-distribution-stampede-in-calabar/",
+  "title": "Christmas tragedy: 19 killed, 12 injured in rice distribution stampede in Calabar",
+  "q": [
+   {
+    "size": [
+     894,
+     373
+    ],
+    "text": "19 people have died",
+    "lines": [
+     [
+      0.2069,
+      0.0241,
+      0.4221,
+      0.1286
+     ]
+    ]
+   },
+   {
+    "size": [
+     867,
+     450
+    ],
+    "text": "facilitated by the senator representing Cross River South Senatorial District, Asuquo Ekpenyong",
+    "lines": [
+     [
+      0.5791,
+      0.532,
+      0.3569,
+      0.1067
+     ],
+     [
+      0.0346,
+      0.7026,
+      0.838,
+      0.1067
+     ],
+     [
+      0.0346,
+      0.8733,
+      0.817,
+      0.1067
+     ]
+    ]
+   }
+  ],
+  "h": [
+   992,
+   273
+  ]
+ },
+ "kebpun": {
+  "url": "https://punchng.com/police-arrest-adc-senatorial-candidate-over-deadly-kebbi-campaign-attack/",
+  "title": "Police arrest ADC senatorial candidate over deadly Kebbi campaign attack",
+  "q": [
+   {
+    "size": [
+     1044,
+     391
+    ],
+    "text": "allegedly provided a vehicle to transport the thugs",
+    "lines": [
+     [
+      0.4127,
+      0.4271,
+      0.5521,
+      0.1457
+     ],
+     [
+      0.0287,
+      0.6292,
+      0.4139,
+      0.1457
+     ]
+    ]
+   }
+  ],
+  "h": [
+   1028,
+   387
+  ]
+ },
+ "bautrib": {
+  "url": "https://tribuneonlineng.com/20-killed-in-christmas-rally-stampede-at-bauchi-government-house-gate/",
+  "title": "20 killed in Christmas rally stampede at Bauchi Government House gate",
+  "q": [
+   {
+    "size": [
+     1015,
+     375
+    ],
+    "text": "the collapse of the main gate",
+    "lines": [
+     [
+      0.638,
+      0.228,
+      0.2858,
+      0.136
+     ],
+     [
+      0.0295,
+      0.432,
+      0.2686,
+      0.136
+     ]
+    ]
+   },
+   {
+    "size": [
+     1003,
+     299
+    ],
+    "text": "claimed the lives of about 20 women",
+    "lines": [
+     [
+      0.6608,
+      0.5427,
+      0.2295,
+      0.1709
+     ],
+     [
+      0.0299,
+      0.799,
+      0.4839,
+      0.1709
+     ]
+    ]
+   }
+  ],
+  "h": [
+   955,
+   477
+  ]
+ },
+ "kebpt": {
+  "url": "https://www.premiumtimesng.com/news/top-news/934959-atiku-accuses-kebbi-governor-of-political-intimidation-over-adc-candidates-arrest.html",
+  "title": "Atiku accuses Kebbi governor of political intimidation over ADC candidate’s arrest",
+  "q": [
+   {
+    "size": [
+     1048,
+     225
+    ],
+    "text": "accused Governor Nasir Idris of directing the arrest",
+    "lines": [
+     [
+      0.2093,
+      0.04,
+      0.762,
+      0.2267
+     ],
+     [
+      0.0286,
+      0.3867,
+      0.1692,
+      0.2267
+     ]
+    ]
+   },
+   {
+    "size": [
+     970,
+     225
+    ],
+    "text": "did not address the allegations against Mr Mera",
+    "lines": [
+     [
+      0.4609,
+      0.04,
+      0.3723,
+      0.2267
+     ],
+     [
+      0.0309,
+      0.3867,
+      0.5563,
+      0.2267
+     ]
+    ]
+   }
+  ],
+  "h": [
+   916,
+   500
+  ]
+ },
+ "obiland": {
+  "url": "https://www.premiumtimesng.com/news/headlines/934883-investigation-peter-obi-says-he-owns-no-land-in-abuja-we-found-three-in-his-name.html",
+  "title": "INVESTIGATION: Peter Obi says he owns no land in Abuja; we found three in his name",
+  "q": [
+   {
+    "size": [
+     1017,
+     381
+    ],
+    "text": "I don’t have land",
+    "lines": [
+     [
+      0.63,
+      0.0236,
+      0.3201,
+      0.1339
+     ]
+    ]
+   },
+   {
+    "size": [
+     1006,
+     381
+    ],
+    "text": "Three were allocated to him",
+    "lines": [
+     [
+      0.0298,
+      0.0236,
+      0.535,
+      0.1339
+     ]
+    ]
+   }
+  ],
+  "h": [
+   1033,
+   500
+  ]
+ },
+ "wike25": {
+  "url": "https://punchng.com/2027-obi-atiku-must-not-get-25-votes-says-wike/",
+  "title": "2027: Obi, Atiku must not get 25% votes, says Wike",
+  "q": [
+   {
+    "size": [
+     1035,
+     391
+    ],
+    "text": "Peter Obi must not get 25 per cent",
+    "lines": [
+     [
+      0.3904,
+      0.6292,
+      0.5806,
+      0.1457
+     ],
+     [
+      0.029,
+      0.8313,
+      0.0821,
+      0.1457
+     ]
+    ]
+   },
+   {
+    "size": [
+     1059,
+     233
+    ],
+    "text": "We will make sure he does not get 25 per cent",
+    "lines": [
+     [
+      0.5771,
+      0.3777,
+      0.3585,
+      0.2446
+     ],
+     [
+      0.0283,
+      0.7168,
+      0.5161,
+      0.2446
+     ]
+    ]
+   }
+  ],
+  "h": [
+   1058,
+   207
+  ]
+ },
+ "obirep": {
+  "url": "https://www.premiumtimesng.com/news/headlines/935002-peter-obis-spokesperson-responds-to-premium-times-property-investigation-leaves-key-findings-unanswered.html",
+  "title": "Peter Obi’s spokesperson responds to PREMIUM TIMES property investigation, leaves key findings unanswered",
+  "q": [
+   {
+    "size": [
+     1024,
+     537
+    ],
+    "text": "with just three pieces of land, would certainly stand out as an exception",
+    "lines": [
+     [
+      0.2311,
+      0.743,
+      0.681,
+      0.095
+     ],
+     [
+      0.0293,
+      0.8883,
+      0.647,
+      0.095
+     ]
+    ]
+   },
+   {
+    "size": [
+     1018,
+     537
+    ],
+    "text": "leave the report’s key findings unanswered",
+    "lines": [
+     [
+      0.6094,
+      0.743,
+      0.3246,
+      0.095
+     ],
+     [
+      0.0295,
+      0.8883,
+      0.4713,
+      0.095
+     ]
+    ]
+   }
+  ],
+  "h": [
+   1003,
+   625
+  ]
+ },
+ "pvccash": {
+  "url": "https://dailytrust.com/buying-the-voters-pvcs-for-cash/",
+  "title": "Buying The Voters: PVCs For Cash",
+  "q": [
+   {
+    "size": [
+     1068,
+     910
+    ],
+    "text": "in exchange for cash in most cases",
+    "lines": [
+     [
+      0.9269,
+      0.7159,
+      0.045,
+      0.0725
+     ],
+     [
+      0.0281,
+      0.8167,
+      0.9282,
+      0.0725
+     ]
+    ]
+   },
+   {
+    "size": [
+     1068,
+     1002
+    ],
+    "text": "faces a fine of at least N5m, imprisonment for a minimum of two years or both",
+    "lines": [
+     [
+      0.5106,
+      0.5587,
+      0.4613,
+      0.0659
+     ],
+     [
+      0.0281,
+      0.6503,
+      0.9438,
+      0.0659
+     ],
+     [
+      0.0281,
+      0.7419,
+      0.2776,
+      0.0659
+     ]
+    ]
+   }
+  ],
+  "h": [
+   939,
+   231
+  ]
  }
 };
