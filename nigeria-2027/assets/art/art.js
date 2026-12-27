@@ -1746,5 +1746,94 @@ window.ART = {
    1071,
    374
   ]
+ },
+ "ebsis": {
+  "url": "https://punchng.com/how-my-brother-died-in-ebonyi-christmas-gift-stampede-victims-sister/",
+  "title": "How my brother died in Ebonyi Christmas gift stampede – Victim’s sister",
+  "q": [
+   {
+    "size": [
+     1051,
+     470
+    ],
+    "text": "they all rushed to his compound for the usual Christmas gifts",
+    "lines": [
+     [
+      0.8084,
+      0.0191,
+      0.1441,
+      0.1212
+     ],
+     [
+      0.0285,
+      0.1872,
+      0.9282,
+      0.1212
+     ],
+     [
+      0.0285,
+      0.3553,
+      0.0863,
+      0.1212
+     ]
+    ]
+   }
+  ],
+  "h": [
+   1059,
+   297
+  ]
+ },
+ "eb12": {
+  "url": "https://punchng.com/12-killed-20-hospitalised-in-ebonyi-stampede-police/",
+  "title": "12 killed, 20 hospitalised in Ebonyi stampede – Police",
+  "q": [
+   {
+    "size": [
+     1056,
+     391
+    ],
+    "text": "12 persons were confirmed dead at the hospitals",
+    "lines": [
+     [
+      0.1809,
+      0.023,
+      0.7459,
+      0.1457
+     ],
+     [
+      0.0284,
+      0.2251,
+      0.1718,
+      0.1457
+     ]
+    ]
+   },
+   {
+    "size": [
+     1064,
+     391
+    ],
+    "text": "a large crowd of people had gathered to welcome him",
+    "lines": [
+     [
+      0.7631,
+      0.023,
+      0.1282,
+      0.1457
+     ],
+     [
+      0.0282,
+      0.2251,
+      0.8905,
+      0.1457
+     ]
+    ]
+   }
+  ],
+  "h": [
+   1000,
+   297
+  ]
  }
 };
