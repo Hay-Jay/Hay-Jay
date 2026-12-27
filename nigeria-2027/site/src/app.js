@@ -54,6 +54,9 @@ if (!window.ND_STANDALONE) {
 }
 const hoursAgo = iso => (Date.now() - new Date(iso)) / 36e5;
 const newsScore = n => -hoursAgo(n.at) + (n.pri - 1) * 18 + (n.pri === 3 && hoursAgo(n.at) < 36 ? 24 : 0);
+// some stories were tagged with a short name; map it to the candidate's id so filters and profile links find them
+const PEOPLE_IDS = { makinde:'seyi-makinde', sowore:'omoyele-sowore' };
+NEWS_ITEMS.forEach(n => { if (n.people) n.people = n.people.map(p => PEOPLE_IDS[p] || p); });
 const NEWS = { items: [...NEWS_ITEMS].sort((a, b) => newsScore(b) - newsScore(a)), latest: [...NEWS_ITEMS].sort((a, b) => new Date(b.at) - new Date(a.at)) };
 const ago = iso => { const h = hoursAgo(iso); if (h < 1) return 'Just now'; if (h < 24) return Math.floor(h) + 'h ago'; if (h < 48) return 'Yesterday'; return new Date(iso).toLocaleDateString('en-GB', {day:'numeric', month:'short'}); };
 
