@@ -1570,7 +1570,7 @@ const nxShot = (kind, body, o) => `<div class="shot ${kind}"${nxAt(o)}>${body}${
 const ph = (img, o0 = {}) => { const f = img.split('/').pop().slice(0, -4), st = STILL[f], d = st ? [st, 350] : PIC_H[f], o = d && (st || !o0.h) && d[1] ? { ...o0, h: d[0], y: d[1] } : o0; return nxShot('photo', `${nxBk(img)}<div class="pic${st ? ' still' : o.h ? ' mid' : ''}" style="${o.h ? `--h:${o.h}px;` : ''}${o.y !== undefined ? `--y:${o.y}px` : ''}"><img src="${img}" alt="" style="object-position:${o.pos || 'center'}"></div>`, o); };
 const duo2 = (a, b, o = {}) => nxShot('duo', `${nxBk(a)}<div class="half l"><img src="${a}" alt="" style="object-position:${o.pa || 'center'}"></div><div class="half r"><img src="${b}" alt="" style="object-position:${o.pb || 'center'}"></div><svg class="slash" viewBox="0 0 1080 1040"><path d="M626 0L452 1040" stroke="#3dff9a" stroke-width="12"/></svg>`, o);
 const bands = (list, o = {}) => { const h = Math.floor((o.h || 980) / list.length); return nxShot('bands', `${nxBk(list[0][0])}${list.map(([img, label, pos], i) => `<div class="band" data-in="${i % 2 ? 'right' : 'left'}" data-i="${i}"${o.says && o.says[i] ? ` data-say="${o.says[i].replace(/'/g, '&#39;')}"` : ''} style="top:${320 + i * h}px;height:${h}px"><img src="${img}" alt="" style="object-position:${pos || 'center'}">${label ? `<b>${label}</b>` : ''}</div>`).join('')}`, o); };
-const ONAME = { 'www.premiumtimesng.com': 'Premium Times', 'blueprint.ng': 'Blueprint', 'www.thisdaylive.com': 'ThisDay', 'factcheckhub.com': 'FactCheckHub', 'factcheckafrica.net': 'FactCheckAfrica' };
+const ONAME = { 'www.nigeriainfo.fm': 'Nigeria Info FM', 'www.premiumtimesng.com': 'Premium Times', 'blueprint.ng': 'Blueprint', 'www.thisdaylive.com': 'ThisDay', 'factcheckhub.com': 'FactCheckHub', 'factcheckafrica.net': 'FactCheckAfrica' };
 const mast = (a, d) => { const h = new URL(a.url).host, k = OUTLET[h]; return `<div class="mast">${k ? `<img src="assets/art/logo-${k}.png" alt="">` : `<b>${ONAME[h]}</b>`}<span>${/[a-z]/i.test(d) ? d : `${d} December 2026`}</span></div>`; };
 const hdImg = (k, a, w = 930, mh = 999) => { const z = Math.min(w / a.h[0], .9, mh / a.h[1]); return `<img class="hd" src="assets/art/${k}-h.jpg" alt="" style="width:${Math.round(a.h[0] * z)}px;height:${Math.round(a.h[1] * z)}px">`; };
 /* stack: [[key, day], ...] */
@@ -3631,16 +3631,16 @@ xPush('rank-2026-12-26', 'The Naija Decides Rank: all 18, in order (26 Dec)',
     id: 'news-2026-12-27',
     voice: 'eleven',
     title: 'The last 48 hours · Brief #7',
-    caption: "More than 40 people died at three Christmas events in two days. Here's what happened in the last 48 hours. 🇳🇬\n\n⭐ Calabar, Lagos and Bauchi: on Friday, 19 people died in a crush for free rice in Calabar. Vanguard says no giveaway was planned there. Daily Trust says at least three died in another in Lagos. On Saturday, a gate collapsed at Bauchi Government House, and the governor says about 20 women died.\n1️⃣ Kebbi: police arrest an ADC Senate candidate over a killing at an APC office. Atiku wants him released. Nothing has been proven in court.\n2️⃣ Obi's land: Premium Times says records show three Abuja plots in his name. His spokesman has replied.\n3️⃣ The 25% rule: why Wike wants Obi and Atiku below it in Rivers.\n❗ Voter cards: collection ends Thursday 31 Dec. Monday is a public holiday. Never sell your card.\n\nWhich one matters most to you? Comment the number 👇\n\nSources: Punch, The Sun, Tribune, Premium Times, Vanguard, Daily Trust (25 to 27 Dec 2026). Full stories on Naija Decides: link in bio. #Nigeria2027 #NigeriaDecides2027 #NaijaNews #PVC #INEC",
+    caption: "More than 50 people died in four crowd crushes in two days. Here's what happened in the last 48 hours. 🇳🇬\n\n⭐ Calabar, Lagos, Bauchi and Ebonyi: on Friday, 19 people died in a crush for free rice in Calabar. Vanguard says no giveaway was planned there. Daily Trust says at least three died in another in Lagos. On Saturday, a gate collapsed at Bauchi Government House, and the governor says about 20 women died. That evening, 11 more people died in Ebonyi, police say.\n1️⃣ Kebbi: police arrest an ADC Senate candidate over a killing at an APC office. Atiku wants him released. Nothing has been proven in court.\n2️⃣ Obi's land: Premium Times says records show three Abuja plots in his name. His spokesman has replied.\n3️⃣ The 25% rule: why Wike wants Obi and Atiku below it in Rivers.\n❗ Voter cards: collection ends Thursday 31 Dec. Monday is a public holiday. Never sell your card.\n\nWhich one matters most to you? Comment the number 👇\n\nSources: Punch, The Sun, Tribune, Premium Times, Vanguard, Daily Trust, Nigeria Info FM (25 to 27 Dec 2026). Full stories on Naija Decides: link in bio. #Nigeria2027 #NigeriaDecides2027 #NaijaNews #PVC #INEC",
     scenes: [
       nx('', '', '', '', [
-        ph(B7 + 'crowd.jpg', { xl: 1, head: 'Calabar. Lagos. <span class="y">Bauchi.</span>', credit: 'Photo: The Sun', pos: '58% center' }),
+        ph(B7 + 'crowd.jpg', { xl: 1, head: 'Calabar. Lagos. <span class="y">Bauchi. Ebonyi.</span>', credit: 'Photo: The Sun', pos: '58% center' }),
         ph(B7 + 'bauchi.jpg', { say: 'Two days', xl: 1, head: '25 & 26 <span class="y">December</span>', credit: 'Photo: Tribune', pos: '70% center' }),
-        foot('candle', 360, 0, 1, { say: 'More than forty', xl: 1, head: 'More than 40 <span class="y">people dead</span>', credit: 'Footage: Pexels' }),
+        foot('candle', 360, 0, 1, { say: 'More than fifty', xl: 1, head: 'More than 50 <span class="y">people dead</span>', credit: 'Footage: Pexels' }),
         ph(B7 + 'crowd.jpg', { say: 'What went wrong', xl: 1, head: 'What went <span class="y">wrong?</span>', credit: 'Photo: The Sun', pos: '16% center' }),
         t48("Here's what happened", 'Fri 25 to Sat 26 December', ['crowd', 'mera', 'obiA', 'bauchi', 'wike', 'atikuP', 'igp', 'tinubuP', 'seyi', 'boxes'].map(k => B7 + k + '.jpg')),
       ]),
-      nx('★', 'Top story', 'Calabar · Lagos · Bauchi', 'red', [
+      nx('★', 'Top story', 'Calabar · Lagos · Bauchi · Ebonyi', 'red', [
         bands([[B7 + 'crowd.jpg', 'Calabar', '50% 40%'], [B7 + 'bauchi.jpg', 'Bauchi', '70% 50%']], { credit: 'Photos: The Sun, Tribune' }),
         ph(B7 + 'crowd.jpg', { say: 'On Friday in', name: 'Calabar, Cross River', role: 'Christmas Day', head: '19 people <span class="y">died</span>', credit: 'Photo: The Sun', pos: '40% center' }),
         art('calsun', 25, 1, { say: 'in a crush', hl: 'crush for free', bk: B7 + 'crowd.jpg' }),
@@ -3655,7 +3655,9 @@ xPush('rank-2026-12-26', 'The Naija Decides Rank: all 18, in order (26 Dec)',
         ph(B7 + 'bauchi.jpg', { say: 'Then on Saturday', name: 'Bauchi', role: 'The hospital trauma centre', head: 'A gate <span class="y">collapsed</span>', credit: 'Photo: Tribune', pos: '66% center' }),
         art('bautrib', 26, 1, { say: 'at Bauchi Government', hl: 'as crowds came', bk: B7 + 'bauchi.jpg' }),
         art('bautrib', 26, 2, { say: 'He says about', hl: 'about twenty women', bk: B7 + 'bauchi.jpg', pill: 'Governor Bala Mohammed, of the APM' }),
-        ph(B7 + 'tinubuP.jpg', { say: 'Tinubu says we', name: 'Bola Tinubu', role: 'President, APC candidate', head: '“Improve <span class="y">how we give</span>”', credit: 'Photo: Punch', h: 860, y: 290, pos: '52% center' }),
+        art('ebonyi', 27, 1, { say: 'That evening', hl: 'eleven more people', bk: 'assets/b27/candle.jpg', pill: 'Confirmed by Ebonyi police' }),
+        art('ebonyi', 27, 2, { say: 'The cause isn\'t', hl: 'isn\'t confirmed', bk: 'assets/b27/candle.jpg' }),
+        ph(B7 + 'tinubuP.jpg', { say: 'On Calabar', name: 'Bola Tinubu', role: 'President, APC candidate', head: '“Improve <span class="y">how we give</span>”', credit: 'Photo: Punch', h: 860, y: 290, pos: '52% center' }),
         ph(B7 + 'obiB.jpg', { say: 'Obi says hunger', name: 'Peter Obi', role: 'NDC candidate', head: '“Hunger drove <span class="y">them there</span>”', credit: 'Photo: The Sun', h: 860, y: 290, pos: '46% center' }),
       ]),
       nx('1', 'The Kebbi arrest', 'ADC · APC · Police', 'red', [
@@ -3679,7 +3681,6 @@ xPush('rank-2026-12-26', 'The Naija Decides Rank: all 18, in order (26 Dec)',
         art('wike25', 26, 1, { say: 'to stop Obi', hl: 'stop Obi and', bk: B7 + 'wike.jpg' }),
         ph(B7 + 'boxes.jpg', { say: 'Why that number', xl: 1, head: 'Why <span class="y">25%?</span>', credit: 'Photo: The Sun', pos: '40% center' }),
         steps(B7 + 'boxes.jpg', [['To win in', '1', 'Get the most votes'], ['at least a quarter', '2', 'Get at least ¼ of the votes', 'in two-thirds of the states and Abuja', 1]], { say: 'To win in', head: 'Two rules <span class="y">to win</span>' }),
-        nxShot('g37h', `${nxBk(B7 + 'boxes.jpg')}<div class="g37">${ST37.map((s, i) => `<b data-in="up" data-i="${(i * .16).toFixed(2)}">${s}</b>`).join('')}</div>`, { say: 'So every state', head: 'Every state <span class="y">counts</span>' }),
       ]),
       nx('!', 'Your move', 'INEC voter cards', 'gold', [
         ph(B4 + 'pvc.jpg', { head: 'Collection ends <span class="y">Thursday 31 Dec</span>', credit: 'Photo: Daily Trust' }),
@@ -3693,18 +3694,18 @@ xPush('rank-2026-12-26', 'The Naija Decides Rank: all 18, in order (26 Dec)',
       ]),
       sources([
         '<b>The Sun</b>, 25 & 26 Dec 2026: Calabar deaths; Obi’s statement · <b>Punch</b>, 25 & 26 Dec: Tinubu’s statement; City Boy Movement; Kebbi police; Wike in Port Harcourt',
-        '<b>Tribune</b>, 26 Dec: Bauchi Government House · <b>Vanguard</b>, 25 to 27 Dec: police question and release the senator; no giveaway planned at the venue; Bauchi police investigation · <b>Daily Trust</b>, 26 Dec: Lagos deaths',
+        '<b>Tribune</b>, 26 Dec: Bauchi Government House · <b>Vanguard</b>, 25 to 27 Dec: police question and release the senator; no giveaway planned at the venue; Bauchi police investigation · <b>Daily Trust</b>, 26 Dec: Lagos deaths · <b>Nigeria Info FM</b>, 27 Dec: Ebonyi deaths, from the police',
         '<b>Premium Times</b>, 26 Dec: Atiku on the Kebbi arrest; Obi’s Abuja land records; his spokesman’s reply',
         'Voter cards: <b>Daily Trust</b>, 18 & 26 Dec; <b>Punch</b>, 21 Dec (public holidays) · The 25% rule: 1999 Constitution, section 134 · Articles are shown as published, highlights are ours',
       ]),
     ],
   });
   window.NARRATION['news-2026-12-27'] = [
-    ['serious', "Three Christmas events. Two days. More than forty people dead. What went wrong? Here's what happened in the last forty-eight hours."],
-    ['serious', "First, the Christmas tragedies. On Friday in Calabar, nineteen people died in a crush for free rice, at the office of the City Boy Movement, a group that supports President Tinubu. Many had heard that a senator, Asuquo Ekpenyong, would share rice. But Vanguard says no giveaway was planned there. Police questioned him and let him go. They say he told them the crowd came uninvited. The movement says it didn't organise anything. The same day, Daily Trust says at least three people died in another rice crush, in Falomo, Lagos. Then on Saturday, a gate collapsed at Bauchi Government House, as crowds came for a Christmas event with the governor. He says about twenty women died. Tinubu says we must improve how we give. Obi says hunger drove them there."],
+    ['serious', "Four deadly crowd crushes. Two days. More than fifty people dead. What went wrong? Here's what happened in the last forty-eight hours."],
+    ['serious', "First, the Christmas tragedies. On Friday in Calabar, nineteen people died in a crush for free rice, at the office of the City Boy Movement, a group that supports President Tinubu. Many had heard that a senator, Asuquo Ekpenyong, would share rice. But Vanguard says no giveaway was planned there. Police questioned him and let him go. They say he told them the crowd came uninvited. The movement says it didn't organise anything. The same day, Daily Trust says at least three people died in another rice crush, in Falomo, Lagos. Then on Saturday, a gate collapsed at Bauchi Government House, as crowds came to greet the governor. He says about twenty women died. That evening, eleven more people died in Ebonyi, police say. The cause isn't confirmed. On Calabar, Tinubu says we must improve how we give. Obi says hunger drove them there."],
     ['serious', "Number one. Kebbi. Police arrested the ADC's Senate candidate, Ibrahim Mera, and three others, after a man was killed at an APC office. Police allege he gave the attackers a vehicle. Atiku wants him released, and accuses the APC governor of ordering the arrest. But his statement doesn't answer the police claims. And nothing has been proven in court."],
     ['serious', "Number two. Obi's land. In January, Peter Obi said he doesn't have a house or land in Abuja. Premium Times says land records show three plots in his name. His spokesman says that if it's true, three plots is still modest for a former governor. The paper says that leaves its main findings unanswered."],
-    ['serious', "Number three. The twenty-five percent rule. Nyesom Wike, Tinubu's minister, told young people in Rivers to stop Obi and Atiku getting twenty-five percent there. Why that number? To win in the first round, the top candidate also needs at least a quarter of the votes in two-thirds of the states, and Abuja. So every state counts, even the ones a candidate loses."],
+    ['serious', "Number three. The twenty-five percent rule. Nyesom Wike, Tinubu's minister, told young people in Rivers to stop Obi and Atiku getting twenty-five percent there. Why that number? To win in the first round, the top candidate also needs at least a quarter of the votes in two-thirds of the states, and Abuja."],
     ['serious', "Your move. Your voter card. Collection ends on Thursday, and Monday is a public holiday. Daily Trust says some people are being offered cash for their cards. Don't sell. It's a crime. A fine of at least five million naira, at least two years in prison, or both. Go yourself, to your INEC local government office."],
     ['fired', "Your turn. The Christmas tragedies, the Kebbi arrest, Obi's land, or the twenty-five percent rule? Which one matters most to you? Comment the number."],
     ['calm', 'The sources are on screen.'],

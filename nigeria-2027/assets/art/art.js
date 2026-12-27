@@ -1700,5 +1700,51 @@ window.ART = {
    771,
    339
   ]
+ },
+ "ebonyi": {
+  "url": "https://www.nigeriainfo.fm/news/homepagelagos/11-die-11-hospitalised-in-ebonyi-community-stampede/",
+  "title": "11 Die, 11 Hospitalised in Ebonyi Community Stampede",
+  "q": [
+   {
+    "size": [
+     1074,
+     219
+    ],
+    "text": "11 victims died",
+    "lines": [
+     [
+      0.277,
+      0.0411,
+      0.2933,
+      0.2603
+     ]
+    ]
+   },
+   {
+    "size": [
+     1042,
+     363
+    ],
+    "text": "have yet to confirm what triggered the incident",
+    "lines": [
+     [
+      0.4291,
+      0.0248,
+      0.4951,
+      0.157
+     ],
+     [
+      0.0288,
+      0.2231,
+      0.4355,
+      0.157
+     ]
+    ]
+   }
+  ],
+  "h": [
+   1071,
+   374
+  ]
  }
 };
