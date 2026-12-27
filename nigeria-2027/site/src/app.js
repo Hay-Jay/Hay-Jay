@@ -278,7 +278,8 @@ const cand = id => C.find(c => c.id === id);
 const face = (c, s) => `<div class="face" style="--c:${c.c};${s ? `--s:${s}px;` : ''}${c.photo ? `background-image:url('${c.photo}');color:transparent` : ''}" role="img" aria-label="${esc(c.name)}">${c.photo ? '' : c.ini}</div>`;
 const copy = (text, ok) => navigator.clipboard.writeText(text).then(() => toast(ok || 'Copied'), () => toast('Copy blocked on this device'));
 const clip = (img, outlet, alt) => img ? `<div class="clip"><img src="${img}" alt="${esc(alt || 'Article screenshot')}" loading="lazy"><span class="outlet">${esc(outlet || '')}</span></div>` : '';
-const daysLeft = () => Math.max(0, Math.ceil((ELECTION - new Date()) / 864e5));
+const lagosDay = d => Math.floor((+d + 36e5) / 864e5); // calendar day in Lagos (UTC+1)
+const daysLeft = () => Math.max(0, lagosDay(ELECTION) - lagosDay(new Date()));
 
 /* ======================= VIEWS ======================= */
 // Latest short videos (also posted on TikTok and Instagram). Newest first.
