@@ -2445,5 +2445,36 @@ window.ART = {
    865,
    477
   ]
+ },
+ "b9fam": {
+  "url": "https://tribuneonlineng.com/otu-approves-n150m-calabar-stampede-victims-survivors/",
+  "title": "Governor Otu donates N150m to families of Marian road stampede victims, survivors",
+  "q": [
+   {
+    "size": [
+     996,
+     375
+    ],
+    "text": "N5 million be paid to each of the 22 bereaved families",
+    "lines": [
+     [
+      0.5979,
+      0.024,
+      0.3593,
+      0.136
+     ],
+     [
+      0.0301,
+      0.228,
+      0.7035,
+      0.136
+     ]
+    ]
+   }
+  ],
+  "h": [
+   997,
+   477
+  ]
  }
 };
