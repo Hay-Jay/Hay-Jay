@@ -1835,5 +1835,615 @@ window.ART = {
    1000,
    297
   ]
+ },
+ "b9bau": {
+  "url": "https://punchng.com/bauchi-stampede-i-feel-guilty-gov-apologises-to-victims-families/",
+  "title": "Bauchi stampede: I feel guilty, gov apologises to victims’ families",
+  "q": [
+   {
+    "size": [
+     993,
+     312
+    ],
+    "text": "I am sorry. I feel very guilty.",
+    "lines": [
+     [
+      0.833,
+      0.5353,
+      0.0927,
+      0.1826
+     ],
+     [
+      0.0302,
+      0.7885,
+      0.481,
+      0.1826
+     ]
+    ]
+   }
+  ],
+  "h": [
+   965,
+   297
+  ]
+ },
+ "b9let": {
+  "url": "https://punchng.com/obis-aide-releases-fidelity-letter-on-disputed-bank-account/",
+  "title": "Obi’s aide releases Fidelity letter on disputed bank account",
+  "q": [
+   {
+    "size": [
+     1044,
+     391
+    ],
+    "text": "account number 2280700013 existed in our records as of 2006",
+    "lines": [
+     [
+      0.4437,
+      0.2251,
+      0.3132,
+      0.1457
+     ],
+     [
+      0.0287,
+      0.4271,
+      0.8937,
+      0.1457
+     ]
+    ]
+   },
+   {
+    "size": [
+     1057,
+     233
+    ],
+    "text": "account number 2280700013 changed to 5070003367",
+    "lines": [
+     [
+      0.4503,
+      0.0386,
+      0.3095,
+      0.2446
+     ],
+     [
+      0.0284,
+      0.3777,
+      0.7168,
+      0.2446
+     ]
+    ]
+   },
+   {
+    "size": [
+     1065,
+     391
+    ],
+    "text": "PUNCH has not independently verified the authenticity of the letter",
+    "lines": [
+     [
+      0.2257,
+      0.023,
+      0.5947,
+      0.1457
+     ],
+     [
+      0.0282,
+      0.2251,
+      0.6902,
+      0.1457
+     ]
+    ]
+   }
+  ],
+  "h": [
+   1051,
+   297
+  ]
+ },
+ "b9obich": {
+  "url": "https://www.channelstv.com/2026/12/28/stampede-incidents-are-troubling-indication-of-hunger-poverty-govt-failure-obi/",
+  "title": "Stampede Incidents Are Troubling Indication Of Hunger, Poverty, Govt Failure – Obi",
+  "q": [
+   {
+    "size": [
+     1062,
+     531
+    ],
+    "text": "hunger, poverty and government failure",
+    "lines": [
+     [
+      0.5484,
+      0.7279,
+      0.3427,
+      0.1129
+     ],
+     [
+      0.0282,
+      0.8701,
+      0.5101,
+      0.1129
+     ]
+    ]
+   }
+  ],
+  "h": [
+   1063,
+   298
+  ]
+ },
+ "b9p52": {
+  "url": "https://punchng.com/stampede-deaths-hit-52-ig-vows-prosecution/",
+  "title": "Stampede deaths hit 52, IG vows prosecution",
+  "q": [
+   {
+    "size": [
+     1068,
+     628
+    ],
+    "text": "Cross River, Bauchi and Ebonyi states rose to 52",
+    "lines": [
+     [
+      0.311,
+      0.7691,
+      0.6609,
+      0.0907
+     ],
+     [
+      0.0281,
+      0.8949,
+      0.3064,
+      0.0907
+     ]
+    ]
+   },
+   {
+    "size": [
+     1068,
+     312
+    ],
+    "text": "would be investigated and prosecuted if found culpable",
+    "lines": [
+     [
+      0.1703,
+      0.5353,
+      0.8016,
+      0.1826
+     ],
+     [
+      0.0281,
+      0.7885,
+      0.2851,
+      0.1826
+     ]
+    ]
+   }
+  ],
+  "h": [
+   975,
+   207
+  ]
+ },
+ "b9ctc": {
+  "url": "https://punchng.com/inec-retains-atikus-name-pending-certified-judgment/",
+  "title": "INEC retains Atiku’s name pending certified judgment",
+  "q": [
+   {
+    "size": [
+     1067,
+     312
+    ],
+    "text": "remained on INEC's official portal as the ADC presidential candidate",
+    "lines": [
+     [
+      0.3772,
+      0.2821,
+      0.5419,
+      0.1826
+     ],
+     [
+      0.0281,
+      0.5353,
+      0.7737,
+      0.1826
+     ]
+    ]
+   }
+  ],
+  "h": [
+   945,
+   297
+  ]
+ },
+ "b9key": {
+  "url": "https://dailypost.ng/2026/12/28/2027-clarify-whether-atiku-will-contest-or-not-keyamo-to-inec/",
+  "title": "2027: Clarify whether Atiku will contest or not - Keyamo to INEC",
+  "q": [
+   {
+    "size": [
+     1025,
+     771
+    ],
+    "text": "to clarify whether former Vice President Atiku Abubakar remains the presidential candidate",
+    "lines": [
+     [
+      0.193,
+      0.3852,
+      0.7778,
+      0.1051
+     ],
+     [
+      0.0293,
+      0.5097,
+      0.8881,
+      0.1051
+     ],
+     [
+      0.0293,
+      0.6342,
+      0.6804,
+      0.1051
+     ]
+    ]
+   },
+   {
+    "size": [
+     1006,
+     483
+    ],
+    "text": "the court did not make any pronouncement on the candidacies of Atiku and Uba",
+    "lines": [
+     [
+      0.1536,
+      0.2174,
+      0.7097,
+      0.1677
+     ],
+     [
+      0.0298,
+      0.4161,
+      0.9313,
+      0.1677
+     ],
+     [
+      0.0298,
+      0.6149,
+      0.4398,
+      0.1677
+     ]
+    ]
+   }
+  ],
+  "h": [
+   1020,
+   332
+  ]
+ },
+ "b9uba": {
+  "url": "https://blueprint.ng/adc-faction-writes-inec-after-court-verdict-submits-atikus-replacement/",
+  "title": "ADC faction writes INEC after court verdict, submits Atiku’s replacement",
+  "q": [
+   {
+    "size": [
+     1058,
+     468
+    ],
+    "text": "demanding recognition of Chief Chris Uba as its presidential candidate",
+    "lines": [
+     [
+      0.4522,
+      0.5115,
+      0.4915,
+      0.1411
+     ],
+     [
+      0.0284,
+      0.6756,
+      0.7622,
+      0.1411
+     ],
+     [
+      0.0284,
+      0.8397,
+      0.2086,
+      0.1411
+     ]
+    ]
+   }
+  ],
+  "h": [
+   1048,
+   304
+  ]
+ },
+ "b9pt": {
+  "url": "https://www.premiumtimesng.com/news/top-news/935298-peter-obis-fake-account-premium-times-releases-authentic-fidelity-bank-letter-to-efcc.html",
+  "title": "Peter Obi’s Fake Account: PREMIUM TIMES releases authentic Fidelity Bank letter to EFCC",
+  "q": [
+   {
+    "size": [
+     1009,
+     303
+    ],
+    "text": "the account does not exist in Fidelity Bank",
+    "lines": [
+     [
+      0.8896,
+      0.2871,
+      0.0581,
+      0.1683
+     ],
+     [
+      0.0297,
+      0.5446,
+      0.7424,
+      0.1683
+     ]
+    ]
+   },
+   {
+    "size": [
+     1040,
+     693
+    ],
+    "text": "was not found from search conducted in our database",
+    "lines": [
+     [
+      0.0289,
+      0.4632,
+      0.8683,
+      0.0736
+     ],
+     [
+      0.0289,
+      0.5758,
+      0.1744,
+      0.0736
+     ]
+    ]
+   },
+   {
+    "size": [
+     1025,
+     381
+    ],
+    "text": "Hours later, he has not replied",
+    "lines": [
+     [
+      0.3336,
+      0.8425,
+      0.5626,
+      0.1339
+     ]
+    ]
+   }
+  ],
+  "h": [
+   1044,
+   500
+  ]
+ },
+ "b9ati": {
+  "url": "https://www.premiumtimesng.com/news/top-news/935270-in-kwara-atiku-pledges-to-tackle-insecurity-restore-subsidies-if-elected.html",
+  "title": "In Kwara, Atiku pledges to tackle insecurity, restore subsidies if elected",
+  "q": [
+   {
+    "size": [
+     1038,
+     381
+    ],
+    "text": "would restore fuel and electricity subsidies to ease the burden on citizens",
+    "lines": [
+     [
+      0.4949,
+      0.6378,
+      0.4146,
+      0.1339
+     ],
+     [
+      0.0289,
+      0.8425,
+      0.9229,
+      0.1339
+     ]
+    ]
+   }
+  ],
+  "h": [
+   1018,
+   376
+  ]
+ },
+ "b9ph": {
+  "url": "https://www.premiumtimesng.com/regional/north-central/935282-2027-atiku-adc-dismiss-claims-of-phone-ban-at-polling-units.html",
+  "title": "2027: Atiku, ADC dismiss claims of phone ban at polling units",
+  "q": [
+   {
+    "size": [
+     914,
+     147
+    ],
+    "text": "He did not refer to elections, polling units or restrictions on recording devices",
+    "lines": [
+     [
+      0.0328,
+      0.0612,
+      0.9344,
+      0.3469
+     ],
+     [
+      0.0328,
+      0.5918,
+      0.6836,
+      0.3469
+     ]
+    ]
+   },
+   {
+    "size": [
+     1048,
+     303
+    ],
+    "text": "Electoral guidelines permit voters to take phones to polling units",
+    "lines": [
+     [
+      0.0286,
+      0.0297,
+      0.9427,
+      0.1683
+     ],
+     [
+      0.0286,
+      0.2871,
+      0.2304,
+      0.1683
+     ]
+    ]
+   },
+   {
+    "size": [
+     1048,
+     303
+    ],
+    "text": "prohibit them from carrying the devices into voting cubicles",
+    "lines": [
+     [
+      0.3404,
+      0.2871,
+      0.5802,
+      0.1683
+     ],
+     [
+      0.0286,
+      0.5446,
+      0.5102,
+      0.1683
+     ]
+    ]
+   }
+  ],
+  "h": [
+   1019,
+   376
+  ]
+ },
+ "b9mak": {
+  "url": "https://punchng.com/2027-makinde-proposes-50-free-electricity-units-n200-credit-per-litre-of-petrol/",
+  "title": "2027: Makinde proposes 50 free electricity units, N200 credit per litre of petrol",
+  "q": [
+   {
+    "size": [
+     1050,
+     549
+    ],
+    "text": "providing eligible metered households with 50 free units of electricity monthly",
+    "lines": [
+     [
+      0.0286,
+      0.3042,
+      0.9048,
+      0.1038
+     ],
+     [
+      0.0286,
+      0.4481,
+      0.6148,
+      0.1038
+     ]
+    ]
+   },
+   {
+    "size": [
+     1066,
+     391
+    ],
+    "text": "would cost N420bn over six months",
+    "lines": [
+     [
+      0.524,
+      0.2251,
+      0.3749,
+      0.1457
+     ],
+     [
+      0.0282,
+      0.4271,
+      0.3058,
+      0.1457
+     ]
+    ]
+   }
+  ],
+  "h": [
+   1055,
+   318
+  ]
+ },
+ "b9obs": {
+  "url": "https://punchng.com/2027-obi-kwankwaso-pledge-to-tackle-insecurity-poverty-at-sokoto-rally/",
+  "title": "2027: Obi, Kwankwaso pledge to tackle insecurity, poverty at Sokoto rally",
+  "q": [
+   {
+    "size": [
+     1013,
+     312
+    ],
+    "text": "he pledged free and compulsory basic education",
+    "lines": [
+     [
+      0.3246,
+      0.0288,
+      0.6458,
+      0.1826
+     ],
+     [
+      0.0296,
+      0.2821,
+      0.3117,
+      0.1826
+     ]
+    ]
+   }
+  ],
+  "h": [
+   953,
+   387
+  ]
+ },
+ "b9bud": {
+  "url": "https://tribuneonlineng.com/tinubu-to-present-2027-budget-to-national-assembly-tuesday/",
+  "title": "Tinubu to present 2027 budget to National Assembly, Tuesday",
+  "q": [
+   {
+    "size": [
+     980,
+     375
+    ],
+    "text": "will present the 2027 Appropriation Bill to a joint session of the National Assembly on Tuesday",
+    "lines": [
+     [
+      0.3079,
+      0.228,
+      0.4214,
+      0.136
+     ],
+     [
+      0.0306,
+      0.432,
+      0.8299,
+      0.136
+     ],
+     [
+      0.0306,
+      0.636,
+      0.6247,
+      0.136
+     ]
+    ]
+   }
+  ],
+  "h": [
+   865,
+   477
+  ]
  }
 };

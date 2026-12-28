@@ -3713,6 +3713,107 @@ xPush('rank-2026-12-26', 'The Naija Decides Rank: all 18, in order (26 Dec)',
   ];
 }
 /* </b27> */
+/* <b29> */
+/* ---------------- Brief #8: the last 48 hours, 27 to 28 December (Tue 29 Dec, 00:00 WAT) ---------------- */
+{
+  const B7 = 'assets/b27/', B9 = 'assets/b29/';
+  window.VIDEOS.push({
+    id: 'news-2026-12-29',
+    voice: 'eleven',
+    title: 'The last 48 hours · Brief #8',
+    caption: "52 people dead. Two bank letters that don't match. And a phone ban that doesn't exist. Here's what happened in the last 48 hours. 🇳🇬\n\n⭐ Christmas tragedies: 19 dead in Calabar, 21 in Bauchi, 12 in Ebonyi. Daily Trust says at least three more died in Lagos. The police chief says careless organisers could be prosecuted. Obi calls it a failure of government. Senator Oshiomhole (APC) says handouts are as old as Nigeria and hardship isn't to blame.\n1️⃣ Obi's bank account: his aide shared a letter, said to be from Fidelity Bank, saying the account was real. Punch hasn't verified it. Premium Times published another Fidelity letter saying the bank couldn't find that number. No court has ruled on it.\n2️⃣ The ADC fight: Atiku was still on INEC's list on Saturday. A rival faction wants Chris Uba. The ADC says Atiku stays. Donald Duke says he hasn't stepped down for Obi.\n3️⃣ False: police did not ban phones at polling units. INEC says phones can come to the polling unit, but not into the voting cubicle.\n4️⃣ The promises: Atiku on subsidies, Makinde on free power units for eligible homes with meters, Obi on free basic education. Tinubu presents his 2027 budget on Tuesday.\n❗ Voter cards: collection ends Thursday 31 December.\n\nWhich one matters most to you? Comment the number 👇\n\nSources: Punch, Channels, Premium Times, Blueprint, Daily Post, Tribune, Vanguard, Daily Trust (23 to 28 Dec 2026). Full stories on Naija Decides: link in bio. #Nigeria2027 #NigeriaDecides2027 #NaijaNews #PVC #INEC",
+    scenes: [
+      nx('', '', '', '', [
+        ph(B7 + 'crowd.jpg', { xl: 1, head: '52 people <span class="y">dead</span>', credit: 'Photo: The Sun', pos: '40% center' }),
+        stack([['b9let', 28], ['b9pt', 28, 'letters that']], { say: 'Two bank letters', bk: B9 + 'obiL.jpg', top: 330, gap: 400, head: 'They <span class="y">don’t match</span>', pill: 'Headlines as published' }),
+        foot('phone', 360, 0, 1, { say: 'And a phone', xl: 1, head: 'Phone ban? <span class="y">False.</span>', credit: 'Footage: Mixkit' }),
+        t48("Here's what happened", 'Sun 27 to Mon 28 December', [B7 + 'bauchi', B9 + 'obiL', B9 + 'key', B9 + 'atikuC', B7 + 'boxes', B9 + 'makP', B9 + 'tinubuT', B9 + 'duke', B9 + 'gov', B7 + 'igp'].map(k => k + '.jpg')),
+      ]),
+      nx('★', 'Christmas tragedies', 'Calabar · Bauchi · Ebonyi', 'red', [
+        bands([[B7 + 'crowd.jpg', 'Calabar', '50% 40%'], [B7 + 'bauchi.jpg', 'Bauchi', '70% 50%']], { credit: 'Photos: The Sun, Tribune' }),
+        art('b9p52', 28, 1, { say: 'Police have now', hl: 'toll is fifty-two', bk: B7 + 'candle.jpg', pill: 'Lagos: at least 3 more, says Daily Trust' }),
+        ph(B7 + 'crowd2.jpg', { say: 'Nineteen in Calabar', name: 'Calabar, Cross River', role: 'City Boy Movement office, Christmas Day', head: '19 people <span class="y">died</span>', credit: 'Photo: Vanguard', h: 960, y: 250, pos: '40% center' }),
+        art('calcity', 26, 1, { say: "It says it didn't", hl: "didn't organise anything", bk: B7 + 'crowd.jpg', claim: 1, pill: 'by the City Boy Movement' }),
+        ph(B7 + 'bauchi.jpg', { say: 'Twenty-one in Bauchi', name: 'Bauchi', role: 'Outside the hospital trauma centre', head: '21 people <span class="y">died</span>', credit: 'Photo: Tribune', pos: '66% center' }),
+        ph(B9 + 'gov.jpg', { say: 'The governor told', name: 'Bala Mohammed', role: 'Governor of Bauchi, APM', credit: 'Photo: Daily Post', h: 900, y: 270, pos: '46% center' }),
+        art('b9bau', 27, 1, { say: 'I am sorry', hl: 'am sorry I', bk: B9 + 'gov.jpg' }),
+        ph(B7 + 'igp.jpg', { say: 'Now the police', name: 'Inspector-General of Police', role: 'Olatunji Disu', credit: 'Photo: Vanguard', h: 860, y: 286, pos: '46% center' }),
+        art('b9p52', 28, 2, { say: 'says careless organisers', hl: 'could be prosecuted', bk: B7 + 'igp.jpg' }),
+        art('b9obich', 28, 1, { say: 'Obi calls the', hl: 'a failure of', bk: B9 + 'obiL.jpg', pill: 'Peter Obi, NDC candidate' }),
+        ph(B9 + 'oshio.jpg', { say: 'APC senator Adams', name: 'Adams Oshiomhole', role: 'APC senator', head: 'Hardship <span class="y">isn’t to blame</span>', claim: 1, pill: 'by Senator Oshiomhole', credit: 'Photo: Vanguard', h: 900, y: 270, pos: '58% center' }),
+      ]),
+      nx('1', 'Obi’s bank account', 'Peter Obi · Fidelity Bank', 'gold', [
+        ph(B9 + 'obiL.jpg', { name: 'Peter Obi', role: 'NDC candidate', head: 'Was the <span class="y">account real?</span>', credit: 'Photo: Premium Times', h: 920, y: 260, pos: '62% center' }),
+        art('b9pt', 28, 1, { say: 'Premium Times says', hl: "that didn't exist", bk: B9 + 'obiL.jpg', claim: 1, pill: 'by Premium Times' }),
+        art('b9let', 28, 3, { say: 'On Monday his', hl: 'said to be', bk: B9 + 'obiL.jpg', pill: 'Letter 1 <span>shared by Obi’s aide</span>' }),
+        art('b9let', 28, 1, { say: 'It says the account', hl: 'account was real', bk: B9 + 'obiL.jpg', pill: 'Letter 1 <span>number hidden by us</span>' }),
+        art('b9let', 28, 2, { say: 'and its number', hl: 'number changed later', bk: B9 + 'obiL.jpg', pill: 'Letter 1 <span>number hidden by us</span>' }),
+        stack([['b9let', 28], ['b9pt', 28, 'Premium Times published']], { say: 'Hours after that', bk: B9 + 'obiL.jpg', top: 330, gap: 400, head: 'Two <span class="y">different letters</span>', pill: 'Headlines as published' }),
+        art('b9pt', 28, 2, { say: 'It says the bank', hl: "couldn't find that", bk: B9 + 'obiL.jpg', pill: 'Letter 2 <span>5 October, to the EFCC</span>' }),
+        art('b9pt', 28, 3, { say: 'We found no', hl: 'no public statement', bk: B9 + 'obiL.jpg' }),
+        ph(B9 + 'obiL.jpg', { say: 'And no court', name: 'Peter Obi', role: 'NDC candidate', head: 'No court <span class="y">has ruled</span>', credit: 'Photo: Premium Times', h: 920, y: 260, pos: '62% center' }),
+      ]),
+      nx('2', 'The ADC fight', 'Atiku · Uba · INEC', 'red', [
+        ph(B9 + 'atikuC.jpg', { name: 'Atiku Abubakar', role: 'ADC candidate', head: 'Is he still <span class="y">on the ballot?</span>', credit: 'Photo: Channels', h: 920, y: 260, pos: '56% center' }),
+        art('b9ctc', 27, 1, { say: 'Atiku was still', hl: "on INEC's list", bk: B9 + 'atikuC.jpg' }),
+        art('b9uba', 28, 1, { say: 'But a rival', hl: 'with Chris Uba', bk: B4 + 'gombe2.jpg', pill: 'The faction led by Nafiu Bala Gombe' }),
+        ph(B9 + 'key.jpg', { say: 'Festus Keyamo a', name: 'Festus Keyamo', role: 'Minister in Tinubu’s government', head: 'Wants INEC <span class="y">to clarify</span>', credit: 'Photo: Vanguard', h: 920, y: 260, pos: '48% center' }),
+        art('b9key', 28, 1, { say: 'says INEC must', hl: 'must settle it', bk: B9 + 'key.jpg' }),
+        art('adcsc', 23, 1, { say: 'An appeal court', hl: 'against the leaders', bk: B4 + 'supreme.jpg', pill: 'The ADC says it will go to the Supreme Court' }),
+        art('b9key', 28, 2, { say: "but it didn't rule", hl: "didn't rule on", bk: B9 + 'key.jpg', pill: 'Premium Times read the ruling the same way' }),
+        art('adcsc', 23, 2, { say: 'The ADC says', hl: 'he stays', bk: B9 + 'atikuC.jpg' }),
+        ph(B9 + 'duke.jpg', { say: 'And Donald Duke', name: 'Donald Duke', role: 'PRP candidate', head: 'Not stepping <span class="y">down for Obi</span>', pill: 'Vanguard <span>28 Dec</span>', credit: 'Photo: Vanguard', h: 900, y: 270, pos: '48% center' }),
+      ]),
+      nx('3', 'Fact-check: phones', 'Police · INEC', '', [
+        foot('phone2', 294, 0, 1, { name: 'Phones at polling units', head: 'Banned? <span class="y">No.</span>', credit: 'Footage: Mixkit' }),
+        art('b9ph', 28, 1, { say: 'A viral video', hl: 'has a false', bk: B4 + 'police.jpg', pill: 'About the police commissioner’s video' }),
+        art('b9ph', 28, 2, { say: "INEC's rule is", hl: 'You can bring', bk: B7 + 'boxes.jpg' }),
+        art('b9ph', 28, 3, { say: "But don't take", hl: 'the voting cubicle', bk: B7 + 'boxes.jpg' }),
+        foot('phone', 360, 150, 1, { say: "and don't photograph", head: 'No photos of <span class="y">anyone voting</span>', credit: 'Footage: Mixkit' }),
+      ]),
+      nx('4', 'The promises', 'Who pays for them?', 'gold', [
+        nxShot('bands', `${nxBk(B7 + 'boxes.jpg')}${[['atikuV', 'Atiku', '44% 30%'], ['makP', 'Makinde', '50% 30%'], ['obiL', 'Obi', '62% 30%'], ['tinubuT', 'Tinubu', '56% 40%']].map(([k, n, pos], i) => `<div class="band" data-in="${i % 2 ? 'right' : 'left'}" data-i="${i}" style="left:${i % 2 * 540}px;right:auto;width:540px;top:${322 + (i >> 1) * 490}px;height:490px"><img src="${B9}${k}.jpg" alt="" style="object-position:${pos}"><b>${n}</b></div>`).join('')}`, { credit: 'Photos: Vanguard, Punch, Premium Times, Tribune' }),
+        ph(B9 + 'atikuV.jpg', { say: 'Atiku bring', name: 'Atiku Abubakar', role: 'ADC candidate', head: 'Bring back <span class="y">subsidies</span>', credit: 'Photo: Vanguard', h: 900, y: 270, pos: '48% center' }),
+        art('b9ati', 28, 1, { say: 'and electricity subsidies', hl: 'electricity subsidies', bk: B9 + 'atikuV.jpg', pill: 'Atiku Abubakar, ADC' }),
+        ph(B9 + 'makP.jpg', { say: 'Makinde fifty', name: 'Seyi Makinde', role: 'APM candidate', head: '50 free units <span class="y">a month</span>', credit: 'Photo: Punch', h: 900, y: 270, pos: '50% center' }),
+        art('b9mak', 27, 1, { say: 'for homes with', hl: 'homes with a', bk: B9 + 'makP.jpg', pill: 'Seyi Makinde, APM' }),
+        art('b9mak', 27, 2, { say: 'using money now', hl: 'now spent on', bk: B9 + 'makP.jpg', pill: 'His own estimate' }),
+        ph(B9 + 'obiL.jpg', { say: 'Obi free', name: 'Peter Obi', role: 'NDC candidate', head: 'Free basic <span class="y">education</span>', credit: 'Photo: Premium Times', h: 900, y: 270, pos: '62% center' }),
+        art('b9obs', 28, 1, { say: 'compulsory basic education', hl: 'basic education', bk: B9 + 'obiL.jpg', pill: 'Peter Obi, NDC' }),
+        ph(B9 + 'tinubuT.jpg', { say: 'And President Tinubu', name: 'Bola Tinubu', role: 'President, APC candidate', head: 'His <span class="y">2027 budget</span>', credit: 'Photo: Tribune', h: 900, y: 270, pos: '56% center' }),
+        art('b9bud', 27, 1, { say: 'budget to lawmakers', hl: 'to lawmakers this', bk: B9 + 'tinubuT.jpg' }),
+        f18({ say: 'So ask every', head: 'Where will <span class="y">the money come from?</span>' }),
+      ]),
+      nx('!', 'Your move', 'INEC voter cards', 'gold', [
+        ph(B4 + 'pvc.jpg', { head: 'Your <span class="y">voter card</span>', credit: 'Photo: Daily Trust' }),
+        foot('hourglass', 300, 0, 1, { say: 'INEC says collection', xl: 1, head: 'Ends Thursday <span class="y">31 Dec</span>', credit: 'Footage: Mixkit' }),
+        ph(B4 + 'inec.jpg', { say: 'Go yourself', name: 'Go yourself', head: 'Your INEC <span class="y">local govt office</span>', h: 640, y: 320 }),
+        ph(B4 + 'pvc.jpg', { say: 'No card no', xl: 1, head: 'No card, <span class="y">no vote</span>', credit: 'Photo: Daily Trust', pos: '30% center' }),
+      ]),
+      nx('?', 'Your turn', 'Comment the number', '', [
+        `<div class="shot">${nxBk(B7 + 'crowd.jpg')}${[['★', 'red', 'Christmas tragedies', B7 + 'bauchi.jpg', '70% 50%'], ['1', 'gold', 'The bank letters', B9 + 'obiL.jpg', '62% 32%'], ['2', 'red', 'The ADC fight', B9 + 'atikuC.jpg', '56% 10%'], ['3', '', 'The phone rumour', B9 + 'phone.jpg', '50% 50%'], ['4', 'gold', 'The promises', B7 + 'boxes.jpg', '40% 60%']].map(([n, c, t, i, pos], j) => `<div class="pick" data-in="${j % 2 ? 'right' : 'left'}" data-i="${j}" style="top:${322 + j * 192}px;height:192px"><img src="${i}" alt="" style="position:absolute;top:0;right:0;width:660px;object-position:${pos};-webkit-mask-image:linear-gradient(90deg,transparent,#000 38%);mask-image:linear-gradient(90deg,transparent,#000 38%)"><div><span class="nb-num ${c}">${n}</span>${t}</div></div>`).join('')}</div>`,
+      ]),
+      sources([
+        '<b>Punch</b>, 26 to 28 Dec 2026: 52 deaths in three states; City Boy Movement; Bauchi governor; the aide’s letter; INEC’s candidate list; Makinde; Obi in Sokoto · <b>Daily Trust</b>, 26 Dec: Lagos deaths',
+        '<b>Premium Times</b>, 28 Dec: the 5 October Fidelity letter; the phone claim; Atiku in Kwara · <b>Channels</b>, 28 Dec: Obi on the deaths · <b>Vanguard</b>, 28 Dec: Oshiomhole; Duke; the two letters',
+        '<b>Blueprint</b>, 28 Dec: the ADC faction’s letter to INEC · <b>Daily Post</b>, 28 Dec: Keyamo · <b>Tribune</b>, 23 & 27 Dec: ADC on the court ruling; the 2027 budget',
+        'Voter card deadline: INEC · Phones: INEC’s 2026 election guidelines · Articles are shown as published, highlights are ours, bank account numbers hidden by us',
+      ]),
+    ],
+  });
+  window.NARRATION['news-2026-12-29'] = [
+    ['serious', "Fifty-two people dead. Two bank letters that don't match. And a phone ban that doesn't exist. Here's what happened in the last forty-eight hours."],
+    ['serious', "First, the Christmas tragedies. Police have now confirmed twelve deaths in Ebonyi, so the toll is fifty-two in three states. Nineteen in Calabar, at the office of a group that backs President Tinubu. It says it didn't organise anything. Twenty-one in Bauchi, after a gate collapsed at Government House. The governor told families: I am sorry. I feel very guilty. Now the police chief says careless organisers could be prosecuted. Obi calls the deaths a failure of government. APC senator Adams Oshiomhole says handouts are as old as Nigeria, and hardship isn't to blame."],
+    ['serious', "Number one. Obi's bank account. Premium Times says Peter Obi declared a bank account that didn't exist, in two thousand and six, and again in twenty ten. On Monday, his aide shared a letter, said to be from Fidelity Bank. It says the account was real, and its number changed later. Hours after that, Premium Times published a different Fidelity letter. It says the bank couldn't find that number. We found no public statement from the bank to settle it. And no court has ruled on it."],
+    ['serious', "Number two. Who is the ADC's candidate? Atiku was still on INEC's list this weekend. But a rival faction wants him replaced with Chris Uba. Festus Keyamo, a minister under Tinubu, says INEC must settle it before voting day. An appeal court ruled against the leaders who ran the primary Atiku won, but it didn't rule on him. The ADC says he stays. And Donald Duke says he has not stepped down for Obi. Opposition parties are still talking."],
+    ['serious', "Number three. No, police did not ban phones at polling units. A viral video of the Lagos police commissioner has a false caption. INEC's rule is simple. You can bring your phone to the polling unit. But don't take it into the voting cubicle, and don't photograph anyone voting."],
+    ['serious', "Number four. The promises. Atiku: bring back fuel and electricity subsidies. Makinde: fifty free units of power a month for homes with a meter, using money now spent on subsidies. Obi: free, compulsory basic education. And President Tinubu takes his twenty twenty-seven budget to lawmakers this Tuesday. So ask every candidate: where will the money come from?"],
+    ['serious', "Your move. Your voter card. INEC says collection ends this Thursday, December thirty-first. Go yourself, to your INEC local government office. No card, no vote."],
+    ['fired', "Your turn. The Christmas tragedies, the bank letters, the ADC fight, the phone rumour, or the promises? Which one matters most to you? Comment the number."],
+    ['calm', 'The sources are on screen.'],
+  ];
+}
+/* </b29> */
 })();
 
 /* Closing promo for the Naija Decides website, added to every video. */
