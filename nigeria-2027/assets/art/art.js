@@ -2476,5 +2476,73 @@ window.ART = {
    997,
    477
   ]
+ },
+ "b9nop": {
+  "url": "https://www.channelstv.com/2026/12/28/just-in-no-postponement-of-2027-election-inec-chairman-assures-nigerians/",
+  "title": "No Postponement Of 2027 Election, INEC Chairman Assures Nigerians",
+  "q": [
+   {
+    "size": [
+     1054,
+     229
+    ],
+    "text": "insisting that the commission was on course to conduct the elections as scheduled",
+    "lines": [
+     [
+      0.7224,
+      0.0393,
+      0.1737,
+      0.2619
+     ],
+     [
+      0.0285,
+      0.3691,
+      0.9431,
+      0.2619
+     ],
+     [
+      0.0285,
+      0.6989,
+      0.5305,
+      0.2619
+     ]
+    ]
+   }
+  ],
+  "h": [
+   862,
+   298
+  ]
+ },
+ "b9fid": {
+  "url": "https://thenicheng.com/breaking-fidelity-bank-confirms-authenticity-of-letter-on-peter-obis-account-number/",
+  "title": "BREAKING: Fidelity Bank confirms authenticity of letter on Peter Obi’s account number",
+  "q": [
+   {
+    "size": [
+     990,
+     232
+    ],
+    "text": "We can confirm the letter was issued by the Bank",
+    "lines": [
+     [
+      0.6309,
+      0.0389,
+      0.3388,
+      0.2462
+     ],
+     [
+      0.0303,
+      0.3769,
+      0.7087,
+      0.2462
+     ]
+    ]
+   }
+  ],
+  "h": [
+   1017,
+   593
+  ]
  }
 };

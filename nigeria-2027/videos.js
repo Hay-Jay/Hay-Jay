@@ -1570,7 +1570,7 @@ const nxShot = (kind, body, o) => `<div class="shot ${kind}"${nxAt(o)}>${body}${
 const ph = (img, o0 = {}) => { const f = img.split('/').pop().slice(0, -4), st = STILL[f], d = st ? [st, 350] : PIC_H[f], o = d && (st || !o0.h) && d[1] ? { ...o0, h: d[0], y: d[1] } : o0; return nxShot('photo', `${nxBk(img)}<div class="pic${st ? ' still' : o.h ? ' mid' : ''}" style="${o.h ? `--h:${o.h}px;` : ''}${o.y !== undefined ? `--y:${o.y}px` : ''}"><img src="${img}" alt="" style="object-position:${o.pos || 'center'}"></div>`, o); };
 const duo2 = (a, b, o = {}) => nxShot('duo', `${nxBk(a)}<div class="half l"><img src="${a}" alt="" style="object-position:${o.pa || 'center'}"></div><div class="half r"><img src="${b}" alt="" style="object-position:${o.pb || 'center'}"></div><svg class="slash" viewBox="0 0 1080 1040"><path d="M626 0L452 1040" stroke="#3dff9a" stroke-width="12"/></svg>`, o);
 const bands = (list, o = {}) => { const h = Math.floor((o.h || 980) / list.length); return nxShot('bands', `${nxBk(list[0][0])}${list.map(([img, label, pos], i) => `<div class="band" data-in="${i % 2 ? 'right' : 'left'}" data-i="${i}"${o.says && o.says[i] ? ` data-say="${o.says[i].replace(/'/g, '&#39;')}"` : ''} style="top:${320 + i * h}px;height:${h}px"><img src="${img}" alt="" style="object-position:${pos || 'center'}">${label ? `<b>${label}</b>` : ''}</div>`).join('')}`, o); };
-const ONAME = { 'www.nigeriainfo.fm': 'Nigeria Info FM', 'www.premiumtimesng.com': 'Premium Times', 'blueprint.ng': 'Blueprint', 'www.thisdaylive.com': 'ThisDay', 'factcheckhub.com': 'FactCheckHub', 'factcheckafrica.net': 'FactCheckAfrica' };
+const ONAME = { 'www.nigeriainfo.fm': 'Nigeria Info FM', 'www.premiumtimesng.com': 'Premium Times', 'blueprint.ng': 'Blueprint', 'www.thisdaylive.com': 'ThisDay', 'factcheckhub.com': 'FactCheckHub', 'factcheckafrica.net': 'FactCheckAfrica', 'thenicheng.com': 'TheNiche' };
 const mast = (a, d) => { const h = new URL(a.url).host, k = OUTLET[h]; return `<div class="mast">${k ? `<img src="assets/art/logo-${k}.png" alt="">` : `<b>${ONAME[h]}</b>`}<span>${/[a-z]/i.test(d) ? d : `${d} December 2026`}</span></div>`; };
 const hdImg = (k, a, w = 930, mh = 999) => { const z = Math.min(w / a.h[0], .9, mh / a.h[1]); return `<img class="hd" src="assets/art/${k}-h.jpg" alt="" style="width:${Math.round(a.h[0] * z)}px;height:${Math.round(a.h[1] * z)}px">`; };
 /* stack: [[key, day], ...] */
@@ -3714,14 +3714,14 @@ xPush('rank-2026-12-26', 'The Naija Decides Rank: all 18, in order (26 Dec)',
 }
 /* </b27> */
 /* <b29> */
-/* ---------------- Brief #8: the last 48 hours, 27 to 28 December (Tue 29 Dec, 00:00 WAT) ---------------- */
+/* ---------------- Brief #8: the last 48 hours, 27 to 28 December (Tue 29 Dec) ---------------- */
 {
   const B7 = 'assets/b27/', B9 = 'assets/b29/';
   window.VIDEOS.push({
     id: 'news-2026-12-29',
     voice: 'eleven',
     title: 'The last 48 hours · Brief #8',
-    caption: "At least 52 people dead. Two bank letters that don't match. And a phone ban that doesn't exist. Here's what happened in the last 48 hours. 🇳🇬\n\n⭐ Christmas tragedies: police count 52 dead: 19 in Calabar, 21 in Bauchi, 12 in Ebonyi. Cross River State says it's paying 22 bereaved families in Calabar. Daily Trust says at least three more died in Lagos. The police chief says careless organisers could be prosecuted. Obi calls it a failure of government. Senator Oshiomhole (APC) says handouts are as old as Nigeria and hardship isn't to blame.\n1️⃣ Obi's bank account: his aide shared a letter, said to be from Fidelity Bank, saying the account was real. Punch hasn't verified it. Premium Times published another Fidelity letter saying the bank couldn't find that number. No court has ruled on it.\n2️⃣ The ADC fight: Atiku was still on INEC's list on Saturday. A rival faction wants Chris Uba. The ADC says Atiku stays. Donald Duke says he hasn't stepped down for Obi.\n3️⃣ False: police did not ban phones at polling units. INEC says phones can come to the polling unit, but not into the voting cubicle.\n4️⃣ The promises: Atiku on subsidies, Makinde on free power units for eligible homes with meters, Obi on free basic education. Tinubu presents his 2027 budget on Tuesday.\n❗ Voter cards: collection ends Thursday 31 December.\n\nWhich one matters most to you? Comment the number 👇\n\nSources: Punch, Channels, Premium Times, Blueprint, Daily Post, Tribune, Vanguard, Daily Trust (23 to 28 Dec 2026). Full stories on Naija Decides: link in bio. #Nigeria2027 #NigeriaDecides2027 #NaijaNews #PVC #INEC",
+    caption: "At least 52 people dead. Two bank letters that don't match. And a phone ban that doesn't exist. Here's what happened in the last 48 hours. 🇳🇬\n\n⭐ Christmas tragedies: police count 52 dead: 19 in Calabar, 21 in Bauchi, 12 in Ebonyi. Cross River State says it's paying 22 bereaved families in Calabar. Daily Trust says at least three more died in Lagos. The police chief says careless organisers could be prosecuted. Obi calls it a failure of government. Senator Oshiomhole (APC) says handouts are as old as Nigeria and hardship isn't to blame.\n1️⃣ Obi's bank account: his aide shared a Fidelity Bank letter saying the account was real, and the bank has confirmed it wrote it. Premium Times published an earlier Fidelity letter saying the bank couldn't find that number. We found no public explanation of the difference. No court has ruled on it.\n2️⃣ The ADC fight: Atiku was still on INEC's list on Saturday. A rival faction wants Chris Uba. The ADC says Atiku stays. Donald Duke says he hasn't stepped down for Obi.\n3️⃣ False: police did not ban phones at polling units. INEC says phones can come to the polling unit, but not into the voting cubicle.\n4️⃣ The promises: Atiku on subsidies, Makinde on free power units for eligible homes with meters, Obi on free basic education. Tinubu presents his 2027 budget on Tuesday.\n❗ INEC's chairman says there'll be no postponement. Voter card collection ends Thursday 31 December.\n\nWhich one matters most to you? Comment the number 👇\n\nSources: Punch, Channels, Premium Times, TheNiche, Blueprint, Daily Post, Tribune, Vanguard, Daily Trust (23 to 28 Dec 2026). Full stories on Naija Decides: link in bio. #Nigeria2027 #NigeriaDecides2027 #NaijaNews #PVC #INEC",
     scenes: [
       nx('', '', '', '', [
         ph(B7 + 'crowd.jpg', { xl: 1, head: 'At least 52 <span class="y">people dead</span>', credit: 'Photo: The Sun', pos: '40% center' }),
@@ -3746,12 +3746,12 @@ xPush('rank-2026-12-26', 'The Naija Decides Rank: all 18, in order (26 Dec)',
       nx('1', 'Obi’s bank account', 'Peter Obi · Fidelity Bank', 'gold', [
         ph(B9 + 'obiL.jpg', { name: 'Peter Obi', role: 'NDC candidate', head: 'Was the <span class="y">account real?</span>', credit: 'Photo: Premium Times', h: 920, y: 260, pos: '62% center' }),
         art('b9pt', 28, 1, { say: 'Premium Times says', hl: "that didn't exist", bk: B9 + 'obiL.jpg', claim: 1, pill: 'by Premium Times' }),
-        art('b9let', 28, 3, { say: 'On Monday his', hl: 'said to be', bk: B9 + 'obiL.jpg', pill: 'Letter 1 <span>shared by Obi’s aide</span>' }),
-        art('b9let', 28, 1, { say: 'It says the account', hl: 'account was real', bk: B9 + 'obiL.jpg', pill: 'Letter 1 <span>number hidden by us</span>' }),
+        art('b9let', 28, 1, { say: 'On Monday his', hl: 'account was real', bk: B9 + 'obiL.jpg', pill: 'Letter 1 <span>shared by Obi’s aide</span>' }),
         art('b9let', 28, 2, { say: 'and its number', hl: 'number changed later', bk: B9 + 'obiL.jpg', pill: 'Letter 1 <span>number hidden by us</span>' }),
         stack([['b9let', 28], ['b9pt', 28, 'Premium Times published']], { say: 'Hours after that', bk: B9 + 'obiL.jpg', top: 330, gap: 400, head: 'Two <span class="y">different letters</span>', pill: 'Headlines as published' }),
         art('b9pt', 28, 2, { say: 'It says the bank', hl: "couldn't find that", bk: B9 + 'obiL.jpg', pill: 'Letter 2 <span>5 October, to the EFCC</span>' }),
-        art('b9pt', 28, 3, { say: 'We found no', hl: 'no public statement', bk: B9 + 'obiL.jpg' }),
+        art('b9fid', 28, 1, { say: 'Then on Monday', hl: 'confirmed it wrote', bk: B9 + 'obiL.jpg', pill: 'Letter 1 <span>confirmed by the bank</span>' }),
+        stack([['b9fid', 28], ['b9pt', 28, 'why the two']], { say: 'We found no', bk: B9 + 'obiL.jpg', top: 330, gap: 400, head: 'Why the <span class="y">difference?</span>', pill: 'No public explanation found' }),
         ph(B9 + 'obiL.jpg', { say: 'And no court', name: 'Peter Obi', role: 'NDC candidate', head: 'No court <span class="y">has ruled</span>', credit: 'Photo: Premium Times', h: 920, y: 260, pos: '62% center' }),
       ]),
       nx('2', 'The ADC fight', 'Atiku · Uba · INEC', 'red', [
@@ -3786,8 +3786,10 @@ xPush('rank-2026-12-26', 'The Naija Decides Rank: all 18, in order (26 Dec)',
         f18({ say: 'So ask every', head: 'Where will <span class="y">the money come from?</span>' }),
       ]),
       nx('!', 'Your move', 'INEC voter cards', 'gold', [
-        ph(B4 + 'pvc.jpg', { head: 'Your <span class="y">voter card</span>', credit: 'Photo: Daily Trust' }),
-        foot('hourglass', 300, 0, 1, { say: 'INEC says collection', xl: 1, head: 'Ends Thursday <span class="y">31 Dec</span>', credit: 'Footage: Mixkit' }),
+        ph(B9 + 'amup.jpg', { name: 'Joash Amupitan', role: 'INEC chairman', head: 'Election date <span class="y">stays</span>', credit: 'Photo: Vanguard', h: 900, y: 270, pos: '46% center' }),
+        art('b9nop', 28, 1, { say: "says there'll", hl: 'no postponement', bk: B9 + 'amup.jpg', pill: 'Voting day <span>Saturday 16 January</span>' }),
+        ph(B4 + 'pvc.jpg', { say: 'So get your', head: 'Your <span class="y">voter card</span>', credit: 'Photo: Daily Trust' }),
+        foot('hourglass', 300, 0, 1, { say: 'Collection ends this', xl: 1, head: 'Ends Thursday <span class="y">31 Dec</span>', credit: 'Footage: Mixkit' }),
         ph(B4 + 'inec.jpg', { say: 'Go yourself', name: 'Go yourself', head: 'Your INEC <span class="y">local govt office</span>', h: 640, y: 320 }),
         ph(B4 + 'pvc.jpg', { say: 'No card no', xl: 1, head: 'No card, <span class="y">no vote</span>', credit: 'Photo: Daily Trust', pos: '30% center' }),
       ]),
@@ -3796,7 +3798,7 @@ xPush('rank-2026-12-26', 'The Naija Decides Rank: all 18, in order (26 Dec)',
       ]),
       sources([
         '<b>Punch</b>, 26 to 28 Dec 2026: 52 deaths in three states; City Boy Movement; Bauchi governor; the aide’s letter; INEC’s candidate list; Makinde; Obi in Sokoto · <b>Daily Trust</b>, 26 Dec: Lagos deaths',
-        '<b>Premium Times</b>, 28 Dec: the 5 October Fidelity letter; the phone claim; Atiku in Kwara · <b>Channels</b>, 28 Dec: Obi on the deaths · <b>Vanguard</b>, 28 Dec: Oshiomhole; Duke; the two letters',
+        '<b>Premium Times</b>, 28 Dec: the 5 October Fidelity letter; the phone claim; Atiku in Kwara · <b>Channels</b>, 28 Dec: Obi on the deaths; INEC’s chairman · <b>TheNiche</b>, 28 Dec: the bank’s confirmation · <b>Vanguard</b>, 28 Dec: Oshiomhole; Duke; the two letters',
         '<b>Blueprint</b>, 28 Dec: the ADC faction’s letter to INEC · <b>Daily Post</b>, 28 Dec: Keyamo · <b>Tribune</b>, 23, 27 & 28 Dec: ADC on the court ruling; the 2027 budget; Cross River’s payments',
         'Voter card deadline: INEC · Phones: INEC’s 2026 election guidelines · Articles are shown as published, highlights are ours, bank account numbers hidden by us',
       ]),
@@ -3805,11 +3807,11 @@ xPush('rank-2026-12-26', 'The Naija Decides Rank: all 18, in order (26 Dec)',
   window.NARRATION['news-2026-12-29'] = [
     ['serious', "Fifty-two people dead. Two bank letters that don't match. And a phone ban that doesn't exist. Here's what happened in the last forty-eight hours."],
     ['serious', "First, the Christmas tragedies. Police have now confirmed twelve deaths in Ebonyi, so their count is fifty-two in three states. Nineteen in Calabar, at the office of a group that backs President Tinubu. But the state says it's paying twenty-two bereaved families there. The group says it didn't organise anything. Twenty-one in Bauchi, after a gate collapsed at Government House. The governor told families: I am sorry. I feel very guilty. Now the police chief says careless organisers could be prosecuted. Obi calls the deaths a failure of government. APC senator Adams Oshiomhole says handouts are as old as Nigeria, and hardship isn't to blame."],
-    ['serious', "Number one. Obi's bank account. Premium Times says Peter Obi declared a bank account that didn't exist, in two thousand and six, and again in twenty ten. On Monday, his aide shared a letter, said to be from Fidelity Bank. It says the account was real, and its number changed later. Hours after that, Premium Times published a different Fidelity letter. It says the bank couldn't find that number. We found no public statement from the bank to settle it. And no court has ruled on it."],
+    ['serious', "Number one. Obi's bank account. Premium Times says Peter Obi declared a bank account that didn't exist, in two thousand and six, and again in twenty ten. On Monday, his aide shared a letter from Fidelity Bank. It says the account was real, and its number changed later. Hours after that, Premium Times published a different Fidelity letter. It says the bank couldn't find that number. Then on Monday night, the bank confirmed it wrote the first letter. We found no public explanation of why the two don't match. And no court has ruled on it."],
     ['serious', "Number two. Who is the ADC's candidate? Atiku was still on INEC's list this weekend. But a rival faction wants him replaced with Chris Uba. Festus Keyamo, a minister under Tinubu, says INEC must settle it before voting day. An appeal court ruled against the leaders who ran the primary Atiku won, but it didn't rule on him. The ADC says he stays. And Donald Duke says he has not stepped down for Obi. Opposition parties are still talking."],
     ['serious', "Number three. No, police did not ban phones at polling units. A viral video of the Lagos police commissioner has a false caption. INEC's rule is simple. You can bring your phone to the polling unit. But don't take it into the voting cubicle, and don't photograph anyone voting."],
     ['serious', "Number four. The promises. Atiku: bring back fuel and electricity subsidies. Makinde: fifty free units of power a month for homes with a meter, using money now spent on subsidies. Obi: free, compulsory basic education. And President Tinubu takes his twenty twenty-seven budget to lawmakers this Tuesday. So ask every candidate: where will the money come from?"],
-    ['serious', "Your move. Your voter card. INEC says collection ends this Thursday, December thirty-first. Go yourself, to your INEC local government office. No card, no vote."],
+    ['serious', "Your move. INEC's chairman says there'll be no postponement. So get your voter card. Collection ends this Thursday, December thirty-first. Go yourself, to your INEC local government office. No card, no vote."],
     ['fired', "Your turn. The Christmas tragedies, the bank letters, the ADC fight, the phone rumour, or the promises? Which one matters most to you? Comment the number."],
     ['calm', 'The sources are on screen.'],
   ];
