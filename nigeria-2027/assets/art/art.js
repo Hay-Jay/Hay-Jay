@@ -3503,5 +3503,161 @@ window.ART = {
    1048,
    459
   ]
+ },
+ "b31ext": {
+  "url": "https://punchng.com/inec-extends-pvc-collection-deadline-to-january-7/",
+  "title": "INEC extends PVC collection deadline to January 7",
+  "q": [
+   {
+    "size": [
+     1063,
+     391
+    ],
+    "text": "from December 31, 2026, to January 7, 2027",
+    "lines": [
+     [
+      0.7399,
+      0.4271,
+      0.0933,
+      0.1457
+     ],
+     [
+      0.0282,
+      0.6292,
+      0.7557,
+      0.1457
+     ]
+    ]
+   },
+   {
+    "size": [
+     1056,
+     312
+    ],
+    "text": "PVCs must be collected in person. Collection by proxy is not allowed",
+    "lines": [
+     [
+      0.0284,
+      0.5353,
+      0.9392,
+      0.1826
+     ],
+     [
+      0.0284,
+      0.7885,
+      0.3958,
+      0.1826
+     ]
+    ]
+   },
+   {
+    "size": [
+     1047,
+     391
+    ],
+    "text": "would remain operational until January 15, 2027",
+    "lines": [
+     [
+      0.8253,
+      0.2251,
+      0.1218,
+      0.1457
+     ],
+     [
+      0.0286,
+      0.4271,
+      0.8142,
+      0.1457
+     ]
+    ]
+   },
+   {
+    "size": [
+     1043,
+     312
+    ],
+    "text": "who must collect their physical PVCs on or before January 7, 2027",
+    "lines": [
+     [
+      0.1727,
+      0.5353,
+      0.7986,
+      0.1826
+     ],
+     [
+      0.0288,
+      0.7885,
+      0.501,
+      0.1826
+     ]
+    ]
+   }
+  ],
+  "h": [
+   870,
+   297
+  ]
+ },
+ "b31arr": {
+  "url": "https://dailytrust.com/55-arrested-over-destruction-of-campaign-billboards-in-kaduna/",
+  "title": "55 Arrested Over Destruction Of Campaign Billboards In Kaduna",
+  "q": [
+   {
+    "size": [
+     1068,
+     818
+    ],
+    "text": "has arrested 55 suspects over the destruction of campaign billboards",
+    "lines": [
+     [
+      0.0281,
+      0.1232,
+      0.9438,
+      0.0807
+     ],
+     [
+      0.0281,
+      0.2353,
+      0.9282,
+      0.0807
+     ]
+    ]
+   }
+  ],
+  "h": [
+   942,
+   339
+  ]
+ },
+ "pvcpt": {
+  "url": "https://www.premiumtimesng.com/news/top-news/935822-inec-extends-pvc-collection-deadline-by-one-week.html",
+  "title": "INEC extends PVC collection deadline by one week",
+  "q": [
+   {
+    "size": [
+     1027,
+     303
+    ],
+    "text": "registered voters now have until 7 January 2027 to collect their PVCs",
+    "lines": [
+     [
+      0.4279,
+      0.2871,
+      0.5025,
+      0.1683
+     ],
+     [
+      0.0292,
+      0.5446,
+      0.7857,
+      0.1683
+     ]
+    ]
+   }
+  ],
+  "h": [
+   1014,
+   376
+  ]
  }
 };
