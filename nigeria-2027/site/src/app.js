@@ -96,10 +96,11 @@ Object.assign(S, {
   oxford:{t:'Oxford-Metro poll via Tribune, Sep 2026',u:'https://tribuneonlineng.com/2027-tinubu-edges-peter-obi-by-1-55-in-oxford-metro-poll/'},
   momentum:{t:'Google News (Nigeria edition), counted by Naija Decides',u:'https://news.google.com/?hl=en-NG&gl=NG&ceid=NG:en'},
   pig:{t:'Politico.ng PIG December map via ThisDay (15 Dec 2026); also Leadership',u:'https://www.thisdaylive.com/2026/12/15/2027-omotola-warns-of-election-violence-says-presidential-race-still-open/'},
-  strata:{t:'Strata-AF Elections, Nigeria 2027 projection (latest run of 26 Dec 2026)',u:'https://elections.strata-af.com/nigeria/2027/projection'},
+  strata:{t:'Strata-AF Elections, Nigeria 2027 projection (latest run read: 30 Dec 2026)',u:'https://elections.strata-af.com/nigeria/2027/projection'},
+  dataphyte:{t:'Dataphyte, Predicting the 2027 Presidential Election Results (29 Dec 2026)',u:'https://dataphyte.com/topic/elections/of-candidates-and-candid-hates-predicting-the-2027-presidential-election-results'},
   sbm3:{t:'SBM Voter Sentiment Tracker, Wave 3, via Nairametrics (Dec 2026)',u:'https://nairametrics.com/2026/12/09/peter-obi-gets-49-1-vote-intention-atiku-and-tinubu-trail-in-sbm-survey/'}
 });
-const CATCOL = {sbm:'#3dff9a', harmattan:'#4aa3ff', poll774:'#b8f35a', oxford:'#ffc83d', tmg:'#ff9d3a', pig:'#c792ff', strata:'#5ee6e6', momentum:'#ff6fae'};
+const CATCOL = {sbm:'#3dff9a', harmattan:'#4aa3ff', poll774:'#b8f35a', oxford:'#ffc83d', tmg:'#ff9d3a', pig:'#c792ff', strata:'#5ee6e6', dataphyte:'#ff8a80', momentum:'#ff6fae'};
 const PTS = rankPoints(RANK);
 const fmtRaw = (c, v) => c.fmt === 'net' ? (v > 0 ? '+' : '') + v : c.fmt === 'states' ? v + ' states' : c.fmt === 'count' ? v + ' stories' : v + '%';
 const when = iso => new Date(iso).toLocaleString('en-GB', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit', timeZone:'Africa/Lagos'}) + ' WAT';
@@ -131,7 +132,7 @@ function popPanel(extras){
   return `<div class="verdict pop"><div class="sec-h"><div><div class="eyebrow">Official rank · all categories added up</div><h2>The Naija Decides Rank</h2></div>
       <div class="upd"><span class="live"></span>Updated ${when(RANK.updated)}<br><span class="muted small">Refreshed every ${RANK.everyHours} hours · next check about ${when(next.toISOString())}</span></div></div>
     <div class="chips" id="popcats"><button class="chip" data-cat="official" aria-pressed="${k === 'official'}">Official rank</button>${RANK.categories.map(c => `<button class="chip" data-cat="${c.id}" aria-pressed="${k === c.id}">${esc(c.label)}</button>`).join('')}</div>
-    ${k === 'official' ? `<p class="muted">Seven categories added together. In each one the leader scores 100 and others score in proportion; surveys count in full, open polls, projections and news momentum count half. Maximum ${RANK_MAX()} points.</p>`
+    ${k === 'official' ? `<p class="muted">${['Zero','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve'][RANK.categories.length] || RANK.categories.length} categories added together. In each one the leader scores 100 and others score in proportion; surveys count in full, open polls, projections and news momentum count half. Maximum ${RANK_MAX()} points.</p>`
       : `<p class="muted"><b>${esc(cat.kind)} · ${esc(cat.date)} · ${esc(cat.n)}.</b> ${esc(cat.note)} ${src(cat.src)}</p>`}
     <div class="podium">${order.map((id, i) => { const c = cand(id), m = movement(id); const v = catVal(k, id); return `<div class="pod p${i + 1}">${face(c, i === 0 ? 120 : 96)}<div class="pos">#${i + 1}</div><b>${c.name}</b><span class="party" style="--c:${c.c}">${c.party}</span>
       <div class="score">${k === 'official' ? v.toFixed(1) : fmtRaw(cat, v)}</div><div class="muted small">${k === 'official' ? `points of ${RANK_MAX()}` : `${(v === Math.max(...Object.values(cat.raw)) ? 100 : Math.round((cat.scale === 'net' ? (v + 100) / 2 / ((Math.max(...Object.values(cat.raw)) + 100) / 2) : v / Math.max(...Object.values(cat.raw))) * 100))} category points`}</div>
