@@ -2890,6 +2890,43 @@ xPush('pvc-missed', 'Missed the voter card deadline?',
     ['fired',   "Got your card already? Comment ready, and tag someone who should be."],
   ]);
 
+xPush('pvc-one-more-week', 'Still no voter card? You have one more week',
+  "Happy New Year! 🎉 Still no PVC? INEC has given you one more week.\n\n📅 New last day: Thursday 7 January 2027 (it was 31 December)\n🚫 Not on public holidays, so not today, 1 January\n📍 Where: your INEC local government office (Area Council office in the FCT)\n🙋🏾 Who: you, in person. Nobody can collect it for you\n📲 Transferred your registration, or applied in time to replace a lost or damaged card? You may be able to download it until 15 January: cvr.inecnigeria.org, then \"Get Downloadable PVC\"\n🆕 New voter? The download won't work for you. Collect the physical card by 7 January\n\nWho do you know without a card? Tag them 👇\n\nSources: INEC statement of 30 Dec 2026 via Punch and Premium Times. More on Naija Decides: link in bio. #PVC #Nigeria2027 #NigeriaDecides2027 #INEC #HappyNewYear",
+  [
+    nx('', '', '', '', [
+      foot('stars', 360, 0, 1, { xl: 1, head: 'Happy <span class="y">New Year!</span>', credit: 'Footage: Mixkit' }),
+      ph('assets/b48/pvc.jpg', { say: 'Still no voter', xl: 1, h: 1200, y: 0, head: 'Still no <span class="y">voter card?</span>', credit: 'Photo: Punch' }),
+      ph('site/news/n195.jpg', { say: 'You just got', xl: 1, head: 'You got a <span class="y">second chance</span>', credit: 'Photo: Punch', pos: '40% center' }),
+    ]),
+    nx('1', 'The new deadline', 'It was 31 December', '', [
+      art('b31ext', '30 Dec 2026', 1, { hl: 'You now have', bk: 'site/news/n781.jpg', head: 'New last day: <span class="y">Thu 7 Jan</span>' }),
+      foot('clock', 270, 0, 1, { say: 'Just not today', head: 'Just <span class="y">not today</span>', pill: 'Closed on public holidays', credit: 'Footage: Mixkit' }),
+    ]),
+    nx('2', 'Where to go', 'Go yourself', '', [
+      ph('site/news/n161.jpg', { head: 'Your INEC <span class="y">local government office</span>', pill: 'In the FCT: your Area Council office', credit: 'Photo: Premium Times' }),
+      art('b31ext', '30 Dec 2026', 2, { say: 'Nobody can collect', hl: 'Nobody can collect', bk: 'site/news/n161.jpg', head: 'No proxy. <span class="y">Go yourself</span>' }),
+    ]),
+    nx('3', 'Can you download it?', 'Only some voters', '', [
+      foot('phone', 360, 0, .9, { head: 'Transfer or <span class="y">lost card?</span>', pill: 'You may be able to download it', credit: 'Footage: Mixkit' }),
+      art('b31ext', '30 Dec 2026', 3, { say: 'You may be able', hl: 'until January fifteenth', bk: 'site/news/n161.jpg', head: 'Download <span class="y">until 15 Jan</span>', pill: 'cvr.inecnigeria.org' }),
+      art('b31ext', '30 Dec 2026', 4, { say: "But if you're", hl: 'You must collect', bk: 'site/news/n781.jpg', head: 'New voter? <span class="y">Collect it</span>' }),
+    ]),
+    nx('⏰', 'Tag them now', 'Before Thursday 7 January', 'gold', [
+      foot('phone2', 294, 0, 1, { head: 'Who do you know <span class="y">without a card?</span>', credit: 'Footage: Mixkit' }),
+      foot('hourglass', 300, 0, 1, { say: 'One week', head: 'One week <span class="y">goes fast</span>', pill: 'Last day: Thursday 7 January', credit: 'Footage: Mixkit' }),
+    ]),
+    sources([
+      '<b>INEC</b> statement by Mohammed Haruna, 30 Dec 2026, via <b>Punch</b> and <b>Premium Times</b>: collection to 7 January at LGA and Area Council offices, except public holidays; in person only; downloadable cards until 15 January for transfers and replacements, not new voters',
+      'Photos: credited on screen · Footage: Mixkit',
+    ]),
+  ], [
+    ['hopeful', "Happy New Year! Still no voter card? You just got a second chance."],
+    ['serious', "INEC has moved the deadline. You now have until Thursday, January seventh, to collect your card. Just not today. The offices close on public holidays."],
+    ['calm',    "Go yourself, to your INEC local government office. In Abuja, that's your area council office. Nobody can collect it for you."],
+    ['calm',    "Did you transfer your registration, or apply in time to replace a lost card? You may be able to download yours from INEC's website, until January fifteenth. But if you're a new voter, that won't work. You must collect the real card."],
+    ['fired',   "So, who do you know without a card? Tag them now. One week goes fast."],
+  ]);
+
 xPush('vote-buying', 'How much is your vote worth?',
   "Someone offers you ₦5,000 for your vote. That's ₦3.42 a day for four years. 🤔\n\n⚖️ Buying OR selling a vote: a fine of at least ₦5 million, at least two years in prison, or both. You also can't run for office for at least 10 years (Electoral Act 2026, s.22)\n📵 Your vote is secret. Phones aren't allowed in the voting cubicle, so you can't be asked for photo proof\n📊 In a CAPPA survey of 287 people, 79.4% said vote-buying is common where they live\n\nWhat's your vote worth? 👇 Send this to someone who needs to hear it.\n\nSources: Electoral Act 2026 and INEC Regulations 2026 (via PLAC); The Sun, 30 Nov 2026. More on Naija Decides: link in bio. #VoteNotForSale #Nigeria2027 #NigeriaDecides2027 #INEC #NaijaPolitics",
   [
