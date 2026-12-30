@@ -1570,7 +1570,7 @@ const nxShot = (kind, body, o) => `<div class="shot ${kind}"${nxAt(o)}>${body}${
 const ph = (img, o0 = {}) => { const f = img.split('/').pop().slice(0, -4), st = STILL[f], d = st ? [st, 350] : PIC_H[f], o = d && (st || !o0.h) && d[1] ? { ...o0, h: d[0], y: d[1] } : o0; return nxShot('photo', `${nxBk(img)}<div class="pic${st ? ' still' : o.h ? ' mid' : ''}" style="${o.h ? `--h:${o.h}px;` : ''}${o.y !== undefined ? `--y:${o.y}px` : ''}"><img src="${img}" alt="" style="object-position:${o.pos || 'center'}"></div>`, o); };
 const duo2 = (a, b, o = {}) => nxShot('duo', `${nxBk(a)}<div class="half l"><img src="${a}" alt="" style="object-position:${o.pa || 'center'}"></div><div class="half r"><img src="${b}" alt="" style="object-position:${o.pb || 'center'}"></div><svg class="slash" viewBox="0 0 1080 1040"><path d="M626 0L452 1040" stroke="#3dff9a" stroke-width="12"/></svg>`, o);
 const bands = (list, o = {}) => { const h = Math.floor((o.h || 980) / list.length); return nxShot('bands', `${nxBk(list[0][0])}${list.map(([img, label, pos], i) => `<div class="band" data-in="${i % 2 ? 'right' : 'left'}" data-i="${i}"${o.says && o.says[i] ? ` data-say="${o.says[i].replace(/'/g, '&#39;')}"` : ''} style="top:${320 + i * h}px;height:${h}px"><img src="${img}" alt="" style="object-position:${pos || 'center'}">${label ? `<b>${label}</b>` : ''}</div>`).join('')}`, o); };
-const ONAME = { 'www.nigeriainfo.fm': 'Nigeria Info FM', 'www.premiumtimesng.com': 'Premium Times', 'blueprint.ng': 'Blueprint', 'www.thisdaylive.com': 'ThisDay', 'factcheckhub.com': 'FactCheckHub', 'factcheckafrica.net': 'FactCheckAfrica', 'thenicheng.com': 'TheNiche' };
+const ONAME = {'newtelegraphng.com': 'New Telegraph',  'www.nigeriainfo.fm': 'Nigeria Info FM', 'www.premiumtimesng.com': 'Premium Times', 'blueprint.ng': 'Blueprint', 'www.thisdaylive.com': 'ThisDay', 'factcheckhub.com': 'FactCheckHub', 'factcheckafrica.net': 'FactCheckAfrica', 'thenicheng.com': 'TheNiche' };
 const mast = (a, d) => { const h = new URL(a.url).host, k = OUTLET[h]; return `<div class="mast">${k ? `<img src="assets/art/logo-${k}.png" alt="">` : `<b>${ONAME[h]}</b>`}<span>${/[a-z]/i.test(d) ? d : `${d} December 2026`}</span></div>`; };
 const hdImg = (k, a, w = 930, mh = 999) => { const z = Math.min(w / a.h[0], .9, mh / a.h[1]); return `<img class="hd" src="assets/art/${k}-h.jpg" alt="" style="width:${Math.round(a.h[0] * z)}px;height:${Math.round(a.h[1] * z)}px">`; };
 /* stack: [[key, day], ...] */
@@ -3817,6 +3817,110 @@ xPush('rank-2026-12-26', 'The Naija Decides Rank: all 18, in order (26 Dec)',
   ];
 }
 /* </b29> */
+/* <b31> */
+/* ---------------- Brief #9: the last 48 hours, 29 to 30 December (Thu 31 Dec) ---------------- */
+{
+  const B7 = 'assets/b27/', B9 = 'assets/b29/', B1 = 'assets/b31/', FP = 'assets/fourp/';
+  window.VIDEOS.push({
+    id: 'news-2026-12-31',
+    voice: 'eleven',
+    title: 'The last 48 hours · Brief #9',
+    caption: "23 people killed in campaign violence. A ₦69 trillion budget. And Atiku's party goes to the Supreme Court. Here's what happened in the last 48 hours. 🇳🇬\n\n⭐ Campaign violence: the National Peace Committee links 23 deaths to 258 breaches of the peace deal, and says it's not just one party. In Kogi, police say an ADC member was shot dead and seven people were hurt. The ADC blames APC supporters; the APC says its convoy was shot at and blames the ADC candidate's side. In Kano, the Tinubu Must Go Movement says its members were attacked with knives. In Kaduna, the APC says 131 of its billboards were destroyed; the ADC denies any part in it.\n1️⃣ The ballot: the ADC has appealed to the Supreme Court and warned INEC not to remove its candidates. The ruling didn't cancel Atiku's nomination or confirm it. He also questions the timing of four new INEC commissioners. Tinubu told them they work for no candidate, \"not even for me\".\n2️⃣ Obi's bank account: Fidelity Bank told the EFCC it couldn't find it, then confirmed it to Obi. We found no public explanation. Obi calls it a smear campaign. No court has ruled on it.\n3️⃣ The budget: for every ₦100 of planned spending, ₦59 is covered by expected income and ₦28 goes to debts. It's still a proposal.\n4️⃣ Petrol: Atiku would bring subsidy back. The SDP calls subsidy a scam and promises ₦200 a litre.\n❗ Voter card collection ends Thursday 31 December.\n\nWhich one matters most to you? Comment the number 👇\n\nSources: The Sun, Punch, Daily Trust, New Telegraph, Premium Times, TheNiche (28 to 30 Dec 2026). Full stories on Naija Decides: link in bio. #Nigeria2027 #NigeriaDecides2027 #NaijaNews #PVC #INEC",
+    scenes: [
+      nx('', '', '', '', [
+        ph(B1 + 'policeB.jpg', { xl: 1, head: '23 people <span class="y">killed</span>', pill: 'Source: National Peace Committee', credit: 'Photo: Punch', pos: '30% center' }),
+        ph(B1 + 'budget.jpg', { say: 'A sixty-nine trillion', xl: 1, head: '₦69 trillion <span class="y">budget</span>', credit: 'Photo: Premium Times', pos: '62% center' }),
+        ph(B4 + 'supreme.jpg', { say: "And Atiku's party", xl: 1, head: 'Supreme <span class="y">Court</span>', credit: 'Photo: Punch' }),
+        t48("Here's what happened", 'Tue 29 to Wed 30 December', [B1 + 'policeB', B1 + 'budget', B9 + 'atikuC', B4 + 'supreme', B1 + 'obiD', B1 + 'tinDesk', FP + 'nozzle', B1 + 'adeb', B1 + 'bvas', B4 + 'inec'].map(k => k + '.jpg')),
+      ]),
+      nx('★', 'Campaign violence', 'Kogi · Kano · Kaduna', 'red', [
+        ph(B1 + 'policeB.jpg', { head: 'What it has <span class="y">cost so far</span>', credit: 'Photo: Punch', pos: '30% center' }),
+        art('b31npc', 30, 1, { say: 'has already cost', hl: 'twenty-three lives', bk: B1 + 'policeB.jpg', pill: 'National Peace Committee' }),
+        art('b31npc', 30, 2, { say: 'It counts two', hl: 'fifty-eight breaches', bk: B1 + 'policeB.jpg', pill: 'National Peace Committee' }),
+        art('b31npc', 30, 3, { say: "and says it's", hl: 'just one party', bk: B1 + 'policeB.jpg', pill: 'National Peace Committee' }),
+        art('b31kog', 29, 1, { say: 'On Monday an', hl: 'seven others were', bk: B4 + 'police.jpg', pill: 'Kogi State Police' }),
+        art('b31kdt', 30, 1, { say: 'The ADC blames', hl: 'blames APC supporters', bk: B4 + 'police.jpg', claim: 1, pill: 'by the ADC' }),
+        art('b31kdt', 30, 2, { say: 'The APC says gunmen', hl: 'shot at its', bk: B4 + 'police.jpg', claim: 1, pill: 'by the APC' }),
+        art('b31kdt', 30, 3, { say: 'and blames the ADC', hl: "ADC candidate's side", bk: B4 + 'police.jpg', claim: 1, pill: 'by the APC' }),
+        art('b31kan', 30, 1, { say: 'On Tuesday in', hl: 'attacked with knives', bk: B1 + 'policeB.jpg', claim: 1, pill: 'by the Tinubu Must Go Movement' }),
+        art('b31kan', 30, 2, { say: "We don't know", hl: 'know who sent', bk: B1 + 'policeB.jpg' }),
+        art('b31kad', 30, 1, { say: 'And in Kaduna', hl: 'of its billboards', bk: B4 + 'police.jpg', claim: 1, pill: 'by the APC' }),
+        art('b31kad', 30, 2, { say: 'The ADC denies', hl: 'denies any part', bk: B4 + 'police.jpg', pill: 'The ADC’s reply' }),
+        ph(B1 + 'tinPeace.jpg', { say: 'President Tinubu told', name: 'Bola Tinubu', role: 'President, APC candidate', head: '“Violence is <span class="y">not democracy.</span>”', credit: 'Photo: Bayo Onanuga, via Punch', h: 900, y: 270, pos: '76% center' }),
+      ]),
+      nx('1', 'The ballot', 'ADC · Supreme Court · INEC', 'gold', [
+        ph(B4 + 'supreme.jpg', { name: 'Supreme Court', role: 'Abuja', head: 'Will Atiku stay <span class="y">on the ballot?</span>', credit: 'Photo: Punch' }),
+        art('b31adc', 29, 1, { say: 'The ADC wants', hl: 'the Supreme Court', bk: B1 + 'mark.jpg', pill: 'Filed on 24 December' }),
+        art('b31adc', 29, 2, { say: "That ruling didn't", hl: "didn't cancel Atiku's", bk: B9 + 'atikuC.jpg', pill: 'Premium Times read the ruling' }),
+        art('b31adc', 29, 3, { say: 'Now the party', hl: "don't touch our", bk: B1 + 'mark.jpg', pill: 'The ADC’s letter to INEC' }),
+        art('b31adc', 29, 4, { say: 'As of Monday', hl: "hadn't decided what", bk: B4 + 'inec.jpg' }),
+        ph(B9 + 'atikuC.jpg', { say: 'He also asks', name: 'Atiku Abubakar', role: 'ADC candidate', head: 'Why swear them in <span class="y">so late?</span>', credit: 'Photo: Channels', h: 900, y: 270, pos: '56% center' }),
+        art('b31com', 30, 1, { say: 'four INEC commissioners', hl: 'eighteen days before', bk: B9 + 'atikuC.jpg', pill: 'Atiku’s question' }),
+        ph(B4 + 'inec.jpg', { say: 'The Senate confirmed', name: 'The Senate', head: 'Confirmed them <span class="y">2 December</span>', h: 640, y: 320 }),
+        art('b31com', 30, 2, { say: 'And Tinubu told', hl: 'do not work', bk: B1 + 'tinDesk.jpg', pill: 'Tinubu to the commissioners' }),
+      ]),
+      nx('2', 'Obi’s bank account', 'Peter Obi · Fidelity Bank', 'gold', [
+        ph(B1 + 'obiD.jpg', { name: 'Peter Obi', role: 'NDC candidate', head: 'One bank, <span class="y">two answers</span>', credit: 'Photo: Premium Times', h: 900, y: 270, pos: '62% center' }),
+        art('b31dec', 30, 1, { say: 'Premium Times says Peter', hl: 'Obi declared a', bk: B1 + 'obiD.jpg', pill: '2006 and 2010 <span>number hidden by us</span>' }),
+        art('b31obi', 30, 1, { say: 'that the bank', hl: "it couldn't find", bk: B1 + 'obiD.jpg', pill: 'October <span>number hidden by us</span>' }),
+        art('b31obi', 30, 2, { say: 'But this month', hl: 'and confirmed it', bk: B1 + 'obiD.jpg', pill: 'December <span>number hidden by us</span>' }),
+        art('b9fid', 28, 1, { say: 'The bank says', hl: 'letter is real', bk: B1 + 'obiD.jpg', pill: 'The bank, on the December letter' }),
+        art('b31obi', 30, 3, { say: 'We found no', hl: 'why the two', bk: B1 + 'obiD.jpg', pill: 'No public explanation found' }),
+        art('b31obi', 30, 4, { say: 'On Wednesday Obi', hl: 'a smear campaign', bk: B1 + 'obiD.jpg', pill: 'Peter Obi’s reply' }),
+        art('b31obi', 30, 5, { say: 'and promised to', hl: 'account for donations', bk: B1 + 'obiD.jpg', pill: 'Peter Obi’s reply' }),
+        stack([['b9fid', 28], ['b31obi', 30]], { say: 'Premium Times says questions', bk: B1 + 'obiD.jpg', top: 330, gap: 400, head: 'Questions <span class="y">remain</span>', pill: 'Headlines as published' }),
+        ph(B1 + 'obiD.jpg', { say: 'No court has', name: 'Peter Obi', role: 'NDC candidate', head: 'No court <span class="y">has ruled</span>', credit: 'Photo: Premium Times', h: 900, y: 270, pos: '62% center' }),
+      ]),
+      nx('3', 'The 2027 budget', 'Your money', '', [
+        ph(B1 + 'budget.jpg', { name: 'Tuesday 29 December', role: 'National Assembly, Abuja', head: 'A ₦69 trillion <span class="y">plan</span>', credit: 'Photo: Premium Times', pos: '62% center' }),
+        bars(FP + 'naira-dollars.jpg', ['For every hundred', 'Planned spending', '₦100', 100], ['the government expects', 'Expected income', '₦59', 59], ['And twenty-eight goes', 'Paying debts', '₦28', 28, 'r'], { y: 335, head: 'For every <span class="y">₦100</span>', pill: 'Our sums, from the proposal', credit: 'Photo: Nairametrics' }),
+        art('b31tax', 29, 1, { say: 'He also wants', hl: 'one point two', bk: B1 + 'tinDesk.jpg', pill: 'A proposal, not yet law' }),
+        ph(FP + 'market.jpg', { say: 'Right now', head: 'Today it’s <span class="y">₦800,000</span>', pill: 'Tax-free income a year', credit: 'Photo: Nairametrics', pos: '40% center' }),
+        art('b31abu', 30, 1, { say: 'The ADC claims', hl: "hasn't implemented any", bk: B1 + 'budget.jpg', claim: 1, pill: 'by the ADC campaign' }),
+        ph(B1 + 'budget.jpg', { say: 'And this one', xl: 1, head: 'Only a <span class="y">proposal</span>', pill: 'Lawmakers must still pass it', credit: 'Photo: Premium Times', pos: '20% center' }),
+      ]),
+      nx('4', 'Cheaper petrol', 'Two opposite plans', 'gold', [
+        ph(FP + 'nozzle.jpg', { head: 'Subsidy: <span class="y">yes or no?</span>', credit: 'Photo: Nairametrics' }),
+        ph(B9 + 'atikuV.jpg', { say: 'In Kano Atiku', name: 'Atiku Abubakar', role: 'ADC candidate', head: 'Bring it <span class="y">back</span>', credit: 'Photo: Vanguard', h: 900, y: 270, pos: '48% center' }),
+        art('b31kat', 30, 1, { say: 'to bring the', hl: 'the subsidy back', bk: B9 + 'atikuV.jpg', pill: 'Atiku Abubakar, ADC' }),
+        ph(B1 + 'adeb.jpg', { say: "In Lagos Adebayo's", name: 'Adewole Adebayo', role: 'SDP candidate', head: 'No <span class="y">subsidy</span>', credit: 'Photo: Punch', h: 900, y: 270, pos: '62% center' }),
+        art('b31sdp', 29, 1, { say: 'called subsidy a', hl: 'subsidy a scam', bk: B1 + 'adeb.jpg', pill: 'Usman Bugaje, SDP running mate' }),
+        art('b31sdp', 29, 2, { say: 'He says working', hl: 'working refineries would', bk: B1 + 'adeb.jpg', pill: 'Usman Bugaje, SDP running mate' }),
+        art('b31sdp', 29, 3, { say: 'and the SDP', hl: 'two hundred naira', bk: B1 + 'adeb.jpg', pill: 'The SDP campaign' }),
+        bands([[B9 + 'atikuV.jpg', 'Atiku', '48% 30%'], [B1 + 'adeb.jpg', 'Adebayo', '62% 30%']], { say: 'The reports we', h: 890, pill: 'No cost given for either plan', credit: 'Photos: Vanguard, Punch' }),
+        ph(FP + 'pump.jpg', { say: 'So ask them', xl: 1, head: 'Who <span class="y">pays?</span>' }),
+      ]),
+      nx('!', 'Your move', 'INEC voter cards', 'gold', [
+        ph(B4 + 'pvc.jpg', { head: 'Got your <span class="y">voter card?</span>', credit: 'Photo: Daily Trust' }),
+        foot('hourglass', 300, 0, 1, { say: 'is the last', xl: 1, head: 'Last day: <span class="y">Thu 31 Dec</span>', credit: 'Footage: Mixkit' }),
+        ph(B4 + 'inec.jpg', { say: 'Go yourself', name: 'Go yourself', head: 'Your INEC <span class="y">local govt office</span>', h: 640, y: 320 }),
+        art('b31not', 30, 1, { say: 'Voting starts at', hl: 'eight thirty in', bk: B7 + 'boxes.jpg', pill: 'INEC’s notice of poll' }),
+        ph(B4 + 'pvc.jpg', { say: 'No card no', xl: 1, head: 'No card, <span class="y">no vote</span>', credit: 'Photo: Daily Trust', pos: '30% center' }),
+      ]),
+      nx('?', 'Your turn', 'Comment the number', '', [
+        `<div class="shot">${nxBk(B7 + 'boxes.jpg')}${[['★', 'red', 'Campaign violence', B1 + 'policeB.jpg', '30% 40%'], ['1', 'gold', 'The ballot', B4 + 'supreme.jpg', '50% 30%'], ['2', 'gold', 'Obi’s bank account', B1 + 'obiD.jpg', '62% 32%'], ['3', '', 'The budget', B1 + 'budget.jpg', '40% 60%'], ['4', 'gold', 'Cheaper petrol', FP + 'nozzle.jpg', '40% 50%']].map(([n, c, t, i, pos], j) => `<div class="pick" data-in="${j % 2 ? 'right' : 'left'}" data-i="${j}" style="top:${322 + j * 192}px;height:192px"><img src="${i}" alt="" style="position:absolute;top:0;right:0;width:660px;object-position:${pos};-webkit-mask-image:linear-gradient(90deg,transparent,#000 38%);mask-image:linear-gradient(90deg,transparent,#000 38%)"><div><span class="nb-num ${c}">${n}</span>${t}</div></div>`).join('')}</div>`,
+      ]),
+      sources([
+        '<b>The Sun</b>, 30 Dec 2026: Peace Committee figures; Tinubu’s reply · <b>Punch</b>, 29 & 30 Dec: Kogi police statement; the ADC on the budget; SDP on petrol; INEC’s notice of poll',
+        '<b>Daily Trust</b>, 30 Dec: both parties on Kogi; Kaduna billboards; the INEC commissioners · <b>New Telegraph</b>, 30 Dec: the Kano attack',
+        '<b>Premium Times</b>, 29 & 30 Dec: the ADC’s appeal; Obi’s statement and the bank’s two letters; the 2027 budget and tax plan; Atiku in Kano · <b>TheNiche</b>, 28 Dec: the bank’s confirmation',
+        'Per ₦100: ₦41.03tn income and ₦19.5tn debt payments out of ₦69.38tn · Voter card deadline: INEC · Articles are shown as published, highlights are ours, bank account numbers hidden by us',
+      ]),
+    ],
+  });
+  window.NARRATION['news-2026-12-31'] = [
+    ["serious", "Twenty-three people killed in campaign violence. A sixty-nine trillion naira budget. And Atiku's party goes to the Supreme Court. Here's what happened in the last forty-eight hours."],
+    ["serious", "First, the violence. The National Peace Committee says this campaign has already cost twenty-three lives. It counts two hundred and fifty-eight breaches of the peace deal since August, and says it's not just one party. On Monday, an ADC member was shot dead in Koton Karfe, Kogi State. Police say seven others were hurt. The ADC blames APC supporters. The APC says gunmen shot at its convoy, and blames the ADC candidate's side. On Tuesday in Kano, people waiting for Atiku say they were attacked with knives. We don't know who sent the attackers. And in Kaduna, the APC says a hundred and thirty-one of its billboards were destroyed around Atiku's rally. The ADC denies any part in it. President Tinubu told the committee: violence is not democracy."],
+    ["serious", "Number one. The ballot. The ADC wants the Supreme Court to overturn last week's ruling against its leaders. That ruling didn't cancel Atiku's nomination. But it didn't confirm it either. Now the party is warning INEC: don't touch our candidates. As of Monday, INEC hadn't decided what the ruling means for Atiku. He also asks why President Tinubu swore in four INEC commissioners eighteen days before the vote. The Senate confirmed them on December second. And Tinubu told them: you do not work for any party or any candidate, not even for me."],
+    ["serious", "Number two. Obi's bank account. Premium Times says Peter Obi declared a Fidelity Bank account that the bank told the EFCC it couldn't find. But this month, the same bank wrote to Obi and confirmed it. The bank says that letter is real. We found no public explanation of why the two don't match. On Wednesday, Obi called it a smear campaign, and promised to account for donations people are sending to that account. Premium Times says questions remain. No court has ruled on it."],
+    ["serious", "Number three. The budget. President Tinubu wants to spend sixty-nine trillion naira in twenty twenty-seven. For every hundred naira he plans to spend, the government expects to earn only fifty-nine. And twenty-eight goes to paying debts. He also wants you to pay no tax on your first one point two million naira a year. Right now, it's eight hundred thousand. The ADC claims he hasn't implemented any budget in three years. And this one is only a proposal. Lawmakers still have to pass it."],
+    ["serious", "Number four. Cheaper petrol. Two opposite plans. In Kano, Atiku promised to bring the subsidy back. In Lagos, Adebayo's running mate called subsidy a scam. He says working refineries would make petrol cheap, and the SDP promises two hundred naira a litre. The reports we read give no cost for either plan. So ask them both: who pays?"],
+    ["serious", "Your move. This Thursday, December thirty-first, is the last day to collect your voter card. Go yourself, to your INEC local government office. Voting starts at eight thirty in the morning, on Saturday, January sixteenth. No card, no vote."],
+    ["fired", "Your turn. The violence, the ballot, the bank account, the budget, or petrol? Which one matters most to you? Comment the number."],
+    ["calm", "The sources are on screen."],
+  ];
+}
+/* </b31> */
 })();
 
 /* Closing promo for the Naija Decides website, added to every video. */

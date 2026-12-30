@@ -2544,5 +2544,875 @@ window.ART = {
    1017,
    593
   ]
+ },
+ "b31kog": {
+  "url": "https://punchng.com/one-dead-seven-injured-as-apc-adc-supporters-clash-in-kogi/",
+  "title": "One dead, seven injured as APC, ADC supporters clash in Kogi",
+  "q": [
+   {
+    "size": [
+     1040,
+     628
+    ],
+    "text": "the death of one person and injuries to seven others",
+    "lines": [
+     [
+      0.7154,
+      0.7691,
+      0.2316,
+      0.0907
+     ],
+     [
+      0.0289,
+      0.8949,
+      0.7629,
+      0.0907
+     ]
+    ]
+   },
+   {
+    "size": [
+     1065,
+     470
+    ],
+    "text": "was shot during the confrontation",
+    "lines": [
+     [
+      0.5739,
+      0.1872,
+      0.3736,
+      0.1212
+     ],
+     [
+      0.0282,
+      0.3553,
+      0.2579,
+      0.1212
+     ]
+    ]
+   }
+  ],
+  "h": [
+   1015,
+   297
+  ]
+ },
+ "b31npc": {
+  "url": "https://thesun.ng/2027-tinubu-condemns-political-violence-as-abdulsalami-committee-reports-23-deaths-258-breaches-of-peace-accord/",
+  "title": "2027: Tinubu condemns political violence as Abdulsalami committee reports 23 deaths, 258 breaches of peace accord",
+  "q": [
+   {
+    "size": [
+     883,
+     603
+    ],
+    "text": "had resulted in 23 deaths",
+    "lines": [
+     [
+      0.034,
+      0.9055,
+      0.5403,
+      0.0795
+     ]
+    ]
+   },
+   {
+    "size": [
+     893,
+     603
+    ],
+    "text": "258 violations of the peace agreement",
+    "lines": [
+     [
+      0.4361,
+      0.1421,
+      0.4255,
+      0.0795
+     ],
+     [
+      0.0336,
+      0.2694,
+      0.3629,
+      0.0795
+     ]
+    ]
+   },
+   {
+    "size": [
+     860,
+     220
+    ],
+    "text": "were not limited to any particular party",
+    "lines": [
+     [
+      0.4736,
+      0.3907,
+      0.4916,
+      0.2186
+     ],
+     [
+      0.0349,
+      0.7404,
+      0.3273,
+      0.2186
+     ]
+    ]
+   },
+   {
+    "size": [
+     878,
+     373
+    ],
+    "text": "Violence is not democracy",
+    "lines": [
+     [
+      0.0511,
+      0.0241,
+      0.5577,
+      0.1286
+     ]
+    ]
+   }
+  ],
+  "h": [
+   1001,
+   465
+  ]
+ },
+ "b31kdt": {
+  "url": "https://dailytrust.com/1-killed-7-injured-as-adc-apc-supporters-clash-in-kogi/",
+  "title": "1 Killed, 7 Injured As ADC, APC Supporters Clash In Kogi",
+  "q": [
+   {
+    "size": [
+     1068,
+     359
+    ],
+    "text": "came under attack by APC thugs",
+    "lines": [
+     [
+      0.8662,
+      0.2805,
+      0.1057,
+      0.1837
+     ],
+     [
+      0.0281,
+      0.5359,
+      0.5754,
+      0.1837
+     ]
+    ]
+   },
+   {
+    "size": [
+     1068,
+     635
+    ],
+    "text": "came under sporadic gunfire",
+    "lines": [
+     [
+      0.3646,
+      0.5926,
+      0.6074,
+      0.104
+     ]
+    ]
+   },
+   {
+    "size": [
+     1068,
+     359
+    ],
+    "text": "allegedly engaged by the ADC candidate",
+    "lines": [
+     [
+      0.2825,
+      0.5359,
+      0.6894,
+      0.1837
+     ],
+     [
+      0.0281,
+      0.7913,
+      0.1949,
+      0.1837
+     ]
+    ]
+   }
+  ],
+  "h": [
+   1001,
+   339
+  ]
+ },
+ "b31kan": {
+  "url": "https://newtelegraphng.com/2027-political-thugs-attack-atikus-campaign-trail-in-kano/",
+  "title": "2027: Political Thugs Attack Atiku’s Campaign Trail In Kano",
+  "q": [
+   {
+    "size": [
+     930,
+     411
+    ],
+    "text": "at least three people were stabbed during the incident",
+    "lines": [
+     [
+      0.5005,
+      0.0219,
+      0.4673,
+      0.1387
+     ],
+     [
+      0.0322,
+      0.2263,
+      0.7543,
+      0.1387
+     ]
+    ]
+   },
+   {
+    "size": [
+     938,
+     327
+    ],
+    "text": "there was no official statement from the Kano State Police Command",
+    "lines": [
+     [
+      0.5099,
+      0.0275,
+      0.4581,
+      0.1743
+     ],
+     [
+      0.032,
+      0.2844,
+      0.8418,
+      0.1743
+     ],
+     [
+      0.032,
+      0.5413,
+      0.2326,
+      0.1743
+     ]
+    ]
+   }
+  ],
+  "h": [
+   898,
+   285
+  ]
+ },
+ "b31kad": {
+  "url": "https://dailytrust.com/adc-apc-trade-words-over-alleged-destruction-of-131-billboards-in-kaduna/",
+  "title": "ADC, APC Trade Words Over Alleged Destruction Of 131 Billboards In Kaduna",
+  "q": [
+   {
+    "size": [
+     1068,
+     635
+    ],
+    "text": "the destruction of 131 billboards",
+    "lines": [
+     [
+      0.2391,
+      0.448,
+      0.7328,
+      0.104
+     ]
+    ]
+   },
+   {
+    "size": [
+     1068,
+     359
+    ],
+    "text": "the ADC rejected any attempt to link the party to the alleged destruction",
+    "lines": [
+     [
+      0.2455,
+      0.025,
+      0.7264,
+      0.1837
+     ],
+     [
+      0.0281,
+      0.2805,
+      0.9318,
+      0.1837
+     ]
+    ]
+   }
+  ],
+  "h": [
+   1044,
+   339
+  ]
+ },
+ "b31com": {
+  "url": "https://dailytrust.com/atiku-kicks-as-tinubu-swears-in-inec-commissioners-18-days-to-poll/",
+  "title": "Atiku Kicks As Tinubu Swears In INEC Commissioners 18 Days To Poll",
+  "q": [
+   {
+    "size": [
+     1068,
+     635
+    ],
+    "text": "waited until the eve of the poll",
+    "lines": [
+     [
+      0.4891,
+      0.1588,
+      0.4828,
+      0.104
+     ],
+     [
+      0.0281,
+      0.3034,
+      0.153,
+      0.104
+     ]
+    ]
+   },
+   {
+    "size": [
+     1068,
+     451
+    ],
+    "text": "You do not work for any party or any candidate",
+    "lines": [
+     [
+      0.0481,
+      0.02,
+      0.9238,
+      0.1463
+     ],
+     [
+      0.0281,
+      0.2234,
+      0.1949,
+      0.1463
+     ]
+    ]
+   }
+  ],
+  "h": [
+   975,
+   447
+  ]
+ },
+ "b31adc": {
+  "url": "https://www.premiumtimesng.com/news/top-news/935547-2027-adc-appeals-leadership-judgement-at-supreme-court-warns-inec-against-delisting-candidates.html",
+  "title": "2027: ADC appeals leadership judgement at Supreme Court, warns INEC against delisting candidates",
+  "q": [
+   {
+    "size": [
+     1046,
+     537
+    ],
+    "text": "has appealed to the Supreme Court",
+    "lines": [
+     [
+      0.8069,
+      0.0168,
+      0.0611,
+      0.095
+     ],
+     [
+      0.0287,
+      0.162,
+      0.5681,
+      0.095
+     ]
+    ]
+   },
+   {
+    "size": [
+     1002,
+     381
+    ],
+    "text": "neither specifically cancelled individual candidates’ nominations nor expressly declared them valid",
+    "lines": [
+     [
+      0.3955,
+      0.4331,
+      0.5584,
+      0.1339
+     ],
+     [
+      0.0299,
+      0.6378,
+      0.938,
+      0.1339
+     ],
+     [
+      0.0299,
+      0.8425,
+      0.3776,
+      0.1339
+     ]
+    ]
+   },
+   {
+    "size": [
+     1046,
+     537
+    ],
+    "text": "against removing its candidates from the list",
+    "lines": [
+     [
+      0.4211,
+      0.5978,
+      0.372,
+      0.095
+     ],
+     [
+      0.0287,
+      0.743,
+      0.4293,
+      0.095
+     ]
+    ]
+   },
+   {
+    "size": [
+     962,
+     225
+    ],
+    "text": "INEC had yet to decide whether the judgement affected",
+    "lines": [
+     [
+      0.0312,
+      0.3867,
+      0.9377,
+      0.2267
+     ],
+     [
+      0.0312,
+      0.7333,
+      0.1597,
+      0.2267
+     ]
+    ]
+   }
+  ],
+  "h": [
+   964,
+   625
+  ]
+ },
+ "b31obi": {
+  "url": "https://www.premiumtimesng.com/news/headlines/935704-peter-obi-speaks-on-controversial-fidelity-bank-letter-but-questions-remain.html",
+  "title": "Peter Obi speaks on controversial Fidelity Bank letter, but questions remain",
+  "q": [
+   {
+    "size": [
+     983,
+     381
+    ],
+    "text": "was not found and was inconsistent with its account numbering system",
+    "lines": [
+     [
+      0.4485,
+      0.6378,
+      0.4477,
+      0.1339
+     ],
+     [
+      0.0305,
+      0.8425,
+      0.9267,
+      0.1339
+     ]
+    ]
+   },
+   {
+    "size": [
+     1040,
+     459
+    ],
+    "text": "It confirmed the account details",
+    "lines": [
+     [
+      0.0289,
+      0.3595,
+      0.5845,
+      0.1111
+     ]
+    ]
+   },
+   {
+    "size": [
+     1048,
+     381
+    ],
+    "text": "It remains unclear why the bank gave contradictory responses",
+    "lines": [
+     [
+      0.0286,
+      0.0236,
+      0.9427,
+      0.1339
+     ],
+     [
+      0.0286,
+      0.2283,
+      0.1782,
+      0.1339
+     ]
+    ]
+   },
+   {
+    "size": [
+     1044,
+     381
+    ],
+    "text": "a deliberate smear campaign",
+    "lines": [
+     [
+      0.3211,
+      0.6378,
+      0.5247,
+      0.1339
+     ]
+    ]
+   },
+   {
+    "size": [
+     974,
+     381
+    ],
+    "text": "a proper account will be given of all contributions received",
+    "lines": [
+     [
+      0.2306,
+      0.6378,
+      0.713,
+      0.1339
+     ],
+     [
+      0.0308,
+      0.8425,
+      0.4393,
+      0.1339
+     ]
+    ]
+   }
+  ],
+  "h": [
+   1008,
+   500
+  ]
+ },
+ "b31tax": {
+  "url": "https://www.premiumtimesng.com/business/business-news/935542-tinubu-proposes-raising-tax-free-income-threshold-to-n1-2-million-cutting-corporate-tax-to-25.html",
+  "title": "Tinubu proposes raising tax-free income threshold to N1.2 million, cutting corporate tax to 25%",
+  "q": [
+   {
+    "size": [
+     1044,
+     381
+    ],
+    "text": "from N800,000 to N1.2 million",
+    "lines": [
+     [
+      0.2114,
+      0.4331,
+      0.5773,
+      0.1339
+     ]
+    ]
+   }
+  ],
+  "h": [
+   1011,
+   500
+  ]
+ },
+ "b31bud": {
+  "url": "https://www.premiumtimesng.com/news/top-news/935531-tinubu-presents-%e2%82%a669-38trn-2027-budget-to-national-assembly.html",
+  "title": "Tinubu presents ₦69.38trn 2027 budget to National Assembly",
+  "q": [
+   {
+    "size": [
+     1020,
+     381
+    ],
+    "text": "proposed ₦69.38 trillion 2027 budget",
+    "lines": [
+     [
+      0.7615,
+      0.0236,
+      0.1726,
+      0.1339
+     ],
+     [
+      0.0294,
+      0.2283,
+      0.5256,
+      0.1339
+     ]
+    ]
+   },
+   {
+    "size": [
+     1029,
+     459
+    ],
+    "text": "aggregate federal government revenue of ₦41.03 trillion",
+    "lines": [
+     [
+      0.673,
+      0.0196,
+      0.1813,
+      0.1111
+     ],
+     [
+      0.0292,
+      0.1895,
+      0.8627,
+      0.1111
+     ]
+    ]
+   },
+   {
+    "size": [
+     1006,
+     303
+    ],
+    "text": "₦19.5 trillion for debt servicing",
+    "lines": [
+     [
+      0.4642,
+      0.2871,
+      0.4212,
+      0.1683
+     ],
+     [
+      0.0298,
+      0.5446,
+      0.1748,
+      0.1683
+     ]
+    ]
+   }
+  ],
+  "h": [
+   1008,
+   376
+  ]
+ },
+ "b31abu": {
+  "url": "https://punchng.com/adc-questions-2027-budget-over-past-lapses/",
+  "title": "ADC questions 2027 budget over past lapses",
+  "q": [
+   {
+    "size": [
+     1041,
+     549
+    ],
+    "text": "has not implemented any budget in the last three years",
+    "lines": [
+     [
+      0.1809,
+      0.1603,
+      0.7594,
+      0.1038
+     ],
+     [
+      0.0288,
+      0.3042,
+      0.2939,
+      0.1038
+     ]
+    ]
+   }
+  ],
+  "h": [
+   951,
+   207
+  ]
+ },
+ "b31not": {
+  "url": "https://punchng.com/inec-issues-presidential-election-notice/",
+  "title": "INEC issues presidential election notice",
+  "q": [
+   {
+    "size": [
+     1060,
+     391
+    ],
+    "text": "voting will commence at 8:30 am on January 16, 2027",
+    "lines": [
+     [
+      0.3383,
+      0.6292,
+      0.5747,
+      0.1457
+     ],
+     [
+      0.0283,
+      0.8313,
+      0.461,
+      0.1457
+     ]
+    ]
+   },
+   {
+    "size": [
+     1030,
+     312
+    ],
+    "text": "who have valid voter’s cards are eligible to vote",
+    "lines": [
+     [
+      0.4608,
+      0.2821,
+      0.4515,
+      0.1826
+     ],
+     [
+      0.0291,
+      0.5353,
+      0.4867,
+      0.1826
+     ]
+    ]
+   }
+  ],
+  "h": [
+   1004,
+   207
+  ]
+ },
+ "b31kat": {
+  "url": "https://www.premiumtimesng.com/regional/nwest/935680-2027-at-kano-rally-atiku-restates-promise-to-restore-subsidies-reopen-northern-borders.html",
+  "title": "2027: At Kano rally, Atiku restates promise to restore subsidies, reopen northern borders",
+  "q": [
+   {
+    "size": [
+     1023,
+     225
+    ],
+    "text": "I will restore this subsidy that was removed",
+    "lines": [
+     [
+      0.9551,
+      0.3867,
+      0.0156,
+      0.2267
+     ],
+     [
+      0.0293,
+      0.7333,
+      0.7894,
+      0.2267
+     ]
+    ]
+   }
+  ],
+  "h": [
+   1049,
+   500
+  ]
+ },
+ "b31sdp": {
+  "url": "https://punchng.com/2027-sdp-rejects-subsidy-return-promises-n200-per-litre-petrol/",
+  "title": "2027: SDP rejects subsidy return, promises N200 per litre petrol",
+  "q": [
+   {
+    "size": [
+     1047,
+     312
+    ],
+    "text": "Subsidy is a scam",
+    "lines": [
+     [
+      0.341,
+      0.0288,
+      0.3477,
+      0.1826
+     ]
+    ]
+   },
+   {
+    "size": [
+     1033,
+     391
+    ],
+    "text": "return to your own refineries",
+    "lines": [
+     [
+      0.6021,
+      0.2251,
+      0.3689,
+      0.1457
+     ],
+     [
+      0.029,
+      0.4271,
+      0.1864,
+      0.1457
+     ]
+    ]
+   },
+   {
+    "size": [
+     1068,
+     391
+    ],
+    "text": "N200 per litre",
+    "lines": [
+     [
+      0.7043,
+      0.6292,
+      0.1791,
+      0.1457
+     ],
+     [
+      0.0281,
+      0.8313,
+      0.0769,
+      0.1457
+     ]
+    ]
+   }
+  ],
+  "h": [
+   1048,
+   318
+  ]
+ },
+ "b31dec": {
+  "url": "https://www.premiumtimesng.com/news/headlines/935704-peter-obi-speaks-on-controversial-fidelity-bank-letter-but-questions-remain.html",
+  "title": "Peter Obi speaks on controversial Fidelity Bank letter, but questions remain",
+  "q": [
+   {
+    "size": [
+     944,
+     459
+    ],
+    "text": "in his asset declarations in 2006 and 2010",
+    "lines": [
+     [
+      0.745,
+      0.5294,
+      0.2232,
+      0.1111
+     ],
+     [
+      0.0318,
+      0.6993,
+      0.613,
+      0.1111
+     ]
+    ]
+   }
+  ],
+  "h": [
+   1008,
+   500
+  ]
  }
 };
