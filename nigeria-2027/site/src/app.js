@@ -14,6 +14,7 @@ Object.assign(S, {
   n_sokoto:{t:'Naija News, 3 Nov 2026',u:'https://www.naijanews.com/2026/11/03/atiku-disrupt-adc-campaign-rally-in-sokoto/'},
   n_elrufai:{t:'Naija News, 3 Nov 2026',u:'https://www.naijanews.com/2026/11/03/el-rufai-issues-directives-on-2027-elections/'},
   n_melaye:{t:'Naija News, 3 Nov 2026',u:'https://www.naijanews.com/2026/11/03/inec-apc-2027-elections-dino-melaye-alarm/'},
+  n_pvcext:{t:'Punch, 30 Dec 2026',u:'https://punchng.com/inec-extends-pvc-collection-deadline-to-january-7/'},
   n_list:{t:'Naija News, 12 Sep 2026',u:'https://www.naijanews.com/2026/09/12/inec-releases-presidential-candidates/'},
   sowore:{t:'Omoyele Sowore (Wikipedia)',u:'https://en.wikipedia.org/wiki/Omoyele_Sowore'},
   duke:{t:'Donald Duke (Wikipedia)',u:'https://en.wikipedia.org/wiki/Donald_Duke'},
@@ -255,6 +256,7 @@ const TIMELINE = [
   ['12 Sep 2026','Final list of candidates','INEC publishes 18 presidential tickets.','n_list'],
   ['December 2026','Voter register on display','Check that your name and polling unit are correct.','register'],
   ['10 Dec 2026','Party agents named','Parties submit the agents who will watch every polling unit.','inecTime'],
+  ['7 Jan 2027','Last day to collect your PVC','INEC moved this from 31 December. Go in person to your INEC local government office. Closed on public holidays.','n_pvcext'],
   ['14 Jan 2027','Campaigns end','Campaigning stops 24 hours before polls open.','timetable'],
   ['16 Jan 2027','Presidential & National Assembly elections','Voting is from 8:30am to 2:30pm. Bring your PVC.','inecRegs'],
   ['6 Feb 2027','Governorship & State Assembly elections','Your second trip to the polling unit.','inecTime']
