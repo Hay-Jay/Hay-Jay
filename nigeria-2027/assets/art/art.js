@@ -3414,5 +3414,94 @@ window.ART = {
    1008,
    500
   ]
+ },
+ "pubvas": {
+  "url": "https://punchng.com/2027-inec-plans-1-41m-poll-staff-cuts-bvas-load/",
+  "title": "2027: INEC plans 1.41m poll staff, cuts BVAS load",
+  "q": [
+   {
+    "size": [
+     1068,
+     786
+    ],
+    "text": "we lowered the deployment threshold from 1,250 to 850 registered voters per BVAS device",
+    "lines": [
+     [
+      0.0281,
+      0.112,
+      0.9438,
+      0.0725
+     ],
+     [
+      0.0281,
+      0.2125,
+      0.9319,
+      0.0725
+     ]
+    ]
+   }
+  ],
+  "h": [
+   1036,
+   207
+  ]
+ },
+ "puwarri": {
+  "url": "https://www.thestar.ng/2027-why-we-created-453-new-polling-units-cleaned-voter-register-%E2%80%95-inec/",
+  "title": "2027: Why we created 453 new polling units, cleaned voter register ― INEC",
+  "q": [
+   {
+    "size": [
+     1078,
+     582
+    ],
+    "text": "in obedience to a Supreme Court judgement regarding Warri Federal Constituency",
+    "lines": [
+     [
+      0.7177,
+      0.5825,
+      0.0395,
+      0.1185
+     ],
+     [
+      0.0278,
+      0.7243,
+      0.9443,
+      0.1185
+     ],
+     [
+      0.0278,
+      0.866,
+      0.8341,
+      0.1185
+     ]
+    ]
+   },
+   {
+    "size": [
+     1061,
+     500
+    ],
+    "text": "voting would only take place in 193 of the new polling units",
+    "lines": [
+     [
+      0.4646,
+      0.3484,
+      0.5072,
+      0.1381
+     ],
+     [
+      0.0283,
+      0.5136,
+      0.7947,
+      0.1381
+     ]
+    ]
+   }
+  ],
+  "h": [
+   1048,
+   459
+  ]
  }
 };

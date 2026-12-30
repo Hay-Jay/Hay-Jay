@@ -1570,7 +1570,7 @@ const nxShot = (kind, body, o) => `<div class="shot ${kind}"${nxAt(o)}>${body}${
 const ph = (img, o0 = {}) => { const f = img.split('/').pop().slice(0, -4), st = STILL[f], d = st ? [st, 350] : PIC_H[f], o = d && (st || !o0.h) && d[1] ? { ...o0, h: d[0], y: d[1] } : o0; return nxShot('photo', `${nxBk(img)}<div class="pic${st ? ' still' : o.h ? ' mid' : ''}" style="${o.h ? `--h:${o.h}px;` : ''}${o.y !== undefined ? `--y:${o.y}px` : ''}"><img src="${img}" alt="" style="object-position:${o.pos || 'center'}"></div>`, o); };
 const duo2 = (a, b, o = {}) => nxShot('duo', `${nxBk(a)}<div class="half l"><img src="${a}" alt="" style="object-position:${o.pa || 'center'}"></div><div class="half r"><img src="${b}" alt="" style="object-position:${o.pb || 'center'}"></div><svg class="slash" viewBox="0 0 1080 1040"><path d="M626 0L452 1040" stroke="#3dff9a" stroke-width="12"/></svg>`, o);
 const bands = (list, o = {}) => { const h = Math.floor((o.h || 980) / list.length); return nxShot('bands', `${nxBk(list[0][0])}${list.map(([img, label, pos], i) => `<div class="band" data-in="${i % 2 ? 'right' : 'left'}" data-i="${i}"${o.says && o.says[i] ? ` data-say="${o.says[i].replace(/'/g, '&#39;')}"` : ''} style="top:${320 + i * h}px;height:${h}px"><img src="${img}" alt="" style="object-position:${pos || 'center'}">${label ? `<b>${label}</b>` : ''}</div>`).join('')}`, o); };
-const ONAME = {'newtelegraphng.com': 'New Telegraph',  'www.nigeriainfo.fm': 'Nigeria Info FM', 'www.premiumtimesng.com': 'Premium Times', 'blueprint.ng': 'Blueprint', 'www.thisdaylive.com': 'ThisDay', 'factcheckhub.com': 'FactCheckHub', 'factcheckafrica.net': 'FactCheckAfrica', 'thenicheng.com': 'TheNiche' };
+const ONAME = { 'www.thestar.ng': 'The Star','newtelegraphng.com': 'New Telegraph',  'www.nigeriainfo.fm': 'Nigeria Info FM', 'www.premiumtimesng.com': 'Premium Times', 'blueprint.ng': 'Blueprint', 'www.thisdaylive.com': 'ThisDay', 'factcheckhub.com': 'FactCheckHub', 'factcheckafrica.net': 'FactCheckAfrica', 'thenicheng.com': 'TheNiche' };
 const mast = (a, d) => { const h = new URL(a.url).host, k = OUTLET[h]; return `<div class="mast">${k ? `<img src="assets/art/logo-${k}.png" alt="">` : `<b>${ONAME[h]}</b>`}<span>${/[a-z]/i.test(d) ? d : `${d} December 2026`}</span></div>`; };
 const hdImg = (k, a, w = 930, mh = 999) => { const z = Math.min(w / a.h[0], .9, mh / a.h[1]); return `<img class="hd" src="assets/art/${k}-h.jpg" alt="" style="width:${Math.round(a.h[0] * z)}px;height:${Math.round(a.h[1] * z)}px">`; };
 /* stack: [[key, day], ...] */
@@ -2763,7 +2763,7 @@ xPush('where-the-money-went', 'Where did the money go?',
   ]);
 
 xPush('dyk-polling-units', 'Did you know? One minute at every polling unit',
-  "Spend one minute at every polling unit in Nigeria and it would take you 4 months. 🤯\n\n🗳️ 177,299 polling units by INEC's count. Its results website has shown 453 fewer, and Yiaga Africa flagged the gap\n👥 About 570 registered voters each, on average\n📟 More than 1,250 voters? Your unit may get an extra BVAS\n🧑🏾‍💼 707,384 temporary staff planned for 16 January\n\nBut you can only vote at ONE of them. Find yours: cvr.inecnigeria.org/pu\n\nIs yours a school, a street corner or someone's compound? 👇\n\nSources: Yiaga Africa via Premium Times (29 Nov 2026), VON, INEC Regulations 2026. More on Naija Decides: link in bio. #DidYouKnow #Nigeria2027 #NigeriaDecides2027 #INEC #PollingUnit",
+  "Spend one minute at every polling unit in Nigeria and it would take you 4 months. 🤯\n\n🗳️ 177,299 polling units by INEC's count. In November its results website showed 453 fewer. INEC says it added units in Warri after a Supreme Court ruling, and only 193 of the new ones will be used\n👥 About 570 registered voters each, on average\n📟 INEC has cut the load on each BVAS from 1,250 voters to 850\n🧑🏾‍💼 707,384 temporary staff planned for 16 January\n\nBut you can only vote at ONE of them. Find yours: cvr.inecnigeria.org/pu\n\nIs yours a school, a street corner or someone's compound? 👇\n\nSources: Premium Times (29 Nov 2026), Punch (3 Dec), The Star (15 Dec), VON. More on Naija Decides: link in bio. #DidYouKnow #Nigeria2027 #NigeriaDecides2027 #INEC #PollingUnit",
   [
     nx('', '', '', '', [
       ph('site/news/n195.jpg', { xl: 1, head: '1 minute at every <span class="y">polling unit</span>', credit: 'Photo: Punch', pos: '40% center' }),
@@ -2771,12 +2771,16 @@ xPush('dyk-polling-units', 'Did you know? One minute at every polling unit',
     ]),
     nx('1', 'How many are there?', 'It depends who you ask', '', [
       ph('site/news/n161.jpg', { xl: 1, head: '<span class="y">177,299</span>', name: 'INEC’s count', credit: 'Photo: Premium Times' }),
-      ph('site/news/n171.jpg', { say: 'Its results website', xl: 1, head: '453 <span class="y">fewer</span>', name: 'Its results website', role: 'As of November', credit: 'Photo: Vanguard' }),
+      ph('site/news/n171.jpg', { say: 'In November its results', xl: 1, head: '453 <span class="y">fewer</span>', name: 'Its results website', role: 'In November', credit: 'Photo: Vanguard' }),
       ph('site/news/n278.jpg', { say: 'The observer group', head: 'Yiaga Africa <span class="y">flagged the gap</span>', credit: 'Photo: The Sun' }),
+      art('puwarri', 15, 1, { say: 'INEC says it', hl: 'a Supreme Court', bk: 'site/news/n161.jpg', pill: 'INEC’s explanation' }),
+      art('puwarri', 15, 2, { say: 'and voting will', hl: 'hundred and ninety-three', bk: 'site/news/n161.jpg', pill: 'INEC’s explanation' }),
     ]),
     nx('2', 'How big is yours?', 'Voters per polling unit', '', [
       ph('site/news/n81.jpg', { xl: 1, head: 'About <span class="y">570</span>', name: 'Voters each, on average', credit: 'Photo: Vanguard' }),
-      ph('site/news/n171.jpg', { say: 'More than twelve', head: 'Over 1,250? You may get <span class="y">an extra BVAS</span>', pill: 'The machine that checks your card', credit: 'Photo: Vanguard' }),
+      ph('site/news/n171.jpg', { say: 'So INEC has', head: 'Less load on <span class="y">each BVAS</span>', pill: 'The machine that checks your card', credit: 'Photo: Vanguard' }),
+      art('pubvas', 3, 1, { say: 'from twelve hundred', hl: 'to eight hundred', bk: 'site/news/n171.jpg', pill: 'INEC’s chairman' }),
+      ph('site/news/n81.jpg', { say: 'More machines should', head: 'Shorter <span class="y">queues?</span>', credit: 'Photo: Vanguard' }),
     ]),
     nx('3', 'It takes an army', 'Temporary staff', '', [
       ph('site/news/n196.jpg', { xl: 1, head: '700,000 <span class="y">staff</span>', pill: 'For 16 January alone', credit: 'Photo: Vanguard' }),
@@ -2789,14 +2793,14 @@ xPush('dyk-polling-units', 'Did you know? One minute at every polling unit',
       foot('steps', 300, 0, .7, { head: 'School? Street? <span class="y">Compound?</span>', pill: 'Tell us 👇', credit: 'Footage: Mixkit' }),
     ]),
     sources([
-      '<b>Premium Times</b>, 29 Nov 2026: Yiaga Africa on polling units, 177,299 (INEC) and 176,846 (IReV)',
-      '<b>Voice of Nigeria</b>, 2026: ad hoc staff, 707,384 for the presidential and National Assembly polls · <b>INEC Regulations 2026</b>, reg. 23 (more than one BVAS)',
+      '<b>Premium Times</b>, 29 Nov 2026: Yiaga Africa on polling units, 177,299 (INEC) and 176,846 (IReV) · <b>The Star</b>, 15 Dec: INEC on the new units',
+      '<b>Voice of Nigeria</b>, 2026: ad hoc staff, 707,384 for the presidential and National Assembly polls · <b>Punch</b>, 3 Dec 2026: 850 voters per BVAS',
       '177,299 minutes = 123 days. 100,679,324 voters ÷ 177,299 = 568. Photos: credited on screen · Footage: Abuja Drone Boys (Pexels) · Mixkit',
     ]),
   ], [
     ['urgent',  "If you spent just one minute at every polling unit in Nigeria, it would take you four months."],
-    ['calm',    "INEC counts a hundred and seventy-seven thousand, two hundred and ninety-nine of them. Its results website has shown four hundred and fifty-three fewer. The observer group Yiaga Africa flagged that gap."],
-    ['calm',    "On average, that's about five hundred and seventy voters each. But some are much bigger. More than twelve hundred and fifty voters? Your unit may get an extra BVAS, the machine that checks your card."],
+    ['calm',    "INEC counts a hundred and seventy-seven thousand, two hundred and ninety-nine of them. In November, its results website showed four hundred and fifty-three fewer, and the observer group Yiaga Africa flagged the gap. INEC says it added units in Warri because of a Supreme Court ruling, and voting will hold in only a hundred and ninety-three of the new ones."],
+    ['calm',    "On average, that's about five hundred and seventy voters each. But some are much bigger. So INEC has cut the load on each BVAS, the machine that checks your card: from twelve hundred and fifty voters to eight hundred and fifty. More machines should mean shorter queues."],
     ['serious', "And it takes an army to run them: about seven hundred thousand temporary staff, for January sixteenth alone."],
     ['serious', "But only one of them is yours, and you can't vote anywhere else. Find it on INEC's website, then visit it before the day."],
     ['fired',   "So what's your polling unit? A school, a street corner, or somebody's compound? Tell us in the comments."],
