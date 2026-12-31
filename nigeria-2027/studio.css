@@ -568,6 +568,7 @@ body.render #stage{transform:none!important}
 .nx .cw{position:absolute;left:70px;right:150px;top:470px;z-index:2}
 /* rank video, full-screen green look */
 .nx .rk-hook{position:absolute;left:64px;right:120px;top:196px;z-index:4;font:400 84px/1 Anton;text-transform:uppercase;white-space:nowrap;text-shadow:0 4px 20px rgba(0,0,0,.8)}
+.nx .rk-hook .y{color:var(--gold)}
 .nx .rkl,.nx .rks{position:absolute;left:0;right:0;top:322px;z-index:2}
 .nx .rkl div{display:flex;align-items:center;height:180px;margin-bottom:8px;padding-right:140px;background:linear-gradient(90deg,rgba(0,120,64,.92),rgba(3,40,22,.8))}
 .nx .rkl .n{font:400 92px/1 Anton;color:var(--gold);width:138px;text-align:center;flex:none}

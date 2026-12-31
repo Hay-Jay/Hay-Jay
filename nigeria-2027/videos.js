@@ -3606,8 +3606,8 @@ const RK26 = { // photo: [place, name, party, points, places moved since 18 Dec]
   adenuga: [16, 'Sunday Adenuga', 'BP', 0.1, 1], nkem: [17, 'Nkem Okereke', 'NRM', 0.1, -2], adebisi: [18, 'Moses Adebisi', 'DLA', 0.0, 0] };
 const rkMv = m => m > 0 ? `<i class="up">▲${m}</i>` : m < 0 ? `<i class="dn">▼${-m}</i>` : '<i class="eq">–</i>';
 // rkRows() five full-width rows, one per name spoken · rkTop() one of the top three, full screen · rkSrc() who each source puts first
-const rkRows = (list, o = {}) => nxShot('rkh', `<div class="rkl">${list.map(([k, say]) => { const r = RK26[k]; return `<div data-in="left" data-say="${say}"><b class="n">${r[0]}</b><img src="site/photos/${k}.jpg" alt=""><span><b>${r[1]}</b><em>${r[2]}</em></span><u>${r[3].toFixed(1)}<small>points</small></u>${rkMv(r[4])}</div>`; }).join('')}</div>`, o);
-const rkTop = (k, img, say, pts, credit, pos) => { const r = RK26[k]; return nxShot('rkt', `${nxBk(img)}<div class="pic mid" style="--h:900px;--y:286px"><img src="${img}" alt="" style="object-position:${pos || 'center'}"></div><div class="rkn" data-in="left" data-i="0">${r[0]}</div><div class="low"><div class="nm" data-in="up" data-i="0">${r[1]}<small>${r[2]}</small></div><div class="rkp" data-in="up" data-say="${pts}"><span data-a="count" data-say="${pts}" data-d="1" data-from="0" data-to="${r[3]}" data-dec="1">${r[3]}</span><small>of 550 points</small></div><div class="rkb"><i class="a" data-a="bar" data-w="${(r[3] / 5.5).toFixed(1)}" data-say="${pts}"></i></div></div>`, { say, credit: 'Photo: ' + credit }); };
+const rkRows = (list, o = {}, R = RK26) => nxShot('rkh', `<div class="rkl">${list.map(([k, say]) => { const r = R[k]; return `<div data-in="left" data-say="${say}"><b class="n"${String(r[0]).length > 2 ? ' style="font-size:68px"' : ''}>${r[0]}</b><img src="site/photos/${k}.jpg" alt=""><span><b>${r[1]}</b><em>${r[2]}</em></span><u>${r[3].toFixed(1)}<small>points</small></u>${rkMv(r[4])}</div>`; }).join('')}</div>`, o);
+const rkTop = (k, img, say, pts, credit, pos, R = RK26, M = 550) => { const r = R[k]; return nxShot('rkt', `${nxBk(img)}<div class="pic mid" style="--h:900px;--y:286px"><img src="${img}" alt="" style="object-position:${pos || 'center'}"></div><div class="rkn" data-in="left" data-i="0">${r[0]}</div><div class="low"><div class="nm" data-in="up" data-i="0">${r[1]}<small>${r[2]}</small></div><div class="rkp" data-in="up" data-say="${pts}"><span data-a="count" data-say="${pts}" data-d="1" data-from="0" data-to="${r[3]}" data-dec="1">${r[3]}</span><small>of ${M} points</small></div><div class="rkb"><i class="a" data-a="bar" data-w="${(r[3] / M * 100).toFixed(1)}" data-say="${pts}"></i></div></div>`, { say, credit: 'Photo: ' + credit }); };
 const rkSrc = (list, o = {}) => nxShot('rkh', `<div class="rks">${list.map(([say, t, sub, ks]) => `<div data-in="left" data-say="${say}"><span><b>${t}</b><em>${sub}</em></span>${ks.map(k => `<img src="site/photos/${k}.jpg" alt="">`).join('')}<u>${ks.length > 1 ? '12 each' : { obi: 'Obi', tinubu: 'Tinubu', atiku: 'Atiku' }[ks[0]]}</u></div>`).join('')}</div>`, o);
 const rkFaces = (keys, per, o = {}) => nxShot('faces', `<div class="rest" style="--w:${Math.floor((1080 - 4 * (per - 1)) / per)}px;--rh:330px">${keys.map(k => `<img src="site/photos/${k}.jpg" alt="">`).join('')}</div>`, o);
 
@@ -3964,6 +3964,68 @@ xPush('rank-2026-12-26', 'The Naija Decides Rank: all 18, in order (26 Dec)',
   ];
 }
 /* </b31> */
+/* <rk0101> */
+/* ---------------- Naija Decides Rank, all 18 (Fri 1 Jan, 19:00 WAT). Data: rank snapshot of 31 Dec 2026 10:49 UTC vs 25 Dec 00:18 UTC (last rank video). Nine sources, most possible 600. Not a poll, not a forecast. ---------------- */
+{
+  const RK01 = { // photo: [place, name, party, points, places moved since 25 Dec]; '=' marks a tie
+    obi: [1, 'Peter Obi', 'NDC', 501.9, 0], tinubu: [2, 'Bola Tinubu', 'APC', 454.4, 0], atiku: [3, 'Atiku Abubakar', 'ADC', 425.3, 0],
+    makinde: [4, 'Seyi Makinde', 'APM', 42.5, 0], onor: [5, 'Sandy Onor', 'PDP', 10.7, 0], sowore: [6, 'Omoyele Sowore', 'AAC', 5.3, 1],
+    duke: [7, 'Donald Duke', 'PRP', 5.0, -1], adebayo: [8, 'Adewole Adebayo', 'SDP', 4.8, 0], nwanyanwu: [9, 'Daniel Nwanyanwu', 'ZLP', 1.3, 3],
+    'omo-aje': [10, 'Rufai Omo-Aje', 'AA', 1.1, 0], abbas: [11, 'Aliyu Abbas-Bin', 'ADP', 0.8, -2], adenuga: [12, 'Sunday Adenuga', 'BP', 0.6, 4],
+    agada: ['=13', 'Peter Agada', 'YPP', 0.4, -2], kyusuf: ['=13', 'Kabiru Yusuf', 'APP', 0.4, 2],
+    adebisi: ['=15', 'Moses Adebisi', 'DLA', 0.1, 3], nkem: ['=15', 'Nkem Okereke', 'NRM', 0.1, 2], okereke: ['=15', 'Sunday Okereke', 'LP', 0.1, -1], okwori: ['=15', 'Ada Okwori', 'NDP', 0.1, -2] };
+  const row = (list, o) => rkRows(list, o, RK01), top = (k, img, say, pts, credit, pos) => rkTop(k, img, say, pts, credit, pos, RK01, 600);
+  xPush('rank-2027-01-01', 'The Naija Decides Rank: first in 5 of 9, still second? (1 Jan)',
+    "One candidate comes first in 5 of our 9 sources, and still isn't number one. 🇳🇬 Here's why, and where all 18 stand as of 31 Dec:\n\n1️⃣ Peter Obi (NDC) 501.9 of 600\n2️⃣ Bola Tinubu (APC) 454.4\n3️⃣ Atiku Abubakar (ADC) 425.3\n4. Makinde (APM)\n5. Onor (PDP)\n6. Sowore (AAC) ⬆️1\n7. Duke (PRP) ⬇️1\n8. Adebayo (SDP)\n9. Nwanyanwu (ZLP)\n10. Omo-Aje (AA)\n11. Abbas-Bin (ADP)\n12. Adenuga (BP)\n=13. Agada (YPP), Yusuf (APP)\n=15. Adebisi (DLA), Nkem Okereke (NRM), Sunday Okereke (LP), Okwori (NDP)\n\nWhy? 3 voter surveys count in full. 2 online polls, 3 projections and news coverage count half. If all 9 counted the same: Tinubu 745, Obi 737, Atiku 679 of 900.\n\n⚠️ Not a poll. Not a forecast.\n\n🗳️ New last day to collect your PVC: Thursday 7 January.\n\nShould every source count the same? 👇 Live rank: link in bio.\n\nSources: SBM Intelligence, Harmattan Intelligence, 774 Elections, Oxford-Metro, \"Tinubu Must Go\" online poll (partisan), Politico.ng, Strata-AF, Dataphyte, Google News. #Nigeria2027 #NigeriaDecides2027 #Election #PVC #INEC",
+    [
+      nx('', '', '', '', [
+        bands([['site/news/n739.jpg', 'Atiku?', 'center 44%'], ['site/news/n628.jpg', 'Obi?', '50% 24%'], ['site/news/n765.jpg', 'Tinubu?', 'center 26%']], { h: 960, credit: 'Photos: Vanguard, Premium Times, Daily Post' }),
+        f18({ say: "Here's why", head: 'Here’s <span class="y">why</span>', pill: 'All 18 · as of 31 Dec' }),
+      ], { html: '<div class="rk-hook" data-in="up">Leads 5 of 9. <span class="y">Still 2nd?</span></div>' }),
+      nx('9', 'Who each source puts first', 'Nine sources, three names', '', [
+        rkSrc([['Two voter surveys', '2 voter surveys', 'SBM · Harmattan', ['obi']], ['The largest survey', '774 Elections survey', '12,799 people', ['tinubu']], ['two projections', '2 projections', 'Strata-AF · Dataphyte', ['tinubu']], ['the news count', 'News coverage', 'Attention, not support', ['tinubu']], ['one online poll', 'Oxford-Metro poll', 'Online, open to all', ['tinubu']], ['Another online poll', '“Tinubu Must Go” poll', 'Partisan · Tinubu not an option', ['atiku']], ['one map', 'Politico.ng map', 'States projected', ['atiku', 'obi', 'tinubu']]]),
+      ]),
+      nx('×½', 'They don’t all count the same', 'How the rank adds up', 'gold', [
+        steps('assets/footage/abuja/0200.jpg', [['Surveys interview', '×1', '3 voter surveys', 'SBM Intelligence · Harmattan · 774 Elections'], ['Online polls', '×½', '2 online polls', 'Oxford-Metro · “Tinubu Must Go” (partisan)', 1], ['projections', '×½', '3 projections', 'Politico.ng map · Strata-AF · Dataphyte', 1], ['news coverage', '×½', 'News coverage', 'Attention, not support', 1]], { head: '', pill: 'Most possible: 600 points' }),
+        bars('assets/footage/lagos/0400.jpg', ['Tinubu would', 'Bola Tinubu', '745', 82.8], ['then Obi', 'Peter Obi', '737', 81.9], ['then Atiku', 'Atiku Abubakar', '679', 75.4], { say: 'If all nine', head: 'If all 9 <span class="y">counted the same</span>', pill: 'Points out of 900', y: 335 }),
+      ]),
+      nx('1–3', 'The top three', 'Points out of 600 · as of 31 Dec', '', [
+        top('obi', 'site/news/n709.jpg', 'First', 'five hundred and two', 'Premium Times', '66% center'),
+        top('tinubu', 'site/news/n804.jpg', 'Second', 'four hundred and fifty-four', 'Punch', '38% center'),
+        top('atiku', 'site/news/n732.jpg', 'Third', 'four hundred and twenty-five', 'Vanguard', '50% center'),
+      ]),
+      nx('4+', '4th to 8th', '▲▼ places since 25 December', '', [
+        row([['makinde', 'Makinde'], ['onor', 'Onor'], ['sowore', 'Sowore'], ['duke', 'Duke'], ['adebayo', 'Adebayo']]),
+      ]),
+      nx('9+', '9th to 18th: all under 1.5 points', '▲▼ places since 25 December · “=” means tied', '', [
+        rkFaces(['abbas', 'adebisi', 'adenuga', 'agada', 'kyusuf', 'nkem', 'nwanyanwu', 'okereke', 'okwori', 'omo-aje'], 5, { head: 'Points from <span class="y">news coverage only</span>', pill: 'No poll or projection here gives them a number' }),
+        row([['nwanyanwu', 'Nwanyanwu'], ['omo-aje', 'Omo-Aje'], ['abbas', 'Abbas-Bin'], ['adenuga', 'Adenuga'], ['agada', 'Agada']], { say: 'Nwanyanwu' }),
+        row([['kyusuf', 'Yusuf'], ['adebisi', 'Adebisi'], ['nkem', 'Nkem Okereke'], ['okereke', 'Sunday Okereke'], ['okwori', 'Okwori']], { say: 'Yusuf' }),
+      ]),
+      nx('✓', 'You decide', 'Not a poll, a forecast or a rank', 'gold', [
+        foot('dawn', 360, 0, .8, { xl: 1, head: '15 days. <span class="y">You decide</span>', pill: 'Not a poll · Not a forecast', credit: 'Footage: Mixkit' }),
+        ph('assets/b48/pvc.jpg', { say: 'Collect your', head: 'Get your PVC by <span class="y">Thursday 7 Jan</span>', pill: 'INEC LGA offices · Not on public holidays' }),
+        f18({ say: 'So should', head: 'Should every source <span class="y">count the same?</span>', pill: 'Tell us 👇 · Live rank: link in bio' }),
+      ]),
+      sources([
+        '<b>Naija Decides Rank</b> snapshots of 31 Dec and 25 Dec 2026: total of weighted points, most possible 600. Dataphyte is new, so points are not comparable with last week’s 550',
+        '<b>Surveys (×1):</b> SBM Intelligence, Wave 3 (Dec 2026; 1,135 voters, 14 states); Harmattan Intelligence, Wave 2 (30 Nov 2026; 1,000 voters, 12 states); 774 Elections (Nov 2026 fieldwork; 12,799 adults, all states + FCT)',
+        '<b>Online polls (×½):</b> Oxford-Metro National Trust Poll (closed 7 Sep 2026); “Tinubu Must Go” online poll (24–25 Sep 2026, run by an anti-Tinubu group; Tinubu was not an option, so his average from the other polls and projections is used)',
+        '<b>Projections (×½):</b> Politico.ng December map (15 Dec 2026); Strata-AF model (run of 30 Dec 2026); Dataphyte model (29 Dec 2026)',
+        '<b>News coverage (×½):</b> stories per candidate on Google News Nigeria, 24–30 Dec 2026. Attention, not support',
+        '<b>PVC deadline:</b> INEC statement of 30 Dec 2026 (Punch, Premium Times) · Photos: credited on screen; portraits from campaigns and news outlets · Footage: Mixkit',
+      ]),
+    ], [
+      ['urgent',  "One candidate comes first in five of our nine sources, and still isn't number one. Here's why."],
+      ['serious', "Two voter surveys put Peter Obi first. The largest survey picks Bola Tinubu. So do two projections, the news count, and one online poll. Another online poll, by a group against Tinubu, picks Atiku Abubakar. And one map is a three-way tie."],
+      ['serious', "But they don't count the same. Surveys interview voters, so they count in full. Online polls, projections and news coverage count half. If all nine counted the same, Tinubu would be just ahead, then Obi, then Atiku."],
+      ['serious', "So here's the rank. First, Peter Obi, with five hundred and two points out of six hundred. Second, President Tinubu, with four hundred and fifty-four. Third, Atiku, with four hundred and twenty-five."],
+      ['serious', "Since last week, Makinde is still fourth, and Onor fifth. Sowore climbs to sixth, just past Duke. Adebayo stays eighth."],
+      ['serious', "The other ten are all under one and a half points. No poll or projection here gives them a number, so their points come only from the news. Nwanyanwu, Omo-Aje, Abbas-Bin, Adenuga, Agada, Yusuf, Adebisi, Nkem Okereke, Sunday Okereke, and Okwori."],
+      ['fired',   "It's not a poll or a forecast. You decide, in fifteen days. Collect your voter card by Thursday, January seventh. So should every source count the same? Tell us."],
+    ]);
+}
+/* </rk0101> */
 })();
 
 /* Closing promo for the Naija Decides website, added to every video. */
