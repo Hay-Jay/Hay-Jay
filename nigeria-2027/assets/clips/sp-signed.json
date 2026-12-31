@@ -1,0 +1,40 @@
+{
+ "id": "sp-signed",
+ "outlet": "The Sun",
+ "url": "https://thesun.ng/updated-tinubu-signs-state-police-bill-into-law-gives-agf-14-days-to-prepare-operational-framework/",
+ "title": "UPDATED: Tinubu signs state police bill into law, gives AGF 14 days to prepare operational framework",
+ "date": "2026-12-08",
+ "sentence": "UPDATED: Tinubu signs state police bill into law, gives AGF 14 days to prepare operational framework",
+ "head": {
+  "w": 548,
+  "h": 810
+ },
+ "quote": null,
+ "marksOn": "head",
+ "marks": [
+  {
+   "x": 0.09514712591240876,
+   "y": 0.11728395061728394,
+   "w": 0.8096772354014599,
+   "h": 0.04814814814814815
+  },
+  {
+   "x": 0.11094320255474452,
+   "y": 0.17901234567901234,
+   "w": 0.7780850821167883,
+   "h": 0.04814814814814815
+  },
+  {
+   "x": 0.03889142335766423,
+   "y": 0.24074074074074073,
+   "w": 0.922188640510949,
+   "h": 0.04814814814814815
+  },
+  {
+   "x": 0.12137887773722628,
+   "y": 0.30246913580246915,
+   "w": 0.7572137317518248,
+   "h": 0.04814814814814815
+  }
+ ]
+}
