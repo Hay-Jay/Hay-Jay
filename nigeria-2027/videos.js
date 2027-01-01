@@ -4070,7 +4070,7 @@ xPush('rank-2026-12-26', 'The Naija Decides Rank: all 18, in order (26 Dec)',
       ]),
       nx('4', 'Cuba', 'Nigeria at the UN', 'gold', [
         ph(B2 + 'cuba.jpg', { name: 'UK protest', role: 'against the US strikes', head: 'US strikes <span class="y">on Cuba</span>', credit: 'Photo: via Premium Times', h: 900, y: 270, pos: '58% center' }),
-        ph(B2 + 'jim.jpg', { say: "Nigeria's UN ambassador", name: 'Jimoh Ibrahim', role: 'Nigeria’s UN ambassador', head: 'He spoke <span class="y">at the UN</span>', credit: 'Photo: Premium Times', h: 900, y: 270, pos: '52% center' }),
+        ph(B2 + 'jim.jpg', { say: "Nigeria's UN ambassador", name: 'Jimoh Ibrahim', role: 'Nigeria’s UN ambassador', head: 'He <span class="y">spoke out</span>', credit: 'Photo: Premium Times', h: 860, y: 270, pos: '52% center' }),
         art('b10cub', 31, 1, { say: 'condemned the attack', hl: 'condemned the attack', bk: B2 + 'unsc.jpg' }),
         art('b10un', JAN1, 2, { say: 'The government says', hl: 'nobody authorised that', bk: B2 + 'unsc.jpg', pill: 'The information minister' }),
         art('b10cub', 31, 2, { say: 'and President Tinubu', hl: 'called him home', bk: B2 + 'unsc.jpg' }),
