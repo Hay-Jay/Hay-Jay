@@ -3659,5 +3659,736 @@ window.ART = {
    1014,
    376
   ]
+ },
+ "b10obi": {
+  "url": "https://punchng.com/2027-dont-trade-your-votes-for-bag-of-rice-obi-urges-nigerians/",
+  "title": "2027: Don’t trade your votes for bag of rice, Obi urges Nigerians",
+  "q": [
+   {
+    "size": [
+     1051,
+     470
+    ],
+    "text": "Do not exchange four years of your life for a single day’s inducement",
+    "lines": [
+     [
+      0.0285,
+      0.1872,
+      0.8689,
+      0.1212
+     ],
+     [
+      0.0285,
+      0.3553,
+      0.4689,
+      0.1212
+     ]
+    ]
+   }
+  ],
+  "h": [
+   1008,
+   297
+  ]
+ },
+ "b10tin": {
+  "url": "https://thesun.ng/dont-let-anyone-buy-steal-your-votes-tinubu-tells-nigerians/",
+  "title": "Don’t let anyone buy, steal your votes, Tinubu tells Nigerians",
+  "q": [
+   {
+    "size": [
+     859,
+     220
+    ],
+    "text": "Do not let anyone buy your vote, steal your vote, or scare you away from voting",
+    "lines": [
+     [
+      0.0521,
+      0.041,
+      0.9128,
+      0.2186
+     ],
+     [
+      0.0349,
+      0.3907,
+      0.7668,
+      0.2186
+     ]
+    ]
+   },
+   {
+    "size": [
+     877,
+     757
+    ],
+    "text": "an increase in the tax-free income threshold from N800,000 to N1.2 million",
+    "lines": [
+     [
+      0.5893,
+      0.2147,
+      0.3741,
+      0.0634
+     ],
+     [
+      0.0342,
+      0.3162,
+      0.9287,
+      0.0634
+     ],
+     [
+      0.0342,
+      0.4176,
+      0.2548,
+      0.0634
+     ]
+    ]
+   }
+  ],
+  "h": [
+   986,
+   177
+  ]
+ },
+ "b10deb": {
+  "url": "https://dailytrust.com/nedg-cancels-presidential-vice-presidential-debates/",
+  "title": "NEDG Cancels Presidential, Vice-Presidential Debates",
+  "q": [
+   {
+    "size": [
+     1068,
+     451
+    ],
+    "text": "scheduled for January 5 and 9 in Abuja",
+    "lines": [
+     [
+      0.6067,
+      0.6303,
+      0.3653,
+      0.1463
+     ],
+     [
+      0.0281,
+      0.8337,
+      0.6135,
+      0.1463
+     ]
+    ]
+   },
+   {
+    "size": [
+     1068,
+     268
+    ],
+    "text": "the withdrawal and non-participation of the principal presidential and vice-presidential candidates",
+    "lines": [
+     [
+      0.3614,
+      0.0336,
+      0.6106,
+      0.2467
+     ],
+     [
+      0.0281,
+      0.3767,
+      0.9438,
+      0.2467
+     ],
+     [
+      0.0281,
+      0.7197,
+      0.5583,
+      0.2467
+     ]
+    ]
+   },
+   {
+    "size": [
+     1068,
+     451
+    ],
+    "text": "annual Debate Participation Scorecard and invite",
+    "lines": [
+     [
+      0.8323,
+      0.02,
+      0.1396,
+      0.1463
+     ],
+     [
+      0.0281,
+      0.2234,
+      0.9438,
+      0.1463
+     ]
+    ]
+   }
+  ],
+  "h": [
+   1027,
+   231
+  ]
+ },
+ "b10gom": {
+  "url": "https://dailytrust.com/4-arrested-over-deadly-attack-at-pdp-rally-in-gombe/",
+  "title": "4 Arrested Over Deadly Attack At PDP Rally In Gombe",
+  "q": [
+   {
+    "size": [
+     1068,
+     268
+    ],
+    "text": "left a 25-year-old man, Hafiz Mohammad Sani, dead",
+    "lines": [
+     [
+      0.0281,
+      0.3767,
+      0.9438,
+      0.2467
+     ],
+     [
+      0.0281,
+      0.7197,
+      0.2135,
+      0.2467
+     ]
+    ]
+   },
+   {
+    "size": [
+     1068,
+     543
+    ],
+    "text": "suspected political thugs accompanying the PDP campaign team",
+    "lines": [
+     [
+      0.0281,
+      0.6928,
+      0.9438,
+      0.1216
+     ],
+     [
+      0.0281,
+      0.8619,
+      0.4135,
+      0.1216
+     ]
+    ]
+   },
+   {
+    "size": [
+     1068,
+     359
+    ],
+    "text": "leading to the arrest of four suspects",
+    "lines": [
+     [
+      0.0281,
+      0.7913,
+      0.7338,
+      0.1837
+     ]
+    ]
+   }
+  ],
+  "h": [
+   882,
+   339
+  ]
+ },
+ "b10ec8": {
+  "url": "https://dailytrust.com/e-ec8a-controversy-over-inec-backup-results-deepens/",
+  "title": "E-EC8A: Controversy Over INEC Backup Results Deepens",
+  "q": [
+   {
+    "size": [
+     1068,
+     359
+    ],
+    "text": "is to safeguard against result manipulation",
+    "lines": [
+     [
+      0.8842,
+      0.5359,
+      0.0877,
+      0.1837
+     ],
+     [
+      0.0281,
+      0.7913,
+      0.7628,
+      0.1837
+     ]
+    ]
+   },
+   {
+    "size": [
+     1068,
+     818
+    ],
+    "text": "have questioned the need for an additional electronic result-entry process",
+    "lines": [
+     [
+      0.2286,
+      0.4597,
+      0.7433,
+      0.0807
+     ],
+     [
+      0.0281,
+      0.5718,
+      0.8197,
+      0.0807
+     ]
+    ]
+   }
+  ],
+  "h": [
+   999,
+   339
+  ]
+ },
+ "b10ade": {
+  "url": "https://tribuneonlineng.com/sdps-adebayo-urges-nigerians-to-vote-out-bad-leaders-in-2027/",
+  "title": "SDP’s Adebayo urges Nigerians to vote out bad leaders in 2027",
+  "q": [
+   {
+    "size": [
+     1003,
+     452
+    ],
+    "text": "I urge every Nigerian to acquire the courage to vote out these bad leaders",
+    "lines": [
+     [
+      0.9169,
+      0.0199,
+      0.0125,
+      0.113
+     ],
+     [
+      0.0299,
+      0.1894,
+      0.9003,
+      0.113
+     ],
+     [
+      0.0299,
+      0.3588,
+      0.5288,
+      0.113
+     ]
+    ]
+   }
+  ],
+  "h": [
+   952,
+   360
+  ]
+ },
+ "b10atk": {
+  "url": "https://www.channelstv.com/2026/12/31/2027-atiku-restates-promise-to-restore-fuel-subsidy-at-katsina-adc-rally/",
+  "title": "2027: Atiku Restates Promise To Restore Fuel Subsidy At Katsina ADC Rally",
+  "q": [
+   {
+    "size": [
+     1035,
+     531
+    ],
+    "text": "has again pledged to restore the fuel subsidy",
+    "lines": [
+     [
+      0.7607,
+      0.3013,
+      0.2103,
+      0.1129
+     ],
+     [
+      0.029,
+      0.4435,
+      0.7563,
+      0.1129
+     ]
+    ]
+   },
+   {
+    "size": [
+     1053,
+     531
+    ],
+    "text": "promised to reopen the country’s land borders immediately",
+    "lines": [
+     [
+      0.0285,
+      0.4435,
+      0.943,
+      0.1129
+     ],
+     [
+      0.0285,
+      0.5857,
+      0.2564,
+      0.1129
+     ]
+    ]
+   },
+   {
+    "size": [
+     1004,
+     240
+    ],
+    "text": "establish a $10 billion intervention fund targeted at empowering youths and women",
+    "lines": [
+     [
+      0.0299,
+      0.375,
+      0.8592,
+      0.25
+     ],
+     [
+      0.0299,
+      0.7125,
+      0.9268,
+      0.25
+     ]
+    ]
+   }
+  ],
+  "h": [
+   1059,
+   298
+  ]
+ },
+ "b10un": {
+  "url": "https://punchng.com/tinubu-recalls-jimoh-ibrahim-over-cuba-remarks/",
+  "title": "Tinubu recalls Jimoh Ibrahim over Cuba remarks",
+  "q": [
+   {
+    "size": [
+     1068,
+     391
+    ],
+    "text": "has ordered the immediate recall of Nigeria’s Permanent Representative to the United Nations",
+    "lines": [
+     [
+      0.595,
+      0.023,
+      0.3769,
+      0.1457
+     ],
+     [
+      0.0281,
+      0.2251,
+      0.9438,
+      0.1457
+     ],
+     [
+      0.0281,
+      0.4271,
+      0.7837,
+      0.1457
+     ]
+    ]
+   },
+   {
+    "size": [
+     1068,
+     628
+    ],
+    "text": "the remarks were neither authorised nor sanctioned by the government",
+    "lines": [
+     [
+      0.4215,
+      0.7691,
+      0.5504,
+      0.0907
+     ],
+     [
+      0.0281,
+      0.8949,
+      0.8606,
+      0.0907
+     ]
+    ]
+   },
+   {
+    "size": [
+     1068,
+     391
+    ],
+    "text": "condemning the United States’ military action against Cuba",
+    "lines": [
+     [
+      0.0281,
+      0.2251,
+      0.9438,
+      0.1457
+     ],
+     [
+      0.0281,
+      0.4271,
+      0.2532,
+      0.1457
+     ]
+    ]
+   }
+  ],
+  "h": [
+   877,
+   297
+  ]
+ },
+ "b10mak": {
+  "url": "https://tribuneonlineng.com/again-makinde-rules-out-withdrawal-from-presidential-race/",
+  "title": "Again, Makinde rules out withdrawal from presidential race",
+  "q": [
+   {
+    "size": [
+     1008,
+     222
+    ],
+    "text": "I am in this race to win",
+    "lines": [
+     [
+      0.0298,
+      0.7297,
+      0.4441,
+      0.2297
+     ]
+    ]
+   }
+  ],
+  "h": [
+   935,
+   360
+  ]
+ },
+ "b10jon": {
+  "url": "https://punchng.com/2027-jonathan-warns-political-leaders-against-violence-intimidation/",
+  "title": "2027: Jonathan warns political leaders against violence, intimidation",
+  "q": [
+   {
+    "size": [
+     1051,
+     391
+    ],
+    "text": "no electoral victory was worth the loss of human lives",
+    "lines": [
+     [
+      0.3477,
+      0.023,
+      0.59,
+      0.1457
+     ],
+     [
+      0.0285,
+      0.2251,
+      0.4473,
+      0.1457
+     ]
+    ]
+   }
+  ],
+  "h": [
+   965,
+   297
+  ]
+ },
+ "b10new": {
+  "url": "https://dailytrust.com/tinubu-adc-apm-others-share-new-year-message/",
+  "title": "Tinubu, ADC, APM, Others Share New Year Message",
+  "q": [
+   {
+    "size": [
+     1068,
+     359
+    ],
+    "text": "Hope has been replaced with hunger, and joy with fear",
+    "lines": [
+     [
+      0.2789,
+      0.025,
+      0.693,
+      0.1837
+     ],
+     [
+      0.0281,
+      0.2805,
+      0.5082,
+      0.1837
+     ]
+    ]
+   },
+   {
+    "size": [
+     1068,
+     359
+    ],
+    "text": "Nigeria has entered a golden era",
+    "lines": [
+     [
+      0.0281,
+      0.7913,
+      0.6558,
+      0.1837
+     ]
+    ]
+   }
+  ],
+  "h": [
+   1025,
+   231
+  ]
+ },
+ "b10pun": {
+  "url": "https://punchng.com/police-arrest-four-over-killing-during-pdp-rally-in-gombe/",
+  "title": "Police arrest four over killing during PDP rally in Gombe",
+  "q": [
+   {
+    "size": [
+     1068,
+     391
+    ],
+    "text": "left a 25-year-old man dead and another injured",
+    "lines": [
+     [
+      0.7853,
+      0.6292,
+      0.1866,
+      0.1457
+     ],
+     [
+      0.0281,
+      0.8313,
+      0.7376,
+      0.1457
+     ]
+    ]
+   },
+   {
+    "size": [
+     1068,
+     312
+    ],
+    "text": "The police alleged that the suspects were among those accompanying the Peoples Democratic Party campaign team",
+    "lines": [
+     [
+      0.0281,
+      0.0288,
+      0.9438,
+      0.1826
+     ],
+     [
+      0.0281,
+      0.2821,
+      0.9438,
+      0.1826
+     ],
+     [
+      0.0281,
+      0.5353,
+      0.4466,
+      0.1826
+     ]
+    ]
+   }
+  ],
+  "h": [
+   983,
+   297
+  ]
+ },
+ "b10ext": {
+  "url": "https://punchng.com/inec-extends-pvc-collection-deadline-to-january-7/",
+  "title": "INEC extends PVC collection deadline to January 7",
+  "q": [
+   {
+    "size": [
+     1063,
+     391
+    ],
+    "text": "from December 31, 2026, to January 7, 2027",
+    "lines": [
+     [
+      0.7399,
+      0.4271,
+      0.0933,
+      0.1457
+     ],
+     [
+      0.0282,
+      0.6292,
+      0.7557,
+      0.1457
+     ]
+    ]
+   }
+  ],
+  "h": [
+   870,
+   297
+  ]
+ },
+ "b10cub": {
+  "url": "https://dailytrust.com/breaking-tinubu-orders-recall-of-jimoh-ibrahim-from-un-over-comments-on-cuba/",
+  "title": "Cuba: Tinubu Orders Recall Of Jimoh Ibrahim From UN Over Anti-US Comments",
+  "q": [
+   {
+    "size": [
+     1068,
+     359
+    ],
+    "text": "Nigeria will lend its support from all angles to ensure that we raise our voice to condemn this attack",
+    "lines": [
+     [
+      0.3583,
+      0.2805,
+      0.6136,
+      0.1837
+     ],
+     [
+      0.0281,
+      0.5359,
+      0.9438,
+      0.1837
+     ],
+     [
+      0.0281,
+      0.7913,
+      0.5742,
+      0.1837
+     ]
+    ]
+   },
+   {
+    "size": [
+     1068,
+     543
+    ],
+    "text": "has ordered the recall of Nigeria’s Permanent Representative to the United Nations",
+    "lines": [
+     [
+      0.5803,
+      0.0166,
+      0.3916,
+      0.1216
+     ],
+     [
+      0.0281,
+      0.1856,
+      0.9438,
+      0.1216
+     ],
+     [
+      0.0281,
+      0.3547,
+      0.9282,
+      0.1216
+     ]
+    ]
+   }
+  ],
+  "h": [
+   1037,
+   339
+  ]
  }
 };

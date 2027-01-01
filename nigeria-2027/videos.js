@@ -4026,6 +4026,84 @@ xPush('rank-2026-12-26', 'The Naija Decides Rank: all 18, in order (26 Dec)',
     ]);
 }
 /* </rk0101> */
+/* <b102> */
+/* ---------------- Brief #10: the last 48 hours, 31 December to 1 January (Sat 2 Jan) ---------------- */
+{
+  const B2 = 'assets/b102/', B7 = 'assets/b27/', JAN1 = '1 January 2027', MIC = 'assets/footage/mic/0090.jpg', MX = { credit: 'Footage: Mixkit' };
+  window.VIDEOS.push({
+    id: 'news-2027-01-02',
+    voice: 'eleven',
+    title: 'The last 48 hours · Brief #10',
+    caption: "Two weeks to the vote, and the presidential debates are cancelled. Here's what happened in the last 48 hours. 🇳🇬\n\n1️⃣ The debates: they were planned for 5 and 9 January in Abuja. The Nigerian Elections Debate Group says the main candidates withdrew or didn't take part. The reports don't name them. It will now publish a yearly scorecard of who turns up to debate.\n2️⃣ New Year messages: Adebayo, Obi and Tinubu all told you not to sell your vote. Tinubu says Nigeria has entered a golden era. Atiku's campaign says \"hope has been replaced with hunger, and joy with fear\". Makinde says he's in the race to win.\n3️⃣ Gombe: Hafiz Mohammad Sani, 25, died after an attack around a PDP rally in Dadin-Kowa. Police have arrested four suspects and allege they were with the PDP campaign team. They also invited two party officials for questioning. The reports carry no reply from the PDP, and no court has ruled.\n4️⃣ Cuba: Nigeria's UN ambassador, Jimoh Ibrahim, condemned the US airstrikes. The government says he wasn't authorised to, and President Tinubu called him home. Atiku says Tinubu must take responsibility for appointing him.\n❗ You have until Thursday 7 January to collect your voter card. Go yourself: nobody can collect it for you.\n\nWhich one matters most to you? Comment the number 👇\n\nSources: Daily Trust, Daily Post, The Sun, Punch, Tribune, Premium Times (30 Dec 2026 to 1 Jan 2027). Compare all 18 candidates on Naija Decides: link in bio. #Nigeria2027 #NigeriaDecides2027 #NaijaNews #PVC #INEC",
+    scenes: [
+      nx('', '', '', '', [
+        foot('mic', 300, 0, 1, { ...MX, xl: 1, head: 'Debates <span class="y">cancelled</span>' }),
+        ph(B2 + 'pol.jpg', { say: 'A young man', xl: 1, head: 'Killed around <span class="y">a rally</span>', credit: 'Photo: Punch' }),
+        ph(B2 + 'jim.jpg', { say: "And Nigeria's UN", xl: 1, head: 'UN envoy <span class="y">called home</span>', credit: 'Photo: Premium Times', pos: '52% center' }),
+        t48("Here's what happened", 'Thu 31 December to Fri 1 January', ['adeb', 'pol', 'obi', 'jim', 'tin', 'jon', 'atiku', 'unsc', 'mak', 'unit'].map(k => B2 + k + '.jpg')),
+      ]),
+      nx('1', 'The debates', 'Abuja · 5 and 9 January', 'gold', [
+        foot('goldmic', 210, 0, 1, { ...MX, xl: 1, head: 'No debate <span class="y">this time</span>' }),
+        art('b10deb', 31, 1, { say: 'They were planned', hl: 'January fifth and', bk: MIC, pill: 'Nigerian Elections Debate Group' }),
+        art('b10deb', 31, 2, { say: 'The organisers say', hl: 'the main candidates', bk: MIC, pill: 'Nigerian Elections Debate Group' }),
+        foot('mic', 300, 150, 1, { ...MX, say: "The reports don't", xl: 1, head: 'Who pulled out? <span class="y">Not named</span>' }),
+        art('b10deb', 31, 3, { say: "Next they'll publish", hl: 'a scorecard of', bk: MIC, pill: 'Nigerian Elections Debate Group' }),
+        f18({ say: 'So before you', head: 'Compare <span class="y">all 18</span>', pill: 'Naija Decides · link in bio' }),
+      ]),
+      nx('2', 'New Year messages', 'What they told you', '', [
+        bands([[B2 + 'adeb.jpg', 'Adebayo', '60% 22%'], [B2 + 'obi.jpg', 'Obi', '50% 42%'], [B2 + 'tin.jpg', 'Tinubu', '48% 22%']], { h: 890, pill: 'All three: don’t sell your vote', credit: 'Photos: Tribune, TVC News, The Sun' }),
+        art('b10obi', JAN1, 1, { say: 'Obi says do', hl: 'four years of', bk: B2 + 'obi.jpg', pill: 'Peter Obi, NDC' }),
+        art('b10tin', JAN1, 1, { say: 'Tinubu says do', hl: 'buy your vote', bk: B2 + 'tin.jpg', pill: 'Bola Tinubu, APC' }),
+        art('b10new', JAN1, 2, { say: 'He also says', hl: 'a golden era', bk: B2 + 'tin.jpg', claim: 1, pill: 'by President Tinubu' }),
+        art('b10new', JAN1, 1, { say: "Atiku's campaign says", hl: 'replaced with hunger', bk: B2 + 'atiku.jpg', claim: 1, pill: 'by the ADC campaign' }),
+        ph(B2 + 'mak.jpg', { say: 'And Makinde says', name: 'Seyi Makinde', role: 'APM candidate', head: 'Not <span class="y">pulling out</span>', credit: 'Photo: Premium Times', h: 900, y: 270, pos: '52% center' }),
+        art('b10mak', JAN1, 1, { say: 'I am in', hl: 'this race to', bk: B2 + 'mak.jpg', pill: 'Seyi Makinde, APM' }),
+      ]),
+      nx('3', 'Gombe', 'Dadin-Kowa · Tuesday night', 'red', [
+        ph(B2 + 'gombe.jpg', { head: 'Hafiz was <span class="y">25</span>', credit: 'Map: Daily Trust', h: 900, y: 270, pos: '63% center' }),
+        art('b10gom', 31, 1, { say: 'Police say he', hl: 'attacked around a', bk: B2 + 'pol.jpg', pill: 'Gombe State Police' }),
+        art('b10gom', 31, 3, { say: 'Four suspects have', hl: 'Four suspects have', bk: B2 + 'pol.jpg', pill: 'Gombe State Police' }),
+        art('b10pun', JAN1, 2, { say: 'Police allege they', hl: 'the PDP campaign', bk: B2 + 'pol.jpg', claim: 1, pill: 'by the police, not proven in court' }),
+        ph(B2 + 'pol.jpg', { say: 'The reports carry', head: 'No PDP reply <span class="y">in the reports</span>', credit: 'Photo: Punch', pos: '40% center' }),
+        ph(B2 + 'jon.jpg', { say: "Former president Jonathan's", name: 'Goodluck Jonathan', role: 'Former president', head: 'His message to <span class="y">every party</span>', credit: 'Photo: Punch', h: 900, y: 270, pos: '50% center' }),
+        art('b10jon', 31, 1, { say: 'no election win', hl: 'worth a life', bk: B2 + 'jon.jpg', pill: 'Goodluck Jonathan' }),
+      ]),
+      nx('4', 'Cuba', 'Nigeria at the UN', 'gold', [
+        ph(B2 + 'cuba.jpg', { name: 'UK protest', role: 'against the US strikes', head: 'US strikes <span class="y">on Cuba</span>', credit: 'Photo: via Premium Times', h: 900, y: 270, pos: '58% center' }),
+        ph(B2 + 'jim.jpg', { say: "Nigeria's UN ambassador", name: 'Jimoh Ibrahim', role: 'Nigeria’s UN ambassador', head: 'He spoke <span class="y">at the UN</span>', credit: 'Photo: Premium Times', h: 900, y: 270, pos: '52% center' }),
+        art('b10cub', 31, 1, { say: 'condemned the attack', hl: 'condemned the attack', bk: B2 + 'unsc.jpg' }),
+        art('b10un', JAN1, 2, { say: 'The government says', hl: 'nobody authorised that', bk: B2 + 'unsc.jpg', pill: 'The information minister' }),
+        art('b10cub', 31, 2, { say: 'and President Tinubu', hl: 'called him home', bk: B2 + 'unsc.jpg' }),
+        ph(B2 + 'unsc.jpg', { say: "Nigeria's foreign ministry", name: 'UN Security Council', role: 'New York', head: 'Official line: <span class="y">dialogue</span>', credit: 'Photo: via Premium Times', h: 900, y: 270 }),
+      ]),
+      nx('!', 'Your move', 'INEC voter cards', 'gold', [
+        ph(B4 + 'pvc.jpg', { head: 'Got your <span class="y">voter card?</span>', credit: 'Photo: Daily Trust' }),
+        art('b10ext', 30, 1, { say: 'You have until', hl: 'Thursday January seventh', bk: B4 + 'inec.jpg', pill: 'INEC’s statement, 30 December' }),
+        ph(B2 + 'unit.jpg', { say: 'No card no', xl: 1, head: 'No card, <span class="y">no vote</span>', credit: 'Photo: Daily Trust', pos: '38% center' }),
+      ]),
+      nx('?', 'Your turn', 'Comment the number', '', [
+        `<div class="shot">${nxBk(B7 + 'boxes.jpg')}${[['1', 'gold', 'The debates', 'assets/footage/goldmic/0001.jpg', '50% 30%'], ['2', '', 'The messages', B2 + 'tin.jpg', '48% 22%'], ['3', 'red', 'Gombe', B2 + 'pol.jpg', '40% 42%'], ['4', 'gold', 'Cuba', B2 + 'unsc.jpg', '50% 40%']].map(([n, c, t, i, pos], j) => `<div class="pick" data-in="${j % 2 ? 'right' : 'left'}" data-i="${j}" style="top:${322 + j * 236}px;height:236px"><img src="${i}" alt="" style="position:absolute;top:0;right:0;width:660px;object-position:${pos};-webkit-mask-image:linear-gradient(90deg,transparent,#000 38%);mask-image:linear-gradient(90deg,transparent,#000 38%)"><div><span class="nb-num ${c}">${n}</span>${t}</div></div>`).join('')}</div>`,
+      ]),
+      sources([
+        '<b>Daily Trust</b>, 31 Dec & 1 Jan: the debates; the police on Gombe; the ADC and Tinubu messages; the UN ambassador · <b>Daily Post</b>, 31 Dec: the debates',
+        '<b>The Sun</b>, 1 Jan: Tinubu’s message · <b>Punch</b>, 30 Dec to 1 Jan: Obi’s and Jonathan’s messages; the police on Gombe; the recall; the voter card deadline',
+        '<b>Tribune</b>, 31 Dec & 1 Jan: Adebayo’s and Makinde’s messages · <b>Premium Times</b>, 31 Dec: the UN ambassador and the foreign ministry',
+        'Messages shown are the ones we found from five of the 18 candidates or their campaigns · Articles are shown as published, highlights are ours',
+      ]),
+    ],
+  });
+  window.NARRATION['news-2027-01-02'] = [
+    ["serious", "Two weeks to the vote, and the presidential debates are cancelled. A young man is killed around a campaign rally. And Nigeria's UN ambassador is ordered home. Here's what happened in the last forty-eight hours."],
+    ["serious", "Number one. The debates. They were planned for January fifth and ninth, in Abuja. The organisers say the main candidates withdrew, or didn't take part. The reports don't say who. Next, they'll publish a scorecard of who turns up to debate. So before you vote, compare all eighteen yourself."],
+    ["serious", "Number two. The New Year messages. Adebayo, Obi and Tinubu agree on one thing: don't sell your vote. Obi says: do not exchange four years of your life for a single day's inducement. Tinubu says: do not let anyone buy your vote, steal your vote, or scare you away from voting. He also says Nigeria has entered a golden era. Atiku's campaign says hope has been replaced with hunger, and joy with fear. And Makinde says he's not pulling out. I am in this race to win."],
+    ["serious", "Number three. Gombe. Hafiz Mohammad Sani was twenty-five. Police say he was attacked around a PDP rally in Dadin-Kowa on Tuesday night, and died in hospital. Four suspects have been arrested. Police allege they were with the PDP campaign team. The reports carry no reply from the PDP. Former president Jonathan's New Year message: no election win is worth a life."],
+    ["serious", "Number four. Cuba. After US airstrikes on Cuba, Nigeria's UN ambassador, Jimoh Ibrahim, condemned the attack. The government says nobody authorised that, and President Tinubu called him home. Nigeria's foreign ministry had asked for dialogue instead."],
+    ["serious", "Your move. You have until Thursday, January seventh, to collect your voter card. No card, no vote."],
+    ["fired", "Your turn. The debates, the messages, Gombe, or Cuba? Which one matters most to you? Comment the number."],
+    ["calm", "The sources are on screen."],
+  ];
+}
+/* </b102> */
 })();
 
 /* Closing promo for the Naija Decides website, added to every video. */
