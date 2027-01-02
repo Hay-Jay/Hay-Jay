@@ -80,7 +80,7 @@ const ALL = [
   ['DLA','Moses Olusoji Adebisi','Nafisat Usaku Abubakar',3,'','Did not run','n_list'],
   ['NDP','Ada Elizabeth Fredrick Okwori','Uchenna Anthony Chukwuemeka',3,'One of two women on the ballot','Did not run','n_list'],
   ['NRM','Nkem Esther Okereke','Nasir Muhammed Sulaiman',3,'One of two women on the ballot','Did not run','n_list'],
-  ['YPP','Peter Ada Agada','Patience Ndidi Key',3,'','Did not run','n_list'],
+  ['YPP','Peter Ada Agada','Patience Ndidi Key',3,'Said on 2 January 2027 that he is stepping down; still on the ballot','Did not run','n_list'],
   ['ZLP','Daniel Nwanyanwu','Hassan Khalid',3,'Zenith Labour Party candidate in 2023 too','Ran (ZLP)','n_list']
 ].map(([party, name, mate, tier, note, r23, src]) => ({party, name, mate, tier, note, r23, src, id: name.toLowerCase().replace(/[^a-z]+/g, '-'),
   ini: name.split(' ').filter((w, i, a) => i === 0 || i === a.length - 1).map(w => w[0]).join(''), c: PCOL[party] || '#888'}));
