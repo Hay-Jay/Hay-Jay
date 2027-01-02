@@ -4390,5 +4390,127 @@ window.ART = {
    1037,
    339
   ]
+ },
+ "t3noi": {
+  "url": "https://www.noi-polls.com/post/end-of-year-new-year-poll",
+  "title": "End of Year/New Year Poll: Insecurity tops Nigerians' 2026 Concerns as Fuel Costs Shape 2027 Priorities",
+  "q": [
+   {
+    "size": [
+     924,
+     738
+    ],
+    "text": "53% of respondents rated 2026 worse or much worse than 2025, while 38% said it was better or much better",
+    "lines": [
+     [
+      0.3507,
+      0.3171,
+      0.6168,
+      0.0691
+     ],
+     [
+      0.0325,
+      0.4146,
+      0.9351,
+      0.0691
+     ],
+     [
+      0.0325,
+      0.5122,
+      0.9351,
+      0.0691
+     ],
+     [
+      0.0325,
+      0.6098,
+      0.136,
+      0.0691
+     ]
+    ]
+   },
+   {
+    "size": [
+     924,
+     1530
+    ],
+    "text": "For 2027, security leads priorities, named by 53%",
+    "lines": [
+     [
+      0.0325,
+      0.4353,
+      0.9351,
+      0.0333
+     ],
+     [
+      0.0325,
+      0.4824,
+      0.3782,
+      0.0333
+     ]
+    ]
+   }
+  ],
+  "h": [
+   887,
+   545
+  ]
+ },
+ "t3dt": {
+  "url": "https://dailytrust.com/2027-first-time-young-voters-express-hope-doubt/",
+  "title": "2027: First-Time Young Voters Express Hope, Doubt",
+  "q": [
+   {
+    "size": [
+     1068,
+     451
+    ],
+    "text": "I want to vote for somebody who can make things better for young people like us",
+    "lines": [
+     [
+      0.2968,
+      0.4268,
+      0.6751,
+      0.1463
+     ],
+     [
+      0.0281,
+      0.6303,
+      0.9438,
+      0.1463
+     ],
+     [
+      0.0281,
+      0.8337,
+      0.0464,
+      0.1463
+     ]
+    ]
+   },
+   {
+    "size": [
+     1068,
+     176
+    ],
+    "text": "This is my first election and I want my vote to speak for me",
+    "lines": [
+     [
+      0.0491,
+      0.0512,
+      0.9228,
+      0.3755
+     ],
+     [
+      0.0281,
+      0.5733,
+      0.3123,
+      0.3755
+     ]
+    ]
+   }
+  ],
+  "h": [
+   1035,
+   231
+  ]
  }
 };

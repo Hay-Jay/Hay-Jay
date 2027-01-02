@@ -1570,7 +1570,7 @@ const nxShot = (kind, body, o) => `<div class="shot ${kind}"${nxAt(o)}>${body}${
 const ph = (img, o0 = {}) => { const f = img.split('/').pop().slice(0, -4), st = STILL[f], d = st ? [st, 350] : PIC_H[f], o = d && (st || !o0.h) && d[1] ? { ...o0, h: d[0], y: d[1] } : o0; return nxShot('photo', `${nxBk(img)}<div class="pic${st ? ' still' : o.h ? ' mid' : ''}" style="${o.h ? `--h:${o.h}px;` : ''}${o.y !== undefined ? `--y:${o.y}px` : ''}"><img src="${img}" alt="" style="object-position:${o.pos || 'center'}"></div>`, o); };
 const duo2 = (a, b, o = {}) => nxShot('duo', `${nxBk(a)}<div class="half l"><img src="${a}" alt="" style="object-position:${o.pa || 'center'}"></div><div class="half r"><img src="${b}" alt="" style="object-position:${o.pb || 'center'}"></div><svg class="slash" viewBox="0 0 1080 1040"><path d="M626 0L452 1040" stroke="#3dff9a" stroke-width="12"/></svg>`, o);
 const bands = (list, o = {}) => { const h = Math.floor((o.h || 980) / list.length); return nxShot('bands', `${nxBk(list[0][0])}${list.map(([img, label, pos], i) => `<div class="band" data-in="${i % 2 ? 'right' : 'left'}" data-i="${i}"${o.says && o.says[i] ? ` data-say="${o.says[i].replace(/'/g, '&#39;')}"` : ''} style="top:${320 + i * h}px;height:${h}px"><img src="${img}" alt="" style="object-position:${pos || 'center'}">${label ? `<b>${label}</b>` : ''}</div>`).join('')}`, o); };
-const ONAME = { 'www.thestar.ng': 'The Star','newtelegraphng.com': 'New Telegraph',  'www.nigeriainfo.fm': 'Nigeria Info FM', 'www.premiumtimesng.com': 'Premium Times', 'blueprint.ng': 'Blueprint', 'www.thisdaylive.com': 'ThisDay', 'factcheckhub.com': 'FactCheckHub', 'factcheckafrica.net': 'FactCheckAfrica', 'thenicheng.com': 'TheNiche' };
+const ONAME = { 'www.noi-polls.com': 'NOIPolls', 'www.thestar.ng': 'The Star','newtelegraphng.com': 'New Telegraph',  'www.nigeriainfo.fm': 'Nigeria Info FM', 'www.premiumtimesng.com': 'Premium Times', 'blueprint.ng': 'Blueprint', 'www.thisdaylive.com': 'ThisDay', 'factcheckhub.com': 'FactCheckHub', 'factcheckafrica.net': 'FactCheckAfrica', 'thenicheng.com': 'TheNiche' };
 const mast = (a, d) => { const h = new URL(a.url).host, k = OUTLET[h]; return `<div class="mast">${k ? `<img src="assets/art/logo-${k}.png" alt="">` : `<b>${ONAME[h]}</b>`}<span>${/[a-z]/i.test(d) ? d : `${d} December 2026`}</span></div>`; };
 const hdImg = (k, a, w = 930, mh = 999) => { const z = Math.min(w / a.h[0], .9, mh / a.h[1]); return `<img class="hd" src="assets/art/${k}-h.jpg" alt="" style="width:${Math.round(a.h[0] * z)}px;height:${Math.round(a.h[1] * z)}px">`; };
 /* stack: [[key, day], ...] */
@@ -2469,7 +2469,7 @@ const PGS = { // image size, then the highlighted lines as [x, y, w, h] in image
   'reality-meters': ['Nairametrics', '2 October 2026', [[486, 109, 172, 34], [10, 147, 596, 34]]], 'reality-poverty': ['Nairametrics', '10 April 2026', [[10, 109, 500, 38]]],
   'promise-growth': ['BusinessDay', '9 June 2022', [[178, 58, 492, 52]]] };
 const page = (key, o = {}) => { const [out, day, mk] = PGS[key], z = 1.5; return nxShot('art', `${nxBk(`site/img/${key}.jpg`)}<div class="paper page"><div class="mast"><b>${out}</b><span>${day}</span></div><div class="pg" ${o.hl ? `data-say="${o.hl.replace(/'/g, '&#39;')}"` : ''}><img src="site/img/${key}.jpg" alt="" style="margin-top:-${Math.round((o.cut || 46) * z)}px">${mk.map(([x, y, w, h]) => `<i class="mk" style="left:${x * z}px;top:${Math.round((y - (o.cut || 46)) * z)}px;width:${w * z}px;height:${h * z}px"></i>`).join('')}</div></div>`, o); };
-const bars = (img, ...xs) => { const o = Array.isArray(xs[xs.length - 1]) ? {} : xs.pop(); if (xs.length > 2 && !o.y) o.y = 560; return nxShot('barsh', `${img === 'GRID' ? xGrid() : `${nxBk(img)}<div class="pic" style="--h:1130px"><img src="${img}" alt="" style="object-position:${o.pos || 'center'}"></div>`}<div class="bars"${o.y ? ` style="--y:${o.y}px"` : ''}>${xs.map(([say, l, v, pct, cls]) => `<div class="r ${cls || ''}" data-in="left" data-say="${say}"><i class="a" data-a="bar" data-w="${pct}" data-say="${say}"></i><small>${l}</small><b>${v}</b></div>`).join('')}</div>`, { say: xs[0][0], ...o }); };
+const bars = (img, ...xs) => { const o = Array.isArray(xs[xs.length - 1]) ? {} : xs.pop(); if (xs.length > 2 && !o.y) o.y = 560; return nxShot(o.tight ? 'barsh tight' : 'barsh', `${img === 'GRID' ? xGrid() : `${nxBk(img)}<div class="pic" style="--h:1130px"><img src="${img}" alt="" style="object-position:${o.pos || 'center'}"></div>`}<div class="bars"${o.y ? ` style="--y:${o.y}px"` : ''}>${xs.map(([say, l, v, pct, cls]) => `<div class="r ${cls || ''}" data-in="left" data-say="${say}"><i class="a" data-a="bar" data-w="${pct}" data-say="${say}"></i><small>${l}</small><b>${v}</b></div>`).join('')}</div>`, { say: xs[0][0], ...o }); };
 const steps = (img, list, o0 = {}, o = { head: 'Ask <span class="y">all of them</span>', ...o0 }) => nxShot('stepsh', `${nxBk(img)}<div class="pic" style="--h:1500px;opacity:.55"><img src="${img}" alt="" style="object-position:${o.pos || 'center'}"></div><div class="steps">${list.map(([say, n, t, sub, y]) => `<div class="s${y ? ' y' : ''}" data-in="left" data-say="${say}">${n ? `<em>${n}</em>` : ''}<div>${t}${sub ? `<small>${sub}</small>` : ''}</div></div>`).join('')}</div>`, o);
 const votes = (a, b, o = {}) => nxShot('votesh', `<div class="votes"><div data-in="left" data-say="${a[0]}">${a[1]}</div><div data-in="right" data-say="${b[0]}">${b[1]}</div></div>`, o);
 /* plan() one candidate, same size and style for everyone · rest() the others' faces · foot() full-screen footage */
@@ -4104,6 +4104,56 @@ xPush('rank-2026-12-26', 'The Naija Decides Rank: all 18, in order (26 Dec)',
   ];
 }
 /* </b102> */
+/* <t103> */
+/* ---------------- One wish for Nigeria in 2027: NOIPolls' end-of-year poll + first-time voters (Sun 3 Jan) ---------------- */
+{
+  const T3 = 'assets/t103/', MX = { credit: 'Footage: Mixkit' }, NOI = 'NOIPolls · 1,000 adults';
+  xPush('trend-2027-01-03', 'One wish for Nigeria in 2027',
+    "You get ONE wish for Nigeria in 2027. What is it? 🌠🇳🇬\n\nNOIPolls asked 1,000 adults what the government should focus on in 2027. People could pick more than one:\n\n1️⃣ Security: 53%\n2️⃣ Fuel prices and petroleum: 47%\n3️⃣ Education: 31%\n4️⃣ Health care: 28%\n5️⃣ Food and the cost of living: 26%\n\nJobs got just 8%. Surprised?\n\nAnd 2026? 53% said it was worse than 2025, and 38% said it was better. On education and health care, more people said things got better than worse.\n\nWas your wish on the list? Tell us 👇\n\nPhone poll, week of 7 December 2026, margin of error ±4.65%. It asked about issues, not who people will vote for. Sources: NOIPolls, Daily Trust (2 Jan 2027). See what all 18 candidates plan on Naija Decides: link in bio. #Nigeria2027 #NigeriaDecides2027 #NaijaYouth #FirstTimeVoter #PVC",
+    [
+      nx('', '', '', '', [
+        foot('stars', 360, 0, 1, { ...MX, xl: 1, head: 'You get <span class="y">one wish</span>' }),
+        foot('dawn', 360, 0, 1, { ...MX, say: 'What is it', xl: 1, head: 'Lock it <span class="y">in 🔒</span>' }),
+        ph(T3 + 'market.jpg', { say: 'Because pollsters asked', xl: 1, head: 'They asked <span class="y">1,000 people</span>', pill: 'NOIPolls · December 2026', credit: 'Photo: Peoples Gazette' }),
+      ]),
+      nx('%', 'The countdown', NOI, 'gold', [
+        ph(T3 + 'tomato.jpg', { xl: 1, head: 'Food &amp; living costs <span class="y">26%</span>', pill: '#5', credit: 'Photo: Peoples Gazette', pos: '40% center' }),
+        ph(T3 + 'hospital.jpg', { say: 'Four health care', xl: 1, head: 'Health care <span class="y">28%</span>', pill: '#4', credit: 'Photo: Premium Times', pos: '52% center' }),
+        ph(T3 + 'class.jpg', { say: 'Three education', xl: 1, head: 'Education <span class="y">31%</span>', pill: '#3', credit: 'Photo: Daily Trust', pos: '55% center' }),
+      ]),
+      nx('%', 'The top two', NOI, 'red', [
+        ph(T3 + 'queue.jpg', { xl: 1, head: 'Fuel prices <span class="y">47%</span>', pill: '#2', credit: 'Photo: Daily Trust', pos: '60% center' }),
+        ph(T3 + 'troops.jpg', { say: 'And number one', xl: 1, head: 'Security <span class="y">53%</span>', pill: '#1', credit: 'Photo: Premium Times', pos: '47% center' }),
+        bars(T3 + 'police.jpg', ['People could pick', 'Security', '53%', 100, 'gold'], ['could pick more', 'Fuel prices', '47%', 88.7], ['more than one', 'Education', '31%', 58.5], ['And jobs', 'Jobs', '8%', 15.1, 'gold'], { y: 470, tight: 1, pos: '30% center', credit: 'Photo: Premium Times' }),
+      ]),
+      nx('↩', 'Looking back', '2026 compared with 2025', '', [
+        foot('dawn', 360, 120, 1, { ...MX, xl: 1, head: 'How was <span class="y">your 2026?</span>' }),
+        art('t3noi', '21 December 2026', 1, { say: 'Fifty-three percent say', hl: 'say worse than', bk: T3 + 'market.jpg' }),
+        bars(T3 + 'class.jpg', ['On schools and', 'Education: got better', '38%', 100, 'gold'], ['schools and health', 'Education: got worse', '33%', 86.8], ['more people saw', 'Health care: got better', '37%', 97.4, 'gold'], ['better than worse', 'Health care: got worse', '31%', 81.6], { y: 470, tight: 1, pos: '55% center', credit: 'Photo: Daily Trust' }),
+      ]),
+      nx('18', 'First-time voters', 'Voting for the first time', 'gold', [
+        ph('site/news/n844.jpg', { xl: 1, head: 'Your <span class="y">first vote</span>', credit: 'Photo: Daily Trust', pos: '62% center', pill: 'Daily Trust asked young voters' }),
+        art('t3dt', '2 January 2027', 1, { say: 'He told Daily', hl: 'I want to', bk: 'assets/b102/unit.jpg', pill: 'Daniel Okpanachi, 18' }),
+      ]),
+      nx('?', 'Your wish', 'Comment it below', 'gold', [
+        foot('stars', 360, 180, 1, { ...MX, xl: 1, head: 'Was your wish <span class="y">on the list?</span>', pill: 'Tell us 👇' }),
+        f18({ say: 'Then ask every', head: 'Ask <span class="y">all 18</span>', pill: 'Naija Decides · link in bio' }),
+      ]),
+      sources([
+        '<b>NOIPolls</b>, end-of-year poll, 21 Dec 2026: phone interviews with 1,000 adults in all 36 states and the FCT, week of 7 December, margin of error ±4.65%',
+        'The poll asked what the government should focus on in 2027. People could name more than one area. It did not ask who they will vote for',
+        '<b>Daily Trust</b>, 2 Jan 2027: first-time voters on their hopes and doubts · Photos: credited on screen · Footage: Mixkit',
+      ]),
+    ], [
+      ["fired", "You get one wish for Nigeria in 2027. What is it? Lock it in. Because pollsters asked a thousand people what the government should focus on."],
+      ["serious", "Number five: food and the cost of living, twenty-six percent. Four: health care, twenty-eight. Three: education, thirty-one."],
+      ["serious", "Two: fuel. Forty-seven percent. And number one: security. Fifty-three percent. People could pick more than one. And jobs? Just eight percent."],
+      ["calm", "So how was last year? Fifty-three percent say worse than 2025. Thirty-eight percent say better. On schools and health care, more people saw things get better than worse."],
+      ["calm", "And first-time voters? Daniel is eighteen. He told Daily Trust: I want to vote for somebody who can make things better for young people like us."],
+      ["fired", "So, was your wish on the list? Comment it below. Then ask every candidate: what's your plan for it?"],
+    ]);
+}
+/* </t103> */
 })();
 
 /* Closing promo for the Naija Decides website, added to every video. */

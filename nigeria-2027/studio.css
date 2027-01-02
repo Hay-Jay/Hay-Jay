@@ -525,6 +525,9 @@ body.render #stage{transform:none!important}
 .nx .bars .r.gold i{background:linear-gradient(90deg,#8a5a00,#d99a14)}
 .nx .bars .r small{position:absolute;left:64px;top:24px;font:900 32px/1 Inter;text-transform:uppercase;letter-spacing:.04em;text-shadow:0 2px 10px rgba(0,0,0,.75)}
 .nx .bars .r b{position:absolute;left:64px;bottom:20px;font:400 116px/1 Anton;text-transform:uppercase;white-space:nowrap;text-shadow:0 4px 18px rgba(0,0,0,.7)}
+.nx .tight .bars .r,.nx .barsh.tight .bars .r{height:182px;margin-bottom:12px}
+.nx .tight .bars .r small,.nx .barsh.tight .bars .r small{top:20px}
+.nx .tight .bars .r b,.nx .barsh.tight .bars .r b{font-size:98px;bottom:16px}
 .nx .low .stamp{font-size:44px}
 .nx .steps{position:absolute;left:0;right:0;top:330px;z-index:2}
 .nx .steps .s{display:flex;align-items:center;gap:32px;min-height:190px;padding:18px 120px 18px 64px;margin-bottom:12px;background:linear-gradient(90deg,rgba(0,120,64,.92),rgba(3,40,22,.72));border-left:14px solid var(--green-hi);font:400 78px/1.04 Anton;text-transform:uppercase}
